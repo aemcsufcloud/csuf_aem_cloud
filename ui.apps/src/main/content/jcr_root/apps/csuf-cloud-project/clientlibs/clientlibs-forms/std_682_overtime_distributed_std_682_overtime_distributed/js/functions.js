@@ -706,7 +706,8 @@ std_682_overtime_distributed_std_682_overtime_distributed.generated_guideRootPan
 						if(myresponse.length === 1) {
 							time_keeper_name.value = myresponse[0].NAME;
 							//time_keeper_email.value = myresponse[0].EMAILID;
-							time_keeper_email.value = "ecmconsultant1@sparient.com";
+							//time_keeper_email.value = "ecmconsultant1@sparient.com";
+							time_keeper_email.value = "yjayaram@fullerton.edu";
 							time_keeper_userID.value = myresponse[0].USERID;
 						}
 
