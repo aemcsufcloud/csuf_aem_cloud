@@ -450,6 +450,9 @@ std_682_overtime_distributed_std_682_overtime_distributed.generated_guideRootPan
 						//alert("myresponse.userId="+myresponse.userId);
 						var userID = userValue;
 						//alert("userID="+userID);
+						var userId = userID.split('@')[0];
+						alert("userId="+userId);
+						
 						hidden_userID.value = userValue;
 						//alert("hidden_userID="+hidden_userID.value);
 						workflow_initiator.value = userValue;
