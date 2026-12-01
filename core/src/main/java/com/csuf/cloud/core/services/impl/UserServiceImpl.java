@@ -47,7 +47,11 @@ public class UserServiceImpl implements UserService {
 
 			if (userProfile != null && userProfile.hasProperty("displayName")) {
 				userName = userProfile.getProperty("displayName").getString();
-			} else if (userProfile != null && userProfile.hasProperty("familyName")) {
+				
+			} else if (userProfile != null && userProfile.hasProperty("name")) {
+				userName = userProfile.getProperty("name").getString();
+			}
+			else if (userProfile != null && userProfile.hasProperty("familyName")) {
 				userName = userProfile.getProperty("familyName").getString();
 			} else {
 				UserManager userManager = AccessControlUtil.getUserManager(session);
