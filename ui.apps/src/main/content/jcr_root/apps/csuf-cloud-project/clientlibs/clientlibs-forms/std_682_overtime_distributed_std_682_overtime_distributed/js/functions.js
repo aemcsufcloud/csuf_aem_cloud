@@ -1695,7 +1695,8 @@ std_682_overtime_distributed_std_682_overtime_distributed.generated_Internationa
 
 						success: function(myresponse) {
 
-							time_keeper_signature.value = myresponse.userId;
+							//time_keeper_signature.value = myresponse.userId;
+							time_keeper_signature.value = myresponse.username;
 						}
 					});
 				}
