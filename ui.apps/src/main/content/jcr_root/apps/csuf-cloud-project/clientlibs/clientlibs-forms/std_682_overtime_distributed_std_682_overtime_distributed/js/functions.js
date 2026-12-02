@@ -358,7 +358,8 @@ std_682_overtime_distributed_std_682_overtime_distributed.generated_guideRootPan
 							//time_keeper_name.value = myresponse[0].NAME;
 							time_keeper_name.value = "ecmconsultant1";
 							//time_keeper_email.value = myresponse[0].EMAILID;
-							time_keeper_email.value = "yjayaram@fullerton.edu";
+							//time_keeper_email.value = "yjayaram@fullerton.edu";
+							time_keeper_email.value = "joe@fullerton.edu";
 							time_keeper_userID.value = myresponse[0].USERID;
 						}
 
@@ -707,7 +708,8 @@ std_682_overtime_distributed_std_682_overtime_distributed.generated_guideRootPan
 							time_keeper_name.value = myresponse[0].NAME;
 							//time_keeper_email.value = myresponse[0].EMAILID;
 							//time_keeper_email.value = "ecmconsultant1@sparient.com";
-							time_keeper_email.value = "yjayaram@fullerton.edu";
+							//time_keeper_email.value = "yjayaram@fullerton.edu";
+							time_keeper_email.value = "joe@fullerton.edu";
 							time_keeper_userID.value = myresponse[0].USERID;
 						}
 
@@ -1073,7 +1075,8 @@ std_682_overtime_distributed_std_682_overtime_distributed.generated_chrsId_value
 							time_keeper_name.value = myresponse[0].NAME;
 							// time_keeper_email.value = myresponse[0].EMAILID;
 							//time_keeper_email.value = "ecmconsultant1@sparient.com";
-							time_keeper_email.value = "yjayaram@fullerton.edu";
+							//time_keeper_email.value = "yjayaram@fullerton.edu";
+							time_keeper_email.value = "joe@fullerton.edu";
 							time_keeper_userID.value = myresponse[0].USERID;
 						}
 
@@ -1978,7 +1981,9 @@ std_682_overtime_distributed_std_682_overtime_distributed.generated_submit158989
 			var testEmail = "ecmconsultant1@sparient.com";
 			approver_email.value = testEmail;
 			//time_keeper_email.value = testEmail;
-			time_keeper_email.value = "yjayaram@fullerton.edu";
+			//time_keeper_email.value = "yjayaram@fullerton.edu";
+			
+			time_keeper_email.value = "joe@fullerton.edu";
 			manager_email.value = testEmail;
 			hidden_employeeEmail.value = testEmail;
 			RequestorEmail.value = testEmail;
