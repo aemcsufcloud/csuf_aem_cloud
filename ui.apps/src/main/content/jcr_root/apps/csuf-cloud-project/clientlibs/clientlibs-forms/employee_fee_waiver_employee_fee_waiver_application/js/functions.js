@@ -139,6 +139,7 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
 
             var userValue = myresopnse.userId;
             LogUser.value = userValue;
+			userValue = "nvadlakunta";
             workflow_initiator.value = userValue;
             $.ajax({
                 type: 'GET',
