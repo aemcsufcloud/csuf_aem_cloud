@@ -2683,9 +2683,9 @@ if (this.value == 1) {
     }
     }
 } else {
-       authorizationInitials.value = null;
+       /*authorizationInitials.value = null;
     empSign.value = "";
-    dateInitiated.value = "";
+    dateInitiated.value = "";*/
 }
         }
 	}
@@ -2732,7 +2732,12 @@ if (this.value == 1) {
         dateInitiated.value = getDateforAdaptiveForm();
 
         dateInitiated.enabled = false;
-         $.ajax({
+		
+		var userValue = "yjayaram@fullerton";                    
+		empSign.value = userValue;
+		authorizationInitials.value = userValue;
+				  
+        /* $.ajax({
 
                 type: 'GET',
 
@@ -2746,15 +2751,15 @@ if (this.value == 1) {
                 error: function(error) {
                     alert("error block=" + error);
                 }
-            });
+            });*/
         dateInitiated.enabled = false;
         //EvaluatorNameSign.value = (EvaluatorsName.value).replace("  "," ");
     }
     }
 } else {
-       authorizationInitials.value = null;
+       /*authorizationInitials.value = null;
     empSign.value = "";
-    dateInitiated.value = "";
+    dateInitiated.value = "";*/
 }
         }
 	}
