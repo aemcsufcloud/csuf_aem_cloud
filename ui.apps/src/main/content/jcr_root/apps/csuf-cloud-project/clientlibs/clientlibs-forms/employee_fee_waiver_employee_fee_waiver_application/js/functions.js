@@ -139,7 +139,12 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
 
             var userValue = myresopnse.userId;
             LogUser.value = userValue;
-			userValue = "nvadlakunta";
+			//userValue = "nvadlakunta";
+			
+			var userID = "nvadlakunta@fullerton.edu";
+			var userValue = userID.split('@')[0];
+			alert("userValue 222="+userValue);
+						
             workflow_initiator.value = userValue;
             $.ajax({
                 type: 'GET',
@@ -535,8 +540,15 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
 
             var userValue = myresopnse.userId;
             LogUser.value = userValue;
-			userValue = "nvadlakunta";
+			userValue = "nvadlakunta@fullerton.edu";
             workflow_initiator.value = userValue;
+			
+			//alert("myresponse.userId="+myresponse.userId);
+			var userID = userValue;
+			//alert("userID="+userID);
+			var userId = userID.split('@')[0];
+			alert("userId pushpa 1="+userId);
+						
             $.ajax({
                 /*type: 'GET',
                 url: "/bin/checkTheUserIsAnAuthorizableMember",
@@ -549,7 +561,7 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
 				type: 'GET',
 				data: {
 					path: "checkTheUserIsAnAuthorizableMember",
-					userId: userValue,
+					userId: userId,
                     groupId: "Fee-Waiver-Reviewers"
 				},
 												
@@ -578,7 +590,7 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
 							data: {
 								path: "chrsIDUpdateServlet",
 								action:"Employee_Fee_Waiver_User_CHRSID",
-                                userId: userValue
+                                userId: userId
 							},
 				
                             dataType: 'json',
@@ -1554,6 +1566,14 @@ if (StageIndicator.value === null) {
 
                 var userValue = myresopnse.userId;
                 LogUser.value = userValue;
+				
+				var userValue = myresponse.userId;
+				//alert("myresponse.userId="+myresponse.userId);
+				var userID = userValue;
+				//alert("userID="+userID);
+				var userId = userID.split('@')[0];
+				LogUser.value = userId;
+				alert("userId="+userId);
 
 
 
