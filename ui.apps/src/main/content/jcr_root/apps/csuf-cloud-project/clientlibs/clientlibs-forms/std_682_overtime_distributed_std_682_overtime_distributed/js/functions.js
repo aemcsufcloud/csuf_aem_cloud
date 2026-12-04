@@ -1845,8 +1845,7 @@ std_682_overtime_distributed_std_682_overtime_distributed.generated_saveguidedra
  * @param {scope} scope in which code inside function will be executed.
  */
 std_682_overtime_distributed_std_682_overtime_distributed.generated_submit1589890835750_click0 = function(scope) {
-    alert("submit");
-	alert("submit="+StageIndicator.value);
+    
 
     with(this) {
         with(scope) {

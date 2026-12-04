@@ -142,11 +142,19 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
             workflow_initiator.value = userValue;
             $.ajax({
                 type: 'GET',
-                url: "/bin/checkTheUserIsAnAuthorizableMember",
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "checkTheUserIsAnAuthorizableMember",
+						userId: userValue,
+						groupId: "Fee-Waiver-Reviewers"
+					},
+				
+                /*url: "/bin/checkTheUserIsAnAuthorizableMember",
                 data: {
                     userId: userValue,
                     groupId: "Fee-Waiver-Reviewers"
-                },
+                },*/
                 dataType: 'json',
                 success: function(userDetails) {
                     status = userDetails.Result;
@@ -159,11 +167,17 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
                     if (formSavedStatus.value === null) {
                         $.ajax({
                             type: 'GET',
-                            url: "/bin/getEmployeeFeeWaiverUserLookUp",
-
+							url: window.location.origin + "/bin/fullertonProxy",
+							type: 'GET',
+							data: {
+								path: "getEmployeeFeeWaiverUserLookUp",
+								userID: userValue
+							},
+					
+                            /*url: "/bin/getEmployeeFeeWaiverUserLookUp",
                             data: {
                                 userID: userValue
-                            },
+                            },*/
                             dataType: 'json',
 
                             success: function(myresponse) {
@@ -225,13 +239,22 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
                                     var union_cd = bargainingUnit.value;
                                     
                                     $.ajax({
-                                        type: 'GET',
+                                        /*type: 'GET',
                                         url: "/bin/getStaffManagerAdminDetailsLookup",
                                         data: {
                                             deptid: deptid,
                                             cwid: employeeId,
                                             union_cd: union_cd
-                                        },
+                                        },*/
+										
+										url: window.location.origin + "/bin/fullertonProxy",
+										type: 'GET',
+										data: {
+											path: "getStaffManagerAdminDetailsLookup",
+											deptid: deptid,
+                                            cwid: employeeId,
+                                            union_cd: union_cd
+										},
                                         dataType: 'json',
                                         success: function(myresponse) {
 
@@ -391,13 +414,22 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
                                             var union_cd = bargainingUnit.value;
                                             
                                             $.ajax({
-                                                type: 'GET',
+                                                /*type: 'GET',
                                                 url: "/bin/getStaffManagerAdminDetailsLookup",
                                                 data: {
                                                     deptid: deptid,
                                                     cwid: employeeId,
                                                     union_cd: union_cd
-                                                },
+                                                },*/
+												
+												url: window.location.origin + "/bin/fullertonProxy",
+												type: 'GET',
+												data: {
+													path: "getStaffManagerAdminDetailsLookup",
+													deptid: deptid,
+													cwid: employeeId,
+													union_cd: union_cd
+												},
                                                 dataType: 'json',
                                                 success: function(myresponse) {
 
@@ -504,12 +536,21 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
             LogUser.value = userValue;
             workflow_initiator.value = userValue;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/checkTheUserIsAnAuthorizableMember",
                 data: {
                     userId: userValue,
                     groupId: "Fee-Waiver-Reviewers"
-                },
+                },*/
+				
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "checkTheUserIsAnAuthorizableMember",
+					userId: userValue,
+                    groupId: "Fee-Waiver-Reviewers"
+				},
+												
                 dataType: 'json',
                 success: function(userDetails) {
                     status = userDetails.Result;
@@ -523,14 +564,21 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
                     }
                     if (formSavedStatus.value === null) {
                         $.ajax({
-                            type: 'GET',
-                         
+                            /*type: 'GET',
                             url: "/bin/chrsIDUpdateServlet",
-
                             data: {
                                 action:"Employee_Fee_Waiver_User_CHRSID",
                                 userId: userValue
-                            },
+                            },*/
+							
+							url: window.location.origin + "/bin/fullertonProxy",
+							type: 'GET',
+							data: {
+								path: "chrsIDUpdateServlet",
+								action:"Employee_Fee_Waiver_User_CHRSID",
+                                userId: userValue
+							},
+				
                             dataType: 'json',
 
                             success: function(myresponse) {
@@ -596,14 +644,23 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
                                     var union_cd = bargainingUnit.value;
                                     
                                     $.ajax({
-                                        type: 'GET',
+                                        /*type: 'GET',
                                         url: "/bin/getStaffManagerAdminDetailsLookup",
                                         data: {
                                             deptid: deptid,
                                             cwid: employeeId,
-                                      
                                             union_cd: union_cd
-                                        },
+                                        },*/
+										
+										url: window.location.origin + "/bin/fullertonProxy",
+										type: 'GET',
+										data: {
+											path: "getStaffManagerAdminDetailsLookup",
+											deptid: deptid,
+                                            cwid: employeeId,
+                                            union_cd: union_cd
+										},
+							
                                         dataType: 'json',
                                         success: function(myresponse) {
 
@@ -766,14 +823,24 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
                                             var union_cd = bargainingUnit.value;
                                             
                                             $.ajax({
-                                                type: 'GET',
+                                                /*type: 'GET',
                                                 url: "/bin/getStaffManagerAdminDetailsLookup",
                                                 data: {
                                                     deptid: deptid,
                                                     cwid: employeeId,
                                                
                                                     union_cd: union_cd
-                                                },
+                                                },*/
+												
+												url: window.location.origin + "/bin/fullertonProxy",
+												type: 'GET',
+												data: {
+													path: "getStaffManagerAdminDetailsLookup",
+													deptid: deptid,
+													cwid: employeeId,
+													union_cd: union_cd
+												},
+										
                                                 dataType: 'json',
                                                 success: function(myresponse) {
 
@@ -939,12 +1006,20 @@ if (StageIndicator.value === null) {
                    // if (empId.value !== null) {
                       if (chrsId.value !== null) {
                         $.ajax({
-                            type: 'GET',
+                            /*type: 'GET',
                             url: "/bin/checkTheUserIsAnAuthorizableMember",
                             data: {
                                 userId: LogUser.value,
                                 groupId: "Fee-Waiver-Reviewers"
-                            },
+                            },*/
+							
+							url: window.location.origin + "/bin/fullertonProxy",
+							type: 'GET',
+							data: {
+								path: "checkTheUserIsAnAuthorizableMember",
+								userId: LogUser.value,
+                                groupId: "Fee-Waiver-Reviewers"
+							},
                             dataType: 'json',
                             success: function(userDetails) {
                                 status = userDetails.Result;
@@ -971,18 +1046,22 @@ if (StageIndicator.value === null) {
 
                                         $.ajax({
 
-                                            type: 'GET',
-
-                                          
+                                            /*type: 'GET',
                                             url: "/bin/chrsIDUpdateServlet",
-
-
                                             data: {
                                                   action:"Employee_Fee_Waiver_EMP_CHRSID",
-                                             
+                            
                                                 chrsId: EmpId
-                                            },
+                                            },*/
 
+											url: window.location.origin + "/bin/fullertonProxy",
+											type: 'GET',
+											data: {
+												path: "chrsIDUpdateServlet",
+												action:"Employee_Fee_Waiver_EMP_CHRSID",
+												chrsId: EmpId
+											},
+							
                                             dataType: 'JSON',
 
                                             success: function(myresponse) {
@@ -1057,14 +1136,24 @@ if (StageIndicator.value === null) {
                                                     var union_cd = bargainingUnit.value;
                                                    
                                                     $.ajax({
-                                                        type: 'GET',
+                                                        /*type: 'GET',
                                                         url: "/bin/getStaffManagerAdminDetailsLookup",
                                                         data: {
                                                             deptid: deptid,
                                                             cwid: employeeId,
                                                            
                                                             union_cd: union_cd
-                                                        },
+                                                        },*/
+														
+													url: window.location.origin + "/bin/fullertonProxy",
+													type: 'GET',
+													data: {
+														path: "getStaffManagerAdminDetailsLookup",
+														 deptid: deptid,
+														cwid: employeeId,
+														 union_cd: union_cd
+													},
+
                                                         dataType: 'json',
                                                         success: function(myresponse) {
 
