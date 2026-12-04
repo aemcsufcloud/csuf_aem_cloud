@@ -2658,7 +2658,12 @@ if (this.value == 1) {
         dateInitiated.value = d;
 
         dateInitiated.enabled = false;
-         $.ajax({
+		
+		var userValue = "yjayaram@fullerton";                    
+		empSign.value = userValue;
+	  authorizationInitials.value = userValue;
+				  
+        /* $.ajax({
 
                 type: 'GET',
 
@@ -2672,7 +2677,7 @@ if (this.value == 1) {
                 error: function(error) {
                     alert("error block=" + error);
                 }
-            });
+            });*/
         dateInitiated.enabled = false;
         //EvaluatorNameSign.value = (EvaluatorsName.value).replace("  "," ");
     }
@@ -3750,6 +3755,42 @@ handleDraftSave(this);
         }
 	}
 }
+
+employee_fee_waiver_employee_fee_waiver_application.generated_wr_Cd1_validate0 = function (scope) {
+    with(this) {
+        with(scope) {
+			if (wr_Cd1.value == 2 || wr_Cd2.value == 2) { 
+  		//comment1.value = "Please briefly explain how each course is related to the present assignment or job training";
+    	comment1.value = "*For work-related courses, please state how each course relates to your present assignment: ";
+  		courseInfoComment.value = "All courses taken on Fee Waiver must be taken for a traditional letter grade. A Career Development (CD) course is a course which is part of an approved individual Career Development Plan (CDP) and the CDP must be on file with Human Resources. * A work-related course is a course deemed necessary for the improvement or acquisition of skills and/or knowledge of the employee in performing the duties of the current position. If you are taking approved WR courses, you are not a matriculated student, in order to take WR courses you must complete the Short Application form and the Fee Waiver application must be accompanied by a written confirmation from your managerial supervisor that the course is job related. ";
+}else{
+  		comment1.value = "*For work-related courses, please state how each course relates to your present assignment: ";
+  //comment1.value = "*For work-related courses, please state how each course relates to your present assignment (attach sheets if necessary): ";
+  		courseInfoComment.value = "All courses taken on Fee Waiver must be taken for a traditional letter grade. A Career Development (CD) course is a course which is part of an approved individual Career Development Plan (CDP) and the CDP must be on file with Human Resources. * A work-related course is a course deemed necessary for the improvement or acquisition of skills and/or knowledge of the employee in performing the duties of the current position. If you are taking approved WR courses, you are not a matriculated student, in order to take WR courses you must complete the Short Application form and the Fee Waiver application must be accompanied by a written confirmation from your managerial supervisor that the course is job related. ";
+}
+
+        }
+	}
+}
+
+
+employee_fee_waiver_employee_fee_waiver_application.generated_wr_Cd2_validate0 = function (scope) {
+    with(this) {
+        with(scope) {
+	if (wr_Cd2.value == 2 || wr_Cd1.value == 2) { 
+  comment1.value = "*For work-related courses, please state how each course relates to your present assignment: ";
+  		//comment1.value = "Please briefly explain how each course is related to the present assignment or job training";
+  		courseInfoComment.value = "All courses taken on Fee Waiver must be taken for a traditional letter grade. A Career Development (CD) course is a course which is part of an approved individual Career Development Plan (CDP) and the CDP must be on file with Human Resources. * A work-related course is a course deemed necessary for the improvement or acquisition of skills and/or knowledge of the employee in performing the duties of the current position. If you are taking approved WR courses, you are not a matriculated student, in order to take WR courses you must complete the Short Application form and the Fee Waiver application must be accompanied by a written confirmation from your managerial supervisor that the course is job related. ";
+    
+}else{
+  comment1.value = "*For work-related courses, please state how each course relates to your present assignment: ";
+  		//comment1.value = "The section below should be left empty";
+}
+
+        }
+	}
+}
+
 /**
  * @function employee_fee_waiver_employee_fee_waiver_application.generated_submit1577420963057_click0
  * @this currentComponent
