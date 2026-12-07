@@ -42,7 +42,7 @@ if (showSave1 == "false") {
 }
 
 if (routesData1 != null && routesData1 != "undefined") {
-	alert("inside routesData1="+routesData1);
+	//alert("inside routesData1="+routesData1);
 
     routesData1 = routesData1.split(",");
     for (i in routesData1) {
@@ -64,8 +64,8 @@ function showLeftSection(x) {
 }
 
 function isUploadTaskAttachmentAllowed() {
-	alert("UPLOAD_TASK_ATTACHMENTS_ALLOWED");
-	alert(itemId);
+	/*alert("UPLOAD_TASK_ATTACHMENTS_ALLOWED");
+	alert(itemId);*/
 $(".cls-task-attachments").css('display', 'none');
 var requestURL = '/bin/getInboxItemDetails?action=UPLOAD_TASK_ATTACHMENTS_ALLOWED&workItemId=' + encodeURIComponent(itemId);
 $.ajax({
