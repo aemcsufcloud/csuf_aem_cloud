@@ -547,7 +547,7 @@ employee_fee_waiver_employee_fee_waiver_application.generated_guideRootPanel_ini
 			var userID = userValue;
 			//alert("userID="+userID);
 			var userId = userID.split('@')[0];
-			alert("userId pushpa 1="+userId);
+			//alert("userId pushpa 1="+userId);
 						
             $.ajax({
                 /*type: 'GET',
