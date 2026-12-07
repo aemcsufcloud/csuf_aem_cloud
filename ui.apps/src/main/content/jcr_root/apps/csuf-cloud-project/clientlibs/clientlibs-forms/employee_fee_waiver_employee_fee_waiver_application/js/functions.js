@@ -2654,6 +2654,7 @@ employee_fee_waiver_employee_fee_waiver_application.generated_EmployeeSignatureC
  * @param {scope} scope in which code inside function will be executed.
  */
 employee_fee_waiver_employee_fee_waiver_application.generated_EmployeeSignatureCHK_valueCommit0 = function (scope) {
+	
     with(this) {
         with(scope) {
             if(StageIndicator.value === null){
@@ -2679,16 +2680,21 @@ if (this.value == 1) {
 
         dateInitiated.enabled = false;
 		
-		var userValue = "yjayaram@fullerton";                    
+		/*var userValue = "yjayaram@fullerton";                    
 		empSign.value = userValue;
-	  authorizationInitials.value = userValue;
+	  authorizationInitials.value = userValue;*/
 				  
-        /* $.ajax({
+         $.ajax({
+			 url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+				path: "getLoggedInUserDetailsFromDB"
+			},
+			 
 
-                type: 'GET',
-
+                /*type: 'GET',
                 url: "/bin/getLoggedInUserDetailsFromDB",
-                dataType: 'json',
+                dataType: 'json',*/
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;                    
                   	empSign.value = userValue;
@@ -2697,15 +2703,15 @@ if (this.value == 1) {
                 error: function(error) {
                     alert("error block=" + error);
                 }
-            });*/
+            });
         dateInitiated.enabled = false;
         //EvaluatorNameSign.value = (EvaluatorsName.value).replace("  "," ");
     }
     }
 } else {
-       /*authorizationInitials.value = null;
+       authorizationInitials.value = null;
     empSign.value = "";
-    dateInitiated.value = "";*/
+    dateInitiated.value = "";
 }
         }
 	}
@@ -2753,16 +2759,22 @@ if (this.value == 1) {
 
         dateInitiated.enabled = false;
 		
-		var userValue = "yjayaram@fullerton";                    
+		/*var userValue = "yjayaram@fullerton";                    
 		empSign.value = userValue;
-		authorizationInitials.value = userValue;
+		authorizationInitials.value = userValue;*/
 				  
-        /* $.ajax({
-
-                type: 'GET',
-
-                url: "/bin/getLoggedInUserDetailsFromDB",
+        $.ajax({
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+				path: "getLoggedInUserDetailsFromDB"
+			},
+			 
+                /*type: 'GET',
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
                 dataType: 'json',
+				
+				
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;                    
                   	empSign.value = userValue;
@@ -2771,15 +2783,15 @@ if (this.value == 1) {
                 error: function(error) {
                     alert("error block=" + error);
                 }
-            });*/
+            });
         dateInitiated.enabled = false;
         //EvaluatorNameSign.value = (EvaluatorsName.value).replace("  "," ");
     }
     }
 } else {
-       /*authorizationInitials.value = null;
+       authorizationInitials.value = null;
     empSign.value = "";
-    dateInitiated.value = "";*/
+    dateInitiated.value = "";
 }
         }
 	}
@@ -2863,9 +2875,13 @@ employee_fee_waiver_employee_fee_waiver_application.generated_chairCB_valueCommi
         deptchairSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
-
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                /*type: 'GET',
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getLoggedInUserDetailsFromDB"
+				},
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -2937,9 +2953,14 @@ employee_fee_waiver_employee_fee_waiver_application.generated_deanCB_valueCommit
         collegeDeanSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
-
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                /*type: 'GET',
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getLoggedInUserDetailsFromDB"
+				},
+				
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -3064,9 +3085,14 @@ employee_fee_waiver_employee_fee_waiver_application.generated_supCB_valueCommit0
         supervisorSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getLoggedInUserDetailsFromDB"
+				},
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -3138,9 +3164,14 @@ employee_fee_waiver_employee_fee_waiver_application.generated_adminCB_valueCommi
         administratorSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
-
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                /*type: 'GET',
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getLoggedInUserDetailsFromDB"
+				},
+				
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -3365,9 +3396,14 @@ if (this.value == 1) {
         hrSigneddate.enabled = false;
          $.ajax({
 
-                type: 'GET',
-
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                /*type: 'GET',
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getLoggedInUserDetailsFromDB"
+				},
+				
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;                    
