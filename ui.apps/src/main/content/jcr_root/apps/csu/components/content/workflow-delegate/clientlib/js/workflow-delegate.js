@@ -162,7 +162,9 @@ $(document).ready(function() {
                     if (resp && resp == "success") {
                         $("#modal-self-assign-action").modal("hide");
                         $("#modal-select-delegatee-action").modal("hide");
-                        window.location = '/content/csu/us/en/workitem-delegation.html?wcmmode=disabled';
+                        //window.location = '/content/csu/us/en/workitem-delegation.html?wcmmode=disabled';
+						window.location = '/content/csu/us/en/workitem-delegation.html';
+
                     } else {
                         $("#modal-self-assign-action").modal("hide");
                         $("#modal-select-delegatee-action").modal("hide");
