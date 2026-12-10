@@ -145,7 +145,10 @@ $(document).ready(function() {
         for (i = 0; i < $(".chb:checked").length; i++) {
             var currentRow = $(".chb:checked")[i].closest("tr");
             var workItemId = currentRow.lastElementChild.textContent;
-            var dataUrl = "/bin/delegateWorkitems" + "?wId=" + workItemId + "&user=" + user + "&email=" + email + "&name=" + name+ "&subject="+subject+"&bccEmail="+bccEmail;
+            if (!email && map.get(user)) {
+                email = map.get(user);
+            }
+            var dataUrl = "/bin/delegateWorkitems" + "?wId=" + encodeURIComponent(workItemId) + "&user=" + encodeURIComponent(user) + "&email=" + encodeURIComponent(email || "") + "&name=" + encodeURIComponent(name || "") + "&subject=" + encodeURIComponent(subject) + "&bccEmail=" + encodeURIComponent(bccEmail);
             //dataUrl = "/bin/delegateWorkitems?wId=/var/workflow/instances/server0/2022-05-11/telecommuting-agreement_165/workItems/node44_var_workflow_instances_server0_2022-05-11_telecommuting-agreement_165&user=jluzzi&email=swathi.kumari@thoughtfocus.com&name=Abbavathini";
             var data = {
                 "url": dataUrl

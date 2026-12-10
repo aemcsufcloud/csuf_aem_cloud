@@ -1,14 +1,17 @@
 package com.csuf.cloud.core.services.impl;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 import javax.jcr.Node;
 import javax.jcr.RepositoryException;
 import javax.jcr.Session;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.jackrabbit.api.security.user.Authorizable;
 import org.apache.jackrabbit.api.security.user.Group;
 import org.apache.jackrabbit.api.security.user.User;
@@ -102,6 +105,139 @@ public class UserServiceImpl implements UserService {
 			log.error(Arrays.toString(e.getStackTrace()));
 		}
 		return null;
+	}
+
+	@Override
+	public String resolveDelegateeId(Session session, String userId, String email, String name) {
+		if (session == null) {
+			return userId;
+		}
+		try {
+			UserManager userManager = AccessControlUtil.getUserManager(session);
+			log.info("Resolving delegatee as session user {}", session.getUserID());
+			if (StringUtils.isNotBlank(userId) && userManager.getAuthorizable(userId) != null) {
+				return userId;
+			}
+			String emailId = authorizableIdForEmail(userManager, email);
+			if (StringUtils.isNotBlank(emailId)) {
+				return emailId;
+			}
+			String namedId = findAuthorizableIdByName(session, userManager, name);
+			if (StringUtils.isNotBlank(namedId)) {
+				log.info("Resolved delegatee '{}' to SSO user '{}'", userId, namedId);
+				return namedId;
+			}
+		} catch (RepositoryException e) {
+			log.error(Arrays.toString(e.getStackTrace()));
+		}
+		return userId;
+	}
+
+	private String authorizableIdForEmail(UserManager userManager, String email) throws RepositoryException {
+		if (StringUtils.isBlank(email)) {
+			return null;
+		}
+		Authorizable byEmail = userManager.getAuthorizable(email);
+		if (byEmail == null && !email.equals(email.toLowerCase())) {
+			byEmail = userManager.getAuthorizable(email.toLowerCase());
+		}
+		return byEmail == null ? null : byEmail.getID();
+	}
+
+	private String findAuthorizableIdByName(Session session, UserManager userManager, String name)
+			throws RepositoryException {
+		if (StringUtils.isBlank(name) || !name.contains(",")) {
+			return null;
+		}
+		String[] parts = name.split(",");
+		if (parts.length < 2) {
+			return null;
+		}
+		String left = parts[0].trim();
+		String right = parts[1].trim();
+		String id = findByFamilyAndGiven(session, userManager, right, left);
+		if (StringUtils.isBlank(id)) {
+			id = findByFamilyAndGiven(session, userManager, left, right);
+		}
+		return id;
+	}
+
+	private String findByFamilyAndGiven(Session session, UserManager userManager, String familyName, String givenName)
+			throws RepositoryException {
+		if (StringUtils.isBlank(familyName) || StringUtils.isBlank(givenName)) {
+			return null;
+		}
+		Map<String, String> predicates = new HashMap<>();
+		predicates.put("path", "/home/users");
+		predicates.put("type", "rep:User");
+		predicates.put("1_property", "profile/familyName");
+		predicates.put("1_property.value", familyName);
+		predicates.put("p.limit", "25");
+		SearchResult result = queryBuilder.createQuery(PredicateGroup.create(predicates), session).getResult();
+		log.info("SSO name query family='{}' hits={}", familyName, result.getTotalMatches());
+		List<String> matches = new ArrayList<>();
+		List<String> familyIds = new ArrayList<>();
+		Iterator<Resource> iterator = result.getResources();
+		while (iterator.hasNext()) {
+			Resource userResource = iterator.next();
+			Node userNode = session.getNode(userResource.getPath());
+			if (!userNode.hasProperty("rep:authorizableId") && userNode.getParent() != null
+					&& userNode.getParent().hasProperty("rep:authorizableId")) {
+				userNode = userNode.getParent();
+			}
+			if (!userNode.hasNode("profile") || !userNode.hasProperty("rep:authorizableId")) {
+				continue;
+			}
+			Node profile = userNode.getNode("profile");
+			String profileGiven = profile.hasProperty("givenName") ? profile.getProperty("givenName").getString()
+					: StringUtils.EMPTY;
+			String authorizableId = userNode.getProperty("rep:authorizableId").getString();
+			familyIds.add(authorizableId);
+			if (givenNamesMatch(profileGiven, givenName)) {
+				matches.add(authorizableId);
+			}
+		}
+		if (matches.size() == 1) {
+			return matches.get(0);
+		}
+		// Nicknames such as Joe / Joseph still identify the person when only one
+		// authorizable has that family name.
+		if (matches.isEmpty() && familyIds.size() == 1) {
+			return familyIds.get(0);
+		}
+		return null;
+	}
+
+	private boolean givenNamesMatch(String profileGiven, String directoryGiven) {
+		String left = letters(profileGiven);
+		String right = letters(directoryGiven);
+		if (left.length() < 3 || right.length() < 3) {
+			return false;
+		}
+		String shorter = left.length() <= right.length() ? left : right;
+		String longer = left.length() <= right.length() ? right : left;
+		if (shorter.length() > longer.length()) {
+			return false;
+		}
+		for (int index = 0; index < shorter.length(); index++) {
+			if (shorter.charAt(index) != longer.charAt(index)) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private String letters(String value) {
+		if (value == null) {
+			return StringUtils.EMPTY;
+		}
+		StringBuilder letters = new StringBuilder();
+		for (char character : value.toLowerCase().toCharArray()) {
+			if (character >= 'a' && character <= 'z') {
+				letters.append(character);
+			}
+		}
+		return letters.toString();
 	}
 
 	@Override

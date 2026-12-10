@@ -18,4 +18,10 @@ public interface UserService {
 	boolean addAuthorizableToGroup(Session session, String authorizableId, String groupId);
 
 	boolean removeAuthorizableFromGroup(Session session, String authorizableId, String groupId);
+	
+	/**
+	 * Campus directory ids come from LDAP. AEMaaCS SSO principals are the email on
+	 * the user profile. Returns the id that exists on this instance.
+	 */
+	String resolveDelegateeId(Session session, String userId, String email, String name);
 }
