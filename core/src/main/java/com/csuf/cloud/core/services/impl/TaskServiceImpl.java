@@ -447,8 +447,8 @@ public class TaskServiceImpl implements TaskService {
 		return null;
 	}
 
-	@Override
-	public boolean updateTaskData(String workItemId, String data) {
+
+	public boolean updateTaskDataOld(String workItemId, String data) {
 		try (Connection connection = jdbcService.getInboxDBConnection();) {
 
 			// Setting auto commit false here to maintain atomic transactional behavior
@@ -485,9 +485,37 @@ public class TaskServiceImpl implements TaskService {
 		}
 		return false;
 	}
-
+	
 	@Override
-	public boolean saveCurrentTaskAction(String workItemId, String actionTaken) {
+	public boolean updateTaskData(String workItemId, String data) {
+		boolean resData = false;
+		String dbSchema = globalConfigCSUFService.getDBSchema();
+	    final String dbServiceUrl = "https://myformstst.fullerton.edu/bin/UpdateTaskData"+"?dbSchema="+dbSchema;
+	    JSONObject json = new JSONObject();
+	    json.put("workItemId", workItemId);
+	    json.put("data", data);
+	    try (CloseableHttpClient client = HttpClients.createDefault()) {
+	        HttpPost post = new HttpPost(dbServiceUrl);
+	        post.addHeader("Content-Type", "application/json");
+	        post.setEntity(new StringEntity(json.toString()));
+	        try (CloseableHttpResponse response = client.execute(post)) {
+	            log.debug("updateTaskAssignee Response: {}", response.getStatusLine());
+	            String responseStr = EntityUtils.toString(response.getEntity()).trim();
+	            resData = Boolean.parseBoolean(responseStr);
+	            return resData;
+	        }
+
+	    } catch (UnsupportedEncodingException e) {
+	        log.error("Encoding error", e);
+	    } catch (Exception e) {
+	        log.error("Error calling UpdateTaskData servlet", e);
+	    }
+
+	    return false;
+	}
+
+	
+	public boolean saveCurrentTaskActionOld(String workItemId, String actionTaken) {
 		try (Connection connection = jdbcService.getInboxDBConnection();) {
 
 			connection.setAutoCommit(false);
@@ -518,9 +546,37 @@ public class TaskServiceImpl implements TaskService {
 		}
 		return false;
 	}
-
+	
 	@Override
-	public boolean saveCurrentTaskComment(String workItemId, String comment) {
+	public boolean saveCurrentTaskAction(String workItemId, String actionTaken) {
+		boolean resData = false;
+		String dbSchema = globalConfigCSUFService.getDBSchema();
+	    final String dbServiceUrl = "https://myformstst.fullerton.edu/bin/saveCurrentTaskAction"+"?dbSchema="+dbSchema;
+	    JSONObject json = new JSONObject();
+	    json.put("workItemId", workItemId);
+	    json.put("actionTaken", actionTaken);
+	    try (CloseableHttpClient client = HttpClients.createDefault()) {
+	        HttpPost post = new HttpPost(dbServiceUrl);
+	        post.addHeader("Content-Type", "application/json");
+	        post.setEntity(new StringEntity(json.toString()));
+	        try (CloseableHttpResponse response = client.execute(post)) {
+	            log.debug("updateTaskAssignee Response: {}", response.getStatusLine());
+	            String responseStr = EntityUtils.toString(response.getEntity()).trim();
+	            resData = Boolean.parseBoolean(responseStr);
+	            return resData;
+	        }
+
+	    } catch (UnsupportedEncodingException e) {
+	        log.error("Encoding error", e);
+	    } catch (Exception e) {
+	        log.error("Error calling UpdateTaskData servlet", e);
+	    }
+
+	    return false;
+	}
+
+	
+	public boolean saveCurrentTaskCommentOld(String workItemId, String comment) {
 		try (Connection connection = jdbcService.getInboxDBConnection();) {
 
 			connection.setAutoCommit(false);
@@ -550,6 +606,34 @@ public class TaskServiceImpl implements TaskService {
 			log.error(Arrays.toString(e2.getStackTrace()));
 		}
 		return false;
+	}
+	
+	@Override
+	public boolean saveCurrentTaskComment(String workItemId, String comment) {
+		boolean resData = false;
+		String dbSchema = globalConfigCSUFService.getDBSchema();
+	    final String dbServiceUrl = "https://myformstst.fullerton.edu/bin/saveCurrentTaskAction"+"?dbSchema="+dbSchema;
+	    JSONObject json = new JSONObject();
+	    json.put("workItemId", workItemId);
+	    json.put("comment", comment);
+	    try (CloseableHttpClient client = HttpClients.createDefault()) {
+	        HttpPost post = new HttpPost(dbServiceUrl);
+	        post.addHeader("Content-Type", "application/json");
+	        post.setEntity(new StringEntity(json.toString()));
+	        try (CloseableHttpResponse response = client.execute(post)) {
+	            log.debug("updateTaskAssignee Response: {}", response.getStatusLine());
+	            String responseStr = EntityUtils.toString(response.getEntity()).trim();
+	            resData = Boolean.parseBoolean(responseStr);
+	            return resData;
+	        }
+
+	    } catch (UnsupportedEncodingException e) {
+	        log.error("Encoding error", e);
+	    } catch (Exception e) {
+	        log.error("Error calling UpdateTaskData servlet", e);
+	    }
+
+	    return false;
 	}
 
 	public boolean updateTaskStatus(String workItemId, String taskStatus, boolean isUpdateTaskStartDate) {
