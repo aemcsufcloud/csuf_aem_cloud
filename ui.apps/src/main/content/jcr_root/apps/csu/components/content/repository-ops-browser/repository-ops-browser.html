@@ -1,0 +1,85 @@
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"/>
+<sly data-sly-call="${clientlib.css @ categories='csu.repository-ops'}"/>
+<sly data-sly-call="${clientlib.js @ categories='csu.repository-ops'}"/>
+
+<div class="csuf-repo-ops container-fluid py-3" data-repo-ops-ui-version="2">
+    <h2>CSUF Repository Ops</h2>
+    <p class="text-muted">Scoped workflow JCR browser (CRXDE-style). Paths under <code>/var/workflow/instances/...</code> only.
+        <span class="badge bg-secondary">UI v2</span></p>
+
+    <div class="row mb-3">
+        <div class="col-md-10">
+            <label for="repo-ops-path" class="form-label">Node path</label>
+            <input type="text" id="repo-ops-path" class="form-control"
+                   placeholder="/var/workflow/instances/server0/.../data/metaData"/>
+        </div>
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="button" id="repo-ops-load" class="btn btn-primary w-100">Load</button>
+        </div>
+    </div>
+
+    <div id="repo-ops-toolbar" class="repo-ops-toolbar mb-3 p-2 border rounded bg-light">
+        <span class="repo-ops-toolbar-label">Node:</span>
+        <button type="button" id="repo-ops-delete-node" class="btn btn-danger btn-sm" disabled>Delete current node</button>
+        <span class="repo-ops-toolbar-sep">|</span>
+        <span class="repo-ops-toolbar-label">Child:</span>
+        <input type="text" id="repo-ops-new-node-name" class="form-control form-control-sm repo-ops-inline-input" placeholder="child name"/>
+        <select id="repo-ops-new-node-type" class="form-control form-control-sm repo-ops-inline-select">
+            <option value="nt:unstructured">nt:unstructured</option>
+            <option value="nt:folder">nt:folder</option>
+        </select>
+        <button type="button" id="repo-ops-add-node" class="btn btn-secondary btn-sm" disabled>Create child</button>
+    </div>
+
+    <div id="repo-ops-message" class="alert d-none" role="alert"></div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <h5>Children</h5>
+            <ul id="repo-ops-children" class="list-group repo-ops-children-list"></ul>
+        </div>
+        <div class="col-md-8">
+            <h5>Properties</h5>
+            <p id="repo-ops-node-meta" class="small text-muted"></p>
+
+            <div id="repo-ops-add-bar" class="repo-ops-add-bar mb-3 p-2 border rounded">
+                <strong class="d-block mb-2">Add metadata (CRXDE-style)</strong>
+                <div class="repo-ops-add-flex">
+                    <label>Name <input type="text" id="repo-ops-new-prop-name" class="form-control form-control-sm" placeholder="bccEmail"/></label>
+                    <label>Type
+                        <select id="repo-ops-new-prop-type" class="form-control form-control-sm">
+                            <option value="String">String</option>
+                            <option value="Boolean">Boolean</option>
+                            <option value="Long">Long</option>
+                            <option value="Double">Double</option>
+                            <option value="Date">Date</option>
+                            <option value="Name">Name</option>
+                            <option value="Path">Path</option>
+                        </select>
+                    </label>
+                    <label>Value <input type="text" id="repo-ops-new-prop-value" class="form-control form-control-sm repo-ops-value-input" placeholder=""/></label>
+                    <label class="repo-ops-multi-label">Multi <input type="checkbox" id="repo-ops-new-prop-multi"/></label>
+                    <button type="button" id="repo-ops-crxde-add" class="btn btn-success btn-sm" disabled>+ Create</button>
+                </div>
+                <p class="small text-muted mb-0 mt-1">Load a node first, then use <strong>+ Create</strong>. Multi = comma-separated strings.</p>
+            </div>
+
+            <div class="repo-ops-table-actions mb-2">
+                <button type="button" id="repo-ops-save" class="btn btn-success btn-sm" disabled>Save changes</button>
+                <button type="button" id="repo-ops-add-prop" class="btn btn-outline-primary btn-sm" disabled>Add row (save later)</button>
+            </div>
+
+            <table class="table table-sm table-bordered" id="repo-ops-props-table">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Value</th>
+                    <th>Type</th>
+                    <th class="repo-ops-actions-col">Remove</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
