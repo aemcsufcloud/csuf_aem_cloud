@@ -32,7 +32,7 @@ public @interface RepositoryOpsConfig {
 
 	@AttributeDefinition(name = "Allow all properties on allowlisted paths",
 			description = "When true, ignores editable property names list (still blocks protected prefixes)")
-	boolean allowAllPropertiesOnAllowedPaths() default false;
+	boolean allowAllPropertiesOnAllowedPaths() default true;
 
 	@AttributeDefinition(name = "Allow new property names",
 			description = "When true, new properties not in the whitelist may be created (CRXDE-style Add)",

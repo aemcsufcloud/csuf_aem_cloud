@@ -177,6 +177,14 @@ public class RepositoryOpsServiceImpl implements RepositoryOpsService {
 					multi = spec.optBoolean("multi", false);
 				} else {
 					value = raw == null ? null : String.valueOf(raw);
+					if (node.hasProperty(key)) {
+						Property existing = node.getProperty(key);
+						if (existing.getType() == PropertyType.BINARY) {
+							continue;
+						}
+						type = PropertyType.nameFromValue(existing.getType());
+						multi = existing.isMultiple();
+					}
 				}
 				if (value == null) {
 					continue;
@@ -333,7 +341,7 @@ public class RepositoryOpsServiceImpl implements RepositoryOpsService {
 			}
 			JSONObject prop = new JSONObject();
 			prop.put("name", name);
-			prop.put("editable", canSetProperty(name, false));
+			prop.put("editable", property.getType() != PropertyType.BINARY && canSetProperty(name, false));
 			if (includeValues) {
 				prop.put("type", PropertyType.nameFromValue(property.getType()));
 				prop.put("value", formatPropertyValue(property));
@@ -392,7 +400,16 @@ public class RepositoryOpsServiceImpl implements RepositoryOpsService {
 			for (int i = 0; i < parts.length; i++) {
 				parts[i] = parts[i].trim();
 			}
-			node.setProperty(name, parts, PropertyType.STRING);
+			int propertyType = PropertyType.STRING;
+			try {
+				propertyType = PropertyType.valueFromName(normalizedType);
+			} catch (IllegalArgumentException e) {
+				propertyType = PropertyType.STRING;
+			}
+			if (propertyType == PropertyType.UNDEFINED || propertyType == PropertyType.BINARY) {
+				propertyType = PropertyType.STRING;
+			}
+			node.setProperty(name, parts, propertyType);
 			return;
 		}
 		switch (normalizedType) {
