@@ -34,7 +34,7 @@ public class LateAddsParticipantChooser implements ParticipantStepChooser {
 				if (valStr1.equals("ToInstructor")) {
 					for (Map.Entry<String, Object> entry2 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry2.getKey().matches("instructorUserID")) {
-							valStr2 = entry2.getValue().toString();
+							valStr2 = entry2.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;							
 						}
 					}
@@ -42,7 +42,7 @@ public class LateAddsParticipantChooser implements ParticipantStepChooser {
 				if (valStr1.equals("ToChair")) {
 					for (Map.Entry<String, Object> entry2 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry2.getKey().matches("chairUserID")) {
-							valStr2 = entry2.getValue().toString();
+							valStr2 = entry2.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;							
 						}
 					}
@@ -50,7 +50,7 @@ public class LateAddsParticipantChooser implements ParticipantStepChooser {
 				if (valStr1.equals("ToDean")) {  
 					for (Map.Entry<String, Object> entry3 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry3.getKey().matches("deanUserID")) {
-							valStr2 = entry3.getValue().toString();
+							valStr2 = entry3.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -58,7 +58,7 @@ public class LateAddsParticipantChooser implements ParticipantStepChooser {
 				if (valStr1.equals("ToRecords")) {
 					for (Map.Entry<String, Object> entry4 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry4.getKey().matches("recordsDepartmentID")) {
-							valStr2 = entry4.getValue().toString();
+							valStr2 = entry4.getValue().toString().trim() + "@fullerton.edu";;
 							participant = valStr2;
 						}
 					}

@@ -18,10 +18,10 @@
 	 </filter>
 	 
 	<filter root="/conf/global/settings/workflow/models/titan-card--faculty---student-form-" mode="replace"/>
-	<filter root="/var/workflow/models/titan-card--faculty---student-form-" mode="replace"/>
+	<filter root="/var/workflow/models/titan-card--faculty---student-form-" mode="merge"/>
 	
-	<filter root="/conf/global/settings/workflow/models/employee-fee-waiver" mode="replace"/>
-	<filter root="/var/workflow/models/employee-fee-waiver" mode="replace"/>
+	<filter root="/conf/global/settings/workflow/models/employee-fee-waiver" mode="merge"/>
+	<filter root="/var/workflow/models/employee-fee-waiver" mode="merge"/>
 	 
     <filter root="/conf/csuf-cloud-project" mode="merge"/>
 	<filter root="/conf/global" mode="merge"/>
@@ -55,5 +55,11 @@
 	
 	<filter root="/content/csu/us/en/repository-ops" mode="merge"/>
 	<filter root="/content/csu/us/en/repository_ops" mode="merge"/>
+	
+	<filter root="/conf/global/settings/workflow/models/lateadds" mode="merge"/>
+	<filter root="/var/workflow/models/lateadds" mode="merge"/>
+	
+	<filter root="/conf/global/settings/workflow/models/lateaddone" mode="merge"/>
+	<filter root="/var/workflow/models/lateaddone" mode="merge"/>
 	
 </workspaceFilter>

@@ -41,7 +41,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                 PROCESS_ARGS="studentEmail=afData/afBoundData/LateAdds/StudentEmail,studentFName=afData/afBoundData/LateAdds/StudentFirstName,studentLName=afData/afBoundData/LateAdds/StudentLastName,caseid=afData/afBoundData/LateAdds/caseId,emailSubject=afData/afBoundData/LateAdds/HiddenEmailSubject,eipFlagValue=afData/afBoundData/LateAdds/EIPFlag"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node2>
@@ -51,7 +51,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.SetMetadataValue"
+                PROCESS="com.csuf.cloud.core.workflow.SetMetadataValue"
                 PROCESS_ARGS="gcFromEmail=arscworkflow@fullerton.edu,bccEmail=yjayaram@fullerton.edu,eipFromEmail=extension@fullerton.edu"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node3>
@@ -160,7 +160,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.workflow.ProgramaticallyStartLateAddWorkflowProcess"
+                PROCESS="com.csuf.cloud.core.workflow.ProgramaticallyStartLateAddWorkflowProcess"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node10>
         <node11

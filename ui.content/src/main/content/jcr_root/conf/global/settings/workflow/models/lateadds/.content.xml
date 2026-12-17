@@ -28,7 +28,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c_707601089>
@@ -42,7 +42,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetMetadataValue"
+                    PROCESS="com.csuf.cloud.core.workflow.SetMetadataValue"
                     PROCESS_ARGS="gcFromEmail=arscworkflow@fullerton.edu,bccEmail=yjayaram@fullerton.edu,eipFromEmail=eipreg@fullerton.edu,arscEmail=yjayaram@fullerton.edu,eipEmail=yjayaram@fullerton.edu"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_769047288_co>
@@ -56,7 +56,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="instructorCompleteName=afData/afBoundData/LateAdds/Row1/InstructorCompleteName,instructorUserID=afData/afBoundData/LateAdds/Row1/InstructorUserID,instructorEmail=afData/afBoundData/LateAdds/Row1/InstructorEmail,chairName=afData/afBoundData/LateAdds/Row1/ChairName,chairUserID=afData/afBoundData/LateAdds/Row1/ChairUserID,chairEmail=afData/afBoundData/LateAdds/Row1/ChairEmail,deanName=afData/afBoundData/LateAdds/Row1/DeanName,deanUserID=afData/afBoundData/LateAdds/Row1/DeanUserID,deanEmail=afData/afBoundData/LateAdds/Row1/DeanEmail,studentFName=afData/afBoundData/LateAdds/StudentFirstName,studentLName=afData/afBoundData/LateAdds/StudentLastName,caseid=afData/afBoundData/LateAdds/caseId,emailSubject=afData/afBoundData/LateAdds/HiddenEmailSubject,eipFlagValue=afData/afBoundData/LateAdds/EIPFlag,instructorLName=afData/afBoundData/LateAdds/Row1/InstructorLastName,courseName=afData/afBoundData/LateAdds/Row1/DepartmentCourse,classNumber=afData/afBoundData/LateAdds/Row1/ClassNumber,studentCWID=afData/afBoundData/LateAdds/StudentCWID"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy>
@@ -70,7 +70,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/LateAdds/StageIndicator,ToInstructor"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_1555632>
@@ -84,7 +84,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="stage=afData/afBoundData/LateAdds/StageIndicator"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_667600248_co>
@@ -128,7 +128,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLateAddsWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFLateAddsWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c>
@@ -147,7 +147,7 @@
                     DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
                     DUEDATE_VALUE="[,]"
-                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.LateAddsParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.LateAddsParticipantChooser]"
+                    DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.LateAddsParticipantChooser,com.csuf.cloud.core.participantchooser.LateAddsParticipantChooser]"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
                     INPUT_DATAXML="Data.xml"
@@ -191,7 +191,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLateAddsWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFLateAddsWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_1910651103>
@@ -205,7 +205,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/LateAdds/StageIndicator,ToChair"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_1555632_1161164150>
@@ -219,7 +219,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="stage=afData/afBoundData/LateAdds/StageIndicator"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_667600248_co_1549356709>
@@ -263,7 +263,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLateAddsWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFLateAddsWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_534530685>
@@ -282,7 +282,7 @@
                     DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
                     DUEDATE_VALUE="[,]"
-                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.LateAddsParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.LateAddsParticipantChooser]"
+                    DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.LateAddsParticipantChooser,com.csuf.cloud.core.participantchooser.LateAddsParticipantChooser]"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
                     INPUT_DATAXML="Data.xml"
@@ -326,7 +326,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLateAddsWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFLateAddsWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_1509750834>
@@ -340,7 +340,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/LateAdds/StageIndicator,ToDean"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_1555632_113268271>
@@ -354,7 +354,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="stage=afData/afBoundData/LateAdds/StageIndicator"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_667600248_co_1242471030>
@@ -398,7 +398,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLateAddsWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFLateAddsWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_1720737307>
@@ -417,7 +417,7 @@
                     DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
                     DUEDATE_VALUE="[,]"
-                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.LateAddsParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.LateAddsParticipantChooser]"
+                    DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.LateAddsParticipantChooser,com.csuf.cloud.core.participantchooser.LateAddsParticipantChooser]"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
                     INPUT_DATAXML="Data.xml"
@@ -460,7 +460,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLateAddsWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFLateAddsWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_2799265>
@@ -474,7 +474,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/LateAdds/StageIndicator,ToRecords"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_1555632_1472979194>
@@ -488,7 +488,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="stage=afData/afBoundData/LateAdds/StageIndicator"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_667600248_co_130708630>
@@ -502,7 +502,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLateAddsWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFLateAddsWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_1617173951>
@@ -567,7 +567,7 @@
                             allowInboxSharing="false"
                             DELEGATE_TO="assignee"
                             DUEDATE_UNIT="OFF"
-                            DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser]"
+                            DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.MajorMinorChangeParticipantChooser,com.csuf.cloud.core.participantchooser.MajorMinorChangeParticipantChooser]"
                             FORM_RESOLUTION="PATH"
                             FORM_TYPE="AF"
                             HISTORY_DOR="READONLY_AF"
@@ -653,7 +653,7 @@
                             DELEGATE_TO="assignee"
                             DUEDATE_UNIT="OFF"
                             DUEDATE_VALUE="[,]"
-                            DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser]"
+                            DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.MajorMinorChangeParticipantChooser,com.csuf.cloud.core.participantchooser.MajorMinorChangeParticipantChooser]"
                             FORM_TYPE="AF"
                             HISTORY_DOR="READONLY_AF"
                             INPUT_DATAXML="Data.xml"
@@ -698,7 +698,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLateAddsWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFLateAddsWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_685539094>
@@ -745,7 +745,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLateAddsDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFLateAddsDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1883731386>
             <process_copy_copy
@@ -758,7 +758,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="studentFName=afData/afBoundData/LateAdds/StudentFirstName,studentLName=afData/afBoundData/LateAdds/StudentLastName,studentEmail=afData/afBoundData/LateAdds/StudentEmail,caseid=afData/afBoundData/LateAdds/caseId,emailSubject=afData/afBoundData/LateAdds/HiddenEmailSubject,eipFlagValue=afData/afBoundData/LateAdds/EIPFlag,recordsAction=afData/afBoundData/LateAdds/RecordsAction,eipAction=afData/afBoundData/LateAdds/EIPGroupAction,courseName=afData/afBoundData/LateAdds/Row1/DepartmentCourse,classNumber=afData/afBoundData/LateAdds/Row1/ClassNumber"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy>
@@ -944,7 +944,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="End of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c>
