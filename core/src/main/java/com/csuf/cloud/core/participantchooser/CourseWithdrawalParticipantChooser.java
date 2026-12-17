@@ -34,7 +34,8 @@ public class CourseWithdrawalParticipantChooser implements ParticipantStepChoose
 
 			if (stage.equalsIgnoreCase("ToInstructor")) {
 				if (metaDataMap.containsKey("InstructorUserId")) {
-					participant = metaDataMap.get("InstructorUserId").toString();
+					logger.error("Metadata Value Stage="+metaDataMap.get("InstructorEmail").toString());
+					participant = metaDataMap.get("InstructorEmail").toString();
 					//participant = "michellemurillo"; //Commment this and uncomment above line
 				} else {
 					logger.error("InstructorUserId value is not set in metadataMap");
@@ -42,7 +43,7 @@ public class CourseWithdrawalParticipantChooser implements ParticipantStepChoose
 				}
 			} else if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("ChairUserId")) {
-					participant = metaDataMap.get("ChairUserId").toString();
+					participant = metaDataMap.get("ChairEmail").toString();
 					//participant = "nvadlakunta@fullerton.edu";//Commment this and uncomment above line
 				} else {
 					logger.error("ChairUserId value is not set in metadataMap");

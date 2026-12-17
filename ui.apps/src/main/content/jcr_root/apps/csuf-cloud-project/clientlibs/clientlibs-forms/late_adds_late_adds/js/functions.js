@@ -265,11 +265,13 @@ debugger;
             //userValue = "testUserID";
             //}
 
+			userValue = "joelmoreno";
             $.ajax({
 
+                url: window.location.origin + "/bin/fullertonProxy",
                 type: 'GET',
-                url: '/bin/lateAddsUserLookUp',
                 data: {
+                    path: "lateAddsUserLookUp",
                     userID: userValue
                 },
 
@@ -548,9 +550,10 @@ if(StageIndicator.value === null){
 	 
 		$.ajax({
 
-			type: 'GET', 
-			url: '/bin/lateAddsCWIDLookUp', 
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
 			data: {
+				path: "lateAddsCWIDLookUp",
 				cwid: userValue
 			},
 
@@ -909,9 +912,10 @@ if(StageIndicator.value === null){
 					  gifModal.style.display = "block";
 					  $.ajax({
 
-						  type: 'GET', 
-						  url:'/bin/lateAddsCourseCatalogLookUp', 
+						  url: window.location.origin + "/bin/fullertonProxy",
+						  type: 'GET',
 						  data: {
+							  path: "lateAddsCourseCatalogLookUp",
 							  ClassNumber: classNumberValue,
 							  STRM: semesterTakenValue
 						  },
