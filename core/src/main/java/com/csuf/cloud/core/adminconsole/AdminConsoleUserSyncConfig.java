@@ -10,7 +10,7 @@ import org.osgi.service.metatype.annotations.ObjectClassDefinition;
 public @interface AdminConsoleUserSyncConfig {
 
     @AttributeDefinition(name = "Enabled", type = AttributeType.BOOLEAN)
-    boolean enabled() default false;
+    boolean enabled() default true;
 
     @AttributeDefinition(name = "Adobe Organization ID", description = "e.g. F22A6CE15E4DC4360A495C09@AdobeOrg")
     String orgId() default "F22A6CE15E4DC4360A495C09@AdobeOrg";
