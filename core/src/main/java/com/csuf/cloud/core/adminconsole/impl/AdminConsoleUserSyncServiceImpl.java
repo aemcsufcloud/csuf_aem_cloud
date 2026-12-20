@@ -66,7 +66,13 @@ public class AdminConsoleUserSyncServiceImpl implements AdminConsoleUserSyncServ
 
     @Override
     public AdminConsoleUserSyncResult syncFullGroupFromAdminConsole(boolean dryRun, Integer limit) {
-        return syncAdminConsoleUsers(dryRun, limit, null);
+        return syncFullGroupFromAdminConsole(dryRun, limit, null, null);
+    }
+
+    @Override
+    public AdminConsoleUserSyncResult syncFullGroupFromAdminConsole(boolean dryRun, Integer limit, Integer start,
+            Integer end) {
+        return syncAdminConsoleUsers(dryRun, limit, null, start, end);
     }
 
     @Override
@@ -78,12 +84,38 @@ public class AdminConsoleUserSyncServiceImpl implements AdminConsoleUserSyncServ
             result.incrementErrors();
             return result;
         }
-        return syncAdminConsoleUsers(dryRun, 1, email.trim());
+        return syncAdminConsoleUsers(dryRun, 1, email.trim(), null, null);
     }
 
     private AdminConsoleUserSyncResult syncAdminConsoleUsers(boolean dryRun, Integer limit, String singleEmail) {
+        return syncAdminConsoleUsers(dryRun, limit, singleEmail, null, null);
+    }
+
+    private AdminConsoleUserSyncResult syncAdminConsoleUsers(boolean dryRun, Integer limit, String singleEmail,
+            Integer start, Integer end) {
         AdminConsoleUserSyncResult result = new AdminConsoleUserSyncResult();
         result.setDryRun(dryRun);
+
+        if (start != null && start < 1) {
+            result.addMessage("start must be 1 or greater.");
+            result.incrementErrors();
+            return result;
+        }
+        if (start != null && end == null) {
+            result.addMessage("end is required when start is set. Example: start=501&end=1000.");
+            result.incrementErrors();
+            return result;
+        }
+        if (end != null && end < 1) {
+            result.addMessage("end must be 1 or greater.");
+            result.incrementErrors();
+            return result;
+        }
+        if (start != null && end != null && end < start) {
+            result.addMessage("end must be greater than or equal to start.");
+            result.incrementErrors();
+            return result;
+        }
 
         boolean singleUserMode = StringUtils.isNotBlank(singleEmail);
         if (!config.enabled() && !dryRun) {
@@ -124,11 +156,14 @@ public class AdminConsoleUserSyncServiceImpl implements AdminConsoleUserSyncServ
                 JsonObject user = umapi.fetchUserByEmail(token, singleEmail, config.federatedDomain());
                 users = Collections.singletonList(user);
             } else {
-                users = umapi.fetchAllUsersInGroup(token, limit);
+                users = umapi.fetchUsersInGroup(token, start, end, limit);
             }
             AdminConsoleUserSyncResult synced = syncFromPayload(users, dryRun);
             if (singleUserMode) {
                 synced.addMessage("UMAPI single user: " + singleEmail);
+            } else if (start != null || end != null) {
+                synced.addMessage("UMAPI range start=" + (start == null ? 1 : start)
+                        + " end=" + (end == null ? "last" : end));
             }
             return synced;
         } catch (Exception e) {

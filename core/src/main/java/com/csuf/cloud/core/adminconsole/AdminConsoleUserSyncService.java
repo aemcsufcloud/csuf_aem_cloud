@@ -13,4 +13,6 @@ public interface AdminConsoleUserSyncService {
     AdminConsoleUserSyncResult syncSingleUserFromAdminConsole(boolean dryRun, String email);
 
     AdminConsoleUserSyncResult syncFromPayload(List<JsonObject> umapiUsers, boolean dryRun);
+	
+	AdminConsoleUserSyncResult syncFullGroupFromAdminConsole(boolean dryRun, Integer limit, Integer start, Integer end);
 }
