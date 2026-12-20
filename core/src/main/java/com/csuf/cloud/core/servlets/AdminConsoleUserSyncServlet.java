@@ -47,17 +47,20 @@ public class AdminConsoleUserSyncServlet extends SlingAllMethodsServlet {
             throws ServletException, IOException {
         boolean dryRun = parseBoolean(request.getParameter("dryRun"), true);
         Integer limit = parseLimit(request.getParameter("limit"));
+        Integer start = parseLimit(request.getParameter("start"));
+        Integer end = parseLimit(request.getParameter("end"));
         boolean sync = parseBoolean(request.getParameter("sync"), false);
         String email = StringUtils.trimToNull(request.getParameter("email"));
         boolean fullGroup = parseBoolean(request.getParameter("fullGroup"), false);
+        boolean ranged = start != null || end != null;
         if (sync) {
             dryRun = false;
         }
         AdminConsoleUserSyncResult result;
         if (StringUtils.isNotBlank(email)) {
             result = syncService.syncSingleUserFromAdminConsole(dryRun, email);
-        } else if (fullGroup) {
-            result = syncService.syncFullGroupFromAdminConsole(dryRun, limit);
+        } else if (fullGroup || ranged) {
+            result = syncService.syncFullGroupFromAdminConsole(dryRun, limit, start, end);
         } else {
             result = syncService.syncFromAdminConsole(dryRun, limit);
         }
@@ -70,7 +73,10 @@ public class AdminConsoleUserSyncServlet extends SlingAllMethodsServlet {
         String body = IOUtils.toString(request.getInputStream(), StandardCharsets.UTF_8);
         boolean dryRun = true;
         Integer limit = null;
+        Integer start = null;
+        Integer end = null;
         List<JsonObject> users = null;
+        boolean fullGroup = false;
 
         if (StringUtils.isNotBlank(body)) {
             JSONObject json = new JSONObject(body);
@@ -79,6 +85,15 @@ public class AdminConsoleUserSyncServlet extends SlingAllMethodsServlet {
             }
             if (json.has("limit") && !json.isNull("limit")) {
                 limit = json.getInt("limit");
+            }
+            if (json.has("start") && !json.isNull("start")) {
+                start = json.getInt("start");
+            }
+            if (json.has("end") && !json.isNull("end")) {
+                end = json.getInt("end");
+            }
+            if (json.has("fullGroup")) {
+                fullGroup = json.getBoolean("fullGroup");
             }
             if (json.has("users") && json.get("users") instanceof JSONArray) {
                 users = new ArrayList<>();
@@ -95,6 +110,8 @@ public class AdminConsoleUserSyncServlet extends SlingAllMethodsServlet {
                 users = users.subList(0, limit);
             }
             result = syncService.syncFromPayload(users, dryRun);
+        } else if (fullGroup || start != null || end != null) {
+            result = syncService.syncFullGroupFromAdminConsole(dryRun, limit, start, end);
         } else {
             result = syncService.syncFromAdminConsole(dryRun, limit);
         }
