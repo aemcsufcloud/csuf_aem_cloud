@@ -1,8 +1,9 @@
-package com.csuf.cloud.core.adminconsole;
+﻿package com.csuf.cloud.core.adminconsole;
 
 import org.osgi.service.metatype.annotations.AttributeDefinition;
 import org.osgi.service.metatype.annotations.AttributeType;
 import org.osgi.service.metatype.annotations.ObjectClassDefinition;
+
 
 @ObjectClassDefinition(
         name = "CSUF Admin Console User Sync (POC)",
