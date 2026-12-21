@@ -5650,7 +5650,6 @@ function getPdf() {
  * @param {scope} scope in which code inside function will be executed.
  */
 student_course_withdrawal_student_course_withdrawal.generated_mainSubmit_click0 = function (scope) {
-	alert("submit click");
     with(this) {
         with(scope) {
             withdrawalInstructions.visible = false;
@@ -5669,10 +5668,7 @@ if (validationFlag === true) {
         }
     }
 	
-	alert("submit click inside");
-	alert("submit click flag="+flag);
     if (flag === 0) {
-		alert("submit click flag="+flag);
         validationFlag = false;
         guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].NonMedicalWithdrawal[0].courseWithdrawalInfo[0]");
         showErrorModal("Alert!", "Please select the courses");

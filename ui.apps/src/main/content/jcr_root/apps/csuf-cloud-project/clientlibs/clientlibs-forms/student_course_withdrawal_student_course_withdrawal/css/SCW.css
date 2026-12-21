@@ -330,4 +330,58 @@ padding : 7px !important;
   font-weight: bold;
 }
 
+/* Confirm dialog sits in the form header, which uses white text.
+   Match the Alert dialog: compact box, black body text. */
+#confirmPopup {
+	padding-top: 80px;
+}
+#confirmPopup .error-modal-content {
+	border-radius: 15px 15px 10px 10px !important;
+	color: #000000;
+	font-size: 15px;
+}
+#confirmPopup .modal-header {
+	padding: 7px 16px !important;
+	height: auto;
+	font-size: 17px !important;
+	border-top-left-radius: 10px;
+	border-top-right-radius: 10px;
+}
+#confirmModalText {
+	color: #ffffff !important;
+	font-size: 17px !important;
+	margin: 0;
+}
+#confirmpara {
+	color: #000000 !important;
+	background: transparent;
+	padding-top: 6px;
+	font-size: 15px;
+	margin: 0;
+}
+#confirmPopup .modal-body {
+	padding: 12px 16px;
+	color: #000000;
+	font-size: 15px;
+}
+#confirmPopup .modal-footer {
+	height: auto;
+	min-height: 50px;
+	margin-top: 0;
+	padding: 8px 16px 12px;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 8px;
+	color: #000000;
+}
+#confirmPopup .okBtn,
+#confirmPopup .cancelBtn {
+	position: static !important;
+	float: none !important;
+	right: auto !important;
+	margin: 0 !important;
+	width: auto !important;
+}
+
 
