@@ -1,0 +1,569 @@
+.rb {
+	width: 15px;
+}
+
+.modal {
+    width: 100% !important;
+	display: none;
+	/* Hidden by default */
+	position: fixed;
+	/* Stay in place */
+	z-index: 1;
+	/* Sit on top */
+	padding-top: 200px;
+	/* Location of the box */
+	left: 0;
+	top: 0;
+	background-color: rgb(0, 0, 0);
+	/* Fallback color */
+	background-color: rgba(0, 0, 0, 0.4);
+	/* Black w/ opacity */
+}
+
+.modal-content {
+	position: relative;
+	background-color: #fefefe;
+    width: 57%;
+	margin: auto;
+	padding: 0;
+	border: 1px solid #888;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+	-webkit-animation-name: animatetop;
+	-webkit-animation-duration: 0.4s;
+	animation-name: animatetop;
+	animation-duration: 0.4s
+}
+
+@media (max-width : 767px){
+.modal-content {
+	width: 100%;
+    }
+}
+
+
+/* Add Animation */
+
+@-webkit-keyframes animatetop {
+	from {
+		top: -300px;
+		opacity: 0
+	}
+	to {
+		top: 0;
+		opacity: 1
+	}
+}
+
+@keyframes animatetop {
+	from {
+		top: -300px;
+		opacity: 0
+	}
+	to {
+		top: 0;
+		opacity: 1
+	}
+}
+
+
+/* The Close Button */
+
+.modal-header .close {
+	margin-top: 0px;
+	margin-right: -10px;
+}
+
+.close {
+	color: grey;
+	float: right;
+	font-size: 30px;
+	font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+	color: #000;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.modal-header {
+	padding: 2px 16px;
+	/* background-color: #1557c1;*/
+	height: 35px;
+	color: white;
+}
+
+.modal-body {
+	padding: 2px 16px;
+}
+
+.modal-footer {
+	height: 50px;
+	padding: 2px 16px;
+	/* background-color: #1557c1;*/
+	color: white;
+	text-align: left;
+}
+
+th {
+	font-size: 15px;
+	background-color: #00203e;
+	color: white;
+	font-weight: bold;
+}
+
+td,
+tr {
+	border: solid 1px #9baecc;
+	font-size: 14px;
+	font-family: Helvetica;
+	/*background-color:#9baecc;*/
+	color: #070f1c;
+
+}
+
+table {
+	border: solid 1px #070f1c;
+	border-collapse: collapse;
+	padding: 2px 3px;
+	text-align: center;
+    width: 100%;
+}
+
+.okBtn {
+	position: absolute;
+	right: 0;
+	margin-right: 16px !important;
+	padding-right: 28px !important;
+	padding-left: 28px !important;
+}
+
+.okBtn:hover,
+.okBtn:focus {
+	background-color: #084B8A;
+}
+
+.cancelBtn {
+	position: absolute;
+	margin-left: 622px !important;
+}
+
+.cancelBtn:hover,
+.cancelBtn:focus {
+	background-color: #084B8A;
+}
+
+.modal-text {
+	font-size: 20px !important;
+	font-weight: bold;
+	font-family: Helvetica !importnat;
+	/*background-color:#9baecc;*/
+	color: #070f1c !important;
+}
+
+    .gif-modal{
+          width: 100%;
+    position: fixed;
+    z-index: 1;
+    padding-top: 200px;
+    left: 0;
+    top: 0;
+    text-align: center;
+        }
+
+.gif-img{
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+.alertBox
+{
+    z-index: 1;
+    padding-top: 200px;
+    right: 0;
+    overflow: auto;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    display: none;
+
+}
+.customAlert {
+
+   width: 400px;
+    border: solid 1px grey;
+    height: auto;
+    border-radius: 5px;
+
+    position: relative;
+    background-color: white;
+    margin: auto;
+    padding: 0;
+   /* box-shadow: 4px 4px 4px grey;*/
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+
+  }
+
+@media(max-width: 767px) {
+  .customAlert {
+   width : auto;
+   border: solid 1px grey;
+   position: relative;
+   margin: auto;
+   height: auto;
+   text-align: center;
+   border-radius: 5px;
+   background-color: white;
+   padding: 0;
+   box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+  }
+}
+  
+.closebtn {
+
+   float: right;
+   cursor:pointer;
+   color: #fff;
+	border: 1px solid #AEAEAE;
+    border-radius: 30px;
+    background: #605F61;
+	font-size: 31px;
+    font-weight: bold;
+    display: inline-block;
+    line-height: 0px;
+    padding: 11px 3px;   
+}
+ 
+
+
+.closebtn:hover {
+  color: black;
+}
+.customtext{
+padding: 50px;
+}
+
+
+.afHeader .guidefield {
+    vertical-align: middle !important;
+}
+
+/*logo*/
+.afHeader .guidefield {
+    margin-left: -15%;
+}
+
+.guideimage {
+    width: 14rem;
+}
+
+.guideImage {
+    height: 3rem;
+    padding-top: 7px;
+    margin-left: 10%;
+    margin-top: 1%;
+	}
+
+@media (max-width: 767px){
+	#headerTextCareerDevelopmentPlan{
+		padding-left: 8px !important;
+    	position: fixed !important;
+    	font-size: 22px;
+}
+}
+
+.guideFieldError {
+padding-left:5px;
+padding-top:5px;
+color:#FF4136;
+}
+
+
+
+.error-modal-content {
+	position: relative;
+	background-color: #fefefe;
+    width: 43%;
+	margin: auto;
+	padding: 0;
+	border: 1px solid #888;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+	-webkit-animation-name: animatetop;
+	-webkit-animation-duration: 0.4s;
+	animation-name: animatetop;
+	animation-duration: 0.4s
+}
+
+@media (max-width : 767px){
+.modal-content {
+	width: 100%;
+    }
+ .error-modal-content {
+        width: 100%;
+        }
+}
+
+/* for Aid year Notification */
+.modal-header {
+    background-color: #00274c;
+}
+
+/* for Caseid */
+div#guideContainer-rootPanel-panel_663282242-CaseId1607671859268___guide-item {
+    float: right;
+}
+
+/* for Student Question1 */
+div#guideContainer-rootPanel-panel_1734178809-panel-panel_721053386-guidetextdraw___guide-item {
+    width: fit-content;
+}
+
+/* for Student Question 1 radio button */
+div#guideContainer-rootPanel-panel_1734178809-panel-panel_721053386-degreetypesection116___guide-item {
+    width: fit-content;
+    padding-left: 142px;
+}
+
+/* for Student Question 1 answers other */
+div#guideContainer-rootPanel-panel_1734178809-panel-panel_721053386-guidetextbox___guide-item {
+    width: 410px;
+}
+
+/* for Student Question 3 */
+div#guideContainer-rootPanel-panel_1734178809-panel-panel_721053386-guidetextdraw_206139___guide-item {
+    width: fit-content;
+}
+
+/* for student Question 3*/
+div#guideContainer-rootPanel-panel_1734178809-panel-panel_721053386-targetunits165182420___guide-item {
+    width: 132px;
+    padding-left: 8px;
+}
+
+/* for Section2 Name of degree text */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-guidetextdraw___guide-item {
+    width: fit-content;
+}
+
+/* for Section2 Name of dergree text field */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-NameofDegree1651824660631___guide-item {
+    width: 342px;
+    padding-left: 4px;
+}
+
+/* for section2 Radio button */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-DegreeTypeSection21651824722495___guide-item {
+    width: fit-content;
+    padding-left: 46px;
+}
+
+/*for section2 other checkbox */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-DegreeOtherSection21651824726283___guide-item {
+    width: 350px;
+}
+
+/* for section2 text before units */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-guidetextdraw_1272059337___guide-item {
+    width: fit-content;
+}
+
+/* for section2 units text field */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-RemainingUnitsSection21651824764889___guide-item {
+    padding-left: 8px;
+    width: 138px;
+}
+
+/* for section3 Text before units text box */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-guidetextdraw_548395687___guide-item {
+    width: fit-content;
+}
+
+/* for units text box */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-Subform31651825248039___guide-item {
+    padding-left: 10px;
+    width: 160px;
+}
+
+/* for text after units text box */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-RemainingUnitsSection31651825254425___guide-item {
+    width: fit-content;
+}
+
+/* for Section3 GeCategory1 */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-panel-GECategory11651825402089___guide-item {
+    width: 12%;
+}
+
+/* for Section3 GeCategory1 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-panel-GECategory1Units1651825409481___guide-item {
+    width: 12%;
+}
+
+/* for Section3 GeCategory2 */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-panel-GECategory21651825463653___guide-item {
+    width: 13%;
+    padding-left: 1%;
+}
+
+/* for Section3 GeCategory2 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-panel-GECategory2Units1651825467584___guide-item {
+    width: 12%;
+}
+
+/* for Section3 GeCategory3 */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-panel-GECategory31651825471064___guide-item {
+    width: 13%;
+    padding-left: 1%;
+}
+
+/* for Section3 GeCategory3 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-panel-GECategory3Units1651825473745___guide-item {
+    width: 12%;
+}
+
+/* for Section3 GeCategory4 */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-panel-GECategory41651825476689___guide-item {
+    width: 13%;
+    padding-left: 1%;
+}
+
+/* for Section3 GeCategory4 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_763233532-panel-GECategory4Units1651825479464___guide-item {
+    width: 12%;
+}
+
+/* for Section2 Course1 */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course11651824884886___guide-item {
+    width: 12%;
+}
+
+/* for Section2 Course1 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course1Units1651824889168___guide-item {
+    width: 12%;
+}
+
+/* for Section2 Course2 */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course21651824900507___guide-item {
+    width: 13%;
+    padding-left: 1%;
+}
+
+/* for Section2 Course2 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course2Units1651824903074___guide-item {
+    width: 12%;
+}
+
+/* for Section2 Course3 */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course31651824906339___guide-item {
+    width: 13%;
+    padding-left: 1%;
+}
+
+/* for Section2 Course3 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course3Units1651824909409___guide-item {
+    width: 12%;
+}
+
+/* for Section2 Course4 */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course41651824923970___guide-item {
+    width: 13%;
+    padding-left: 1%;
+}
+
+/* for Section2 Course4 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course4Units1651824926682___guide-item {
+    width: 12%;
+}
+
+/* for Section2 Course5 */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course51651824930337___guide-item {
+    width: 12%;
+}
+
+/* for Section2 Course5 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course5Units1651824944458___guide-item {
+    width: 12%;
+}
+
+/* for Section2 Course6 */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course61651824947329___guide-item {
+    width: 13%;
+    padding-left: 1%;
+}
+
+/* for Section2 Course6 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course6Units1651824950697___guide-item {
+    width: 12%;
+}
+
+/* for Section2 Course7 */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course71651824954104___guide-item {
+    width: 13%;
+    padding-left: 1%;
+}
+
+/* for Section2 Course7 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course7Units1651824957378___guide-item {
+    width: 12%;
+}
+
+/* for Section2 Course8 */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course81651824960817___guide-item {
+    width: 13%;
+    padding-left: 1%;
+}
+
+/* for Section2 Course8 Units */
+div#guideContainer-rootPanel-panel_1734178809-panel_1871134566-panel-Course8Units1651824963642___guide-item {
+    width: 12%;
+}
+
+/* for separator after heading */
+div#guideContainer-rootPanel-panel_663282242-guideseparator___guide-item {
+    visibility: hidden;
+}
+
+/* for form code type value */
+div#guideContainer-rootPanel-panel_663282242-guidetextdraw_1148375390___guide-item {
+    padding-left: 47%;
+}
+
+/* for form code type value */
+div#guideContainer-rootPanel-panel_663282242-guidetextdraw_1148375390___guide-item {
+    /* padding-left: 47%; */
+    position: relative;
+    left: 325px;
+    top: 65px;
+}
+
+/*Form Heading*/
+div#guideContainer-rootPanel-panel_663282242-guidetextdraw___guide-item {
+    top: 18px;
+}
+
+input#button1 {
+    position: relative;
+    top: 5px
+}
+
+label.lb1 {
+    position: relative;
+    bottom: 7px;
+    left: 7px;
+}
+
+input#button2 {
+    position: relative;
+    top: 5px;
+}
+
+label.lb2 {
+    position: relative;
+    bottom: 8px;
+    left: 7px;
+}

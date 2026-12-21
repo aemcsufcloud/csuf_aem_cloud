@@ -258,6 +258,22 @@ padding: 50px;
     vertical-align: middle !important;
 }
 
+/*logo*/
+.afHeader .guidefield {
+    margin-left: -12%;
+}
+
+.guideimage {
+    width: 14rem;
+}
+
+.guideImage {
+    height: 3rem;
+    padding-top: 7px;
+    margin-left: 10%;
+    margin-top: 1%;
+	}
+
 .HRAddressText{
 	Margin-top: -20px;
     }
@@ -288,7 +304,8 @@ padding: 50px;
 
 #guideContainer-rootPanel-employeeinformation___guide-item-nav-container{
 
-	Background: transparent;
+	background: transparent;
+    text-align: center;
 }
 
 
@@ -296,15 +313,17 @@ padding: 50px;
 #guideContainer-rootPanel-qualityquantityoralc-guidetextdraw_153547___guide-item{
 
 	position: relative !important;
-    bottom: 50px !important;
-    left: 320px;
+   /* bottom: 50px !important;
+    left: 320px;*/
+    text-align:center;
 }
 
 /* Undergraduate help text/link position */
 #guideContainer-rootPanel-qualityquantityoralc-guidetextdraw_1535474492___guide-item{
 	position: relative !important;
-    bottom: 50px !important;
-    left: 320px;
+   /* bottom: 50px !important;
+    left: 320px;*/
+    text-align:center;
 }
 
 /* The position of the separator */
@@ -316,5 +335,81 @@ padding: 50px;
 /* The position of the page layout after separator */
 #guideContainer-rootPanel-employeeinformation___guide-item{
 	positions: relative !important;
-    bottom: 50px !important;
+   /* bottom: 50px !important;*/
+
+}
+
+
+
+.requestModal {
+    width: 100% !important;
+	display: none;
+	/* Hidden by default */
+	position: fixed;
+	/* Stay in place */
+	z-index: 1;
+	/* Sit on top */
+	padding-top: 200px;
+	/* Location of the box */
+	left: 0;
+	top: 0;
+	background-color: rgb(0, 0, 0);
+	/* Fallback color */
+	background-color: rgba(0, 0, 0, 0.4);
+	/* Black w/ opacity */
+}
+
+.request-modal-content {
+	position: relative;
+	background-color: #fefefe;
+    width: 40%;
+	margin: auto;
+	padding: 0;
+	border: 1px solid #888;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+	-webkit-animation-name: animatetop;
+	-webkit-animation-duration: 0.4s;
+	animation-name: animatetop;
+	animation-duration: 0.4s
+}
+
+@media (max-width : 767px){
+.request-modal-content {
+	width: 100%;
+    }
+}
+
+/* The Close Button */
+
+.request-modal-header .request-close {
+	margin-top: -5px;
+	margin-right: -10px;
+}
+
+.request-close {
+	color: grey;
+	float: right;
+	font-size: 30px;
+	font-weight: bold;
+}
+
+.request-modal-header {
+	padding: 2px 16px;
+	background-color: #00274c;
+	height: 35px;
+	color: white;
+}
+
+.request-modal-body {
+	padding: 2px 16px;
+}
+
+#label1{
+	position: relative;
+    bottom: 14px;
+}
+
+#label2{
+	position: relative;
+    bottom: 14px;
 }

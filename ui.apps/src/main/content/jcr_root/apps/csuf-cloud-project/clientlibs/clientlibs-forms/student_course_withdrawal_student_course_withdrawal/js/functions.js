@@ -533,20 +533,26 @@ function getStudentData() {
                         var userId = userValue; 
                         var typeOfWithdrawal = typeOfForm.value;
                         var term = "2267"; // changed from 2263 to 2267 on 09092026
-						//userId = 'juwairiahansari';
+						userId = 'joelmoreno';
                         $.ajax({
 
-                            type: 'GET',
-
+                            /*type: 'GET',
                             url: "/bin/getCourseInfoSpringFallSession",
-
-
-
                             data: {
                                 userId: userId,
                                 term: term,
                                 typeOfWithdrawal: typeOfWithdrawal,
                                 typeOfForm:"regular"
+                            },*/
+							
+							url: window.location.origin + "/bin/fullertonProxy",
+					        type: 'GET',
+							data: {
+								path: "getCourseInfoSpringFallSessionForTST",
+								userId: userId,
+                                term: term,
+                                typeOfWithdrawal: typeOfWithdrawal,
+                                typeOfForm:"regular"	
                             },
 
                             dataType: 'json',
@@ -831,23 +837,31 @@ student_course_withdrawal_student_course_withdrawal.generated_typeOfForm_valueCo
                     if (stepRef.value === null) {
                                           
                         var userId = userValue;
-                      	//userId = "juwairiahansari";
+                      	userId = "joelmoreno";
                         var typeOfWithdrawal = typeOfForm.value;
                         var term = "2267"; // changed from 2263 to 2267 on 09092026   
                 
                         $.ajax({
 
-                            type: 'GET',
-
+                            /*type: 'GET',
                             url: "/bin/getCourseInfoSpringFallSession",
-
-
-
                             data: {
                                 userId: userId,
                                 term: term,
                                 typeOfWithdrawal: typeOfWithdrawal,
                                 typeOfForm:"regular"
+                            },*/
+							
+
+							url: window.location.origin + "/bin/fullertonProxy",
+					        type: 'GET',
+							data: {
+								path: "getCourseInfoSpringFallSessionForTST",
+								userId: userId,
+                                term: term,
+                                typeOfWithdrawal: typeOfWithdrawal,
+                                typeOfForm:"regular"
+								
                             },
 
                             dataType: 'json',
@@ -1527,17 +1541,28 @@ var term = "2197";
 
   $.ajax({
 
-    type: 'GET',
-
+    /*type: 'GET',
     url: "/bin/getStudentCourseWithdrawalInfo",
-
-
-
     data: {
         cwid: cwidVal,
         term: term
-    },
+    },*/
+	
+	/*url: window.location.origin + "/bin/fullertonProxy",
+	type: 'GET',
+	data: {
+		path: "getStudentCourseWithdrawalInfo",
+		cwid: cwidVal,
+        term: term
+	},*/
 
+ url: window.location.origin + "/bin/fullertonProxy",
+	type: 'GET',
+	data: {
+		path: "getStudentCourseWithdrawalInfo",
+		cwid: cwidVal,
+        term: term	
+	},
     dataType: 'json',
 
     success: function(myresopnse) {
@@ -5625,6 +5650,7 @@ function getPdf() {
  * @param {scope} scope in which code inside function will be executed.
  */
 student_course_withdrawal_student_course_withdrawal.generated_mainSubmit_click0 = function (scope) {
+	alert("submit click");
     with(this) {
         with(scope) {
             withdrawalInstructions.visible = false;
@@ -5642,7 +5668,11 @@ if (validationFlag === true) {
             break;
         }
     }
+	
+	alert("submit click inside");
+	alert("submit click flag="+flag);
     if (flag === 0) {
+		alert("submit click flag="+flag);
         validationFlag = false;
         guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].NonMedicalWithdrawal[0].courseWithdrawalInfo[0]");
         showErrorModal("Alert!", "Please select the courses");

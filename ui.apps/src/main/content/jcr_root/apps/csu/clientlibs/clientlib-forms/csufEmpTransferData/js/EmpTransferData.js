@@ -2,7 +2,7 @@ function showErrorModal(errorHeading,errorMsg){
 
 		var modal= document.getElementById("errorPopup");
 
-    	var modalHeaderMsg = document.getElementById("modal-text");
+    	var modalHeaderMsg = document.getElementById("modalText");
     	modalHeaderMsg.innerHTML = "";
     	modalHeaderMsg.innerHTML = errorHeading;
 

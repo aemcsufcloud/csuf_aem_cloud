@@ -1,0 +1,466 @@
+
+
+.rb {
+	width: 15px;
+}
+
+.modal {
+    width: 100% !important;
+	display: none;
+	/* Hidden by default */
+	position: fixed;
+	/* Stay in place */
+	z-index: 1;
+	/* Sit on top */
+	padding-top: 200px;
+	/* Location of the box */
+	left: 0;
+	top: 0;
+	background-color: rgb(0, 0, 0);
+	/* Fallback color */
+	background-color: rgba(0, 0, 0, 0.4);
+	/* Black w/ opacity */
+}
+
+.modal-content {
+	position: relative;
+	background-color: #fefefe;
+    width: 57%;
+	margin: auto;
+	padding: 0;
+	border: 1px solid #888;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+	-webkit-animation-name: animatetop;
+	-webkit-animation-duration: 0.4s;
+	animation-name: animatetop;
+	animation-duration: 0.4s
+}
+
+@media (max-width : 767px){
+.modal-content {
+	width: 100%;
+    }
+}
+
+
+/* Add Animation */
+
+@-webkit-keyframes animatetop {
+	from {
+		top: -300px;
+		opacity: 0
+	}
+	to {
+		top: 0;
+		opacity: 1
+	}
+}
+
+@keyframes animatetop {
+	from {
+		top: -300px;
+		opacity: 0
+	}
+	to {
+		top: 0;
+		opacity: 1
+	}
+}
+
+
+/* The Close Button */
+
+.modal-header .close {
+	margin-top: -28px;
+	margin-right: -10px;
+}
+
+.close {
+	color: grey;
+	float: right;
+	font-size: 30px;
+	font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+	color: #000;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.modal-header {
+	padding: 2px 16px;
+	/* background-color: #1557c1;*/
+	height: 35px;
+	color: white;
+}
+
+.modal-body {
+	padding: 2px 16px;
+}
+
+.modal-footer {
+	height: 50px;
+	padding: 2px 16px;
+	/* background-color: #1557c1;*/
+	color: white;
+	text-align: left;
+}
+
+th {
+	font-size: 15px;
+	background-color: #00203e;
+	color: white;
+	font-weight: bold;
+}
+
+td,
+tr {
+	border: solid 1px #070f1c;
+	font-size: 14px;
+	font-family: Helvetica;
+	/*background-color:#9baecc;*/
+	color: #070f1c;
+}
+
+table {
+	border: solid 1px #070f1c;
+	border-collapse: collapse;
+	padding: 2px 3px;
+	text-align: center;
+    width: 100%;
+}
+
+.okBtn {
+	position: absolute;
+	right: 0;
+	margin-right: 16px !important;
+	padding-right: 28px !important;
+	padding-left: 28px !important;
+}
+
+.okBtn:hover,
+.okBtn:focus {
+	background-color: #084B8A;
+}
+
+.cancelBtn {
+	position: absolute;
+	margin-left: 622px !important;
+}
+
+.cancelBtn:hover,
+.cancelBtn:focus {
+	background-color: #084B8A;
+}
+
+.modal-text {
+	font-size: 20px !important;
+	font-weight: bold;
+	font-family: Helvetica !importnat;
+	/*background-color:#9baecc;*/
+	color: #070f1c !important;
+}
+
+    .gif-modal{
+          width: 100%;
+    position: fixed;
+    z-index: 1;
+    padding-top: 200px;
+    left: 0;
+    top: 0;
+    text-align: center;
+        }
+
+.gif-img{
+  margin-left: auto;
+  margin-right: auto;
+}
+
+
+.alertBox
+{
+    z-index: 1;
+    padding-top: 200px;
+    right: 0;
+    overflow: auto;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    display: none;
+
+}
+.customAlert {
+
+   width: 400px;
+    border: solid 1px grey;
+    height: auto;
+    border-radius: 5px;
+
+    position: relative;
+    background-color: white;
+    margin: auto;
+    padding: 0;
+   /* box-shadow: 4px 4px 4px grey;*/
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+
+  }
+@media(max-width: 767px) {
+  .customAlert {
+   width : auto;
+   border: solid 1px grey;
+   position: relative;
+   margin: auto;
+   height: auto;
+   text-align: center;
+   border-radius: 5px;
+   background-color: white;
+   padding: 0;
+   box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+  }
+}
+  
+.closebtn {
+
+   float: right;
+   cursor:pointer;
+   color: #fff;
+	border: 1px solid #AEAEAE;
+    border-radius: 30px;
+    background: #605F61;
+	font-size: 31px;
+    font-weight: bold;
+    display: inline-block;
+    line-height: 0px;
+    padding: 11px 3px;   
+}
+ 
+
+
+.closebtn:hover {
+  color: black;
+}
+.customtext{
+padding: 50px;
+}
+
+
+.afHeader .guidefield {
+    vertical-align: middle !important;
+}
+
+/*logo*/
+.afHeader .guidefield {
+    margin-left: -15%;
+}
+
+.guideimage {
+    width: 14rem;
+}
+
+.guideImage {
+    height: 3rem;
+    padding-top: 7px;
+    margin-left: 10%;
+    margin-top: 1%;
+	}
+
+@media (max-width: 767px){
+	#headerTextCareerDevelopmentPlan{
+		padding-left: 8px !important;
+    	position: fixed !important;
+    	font-size: 22px;
+}
+}
+
+.guideFieldError {
+padding-left:5px;
+padding-top:5px;
+color:#FF4136;
+}
+
+
+
+.error-modal-content {
+	position: relative;
+	background-color: #fefefe;
+    width: 43%;
+	margin: auto;
+	padding: 0;
+	border: 1px solid #888;
+	box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+	-webkit-animation-name: animatetop;
+	-webkit-animation-duration: 0.4s;
+	animation-name: animatetop;
+	animation-duration: 0.4s
+}
+
+@media (max-width : 767px){
+.modal-content {
+	width: 100%;
+    }
+ .error-modal-content {
+        width: 100%;
+        }
+}
+
+/* for campus id */
+div#guideContainer-rootPanel-panel-guidetextbox___guide-item {
+    float: right;
+}
+
+/* for Border for all panels */
+div#\#guideContainer-rootPanel-qualityquantityoralc___layoutPanelContainer {
+    border: solid #AAAAAA 1px;
+}
+
+/* for Course Adding panel Department/Course column header */
+th#guideContainer-rootPanel-qualityquantityoralc-panel_781000034-panel_565831704-table_copy_copy_copy-HeaderRow-tableItem___guide-item {
+    background: #00274c;
+        width: 165px;
+}
+
+/* for Course Adding panel Schedule Number column header */
+th#guideContainer-rootPanel-qualityquantityoralc-panel_781000034-panel_565831704-table_copy_copy_copy-HeaderRow-tableItem1___guide-item {
+    background: #00274c;
+        width: 148px;
+}
+
+/* for Course Adding panel Number of Units column header */
+th#guideContainer-rootPanel-qualityquantityoralc-panel_781000034-panel_565831704-table_copy_copy_copy-HeaderRow-headerItem1652352520860___guide-item {
+    background: #00274c;
+    width: 137px;
+}
+
+/* for Course Adding panel Days and Time column header */
+th#guideContainer-rootPanel-qualityquantityoralc-panel_781000034-panel_565831704-table_copy_copy_copy-HeaderRow-headerItem1652352526365___guide-item {
+    background: #00274c;
+}
+/* for Course Adding panel Instructor Name column header */
+th#guideContainer-rootPanel-qualityquantityoralc-panel_781000034-panel_565831704-table_copy_copy_copy-HeaderRow-headerItem1652352649690___guide-item {
+    background: #00274c;
+    width: 210px;
+}
+
+/* for Time Conflict Course panel Department/Course column header */
+th#guideContainer-rootPanel-qualityquantityoralc-panel_1830984999-panel_618517902-table_copy_copy-HeaderRow-tableItem___guide-item {
+    background: #00274c;
+        width: 165px;
+}
+
+/* for Time Conflict Course panel Schedule Number column header */
+th#guideContainer-rootPanel-qualityquantityoralc-panel_1830984999-panel_618517902-table_copy_copy-HeaderRow-tableItem1___guide-item {
+    background: #00274c;
+        width: 148px;
+}
+
+/* for Time Conflict Course panel Number of Units column header */
+th#guideContainer-rootPanel-qualityquantityoralc-panel_1830984999-panel_618517902-table_copy_copy-HeaderRow-headerItem1652352520860___guide-item {
+    background: #00274c;
+    width: 137px;
+}
+
+/* for Time Conflict Course Days and Time column header */
+th#guideContainer-rootPanel-qualityquantityoralc-panel_1830984999-panel_618517902-table_copy_copy-HeaderRow-headerItem1652352526365___guide-item {
+    background: #00274c;
+
+}
+
+/* for Time Conflict Course panel Instructor Name column header */
+th#guideContainer-rootPanel-qualityquantityoralc-panel_1830984999-panel_618517902-table_copy_copy-HeaderRow-headerItem1652352649690___guide-item {
+    background: #00274c;
+    width: 210px;
+}
+
+/* for table outer body */
+tbody {
+    border-style: solid;
+    border-width: 2.5px;
+    border-color: #070f1c;
+}
+
+/* for rows border */
+.guideTableNode table tbody tr:nth-of-type(even) {
+    border-style: none; 
+    background: #ffffff; 
+}
+
+/* for Popup table checkbox header */
+th#guideContainer-rootPanel-panel_705383503-table-HeaderRow-tableItem___guide-item {
+    width: 26px;
+    background: #00274c;
+}
+
+/* for Popup table coursename header */
+th#guideContainer-rootPanel-panel_705383503-table-HeaderRow-tableItem1___guide-item {
+    background: #00274c;
+    width: 95px;
+}
+
+/* for Popup table Instructorname header */
+th#guideContainer-rootPanel-panel_705383503-table-HeaderRow-headerItem1652955642800___guide-item {
+    background: #00274c;
+}
+
+/* for Popup table Department header */
+th#guideContainer-rootPanel-panel_705383503-table-HeaderRow-guidetextdraw___guide-item {
+    background: #00274c;
+}
+
+/* for Popup table DepartmentId header */
+th#guideContainer-rootPanel-panel_705383503-table-HeaderRow-headerItem1652957586083___guide-item {
+    background: #00274c;
+    width: 105px;
+}
+
+/* for popup table +- controls */
+span.guideTableRuntimeControls.guideTableRuntimeRightControls {
+    display: none;
+}
+
+/* for popup cancel button */
+div#guideContainer-rootPanel-panel_705383503-guidebutton_754514965___guide-item {
+    width: fit-content;
+    float: right;
+    padding-top: 5px;
+}
+
+/* for popup ok button */
+div#guideContainer-rootPanel-panel_705383503-guidebutton___guide-item {
+    width: fit-content;
+    float: right;
+    padding-top: 5px;
+    padding-right: 5px;
+}
+
+/* for corse search text field */
+div#guideContainer-rootPanel-qualityquantityoralc-panel_781000034-panel_565831704-guidetextbox___guide-item {
+    width: 25%;
+}
+
+/* for table header schedule Number */
+th#guideContainer-rootPanel-panel_705383503-table-HeaderRow-headerItem1653292700289___guide-item {
+    background: #00274c;
+        width: 88px;
+}
+
+/* for table header No of Units */
+th#guideContainer-rootPanel-panel_705383503-table-HeaderRow-guidetextdraw_1462238212___guide-item {
+    background: #00274c;
+    width: 79px;
+}
+
+/*for table header days */
+th#guideContainer-rootPanel-panel_705383503-table-HeaderRow-headerItem1654075490705___guide-item {
+    background: #00274c;
+}
+
+/* for table header time */
+th#guideContainer-rootPanel-panel_705383503-table-HeaderRow-headerItem1654077664681___guide-item {
+    background: #00274c;
+        width: 124px
+}

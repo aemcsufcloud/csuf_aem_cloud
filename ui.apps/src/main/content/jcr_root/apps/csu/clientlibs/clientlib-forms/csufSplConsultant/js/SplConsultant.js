@@ -22,10 +22,11 @@ function showErrorModal(errorHeading,errorMsg){
 
 
 function getSelectedMonthDates(monthObt,yearObt){
-var IncludedDay1 = "1/31/2021"; 
-var IncludedDay2 = "7/31/2021"; 
-var IncludedDay3 = "12/1/2021"; 
-var IncludedDay4 = "0/0/0000"; 
+
+var IncludedDay1 = "1/30/2026"; 
+var IncludedDay2 = "7/31/2026"; 
+var IncludedDay3 = "8/31/2026";  
+var IncludedDay4 = "0/0/0000";
 var IncludedDay5 = "0/0/0000"; 
 var IncludedDay6 = "0/0/0000"; 
 var IncludedDay7 = "0/0/0000"; 
@@ -38,22 +39,22 @@ var IncludedDay13 = "0/0/0000";
 var IncludedDay14 = "0/0/0000"; 
 var IncludedDay15 = "0/0/0000"; 
 
-var Holiday1 = "1/1/2021"; 
-var Holiday2 = "1/18/2021"; 
-var Holiday3 = "2/15/2021"; 
-var Holiday4 = "3/31/2021"; 
-var Holiday5 = "5/25/2020"; 
-var Holiday6 = "7/3/2020"; 
-var Holiday7 = "9/7/2020"; 
-var Holiday8 = "11/11/2020"; 
-var Holiday9 = "11/26/2020"; 
-var Holiday10 = "11/27/2020"; 
-var Holiday11 = "12/25/2020"; 
-var Holiday12 = "12/28/2020"; 
-var Holiday13 = "12/29/2020"; 
-var Holiday14 = "0/0/0000"; 
+var Holiday1 = "1/01/2026"; 
+var Holiday2 = "1/19/2026"; 
+var Holiday3 = "2/13/2026"; 
+var Holiday4 = "3/31/2026"; 
+var Holiday5 = "5/25/2026"; 
+var Holiday6 = "6/19/2026"; 
+var Holiday7 = "7/03/2026"; 
+var Holiday8 = "9/07/2026"; 
+var Holiday9 = "11/11/2026"; 
+var Holiday10 = "11/26/2026"; 
+var Holiday11 = "11/27/2026"; 
+var Holiday12 = "12/25/2026"; 
+var Holiday13 = "12/28/2026"; 
+var Holiday14 = "12/29/2026"; 
 var Holiday15 = "0/0/0000"; 
-var Holiday16 = "0/0/0000"; 
+var Holiday16 = "0/0/0000";
 var Holiday17 = "0/0/0000"; 
 var Holiday18 = "0/0/0000"; 
 var Holiday19 = "0/0/0000"; 
@@ -64,8 +65,8 @@ var Holiday23 = "0/0/0000";
 var Holiday24 = "0/0/0000"; 
 var Holiday25 = "0/0/0000"; 
 
-var Closed1 = "12/30/2021"; 
-var Closed2 = "12/31/2021"; 
+var Closed1 = "12/30/2026"; 
+var Closed2 = "12/31/2026";  
 var Closed3 = "0/0/0000"; 
 var Closed4 = "0/0/0000"; 
 var Closed5 = "0/0/0000"; 
@@ -341,12 +342,12 @@ var date27 = 2;
 }
 }
 //Calculate date28
-var date28 = getDateFunction(monthObt,date27,yearObt);
-var date29 = getDateFunction(monthObt,date28,yearObt);
-var date30 = getDateFunction(monthObt,date29,yearObt);
-var date31 = getDateFunction(monthObt,date30,yearObt);
-var date32 = getDateFunction(monthObt,date31,yearObt);
-var date33 = getDateFunction(monthObt,date32,yearObt);
+var date28 = getDateFunctionLastYear(monthObt,date27,yearObt);
+var date29 = getDateFunctionLastYear(monthObt,date28,yearObt);
+var date30 = getDateFunctionLastYear(monthObt,date29,yearObt);
+var date31 = getDateFunctionLastYear(monthObt,date30,yearObt);
+var date32 = getDateFunctionLastYear(monthObt,date31,yearObt);
+var date33 = getDateFunctionLastYear(monthObt,date32,yearObt);
 monthObt=parseInt(monthObt);
 yearObt=parseInt(yearObt);
 //Calculate day1
@@ -472,40 +473,40 @@ var day33 = wkDays[new Date(monthObt+","+ date33 +","+yearObt).getDay()];
 //}
 
 //Calculate key
-key1 = calculatekey(monthObt,date1,yearObt);
-key2 = calculatekey(monthObt,date2,yearObt);
-key3 = calculatekey(monthObt,date3,yearObt);
-key4 = calculatekey(monthObt,date4,yearObt);
-key5 = calculatekey(monthObt,date5,yearObt);
-key6 = calculatekey(monthObt,date6,yearObt);
-key7 = calculatekey(monthObt,date7,yearObt);
-key8 = calculatekey(monthObt,date8,yearObt);
-key9 = calculatekey(monthObt,date9,yearObt);
-key10 = calculatekey(monthObt,date10,yearObt);
-key11 = calculatekey(monthObt,date11,yearObt);
-key12 = calculatekey(monthObt,date12,yearObt);
-key13 = calculatekey(monthObt,date13,yearObt);
-key14 = calculatekey(monthObt,date14,yearObt);
-key15 = calculatekey(monthObt,date15,yearObt);
-key16 = calculatekey(monthObt,date16,yearObt);
-key17 = calculatekey(monthObt,date17,yearObt);
-key18 = calculatekey(monthObt,date18,yearObt);
-key19 = calculatekey(monthObt,date19,yearObt);
-key20 = calculatekey(monthObt,date20,yearObt);
-key21 = calculatekey(monthObt,date21,yearObt);
-key22 = calculatekey(monthObt,date22,yearObt);
-key23 = calculatekey(monthObt,date23,yearObt);
-key24 = calculatekey(monthObt,date24,yearObt);
-key25 = calculatekey(monthObt,date25,yearObt);
-key26 = calculatekey(monthObt,date26,yearObt);
+key1 = calculatekeyLastYear(monthObt,date1,yearObt);
+key2 = calculatekeyLastYear(monthObt,date2,yearObt);
+key3 = calculatekeyLastYear(monthObt,date3,yearObt);
+key4 = calculatekeyLastYear(monthObt,date4,yearObt);
+key5 = calculatekeyLastYear(monthObt,date5,yearObt);
+key6 = calculatekeyLastYear(monthObt,date6,yearObt);
+key7 = calculatekeyLastYear(monthObt,date7,yearObt);
+key8 = calculatekeyLastYear(monthObt,date8,yearObt);
+key9 = calculatekeyLastYear(monthObt,date9,yearObt);
+key10 = calculatekeyLastYear(monthObt,date10,yearObt);
+key11 = calculatekeyLastYear(monthObt,date11,yearObt);
+key12 = calculatekeyLastYear(monthObt,date12,yearObt);
+key13 = calculatekeyLastYear(monthObt,date13,yearObt);
+key14 = calculatekeyLastYear(monthObt,date14,yearObt);
+key15 = calculatekeyLastYear(monthObt,date15,yearObt);
+key16 = calculatekeyLastYear(monthObt,date16,yearObt);
+key17 = calculatekeyLastYear(monthObt,date17,yearObt);
+key18 = calculatekeyLastYear(monthObt,date18,yearObt);
+key19 = calculatekeyLastYear(monthObt,date19,yearObt);
+key20 = calculatekeyLastYear(monthObt,date20,yearObt);
+key21 = calculatekeyLastYear(monthObt,date21,yearObt);
+key22 = calculatekeyLastYear(monthObt,date22,yearObt);
+key23 = calculatekeyLastYear(monthObt,date23,yearObt);
+key24 = calculatekeyLastYear(monthObt,date24,yearObt);
+key25 = calculatekeyLastYear(monthObt,date25,yearObt);
+key26 = calculatekeyLastYear(monthObt,date26,yearObt);
 //Calculate key27-key33
-key27 = calculatekey1(monthObt,date27,yearObt);
-key28 = calculatekey1(monthObt,date28,yearObt);
-key29 = calculatekey1(monthObt,date29,yearObt);
-key30 = calculatekey1(monthObt,date30,yearObt);
-key31 = calculatekey1(monthObt,date31,yearObt);
-key32 = calculatekey1(monthObt,date32,yearObt);
-key33 = calculatekey1(monthObt,date33,yearObt);
+key27 = calculatekeyLastYear1(monthObt,date27,yearObt);
+key28 = calculatekeyLastYear1(monthObt,date28,yearObt);
+key29 = calculatekeyLastYear1(monthObt,date29,yearObt);
+key30 = calculatekeyLastYear1(monthObt,date30,yearObt);
+key31 = calculatekeyLastYear1(monthObt,date31,yearObt);
+key32 = calculatekeyLastYear1(monthObt,date32,yearObt);
+key33 = calculatekeyLastYear1(monthObt,date33,yearObt);
 //Push date,day,key to result array
 date1 = date1+" "+key1;
 date2 = date2+" "+key2;
@@ -578,24 +579,41 @@ return results;
 
 
 
-function calculatekey(monthObt,keyDate,yearObt){
+function calculatekeyLastYear(monthObt,keyDate,yearObt){
 var finalKey = "";
-var Holiday1 = "1/1/2021"; 
-var Holiday2 = "1/18/2021"; 
-var Holiday3 = "2/15/2021"; 
-var Holiday4 = "3/31/2021"; 
-var Holiday5 = "5/25/2020"; 
-var Holiday6 = "7/3/2020"; 
-var Holiday7 = "9/7/2020"; 
-var Holiday8 = "11/11/2020"; 
-var Holiday9 = "11/26/2020"; 
-var Holiday10 = "11/27/2020"; 
-var Holiday11 = "12/25/2020"; 
-var Holiday12 = "12/28/2020"; 
-var Holiday13 = "12/29/2020"; 
-var Holiday14 = "0/0/0000"; 
+
+var IncludedDay1 = "1/30/2026"; 
+var IncludedDay2 = "7/31/2026"; 
+var IncludedDay3 = "8/31/2026"; 
+var IncludedDay4 = "0/0/0000";
+var IncludedDay5 = "0/0/0000";
+var IncludedDay6 = "0/0/0000"; 
+var IncludedDay7 = "0/0/0000"; 
+var IncludedDay8 = "0/0/0000"; 
+var IncludedDay9 = "0/0/0000"; 
+var IncludedDay10 = "0/0/0000"; 
+var IncludedDay11 = "0/0/0000"; 
+var IncludedDay12 = "0/0/0000"; 
+var IncludedDay13 = "0/0/0000"; 
+var IncludedDay14 = "0/0/0000"; 
+var IncludedDay15 = "0/0/0000"; 
+
+var Holiday1 = "1/01/2026"; 
+var Holiday2 = "1/19/2026"; 
+var Holiday3 = "2/13/2026"; 
+var Holiday4 = "3/31/2026"; 
+var Holiday5 = "5/25/2026"; 
+var Holiday6 = "6/19/2026"; 
+var Holiday7 = "7/03/2026"; 
+var Holiday8 = "9/07/2026"; 
+var Holiday9 = "11/11/2026"; 
+var Holiday10 = "11/26/2026"; 
+var Holiday11 = "11/27/2026"; 
+var Holiday12 = "12/25/2026"; 
+var Holiday13 = "12/28/2026"; 
+var Holiday14 = "12/29/2026"; 
 var Holiday15 = "0/0/0000"; 
-var Holiday16 = "0/0/0000"; 
+var Holiday16 = "0/0/0000";  
 var Holiday17 = "0/0/0000"; 
 var Holiday18 = "0/0/0000"; 
 var Holiday19 = "0/0/0000"; 
@@ -606,8 +624,8 @@ var Holiday23 = "0/0/0000";
 var Holiday24 = "0/0/0000"; 
 var Holiday25 = "0/0/0000"; 
 
-var Closed1 = "12/30/2021"; 
-var Closed2 = "12/31/2021"; 
+var Closed1 = "12/30/2026"; 
+var Closed2 = "12/31/2026";
 var Closed3 = "0/0/0000"; 
 var Closed4 = "0/0/0000"; 
 var Closed5 = "0/0/0000"; 
@@ -674,24 +692,40 @@ finalKey = "Campus Closed";
 }
 return finalKey;
 }
-function calculatekey1(monthObt,keyDate,yearObt){
+function calculatekeyLastYear1(monthObt,keyDate,yearObt){
 var finalKey1 = "";
-var Holiday1 = "1/1/2021"; 
-var Holiday2 = "1/18/2021"; 
-var Holiday3 = "2/15/2021"; 
-var Holiday4 = "3/31/2021";
-var Holiday5 = "5/25/2020"; 
-var Holiday6 = "7/3/2020"; 
-var Holiday7 = "9/7/2020"; 
-var Holiday8 = "11/11/2020"; 
-var Holiday9 = "11/26/2020"; 
-var Holiday10 = "11/27/2020"; 
-var Holiday11 = "12/25/2020"; 
-var Holiday12 = "12/28/2020"; 
-var Holiday13 = "12/29/2020"; 
-var Holiday14 = "0/0/0000"; 
+var IncludedDay1 = "1/30/2026"; 
+var IncludedDay2 = "7/31/2026"; 
+var IncludedDay3 = "8/31/2026";  
+var IncludedDay4 = "0/0/0000";
+var IncludedDay5 = "0/0/0000";
+var IncludedDay6 = "0/0/0000"; 
+var IncludedDay7 = "0/0/0000"; 
+var IncludedDay8 = "0/0/0000"; 
+var IncludedDay9 = "0/0/0000"; 
+var IncludedDay10 = "0/0/0000"; 
+var IncludedDay11 = "0/0/0000"; 
+var IncludedDay12 = "0/0/0000"; 
+var IncludedDay13 = "0/0/0000"; 
+var IncludedDay14 = "0/0/0000"; 
+var IncludedDay15 = "0/0/0000"; 
+
+var Holiday1 = "1/01/2026"; 
+var Holiday2 = "1/19/2026"; 
+var Holiday3 = "2/13/2026"; 
+var Holiday4 = "3/31/2026"; 
+var Holiday5 = "5/25/2026"; 
+var Holiday6 = "6/19/2026"; 
+var Holiday7 = "7/03/2026"; 
+var Holiday8 = "9/07/2026"; 
+var Holiday9 = "11/11/2026"; 
+var Holiday10 = "11/26/2026"; 
+var Holiday11 = "11/27/2026"; 
+var Holiday12 = "12/25/2026"; 
+var Holiday13 = "12/28/2026"; 
+var Holiday14 = "12/29/2026"; 
 var Holiday15 = "0/0/0000"; 
-var Holiday16 = "0/0/0000"; 
+var Holiday16 = "0/0/0000";
 var Holiday17 = "0/0/0000"; 
 var Holiday18 = "0/0/0000"; 
 var Holiday19 = "0/0/0000"; 
@@ -702,8 +736,8 @@ var Holiday23 = "0/0/0000";
 var Holiday24 = "0/0/0000"; 
 var Holiday25 = "0/0/0000"; 
 
-var Closed1 = "12/30/2021"; 
-var Closed2 = "12/31/2021"; 
+var Closed1 = "12/30/2026"; 
+var Closed2 = "12/31/2026";
 var Closed3 = "0/0/0000"; 
 var Closed4 = "0/0/0000"; 
 var Closed5 = "0/0/0000"; 
@@ -768,13 +802,13 @@ var finalKey1 = "Campus Closed";
 } 
 return finalKey1;
 }
-function getDateFunction(monthObt,dateObt,yearObt){
+function getDateFunctionLastYear(monthObt,dateObt,yearObt){
 var finalDate = "";
 //finalDate = parseInt(finalDate);
-var IncludedDay1 = "1/31/2021"; 
-var IncludedDay2 = "7/31/2021"; 
-var IncludedDay3 = "12/1/2021"; 
-var IncludedDay4 = "0/0/0000"; 
+var IncludedDay1 = "1/30/2026"; 
+var IncludedDay2 = "7/31/2026"; 
+var IncludedDay3 = "8/31/2026";  
+var IncludedDay4 = "0/0/0000";
 var IncludedDay5 = "0/0/0000"; 
 var IncludedDay6 = "0/0/0000"; 
 var IncludedDay7 = "0/0/0000"; 
