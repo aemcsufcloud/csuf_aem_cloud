@@ -321,9 +321,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-               StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-               // StudentEmailId.value = "soumya.ravindra@thoughtfocus.com";
-                //StudentEmailId.value = response[0].PREF_EMAIL;
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentFullName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -596,7 +594,7 @@ parent_investment_real_estate_verification_parent_investment_real_estate_verific
              this.enabled = false;
 if(StageIndicator.value === null){
 	 
-      var dateString = new Date().toLocaleString("en-US", {
+   /*   var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -604,8 +602,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1038,11 +1036,10 @@ parent_investment_real_estate_verification_parent_investment_real_estate_verific
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = StudentFullName.value+" "+cwid.value;
-  EmailSubject.value = "Test - Parent Investment/Real Estate Verification - "+cwid.value;
+  EmailSubject.value = "Parent Investment/Real Estate Verification - "+cwid.value;
 documentNameForAdobeSign.value = "Parent Investment/Real Estate Verification - "+formCode.value;
 }
-StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-       
+     
   if(ParentEmailAddress.value === null || ConfirmParentEmailAddress.value === null){
   showErrorModal("Alert!", "Please enter Parent email address");
   	guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].StudentInformation[0].ParentEmailAddress[0]");

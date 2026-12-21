@@ -73,9 +73,7 @@ if (StageIndicator.value === null) {
                                     lastName.value = myresponse[0].LAST_NAME; 
                                     Name.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
                                     cwid.value = myresponse[0].EMPLID;
-                                    //Email.value = myresponse[0].PREF_EMAIL;
-                                 //   Email.value = "yjayaram@fullerton.edu";
-                               Email.value = "shreyas.manjunatha@thoughtfocus.com";
+                                    Email.value = myresponse[0].PREF_EMAIL;
                                     if (myresponse[0].CELL_PHONE === undefined || myresponse[0].CELL_PHONE === null) {
                                         Phone.value = myresponse[0].HOME_PHONE;
                                     } else {
@@ -162,9 +160,7 @@ if (StageIndicator.value === null) {
                                                 lastName.value = myresponse[n].LAST_NAME; 
                                                 Name.value = myresponse[n].FIRST_NAME + " " + myresponse[n].LAST_NAME;
                                                 cwid.value = myresponse[n].EMPLID;
-                                                //EmailAddress.value = myresponse[n].PREF_EMAIL;                                            
-                                             //   Email.value = "yjayaram@fullerton.edu";
-                                          Email.value = "shreyas.manjunatha@thoughtfocus.com";
+                                                Email.value = myresponse[n].PREF_EMAIL;  
                                                 if (myresponse[n].CELL_PHONE === undefined || myresponse[n].CELL_PHONE === null) {
                                                     Phone.value = myresponse[n].HOME_PHONE;
                                                 } else {
@@ -438,7 +434,7 @@ petition_for_general_education_variation_petition_for_general_education_variatio
         with(scope) {
             if(StageIndicator.value === null){
 
-      var dateString = new Date().toLocaleString("en-US", {
+    /*  var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -446,8 +442,8 @@ petition_for_general_education_variation_petition_for_general_education_variatio
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-  Date_1.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+  Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -471,39 +467,6 @@ petition_for_general_education_variation_petition_for_general_education_variatio
 	}
 }
 /**
- * @function petition_for_general_education_variation_petition_for_general_education_variation.generated_SemesterTaken_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-petition_for_general_education_variation_petition_for_general_education_variation.generated_SemesterTaken_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger;
-if (StageIndicator.value === "ToDean") {
-    $.ajax({
-        type: 'GET',
-        url: "/bin/PetitionFormsServlet",
-        data: {
-            deptNo: DeptCourseNo.value,
-            term: TermCode.value,
-            action: "MAJOR_DEAN_DATA"
-        },
-        dataType: 'json',
-        success: function(myresponse) {
-          debugger;
-            DeanUserID.value = myresponse[0].DEAN_USERID;
-            DeanName.value = myresponse[0].DEAN_NAME;
-            //DeanEmail.value = myresponse[0].DEAN_EMAIL;
-          //  DeanEmail.value = "yjayaram@fullerton.edu";
-           DeanEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-            DeanEmplID.value = myresponse[0].DEAN_EMPLID;
-        }
-    });
-}
-        }
-	}
-}
-/**
  * @function petition_for_general_education_variation_petition_for_general_education_variation.generated_SemesterTaken_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -511,7 +474,15 @@ if (StageIndicator.value === "ToDean") {
 petition_for_general_education_variation_petition_for_general_education_variation.generated_SemesterTaken_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (this.value == "Fall 2022") {
+            if (this.value == "Spring 2021") {
+    termCode = '2213';
+} else if (this.value == "Summer 2021") {
+    termCode = '2215';
+} else if (this.value == "Fall 2021") {
+    termCode = '2217';
+} else if (this.value == "Winter 2021") {
+    termCode = '2211';
+} else if (this.value == "Fall 2022") {
     termCode = '2227';
 } else if (this.value == "Winter 2022") {
     termCode = '2221';
@@ -535,24 +506,19 @@ petition_for_general_education_variation_petition_for_general_education_variatio
     termCode = '2243';
 } else if (this.value == "Summer 2024") {
     termCode = '2245';
-} 
+} else if (this.value == "Winter 2025") {
+    termCode = '2251';
+} else if (this.value == "Spring 2025") {
+    termCode = '2253';
+} else if (this.value == "Fall 2025") {
+    termCode = '2257';
+} else if (this.value == "Winter 2026") {
+    termCode = '2261';
+} else if (this.value == "Summer 2026") {
+    termCode = '2265';
+}
 
 TermCode.value = termCode;
-        }
-	}
-}
-/**
- * @function petition_for_general_education_variation_petition_for_general_education_variation.generated_CourseNametoSearch_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-petition_for_general_education_variation_petition_for_general_education_variation.generated_CourseNametoSearch_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (StageIndicator.value !== null){
-  this.visible = false;
-}
-
         }
 	}
 }
@@ -592,21 +558,6 @@ $.ajax({
 	}
 }
 /**
- * @function petition_for_general_education_variation_petition_for_general_education_variation.generated_CourseNameNumber_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-petition_for_general_education_variation_petition_for_general_education_variation.generated_CourseNameNumber_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (StageIndicator.value !== null) {
-  this.visible=false;
-}
-
-        }
-	}
-}
-/**
  * @function petition_for_general_education_variation_petition_for_general_education_variation.generated_CourseNameNumber_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -620,7 +571,6 @@ if (StageIndicator.value === null) {
   var CourseNameNumberSplitVal= CourseNameNumberVal.split(" - ");
   DeptCourseNo.value = CourseNameNumberSplitVal[1];
 }
-
         }
 	}
 }
@@ -632,7 +582,7 @@ if (StageIndicator.value === null) {
 petition_for_general_education_variation_petition_for_general_education_variation.generated_DeptCourseNo_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            this.enabled=false;
         }
 	}
 }
@@ -644,7 +594,7 @@ petition_for_general_education_variation_petition_for_general_education_variatio
 petition_for_general_education_variation_petition_for_general_education_variation.generated_DeptCourseNo_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === "ToAdvisor") {
+            if (StageIndicator.value === null) {
     $.ajax({
         type: 'GET',
         url: "/bin/PetitionFormsServlet",
@@ -657,10 +607,8 @@ petition_for_general_education_variation_petition_for_general_education_variatio
         success: function(myresponse) {
             DeanUserID.value = myresponse[0].DEAN_USERID;
             DeanName.value = myresponse[0].DEAN_NAME;
-            //DeanEmail.value = myresponse[0].DEAN_EMAIL;
-           //DeanEmail.value = "yjayaram@fullerton.edu";
-           DeanEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-           DeanEmplID.value = myresponse[0].DEAN_EMPLID;
+            DeanEmail.value = myresponse[0].DEAN_EMAIL;
+            DeanEmplID.value = myresponse[0].DEAN_EMPLID;
         }
     });
 }
@@ -953,9 +901,7 @@ if (StageIndicator.value === "ToGrad") {
                     //appResult.push("Select Optional Reviewer");
                     for (var i = 0; i < fundApproverResult.length; i++) {
                         var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
-                       // var uid = fundApproverResult[i].EMAILID;
-                      var uid = "shreyas.manjunatha@thoughtfocus.com";
-                    //    var uid = "yjayaram@fullerton.edu";
+                        var uid = fundApproverResult[i].EMAILID;
                         var idItem = i + 1;
                         appResult.push(item + " - " + uid);
                     }
@@ -1034,8 +980,7 @@ function getEmployeeDetails(approverEmplId) {
                     if (myresopnse.length !== 0) {
                         AcademicAdvisorUserId.value = myresopnse[0].EMP_USERID;
                        // AcademicAdvisorEmailId.value = myresopnse[0].EMAILID;
-                     //  AcademicAdvisorEmailId.value = "yjayaram@fullerton.edu";    
-                        AcademicAdvisorEmailId.value ="shreyas.manjunatha@thoughtfocus.com";
+                        AcademicAdvisorEmailId.value = "yjayaram@fullerton.edu";    
                     } else {
                         AcademicAdvisorName.value = "";
                         AcademicAdvisorUserId.value = "";
@@ -1480,19 +1425,6 @@ petition_for_general_education_variation_petition_for_general_education_variatio
 	}
 }
 /**
- * @function petition_for_general_education_variation_petition_for_general_education_variation.generated_HiddenPanel_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-petition_for_general_education_variation_petition_for_general_education_variation.generated_HiddenPanel_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.visible=false;
-
-        }
-	}
-}
-/**
  * @function petition_for_general_education_variation_petition_for_general_education_variation.generated_college_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1513,9 +1445,36 @@ petition_for_general_education_variation_petition_for_general_education_variatio
         success: function(myresponse) {
             DeanUserID.value = myresponse[0].DEAN_USERID;
             DeanName.value = myresponse[0].DEAN_NAME;
-            //DeanEmail.value = myresponse[0].DEAN_EMAIL;
-          //  DeanEmail.value = "yjayaram@fullerton.edu";
-          DeanEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+            DeanEmail.value = myresponse[0].DEAN_EMAIL;
+            DeanEmplID.value = myresponse[0].DEAN_EMPLID;
+        }
+    });
+}
+        }
+	}
+}
+/**
+ * @function petition_for_general_education_variation_petition_for_general_education_variation.generated_TermCode_valueCommit0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+petition_for_general_education_variation_petition_for_general_education_variation.generated_TermCode_valueCommit0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    $.ajax({
+        type: 'GET',
+        url: "/bin/PetitionFormsServlet",
+        data: {
+            deptNo: DeptCourseNo.value,
+            term: TermCode.value,
+            action: "MAJOR_DEAN_DATA"
+        },
+        dataType: 'json',
+        success: function(myresponse) {
+            DeanUserID.value = myresponse[0].DEAN_USERID;
+            DeanName.value = myresponse[0].DEAN_NAME;
+            DeanEmail.value = myresponse[0].DEAN_EMAIL;
             DeanEmplID.value = myresponse[0].DEAN_EMPLID;
         }
     });
@@ -1533,14 +1492,7 @@ petition_for_general_education_variation_petition_for_general_education_variatio
         with(scope) {
             if (StageIndicator.value === null) {
     aftiaDescCWID.value = Name.value + " " + cwid.value;
-    EmailSubject.value = "Test - Petition for General Education Variation - (" + cwid.value + ")";
-    
-  //  Email.value= "yjayaram@fullerton.edu";
-  //  DeanEmail.value="yjayaram@fullerton.edu";
-  
-   Email.value= "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-    DeanEmail.value="thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  
+    EmailSubject.value = "Petition for General Education Variation - (" + cwid.value + ")";
 }
 guideBridge.submit();
 

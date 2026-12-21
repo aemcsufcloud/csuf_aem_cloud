@@ -39,7 +39,7 @@ function getInitiatorDetails(userIdVal) {
             if (myresponse.length >= 1) {
                 InitiatorUserId.value = userIdVal;
                 InitiatorName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
-                //InitiatorEmailId.value = myresponse[0].EMAILID;
+                InitiatorEmailId.value = myresponse[0].EMAILID;
                 StudentCollegeandDepartmentInitiatingRequest.value = myresponse[0].DEPTNAME;
                 getChairDetails();
             } else {
@@ -417,7 +417,7 @@ var arrayVal = JSON.parse(ChairArrayData.value);
     if(deptId == arrayVal[j].DEPTID){
       chairAvailableFlag = "AVAILABLE";
       ChairName.value = arrayVal[j].CHAIR_NAME;
-      //ChairEmailId.value = arrayVal[j].CHAIR_EMAIL;
+      ChairEmailId.value = arrayVal[j].CHAIR_EMAIL;
       var userIdVal = arrayVal[j].CHAIR_USERID;
       StudentCollegeId.value = arrayVal[j].FUL_COLLEGE;
       StudentCollege.value = arrayVal[j].FUL_COLLEGE_NAME;
@@ -454,7 +454,7 @@ function getDeanDetails(fullCollegeVal) {
         success: function(myresponse) {
             if (myresponse.length === 1) {
                 DeanName.value = myresponse[0].EMPNAME;
-                //DeanEmailId.value = myresponse[0].EMP_EMAIL;
+                DeanEmailId.value = myresponse[0].EMP_EMAIL;
                 DeanUserId.value = myresponse[0].EMP_USERID;
             }
         }
@@ -497,7 +497,7 @@ var arrayVal = JSON.parse(ChairArrayData.value);
     if(deptId == arrayVal[j].DEPTID){
       chairAvailableFlag = "AVAILABLE";
       ChairName.value = arrayVal[j].CHAIR_NAME;
-      //ChairEmailId.value = arrayVal[j].CHAIR_EMAIL;
+      ChairEmailId.value = arrayVal[j].CHAIR_EMAIL;
       var userIdVal = arrayVal[j].CHAIR_USERID;
       StudentCollegeId.value = arrayVal[j].FUL_COLLEGE;
       StudentCollege.value = arrayVal[j].FUL_COLLEGE_NAME;
@@ -534,7 +534,7 @@ function getDeanDetails(fullCollegeVal) {
         success: function(myresponse) {
             if (myresponse.length === 1) {
                 DeanName.value = myresponse[0].EMPNAME;
-                //DeanEmailId.value = myresponse[0].EMP_EMAIL;
+                DeanEmailId.value = myresponse[0].EMP_EMAIL;
                 DeanUserId.value = myresponse[0].EMP_USERID;
             }
         }
@@ -571,7 +571,7 @@ posthumous_degree_approval_posthumous_degree_approval.generated_DepartmentDropdo
   for(var j=0; j<arrayVal.length; j++){
     if(deptIdVal == arrayVal[j].DEPTID){
       ChairName.value = arrayVal[j].CHAIR_NAME;
-      //ChairEmailId.value = arrayVal[j].CHAIR_EMAIL;
+      ChairEmailId.value = arrayVal[j].CHAIR_EMAIL;
       var userIdVal = arrayVal[j].CHAIR_USERID;
       StudentDeptId.value = arrayVal[j].DEPTID;
       StudentDept.value = arrayVal[j].DEPTNAME;
@@ -607,7 +607,7 @@ function getDeanDetails(fullCollegeVal) {
         success: function(myresponse) {
             if (myresponse.length === 1) {
                 DeanName.value = myresponse[0].EMPNAME;
-                //DeanEmailId.value = myresponse[0].EMP_EMAIL;
+                DeanEmailId.value = myresponse[0].EMP_EMAIL;
                 DeanUserId.value = myresponse[0].EMP_USERID;
             }
         }
@@ -1174,8 +1174,7 @@ if (StageIndicator.value === null) {
         success: function(myresponse) {
            
             ChairUserId.value = myresponse[0].CHAIR_USERID;
-           // ChairEmailId.value = "soumya.ravindra@thoughtfocus.com";
-           ChairEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+            ChairEmailId.value = "soumya.ravindra@thoughtfocus.com";
             ChairName.value = myresponse[0].CHAIR_NAME;
             
         }
@@ -1209,7 +1208,7 @@ if (StageIndicator.value === null) {
             DeanUserId.value = myresponse[0].DEAN_USERID;
             DeanName.value = myresponse[0].DEAN_NAME;
             //DeanEmail.value = myresponse[0].DEAN_EMAIL;
-            DeanEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+            DeanEmailId.value = "soumya.ravindra@thoughtfocus.com";
         }
     });
 }
@@ -1386,7 +1385,7 @@ posthumous_degree_approval_posthumous_degree_approval.generated_submit1563885580
     with(this) {
         with(scope) {
             if (StageIndicator.value === null) {
-    EmailSubject.value = "Test - Posthumous Degree Approval - " + StudentCWID.value;
+    EmailSubject.value = "Posthumous Degree Approval - " + StudentCWID.value;
     aftiaDescCWID.value = StudentName.value + " " + StudentCWID.value;
     var studentNameVal = StudentName.value;
     var globStudentFirstName = firstName.value;
@@ -1417,12 +1416,11 @@ posthumous_degree_approval_posthumous_degree_approval.generated_submit1563885580
       }
     }
 }
-
-//var email = "chaitanya.sai@thoughtfocus.com";
-var email = "shreyas.manjunatha@thoughtfocus.com";
+/*
+var email = "nvadlakunta@fullerton.edu";
 InitiatorEmailId.value = email;
 ChairEmailId.value = email;
-DeanEmailId.value = email;
+DeanEmailId.value = email;*/
 guideBridge.submit();
         }
 	}

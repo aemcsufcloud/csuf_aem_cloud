@@ -666,7 +666,123 @@ else if(StageIndicator.value == "ToRecords"){
       
 } 
   
+    
+if(StageIndicator.value === null) {
+  ISSOfficePanel.visible = false;
+}
+
+if(StageIndicator.value == "ToISS"){
+  StudentInformationPanel.enabled = false;
+  	StudentCWID.enabled = false;
+  	StudentSignaturePanel.enabled = false;  	 
+    ChangeCurrentMajorToNewMajorPanel.visible = false;  	
+  	DoubleMajors.visible = false;  	
+  	MinorPanel.visible = false;  	
+  	CertificatePanel.visible = false;
+  	RecordsOfficeUseOnlyPanel.visible = false;
   
+  
+  	if(CurrentMajorToNewMajorCHK.value !== null){
+      	ChangeCurrentMajorToNewMajorPanel.visible = true;
+      	ChangeCurrentMajorToNewMajorSignaturePanel.enabled = false;
+      	CurrentMajorToNewMajorPanel.enabled = false; 
+      ChangeCurrentMajorToNewMajorSignaturePanel.visible = false;
+      
+    } // end of the script for Tab A (New Additional Major/Concentration)
+  
+
+  	if(AddSecondMajorCHK.value !== null || ChangeAdditionalMajorCHK.value !== null || DropSecondMajorCHK.value !== null){
+      	DoubleMajors.visible = true;
+      	
+      	if(AddSecondMajorCHK.value !== null){
+          	AddSecondMajorPanel.enabled = false;
+          	ChangeAdditionalMajorPanel.visible = false;
+        }else{
+          	AddSecondMajorPanel.visible = false;
+        }
+      	
+      	if(ChangeAdditionalMajorCHK.value !== null){
+          	ChangeAdditionalMajorPanel.enabled = false;
+          	AddSecondMajorPanel.visible = false;
+        }else{
+          	ChangeAdditionalMajorPanel.visible = false;
+        }
+      
+      	if(DropSecondMajorCHK.value !== null){
+          	DropSecondMajorPanel.enabled = false;
+        }else{
+          	DropSecondMajorPanel.visible = false;
+          	DropMajorRecordsSignaturePanel.visible = false;
+        }
+      
+      	if(AddSecondMajorCHK.value === null && ChangeAdditionalMajorCHK.value === null){
+          	AddSecondMajorSignaturePanel.visible = false;
+          
+        }
+      	
+      AddSecondMajorSignaturePanel.visible = false;
+      DropMajorRecordsSignaturePanel.visible = false;
+      FirstMinorSignaturePanel.visible = false;
+      SignatureCertificatePanel.visible = false;
+    }  // end of the script for Tab B (Add Additional Major/Concentration)
+  
+  
+  	if(DeclareMinorCHK.value !== null || AddSecondOrThirdMinorCHK.value !== null || DropMinorCHK.value !== null || ChangeMinorCHK.value !== null){
+      	MinorPanel.visible = true; 
+      	SecondMinorSignaturePanel.visible = false;
+      	FirstMinorSignaturePanel.visible = false;
+      
+      	if(DeclareMinorCHK.value !== null){
+          	DeclareMinorPanel.enabled = false;
+          	AddSecondOrThirdMinorPanel.visible = false;
+            DropMinorPanel.visible = false;
+          	ChangeCurrentMinorPanel.visible = false;          	
+        }
+      
+      	if(AddSecondOrThirdMinorCHK.value !== null){
+          	AddSecondOrThirdMinorPanel.enabled = false;
+          	DeclareMinorPanel.visible = false;
+          	DropMinorPanel.visible = false;
+          	ChangeCurrentMinorPanel.visible = false;
+          	
+        }
+      
+     	if(DropMinorCHK.value !== null){
+          	DropMinorPanel.enabled = false;
+          	DeclareMinorPanel.visible = false;
+          	AddSecondOrThirdMinorPanel.visible = false;
+          	         	
+        } 
+      
+      	if(ChangeMinorCHK.value !== null){
+          	ChangeCurrentMinorPanel.enabled = false;
+          	DeclareMinorPanel.visible = false;
+          	AddSecondOrThirdMinorPanel.visible = false;
+          	DropMinorPanel.visible = false;             	
+        }else{
+          	ChangeCurrentMinorPanel.visible = false;
+        }
+    }  // end of the script for Tab C (Minor)
+  
+  	if(DeclareCertificateCHK.value !== null || DropCertificateCHK.value !== null){
+      	CertificatePanel.visible = true;
+      	SignatureCertificatePanel.visible = false;
+      	if(DeclareCertificateCHK.value !== null){
+          	DeclareCertificatePanel.enabled = false;
+          	DropCertificatePanel.visible = false;
+        }else{
+          	DeclareCertificatePanel.visible = false;
+        }
+    }
+ }
+
+if(StageIndicator.value !== "ToISS" && StageIndicator.value !== null){
+  if(ISSReviewSignature.value === null){
+    ISSOfficePanel.visible = false;
+  } else{
+    ISSOfficePanel.enabled = false;
+  }
+}
   
   
   
@@ -710,7 +826,7 @@ gifModal.style.display = "block";
 				dataType: 'json',
 				success: function(myresponse){
 				  var userValue = myresponse.userId;
-                  userValue = 'jordinlara';
+                  //var userValue = 'sachin_k';
 				  LogUser.value = userValue;
                   if(StageIndicator.value === null){
                     workflow_initiator.value = userValue;
@@ -730,6 +846,45 @@ gifModal.style.display = "block";
 
 						success: function(myresponse){
 							if(myresponse.length >= 1){
+                              
+                               var count = 0;
+                            if (myresponse.length > 1) {
+                              
+                              var instance = null;
+                                for (var i = 0; i < myresponse.length; i++) {
+                                    if (myresponse[i].ACAD_PROG && myresponse[i].ACAD_PROG === "EECR") {
+                                      count = count + 1;
+                                    /*    gifModal.style.display = "none";
+                                        showErrorModal("Alert!", "Students enrolled in the EECR Academic Program are not eligible to submit this form.");
+                                        this.enabled = false;
+                                        submit1589890835750.visible = false;
+                                        return;*/
+                                    } 
+                                }
+                              if(count == myresponse.length){
+                                gifModal.style.display = "none";
+                                        showErrorModal("Alert!", "Students enrolled in the EECR Academic Program are not eligible to submit this form.");
+                                        this.enabled = false;
+                                        submit1589890835750.visible = false;
+                                        return;
+                              }
+                            } else if (myresponse.length == 1) {
+                                if (myresponse[0].ACAD_PROG && myresponse[0].ACAD_PROG === "EECR") {
+                                    gifModal.style.display = "none";
+                                    showErrorModal("Alert!", "Students enrolled in the EECR Academic Program are not eligible to submit this form.");
+                                    this.enabled = false;
+                                    submit1589890835750.visible = false;
+                                    return;
+                                }
+                            }
+                              
+                            /*  if (myresponse[0].ACAD_PROG && myresponse[0].ACAD_PROG === "EECR") {
+                                  gifModal.style.display = "none";
+                                  showErrorModal("Alert!", "Students enrolled in the EECR Academic Program are not eligible to submit this form.");
+                                  submit1589890835750.visible = false;
+                                  return;
+                                  }*/
+                              
 								 /*if(myresponse[0].ADMIT_TERM == "2217"){
                                       showErrorModal("Alert !","Newly admitted freshmen and transfers must wait until the first day of the term to add or change majors or minors.");
                                       gifModal.style.display = "none";
@@ -743,12 +898,13 @@ gifModal.style.display = "block";
                                       StudentPhone.value = myresponse[0].student_Phone;                                         
                                       StudentEmail.value = myresponse[0].student_Email;
                                       CatalogYear.value = myresponse[0].term_descr;
+                                      HiddenInternationalFlag.value = myresponse[0].INTERNATIONAL_FLAG;
                                   }*/
                                   
 								  var acadPlanVal = myresponse[0].ACAD_PLAN;	
                                   
                           //      if(myresponse[0].ADMIT_TERM == "2223" && myresponse[0].FUL_COLLEGE == "10039" && acadPlanVal.startsWith("42") && myresponse[0].LOA_FLAG == 'Y'){
-                                  if(myresponse[0].ADMIT_TERM == "2267" && myresponse[0].FUL_COLLEGE == "10039" && acadPlanVal.startsWith("42") && myresponse[0].LOA_FLAG == 'Y'){
+                          //        if(myresponse[0].ADMIT_TERM == "2267" && myresponse[0].FUL_COLLEGE == "10039" && acadPlanVal.startsWith("42") && myresponse[0].LOA_FLAG == 'Y'){
                                       
                                       StudentLastName.value = myresponse[0].student_LName;
                                       StudentFirstName.value = myresponse[0].student_FName;                        
@@ -757,8 +913,17 @@ gifModal.style.display = "block";
                                       StudentCWID.enabled = false;
                                       StudentPhone.value = myresponse[0].student_Phone;                                         
                                       StudentEmail.value = myresponse[0].student_Email;
-                                      CatalogYear.value = myresponse[0].term_descr;
-                                  } //commented to enable newly freshmen on 08212023
+                                      if(count !== 0){
+                              for(var j = 0; j < myresponse.length; j++){
+                                if(myresponse[j].ACAD_PROG && myresponse[j].ACAD_PROG != "EECR"){
+                                  CatalogYear.value = myresponse[j].term_descr;
+                                }
+                              }
+                            } else{
+                              CatalogYear.value = myresponse[0].term_descr;
+                            }
+                                      HiddenInternationalFlag.value = myresponse[0].INTERNATIONAL_FLAG;
+                            /*      } //commented to enable newly freshmen on 08212023
                                   else if(myresponse[0].ADMIT_TERM == "2267"){
                                       showErrorModal("Alert !","Newly admitted freshmen and transfers must wait until the first day of the term to add or change majors or minors.");
                                       gifModal.style.display = "none";
@@ -772,7 +937,8 @@ gifModal.style.display = "block";
                                       StudentPhone.value = myresponse[0].student_Phone;                                         
                                       StudentEmail.value = myresponse[0].student_Email;
                                       CatalogYear.value = myresponse[0].term_descr;
-                                  }
+                                      HiddenInternationalFlag.value = myresponse[0].INTERNATIONAL_FLAG;
+                                  }*/
 									gifModal.style.display = "none";
 							}else{
 									showErrorModal("Alert !","No matching records found");
@@ -952,6 +1118,1094 @@ major_minor_change_major_minor_change.generated_StudentInformationPanel_init0 = 
     with(this) {
         with(scope) {
             this.enabled = false
+        }
+	}
+}
+/**
+ * @function major_minor_change_major_minor_change.generated_StudentInformationPanel_init1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+major_minor_change_major_minor_change.generated_StudentInformationPanel_init1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value === null){
+(function() {
+
+    if (document.getElementById("bpPopup")) {
+        return;
+    }
+    var blendedProgramsURL =
+        "https://myforms.fullerton.edu/content/dam/formsanddocuments/blended-program/blended-program/jcr:content?wcmmode=disabled";
+
+    var originalBodyOverflow =
+        document.body.style.overflow;
+
+    var originalHtmlOverflow =
+        document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    var html = `
+        <div id="bpPopup" class="bp-overlay">
+            <div class="bp-card"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="bpTitle">
+
+                <!-- Close -->
+                <button
+                    type="button"
+                    id="bpClose"
+                    class="bp-close"
+                    aria-label="Close">
+                    ×
+                </button>
+
+                <!-- Decorative liquid glass -->
+                <div class="bp-orb bp-orb-orange"></div>
+                <div class="bp-orb bp-orb-blue"></div>
+
+                <div class="bp-content">
+                    <!-- Icon -->
+                    <div class="bp-top-icon">
+                        <span>✦</span>
+                    </div>
+
+                    <!-- Eyebrow -->
+                    <div class="bp-eyebrow">
+                        New Options for Students
+                    </div>
+
+                    <!-- Heading -->
+                    <h2 id="bpTitle">
+                        Considering a Change of Major?
+                    </h2>
+
+                    <!-- Description -->
+                    <p class="bp-description">
+                        We now have a new
+                        <strong>Blended Programs</strong>
+                        form designed for undergraduate students who wish
+                        to change to a blended program (bachelor's + master's program).
+                        Review the
+                        <strong style="color: #f78520 !important;">
+                            <u>
+                                <a
+                                    href="https://www.fullerton.edu/graduate/prospective/blended.html"
+                                    rel="noopener noreferrer"
+                                    class="url-text"
+                                    target="_blank">
+                                    Blended Programs Website
+                                </a>
+                            </u>
+                        </strong>
+                        for more information.
+                    </p>
+
+
+                    <!-- =================================================
+                         TILE 1
+                         ================================================= -->
+
+                    <button
+                        type="button"
+                        id="bpMajorMinor"
+                        class="bp-option bp-option-button">
+
+                        <div class="bp-option-icon">
+                            📝
+                        </div>
+
+                        <div class="bp-option-text">
+
+                            <div class="bp-option-title">
+                                Major Minor Change
+                            </div>
+
+                            <div class="bp-option-description">
+                                Continue with this form if you are
+                                requesting a major or minor change.
+                            </div>
+
+                        </div>
+
+                        <div class="bp-option-arrow">
+                            →
+                        </div>
+
+                    </button>
+
+
+                    <!-- =================================================
+                         TILE 2
+                         ================================================= -->
+
+                    <a
+                        href="${blendedProgramsURL}"
+                        rel="noopener noreferrer"
+                        class="bp-option">
+
+                        <div class="bp-option-icon">
+                            🎓
+                        </div>
+
+                        <div class="bp-option-text">
+
+                            <div class="bp-option-title">
+                                Blended Programs
+                            </div>
+
+                            <div class="bp-option-description">
+                                A new form for eligible
+                                undergraduate students who want to change to a blended program.
+                            </div>
+
+                        </div>
+
+                        <div class="bp-option-arrow">
+                            →
+                        </div>
+
+                    </a>
+
+                    <!-- Footer -->
+                    <p class="bp-footer">
+                        Select the option that best matches your request.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+    `;
+
+    var css = `
+        <style id="bpStyles">
+
+#bpPopup,
+#bpPopup * {
+    box-sizing: border-box;
+}
+
+
+#bpPopup {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100vw;
+    height: 100dvh;
+
+    z-index: 9999999;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(245,130,32,.18),
+            transparent 32%
+        ),
+
+        radial-gradient(
+            circle at 90% 90%,
+            rgba(0,48,135,.18),
+            transparent 35%
+        ),
+
+        rgba(7,20,40,.62);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    animation:
+        bpOverlayIn
+        .3s
+        ease
+        forwards;
+
+    /*
+     * Hide scrollbar while keeping scrolling.
+     */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+#bpPopup::-webkit-scrollbar {
+    display: none;
+}
+
+
+#bpPopup .bp-card {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 560px;
+
+    max-height: calc(100dvh - 32px);
+
+    /*
+     * Still allows scrolling at extreme zoom,
+     * but scrollbar is hidden.
+     */
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    border-radius: 22px;
+
+    border: 1px solid
+        rgba(255,255,255,.75);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.97),
+            rgba(247,250,253,.94)
+        );
+
+    box-shadow:
+
+        0 25px 65px
+        rgba(0,0,0,.30),
+
+        0 10px 25px
+        rgba(0,48,135,.12),
+
+        inset 0 1px 0
+        rgba(255,255,255,.95);
+
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+
+    animation:
+        bpCardIn
+        .42s
+        cubic-bezier(.2,.8,.2,1)
+        forwards;
+}
+
+
+#bpPopup .bp-card::-webkit-scrollbar {
+    display: none;
+}
+
+
+#bpPopup .bp-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    height: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #f58220 0%,
+            #ff9b45 45%,
+            #003087 100%
+        );
+}
+
+
+#bpPopup .bp-content {
+
+    position: relative;
+
+    z-index: 5;
+
+    padding: 30px;
+}
+
+
+#bpPopup .bp-close {
+
+    position: absolute;
+
+    top: 14px;
+    right: 14px;
+
+    z-index: 20;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #003b5c;
+
+    color: #ffffff;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 22px;
+
+    line-height: 36px;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+
+#bpPopup .bp-close:hover {
+
+    background: #f58220;
+
+    transform: rotate(90deg);
+}
+
+#bpPopup .bp-top-icon {
+
+    width: 54px;
+    height: 54px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff951f,
+            #f58220
+        );
+
+    color: #ffffff;
+
+    font-size: 26px;
+
+    box-shadow:
+        0 8px 20px
+        rgba(245,130,32,.25);
+}
+
+#bpPopup .bp-eyebrow {
+
+    margin-bottom: 6px;
+
+    color: #003b78;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.3px;
+}
+
+#bpPopup #bpTitle {
+
+    margin: 0 45px 13px 0;
+
+    color: #14243b;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: clamp(26px, 4vw, 34px);
+
+    font-weight: 750;
+
+    line-height: 1.08;
+
+    letter-spacing: -.6px;
+}
+
+
+/* =====================================================
+   DESCRIPTION
+   ===================================================== */
+
+#bpPopup .bp-description {
+
+    margin: 0 0 17px;
+
+    color: #596675;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 14px;
+
+    line-height: 1.48;
+}
+
+
+#bpPopup .bp-description strong {
+
+    color: #003b78;
+
+    font-weight: 750;
+}
+
+
+/* =====================================================
+   OPTION TILES
+   ===================================================== */
+
+#bpPopup .bp-option {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    width: 100%;
+
+    min-height: 78px;
+
+    margin-bottom: 9px;
+
+    padding: 12px 14px;
+
+    gap: 12px;
+
+    border: 1px solid
+        rgba(0,48,135,.13);
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(244,247,250,.96),
+            rgba(235,241,246,.72)
+        );
+
+    color: inherit;
+
+    text-decoration: none;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+}
+
+
+/* Button reset */
+
+#bpPopup button.bp-option {
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: inherit;
+
+    line-height: normal;
+}
+
+
+/* =====================================================
+   TILE HOVER
+   ===================================================== */
+
+#bpPopup .bp-option:hover {
+
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(245,130,32,.45);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.98),
+            rgba(255,248,241,.94)
+        );
+
+    box-shadow:
+
+        0 8px 20px
+        rgba(0,48,135,.10),
+
+        0 4px 12px
+        rgba(245,130,32,.08);
+}
+
+
+/* =====================================================
+   TILE ICON
+   ===================================================== */
+
+#bpPopup .bp-option-icon {
+
+    flex: 0 0 auto;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    font-size: 20px;
+
+    box-shadow:
+        0 3px 9px
+        rgba(0,0,0,.07);
+
+    transition:
+        transform .2s ease;
+}
+
+
+#bpPopup .bp-option:hover
+.bp-option-icon {
+
+    transform: scale(1.05);
+}
+
+
+/* =====================================================
+   TILE TEXT
+   ===================================================== */
+
+#bpPopup .bp-option-text {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+
+#bpPopup .bp-option-title {
+
+    margin-bottom: 3px;
+
+    color: #003b78;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 750;
+
+    line-height: 1.2;
+}
+
+
+#bpPopup .bp-option-description {
+
+    color: #657384;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 11.5px;
+
+    line-height: 1.35;
+}
+
+
+/* =====================================================
+   ARROW
+   ===================================================== */
+
+#bpPopup .bp-option-arrow {
+
+    flex: 0 0 auto;
+
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #003b5c;
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    line-height: 1;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+
+#bpPopup .bp-option:hover
+.bp-option-arrow {
+
+    background: #f58220;
+
+    transform: translateX(3px);
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+#bpPopup .bp-footer {
+
+    margin: 12px 5px 0;
+
+    color: #8b96a5;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-size: 10px;
+
+    line-height: 1.4;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   LIQUID GLASS ORBS
+   ===================================================== */
+
+#bpPopup .bp-orb {
+
+    position: absolute;
+
+    width: 160px;
+    height: 160px;
+
+    border-radius: 50%;
+
+    filter: blur(40px);
+
+    opacity: .15;
+
+    pointer-events: none;
+}
+
+
+#bpPopup .bp-orb-orange {
+
+    top: -100px;
+    right: -60px;
+
+    background: #f58220;
+}
+
+
+#bpPopup .bp-orb-blue {
+
+    bottom: -100px;
+    left: -65px;
+
+    background: #003087;
+}
+
+
+/* =====================================================
+   ANIMATIONS
+   ===================================================== */
+
+@keyframes bpOverlayIn {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes bpCardIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(.97);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    #bpPopup {
+
+        padding: 10px;
+    }
+
+
+    #bpPopup .bp-card {
+
+        max-width: 100%;
+
+        max-height:
+            calc(100dvh - 20px);
+
+        border-radius: 19px;
+    }
+
+
+    #bpPopup .bp-content {
+
+        padding: 25px 20px 18px;
+    }
+
+
+    #bpPopup .bp-top-icon {
+
+        width: 48px;
+        height: 48px;
+
+        margin-bottom: 15px;
+
+        border-radius: 13px;
+
+        font-size: 23px;
+    }
+
+
+    #bpPopup #bpTitle {
+
+        margin-right: 38px;
+
+        font-size: 26px;
+
+        margin-bottom: 11px;
+    }
+
+
+    #bpPopup .bp-description {
+
+        font-size: 13px;
+
+        line-height: 1.45;
+
+        margin-bottom: 15px;
+    }
+
+
+    #bpPopup .bp-option {
+
+        min-height: 70px;
+
+        padding: 10px 11px;
+
+        gap: 9px;
+
+        margin-bottom: 8px;
+
+        border-radius: 13px;
+    }
+
+
+    #bpPopup .bp-option-icon {
+
+        width: 38px;
+        height: 38px;
+
+        border-radius: 10px;
+
+        font-size: 18px;
+    }
+
+
+    #bpPopup .bp-option-title {
+
+        font-size: 13px;
+
+        margin-bottom: 2px;
+    }
+
+
+    #bpPopup .bp-option-description {
+
+        font-size: 10.5px;
+
+        line-height: 1.3;
+    }
+
+
+    #bpPopup .bp-option-arrow {
+
+        width: 29px;
+        height: 29px;
+
+        font-size: 16px;
+    }
+
+
+    #bpPopup .bp-footer {
+
+        margin-top: 9px;
+
+        font-size: 9.5px;
+    }
+
+
+    #bpPopup .bp-close {
+
+        top: 12px;
+        right: 12px;
+
+        width: 34px;
+        height: 34px;
+
+        line-height: 34px;
+
+        font-size: 20px;
+    }
+}
+
+
+/* =====================================================
+   REDUCED MOTION
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #bpPopup,
+    #bpPopup .bp-card {
+
+        animation: none;
+    }
+
+
+    #bpPopup .bp-option,
+    #bpPopup .bp-close,
+    #bpPopup .bp-option-icon,
+    #bpPopup .bp-option-arrow {
+
+        transition: none;
+    }
+}
+
+
+/* =====================================================
+   URL TEXT
+   ===================================================== */
+
+.url-text {
+
+    display: inline !important;
+
+    color: #f78520 !important;
+
+    background: transparent !important;
+
+    border: none !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+    width: auto !important;
+
+    height: auto !important;
+
+    box-shadow: none !important;
+
+    text-decoration: none !important;
+
+    transition:
+        color .2s ease,
+        text-decoration .2s ease;
+}
+
+
+.url-text:hover {
+
+    color: #d45f00 !important;
+
+    text-decoration: underline !important;
+}
+
+
+        </style>
+    `;
+
+    document.head.insertAdjacentHTML(
+        "beforeend",
+        css
+    );
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+        html
+    );
+
+    var popup =
+        document.getElementById("bpPopup");
+
+    var card =
+        popup.querySelector(".bp-card");
+
+    var closeButton =
+        document.getElementById("bpClose");
+
+    var majorMinorButton =
+        document.getElementById("bpMajorMinor");
+
+    function closePopup() {
+        popup.style.animation =
+            "bpOverlayIn .22s ease reverse forwards";
+
+        card.style.animation =
+            "bpCardIn .22s ease reverse forwards";
+
+        setTimeout(function() {
+            if (
+                popup &&
+                popup.parentNode
+            ) {
+                popup.parentNode.removeChild(
+                    popup
+                );
+            }
+
+            var style =
+                document.getElementById("bpStyles");
+            if (
+                style &&
+                style.parentNode
+            ) {
+                style.parentNode.removeChild(
+                    style
+                );
+            }
+            document.body.style.overflow =
+                originalBodyOverflow;
+
+            document.documentElement.style.overflow =
+                originalHtmlOverflow;
+        }, 210);
+    }
+
+    closeButton.addEventListener(
+        "click",
+        function() {
+            closePopup();
+        }
+    );
+
+    majorMinorButton.addEventListener(
+        "click",
+        function() {
+
+            closePopup();
+        }
+    );
+
+    popup.addEventListener(
+        "click",
+        function(event) {
+            if (
+                event.target === popup
+            ) {
+                closePopup();
+            }
+        }
+    );
+
+    function bpEscape(event) {
+        if (
+            event.key === "Escape"
+        ) {
+            closePopup();
+            document.removeEventListener(
+                "keydown",
+                bpEscape
+            );
+        }
+    }
+
+    document.addEventListener(
+        "keydown",
+        bpEscape
+    );
+
+})();
+}
         }
 	}
 }
@@ -2796,6 +4050,7 @@ major_minor_change_major_minor_change.generated_DeclareMinor_valueCommit0 = func
     var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
 
+
 	if(ChangeCurrentMajorToNewMajorSignaturePanel.visible === false){
 		 if(this.value !== "Select Minor"){
             var program = this.value;      
@@ -2928,6 +4183,12 @@ major_minor_change_major_minor_change.generated_DeclareMinor_valueCommit0 = func
                                               HiddenMinorDepartmentName.value = myresponse[0].DEPTNAME;
                                               HiddenMinorDepartmentID.value = myresponse[0].DEPTID;
                                               HiddenMinorCollegeCode.value = myresponse[0].FUL_COLLEGE;
+                                              
+                                            if(program == "Urban Learning Minor"){
+                                              HiddenMinorChairEmailAddress.value = "clewischiu@FULLERTON.EDU";
+                                              HiddenMinorChairUserID.value = "clewischiu";
+                                              HiddenMinorChairName.value = "Calli Lewis Chiu";
+                                            }
                                           }                 
                                       }
                               });
@@ -3183,6 +4444,11 @@ major_minor_change_major_minor_change.generated_AddSecondOrThirdMinor_valueCommi
                                               HiddenMinorDepartmentName.value = myresponse[0].DEPTNAME;
                                               HiddenMinorDepartmentID.value = myresponse[0].DEPTID;
                                               HiddenMinorCollegeCode.value = myresponse[0].FUL_COLLEGE;
+                                            if(program == "Urban Learning Minor"){
+                                              HiddenMinorChairEmailAddress.value = "clewischiu@FULLERTON.EDU";
+                                              HiddenMinorChairUserID.value = "clewischiu";
+                                              HiddenMinorChairName.value = "Calli Lewis Chiu";
+                                            }
                                           }                 
                                       }
                               });
@@ -3304,6 +4570,7 @@ major_minor_change_major_minor_change.generated_DropMinor_valueCommit0 = functio
             if(StageIndicator.value === null){ 
     var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
+
 	if(ChangeCurrentMajorToNewMajorSignaturePanel.visible == false){
       
       	if(this.value !== "Select Minor"){
@@ -3355,6 +4622,11 @@ major_minor_change_major_minor_change.generated_DropMinor_valueCommit0 = functio
                                         HiddenMinorDepartmentName.value = myresponse[0].DEPTNAME;
                                         HiddenMinorDepartmentID.value = myresponse[0].DEPTID;
                                         HiddenMinorCollegeCode.value = myresponse[0].FUL_COLLEGE;
+                                      if(program == "Urban Learning Minor"){
+                                              HiddenMinorChairEmailAddress.value = "clewischiu@FULLERTON.EDU";
+                                              HiddenMinorChairUserID.value = "clewischiu";
+                                              HiddenMinorChairName.value = "Calli Lewis Chiu";
+                                            }
                                     }                 
                                 }
                         });
@@ -3577,6 +4849,7 @@ major_minor_change_major_minor_change.generated_ChangeNewMinor_valueCommit0 = fu
     with(this) {
         with(scope) {
             if(StageIndicator.value === null){ 
+
     var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
 
@@ -3704,6 +4977,11 @@ major_minor_change_major_minor_change.generated_ChangeNewMinor_valueCommit0 = fu
                                               HiddenMinorDepartmentName.value = myresponse[0].DEPTNAME;
                                               HiddenMinorDepartmentID.value = myresponse[0].DEPTID;
                                               HiddenMinorCollegeCode.value = myresponse[0].FUL_COLLEGE;
+                                            if(program == "Urban Learning Minor"){
+                                              HiddenMinorChairEmailAddress.value = "clewischiu@FULLERTON.EDU";
+                                              HiddenMinorChairUserID.value = "clewischiu";
+                                              HiddenMinorChairName.value = "Calli Lewis Chiu";
+                                            }
                                           }                 
                                       }
                               });
@@ -4557,6 +5835,66 @@ if(this.value == "1"){
  * @param {scope} scope in which code inside function will be executed.
  */
 major_minor_change_major_minor_change.generated_StudentDate_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
+        }
+	}
+}
+/**
+ * @function major_minor_change_major_minor_change.generated_ISSReviewSignatureCHK_valueCommit0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+major_minor_change_major_minor_change.generated_ISSReviewSignatureCHK_valueCommit0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (this.value == 1) {
+    if (ISSReviewDate.value === null) {
+        $.ajax({
+            type: 'GET',
+            url: "/bin/getLoggedInUserDetails",
+            dataType: 'json',
+            success: function(myresponse) {
+                ISSReviewSignature.value = myresponse.userName;
+                ISSReviewDate.value = myresponse.SERVER_DATE;
+            },
+            error: function(error) {
+                alert("error block=" + error);
+            }
+        });
+        ISSReviewSignature.enabled = false;
+
+    } else {
+        ISSReviewSignature.enabled = false;
+        ISSReviewDate.enabled = false;
+    }
+} else {
+    ISSReviewSignature.value = null;
+    ISSReviewDate.value = null;
+    ISSReviewAction.value = null;
+}
+        }
+	}
+}
+/**
+ * @function major_minor_change_major_minor_change.generated_ISSReviewSignature_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+major_minor_change_major_minor_change.generated_ISSReviewSignature_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
+        }
+	}
+}
+/**
+ * @function major_minor_change_major_minor_change.generated_ISSReviewDate_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+major_minor_change_major_minor_change.generated_ISSReviewDate_init0 = function (scope) {
     with(this) {
         with(scope) {
             this.enabled = false;
@@ -6216,6 +7554,104 @@ major_minor_change_major_minor_change.generated_LogUser_init0 = function (scope)
 	}
 }
 /**
+ * @function major_minor_change_major_minor_change.generated_generateDOR_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+major_minor_change_major_minor_change.generated_generateDOR_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value !== null){
+this.visible = true;
+}else{
+  this.visible = false;
+}
+        }
+	}
+}
+/**
+ * @function major_minor_change_major_minor_change.generated_generateDOR_click0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+major_minor_change_major_minor_change.generated_generateDOR_click0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value !== null){
+getPdf();
+}
+function getPdf() {
+    console.log("in view pdf");
+    window.guideBridge.getDataXML({
+        success: function(result) {
+            var jsonData = new FormData();
+            jsonData.append('data', result.data.replace(/&amp;/g, 'and'));
+            jsonData.append('formPath', '/content/forms/af/major-minor-change/major_minor-change');
+            jsonData.append('fileName', StudentFirstName.value + "_" + StudentLastName.value + "(" + StudentCWID.value + ")" + "_Major_Minor_Form_" + Date.now());          
+            console.log("jsonData: " + jsonData);
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/bin/getDoR', true);
+            xhr.responseType = 'blob';	
+            xhr.send(jsonData);	
+            xhr.onload  = function () {
+                if (this.status === 200) {
+                    var filename = "";
+                    var disposition = xhr.getResponseHeader('Content-Disposition');
+                    if (disposition && disposition.indexOf('attachment') !== -1) {
+                        var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                        var matches = filenameRegex.exec(disposition);
+                        if (matches !== null && matches[1]) filename = matches[1].replace(/['"]/g, '');
+                    }
+                    var type = xhr.getResponseHeader('Content-Type');
+
+                    var blob;
+                    if (typeof File === 'function') {
+                        try {
+                            blob = new File([this.response], filename, { type: type });
+                        } catch (e) { /* Edge */ }
+                    }
+                    if (typeof blob === 'undefined') {
+                        blob = new Blob([this.response], { type: type });
+                    }
+
+                    if (typeof window.navigator.msSaveBlob !== 'undefined') {
+                        // IE workaround for "HTML7007: One or more blob URLs were revoked by closing the blob for which they were created. These URLs will no longer resolve as the data backing the URL has been freed."
+                        window.navigator.msSaveBlob(blob, filename);
+                    } else {
+                        var URL = window.URL || window.webkitURL;
+                        var downloadUrl = URL.createObjectURL(blob);
+
+                        if (filename) {
+                            // use HTML5 a[download] attribute to specify filename
+                            var a = document.createElement("a");
+                            // safari doesn't support this yet
+                            if (typeof a.download === 'undefined') {
+                                window.location = downloadUrl;
+                            } else {
+                                a.href = downloadUrl;
+                                a.download = filename;
+                                document.body.appendChild(a);								
+                                a.click();
+                            }
+                        } else {
+                            window.location = downloadUrl;
+                        }
+                        setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 100); // cleanup
+                    }
+                }
+            };	      
+        },
+        error: function(guideResultObject) {
+            console.log("got error");
+        },
+        guideState: null,
+        boundData: true
+    });
+}
+        }
+	}
+}
+/**
  * @function major_minor_change_major_minor_change.generated_submit1589890835750_click0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -6224,22 +7660,22 @@ major_minor_change_major_minor_change.generated_submit1589890835750_click0 = fun
     with(this) {
         with(scope) {
             //For description
-aftiaDescCWID.value = StudentFirstName.value +", " + StudentLastName.value + " " + StudentCWID.value; 
+aftiaDescCWID.value = StudentFirstName.value + " " + StudentLastName.value + " " + StudentCWID.value; 
 
-HiddenEmailSubject.value = "Test - Request for Undergraduate Change of Major - "+ StudentCWID.value; 
+HiddenEmailSubject.value = "Request for Undergraduate Change of Major - "+ StudentCWID.value; 
 
 
 //var testEmail = "sapna.gupta@thoughtfocus.com";
-var testEmail = "yjayaram@fullerton.edu";
+//var testEmail = "yjayaram@fullerton.edu";
 //var testEmail = "rama.devi@thoughtfocus.com"; 
 //var testEmail = "ajeet.chhonkar@thoughtfocus.com";
 
-HiddenChairEmailNewMajor.value = testEmail;
+/*HiddenChairEmailNewMajor.value = testEmail;
 HiddenChairEmailSecondMajor.value = testEmail; 
 HiddenChairEmailDropMajor.value = testEmail;
 StudentEmail.value = testEmail;
 HiddenMinorChairEmailAddress.value = testEmail;
-HiddenCertificateChairEmailAddress.value = testEmail;
+HiddenCertificateChairEmailAddress.value = testEmail;*/ 
 
 
 if(CurrentMajorToNewMajorCHK.value == "1"){

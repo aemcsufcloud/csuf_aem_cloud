@@ -81,6 +81,21 @@ if(StageIndicator.value === "ToSupervisor") {
 
 
 if(StageIndicator.value === "ToRisk") {
+  
+   PersonalVehicleCB.enabled = true;
+  UniversityVehicleCB.enabled = true;
+  CartCB.enabled = true;
+  VanCB.enabled = true;
+  AerialCB.enabled = true;
+  BoomTruckCB.enabled = true;
+  ExcavatorsCB.enabled = true;
+  ForkCB.enabled = true;
+  SkidCB.enabled = true;
+  ScissorCB.enabled = true;
+  LoadCB.enabled = true;
+  TractorCB.enabled = true;
+  ElectricCB.enabled = true;
+  BackhoesCB.enabled = true;
 
   supervisor_signChk.enabled = false;
   SupervisorComment.enabled =false;
@@ -92,21 +107,6 @@ if(StageIndicator.value === "ToRisk") {
   
   	DriverCertificate.visible = true;
   	DriverCertificate.enabled = false;
-  
-  PersonalVehicleCB.enabled = true;
-  UniversityVehicleCB.enabled = true;
-  CartCB.enabled = true;
-  VanCB.enabled = true;
-  AerialCB.enabled = true;
-  BoomTruckCB.enabled = true;
-  ExcavatorsCB.enabled = true;
-  SkidCB.enabled = true;
-  ForkCB.enabled = true;
-  ScissorCB.enabled = true;
-  LoadCB.enabled = true;
-  TractorCB.enabled = true;
-  ElectricCB.enabled = true;
-  BackhoesCB.enabled = true;
   
   
     
@@ -122,7 +122,7 @@ if(StageIndicator.value === "ToRisk") {
     }   
   if (supervisor_signChk.value == "1") {
      SupervisorPanel.visible = true;
-    // panel_supervisor.enabled = false; 
+    
     } else {
      SupervisorPanel.visible = false;
     } 
@@ -157,15 +157,8 @@ authorization_university_business_external_form_authorization_drive_vehicle_univ
             this.enabled = false;
 if (StageIndicator.value === null) {
     $.ajax({
-        /*type: 'GET',
-        url: "/bin/getCaseID",*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
-	
+        type: 'GET',
+        url: "/bin/getCaseID",
         dataType: 'json',
         success: function(myresponse) {
             CaseId.value = myresponse.CASEID;
@@ -267,32 +260,24 @@ authorization_university_business_external_form_authorization_drive_vehicle_univ
 authorization_university_business_external_form_authorization_drive_vehicle_university_business_external_form.generated_SupervisorsLastName_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (StageIndicator.value === null) {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getVolunteerData",
             data: {
                 action: "VOLUNTEER_SUPERVISOR_SEARCH",
                 lastName: this.value
-            },*/
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getVolunteerData",
-				action: "VOLUNTEER_SUPERVISOR_SEARCH",
-                lastName: this.value
-			},
-	
+            },
             dataType: 'json',
             success: function(fundApproverResult) {
                 if (fundApproverResult.length !== 0) {
                    
                     for (var i = 0; i < fundApproverResult.length; i++) {
                         var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
-                        SupervisorEmail.value = "csufaemform@gmail.com";
+                       // SupervisorEmail.value = "csufaemform@gmail.com";
                        	// SupervisorEmail.value = "lpogge@fullerton.edu";
                         //var uid = fundApproverResult[i].USERID;
                         var uid = fundApproverResult[i].EMAILID;
@@ -326,7 +311,7 @@ if (StageIndicator.value === null) {
 authorization_university_business_external_form_authorization_drive_vehicle_university_business_external_form.generated_SupervisorsNameDD_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (StageIndicator.value === null)   {
     var approverName = this.value;
     var approverEmplId;
@@ -340,26 +325,18 @@ if (StageIndicator.value === null)   {
      approverEmailId = approverName.substr(approverName.indexOf(' - ')+2, approverName.length-1);
      approverUserId =  approverEmailId.substr(1, approverEmailId.indexOf('@')-1);
      HiddenPanel.SupervisorUsedId.value = approverUserId;     
-   SupervisorEmail.value = "csufaemform@gmail.com";
-     //SupervisorSearchEmailId.value = approverEmailId;
+   SupervisorEmail.value = approverEmailId;
+     SupervisorSearchEmailId.value = approverEmailId;
   // SupervisorSearchEmailId.value = "lpogge@fullerton.edu";
-   SupervisorSearchEmailId.value = "csufaemform@gmail.com";
+   //SupervisorSearchEmailId.value = "csufaemform@gmail.com";
     if(this.value !== null){
       $.ajax({
-        	/*type: 'GET',
+        	type: 'GET',
        		url: "/bin/getVolunteerData",
         data: { 
         	action: "DEPARTMENT_DETAILS",
         	userID: approverUserId 
-        },*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getVolunteerData",
-			action: "DEPARTMENT_DETAILS",
-			userID: approverUserId 
-		},
-	
+        },
         dataType: 'json', 
         success: function(response) { 
           debugger;
@@ -485,14 +462,23 @@ authorization_university_business_external_form_authorization_drive_vehicle_univ
     with(this) {
         with(scope) {
             
- // alert(StageIndicator.value);
-if (StageIndicator.value === "ToSupervisor") {
+ 
+/*if (StageIndicator.value === "ToSupervisor") {
 
   if (PersonalVehicleCB.value === null && UniversityVehicleCB.value === null && CartCB.value === null && ForkCB.value === null && ScissorCB.value === null && VanCB.value === null && AerialCB.value === null && BoomTruckCB.value === null && ExcavatorsCB.value === null && SkidCB.value === null && LoadCB.value === null && TractorCB.value === null && ElectricCB.value === null && BackhoesCB.value === null) {
-  //  alert('2');
+
     showErrorModal("Alert!", "Please select any additional specialized driving training that is required.");
-    //guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].formContainer[0].panel_supervisor[0].AerialCB[0]");
+   
 } 
+}*/
+
+
+if (PersonalVehicleCB.value === null && UniversityVehicleCB.value === null && CartCB.value === null && VanCB.value === null && AerialCB.value === null && BoomTruckCB.value === null && ExcavatorsCB.value === null && ForkCB.value === null && SkidCB.value === null && ScissorCB.value === null && LoadCB.value === null && TractorCB.value === null && ElectricCB.value === null && BackhoesCB.value === null) {
+   showErrorModal("Alert !", "Please select the vehicle(s) the driver will operate.");
+    this.value = null;
+   SupervisorFullName.value = "";
+    SupervisorSignature.value = "";
+    SupervisorSignDate.value = "";
 }
 
         }
@@ -819,18 +805,11 @@ if (this.value == 1) {
 
         // Second AJAX call to get job title/description
         $.ajax({
-          /*type: 'GET',
+          type: 'GET',
           url: "/bin/getEvaluationFormDataCHRSID",
           data: {
             action: "EMP_DETAILS"
-          },*/
-		  url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getEvaluationFormDataCHRSID",
-				action: "EMP_DETAILS"
-			},
-	
+          },
           dataType: 'json',
           success: function(myresopnse) {
 
@@ -1152,7 +1131,7 @@ authorization_university_business_external_form_authorization_drive_vehicle_univ
         with(scope) {
             InitiatorName.value = DriverFirstName.value + " " + DriverLastName.value;
 aftiaDescCWID.value = InitiatorName.value;
-EmailSubject.value = "Test - Authorization To Drive a Vehicle on University Business -" + " " +  DriverFirstName.value + " " + DriverLastName.value;
+EmailSubject.value = "Authorization To Drive a Vehicle on University Business -" + " " +  DriverFirstName.value + " " + DriverLastName.value;
 
 guideBridge.submit();
         }

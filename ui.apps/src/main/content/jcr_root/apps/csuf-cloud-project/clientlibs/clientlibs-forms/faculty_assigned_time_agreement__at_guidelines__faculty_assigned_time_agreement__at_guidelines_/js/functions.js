@@ -234,7 +234,7 @@ faculty_assigned_time_agreement__at_guidelines__faculty_assigned_time_agreement_
                       if(myresopnse.length >= 1){
                       DeanName.value = myresopnse[0].EMPNAME;
                       DeanUserId.value = myresopnse[0].EMP_USERID;
-                      //DeanEmailId.value = myresopnse[0].EMP_EMAIL;
+                      DeanEmailId.value = myresopnse[0].EMP_EMAIL;
                       }
                     }
           });
@@ -740,15 +740,16 @@ faculty_assigned_time_agreement__at_guidelines__faculty_assigned_time_agreement_
         with(scope) {
             if(StageIndicator.value === null) {
   aftiaDescCWID.value = College.value+" - "+Term.value;
-   EmailSubject.value = "Test - Faculty Assigned Time Agreement - "+College.value+" - "+Term.value;
+   EmailSubject.value = "Faculty Assigned Time Agreement - "+College.value+" - "+Term.value;
   PdfName.value = "AT_"+Term.value+".pdf";
 }
 
-var email = "shreyas.manjunatha@thoughtfocus.com";
-//var email = "chaitanya.sai@thoughtfocus.com";
-InitiatorEmailId.value = email;
+
+//var email = "aadamson@fullerton.edu";
+//var email = "yjayaram@fullerton.edu";
+/*InitiatorEmailId.value = email;
 DeanEmailId.value = email;
-ChairEmailId.value = email;
+ChairEmailId.value = email;*/
 if(ATData.value === null && College.value !== null && Term.value !== null && Department.value !== null){
   showErrorModal("Alert !", "Please click fetch data button");
 }else{

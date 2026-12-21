@@ -8,7 +8,7 @@ verification_request_fees_verification_request_fees.generated_guideRootPanel_ini
         with(scope) {
             if (StageIndicator.value === null) {
     VerificationSignaturePanel.visible = false;
-  //suppdoc
+    //suppdoc
   SupportingDocuments.visible = true;
 }
 
@@ -43,7 +43,7 @@ if (StageIndicator.value === null) {
         dataType: 'json',
         success: function(response) {
             var userValue = response.userId;
-           userValue = "gys";
+           //userValue = "nvadlakunta";
             workflow_initiator.value = userValue;
           getStudentDetails(userValue);
         },
@@ -56,21 +56,12 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getVerificationRequestData",
         data: {
             action: "VERIFICATION_USER_DETAILS",
             userID: userValue
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getVerificationRequestData",
-			action: "VERIFICATION_USER_DETAILS",
-			userID: userValue
-		},
-
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length >= 1) {
@@ -85,7 +76,7 @@ function getStudentDetails(userValue) {
                 State.value = response[0].STATE;
                 ZipCode.value = response[0].POSTAL;
                 PhoneNo.value = response[0].HOME_PHONE;
-              //  Email.value = response[0].PREF_EMAIL; 
+                Email.value = response[0].PREF_EMAIL; 
                 // Convert DOB to mm/dd/yyyy format
                 var dob = new Date(response[0].DOB);
 
@@ -95,7 +86,34 @@ function getStudentDetails(userValue) {
                var formattedDOB = (year + "-" + month + "-" + day);
                DOB.value = formattedDOB;
                //Email.value = "smartinez@FULLERTON.EDU";
-               Email.value = "shreyas.manjunatha@thoughtfocus.com";
+              // Email.value = "yjayaram@fullerton.edu";
+              if(response == "chen"){
+                for(var i = 0; i<response.length; i++){
+                  if(response[i].CWID_SSN == "887830610"){
+                    CWID_SSN.value = response[i].EMPLID;
+                FirstName.value = response[i].FIRST_NAME;
+                LastName.value = response[i].LAST_NAME;
+                MiddleName.value = response[i].MIDDLE_NAME;
+                StudentUserId.value = response[i].USERID;
+                StreetAddress.value = response[i].ADDRESS1;
+                AptUnit.value = response[i].ADDRESS2;
+                City.value = response[i].CITY;
+                State.value = response[i].STATE;
+                ZipCode.value = response[i].POSTAL;
+                PhoneNo.value = response[i].HOME_PHONE;
+                Email.value = response[i].PREF_EMAIL; 
+                // Convert DOB to mm/dd/yyyy format
+                var internaldob = new Date(response[i].DOB);
+
+                 var internalmonth = (internaldob.getMonth() + 1 < 10 ? '0' : '') + (internaldob.getMonth() + 1);
+              var internalday = (internaldob.getDate() < 10 ? '0' : '') + internaldob.getDate();
+                var internalyear = internaldob.getFullYear();
+               var internalformattedDOB = (internalyear + "-" + internalmonth + "-" + internalday);
+               DOB.value = internalformattedDOB;
+                  }
+                }
+                
+              }
             } else {
                 showErrorModal("Alert!", "No matching records found");
             }
@@ -1748,15 +1766,15 @@ verification_request_fees_verification_request_fees.generated_OtherCB_valueCommi
             if(this.value == "1"){
   OtherTF.enabled = true;
   OtherTF.mandatory = true;
-//  SupportingDocuments.visible = true;
+ // SupportingDocuments.visible = true;
 }else{
   OtherTF.value = "";
   OtherTF.enabled = false;
   OtherTF.mandatory = false;
   //SupportingDocuments.visible = false;
- // supportDoc1.fileAttachment.value = null;
-  //supportDoc2.fileAttachment.value = null; 
- // supportDoc3.fileAttachment.value = null;
+ //supportDoc1.fileAttachment.value = null;
+ // supportDoc2.fileAttachment.value = null; 
+  //supportDoc3.fileAttachment.value = null;
 }
         }
 	}
@@ -2833,10 +2851,10 @@ if (RegRB.value !== null) {
 if (validationFlag === 0) {
     if (StageIndicator.value === null) {
         aftiaDescCWID.value = HiddenPanel.StudentFullName.value + " " + CWID_SSN.value;
-        EmailSubject.value = "Test - Verification Request Form - " + CWID_SSN.value;
+        EmailSubject.value = "Verification Request Form - " + CWID_SSN.value;
     // Email.value = "smartinez@FULLERTON.EDU";
-     Email.value = "yjayaram@fullerton.edu";
-     // RequestorEmail.value = "shreyas.manjunatha@thoughtfocus.com"; // Uncomment if needed
+    // Email.value = "yjayaram@fullerton.edu";
+        // RequestorEmail.value = "soumya.ravindra@thoughtfocus.com"; // Uncomment if needed
         guideBridge.submit();
     }
 }

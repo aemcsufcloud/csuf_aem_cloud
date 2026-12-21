@@ -3,262 +3,6 @@
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
  */
- 
- 
- 
-function showErrorModal(errorHeading,errorMsg){
-
-		var modal= document.getElementById("errorPopup");
-
-    	var modalHeaderMsg = document.getElementById("modalText");
-    	modalHeaderMsg.innerHTML = "";
-    	modalHeaderMsg.innerHTML = errorHeading;
-
-
-		//Body
-		var para = document.getElementById("para");
-		para.innerHTML = "";
-		para.innerHTML = errorMsg;
-
-
-		var footerModal = document.getElementById("errorPopup-footer");
-		var okButton = document.createElement("input");
-		okButton.type = "button";
-		okButton.setAttribute("class", "okBtn");
-		//okButton.id = "okBtn";
-		okButton.value = "Ok";
-		okButton.onclick = function(event) {
-		modal.style.display = "none";                                  
-		};
-		footerModal.appendChild(okButton);
-		modal.style.display = "block";
-}
-
-function getEmailAddress(){
-    var sampleEmail = "swathi.kumari@thoughtfocus.com";
-    return sampleEmail;
-}
-
-(function(){
-
-function launchAIAssistantPopup(aiUrl){
-
-if(document.getElementById("aiAssistantPopup")) return;
-
-/* CSS */
-
-const style=document.createElement("style");
-
-style.innerHTML=`
-
-.ai-overlay{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-display:flex;
-align-items:center;
-justify-content:center;
-
-/* THIS BLURS THE PAGE */
-backdrop-filter: blur(6px);
-background:rgba(0,0,0,0.25);
-
-z-index:99999;
-animation:fadeIn 0.4s ease;
-}
-
-.ai-popup-card{
-width:420px;
-padding:35px;
-border-radius:16px;
-text-align:center;
-
-background:white;
-color:#333;
-
-box-shadow:0 20px 60px rgba(0,0,0,0.35);
-
-font-family:Segoe UI,sans-serif;
-
-animation:popupSlide 0.5s ease;
-
-position:relative;
-}
-
-/* AI icon */
-
-.ai-icon{
-font-size:48px;
-margin-bottom:10px;
-animation:aiPulse 2s infinite;
-}
-
-/* title */
-
-.ai-popup-card h2{
-margin:10px 0 15px;
-color:#00274C;
-}
-
-/* text */
-
-.ai-message{
-font-size:15px;
-line-height:1.5;
-}
-
-/* highlight */
-
-.ai-stats{
-margin-top:15px;
-color:#FF7900;
-font-weight:600;
-}
-
-.ai-stats span{
-display:block;
-font-size:13px;
-opacity:0.7;
-}
-
-/* primary button */
-
-.ai-btn-primary{
-display:block;
-margin-top:20px;
-padding:13px;
-border-radius:8px;
-
-text-decoration:none;
-font-weight:600;
-
-color:white;
-
-background:#FF7900;
-
-transition:all 0.25s ease;
-}
-
-.ai-btn-primary:hover{
-transform:translateY(-2px);
-box-shadow:0 8px 20px rgba(255,121,0,0.6);
-}
-
-/* secondary button */
-
-.ai-btn-secondary{
-margin-top:12px;
-background:none;
-border:none;
-color:#00274C;
-font-weight:600;
-cursor:pointer;
-}
-
-/* close icon */
-
-.ai-close{
-position:absolute;
-top:12px;
-right:16px;
-cursor:pointer;
-font-size:18px;
-color:#888;
-}
-
-.ai-close:hover{
-color:#000;
-}
-
-/* animations */
-
-@keyframes popupSlide{
-from{
-transform:translateY(30px);
-opacity:0;
-}
-to{
-transform:translateY(0);
-opacity:1;
-}
-}
-
-@keyframes fadeIn{
-from{opacity:0;}
-to{opacity:1;}
-}
-
-@keyframes aiPulse{
-0%{transform:scale(1);}
-50%{transform:scale(1.1);}
-100%{transform:scale(1);}
-}
-
-`;
-
-document.head.appendChild(style);
-
-/* HTML */
-
-const popup=document.createElement("div");
-
-popup.id="aiAssistantPopup";
-popup.className="ai-overlay";
-
-popup.innerHTML=`
-
-<div class="ai-popup-card">
-
-<div class="ai-close">✕</div>
-
-<div class="ai-icon">🤖</div>
-
-<h2>Meet Your AI Form Assistant</h2>
-
-<p class="ai-message">
-<strong>Hey Titan! 👋</strong><br><br>
-Filling forms just got easier. I'm your new
-<b>AI assistant</b> and I can help you complete your
-<b>Student Course Withdrawal Form</b> in seconds.
-</p>
-
-<div class="ai-stats">
-⚡ Faster • Smart • Easy
-<span>Average completion time: 30 seconds</span>
-</div>
-
-<a class="ai-btn-primary" href="${aiUrl}">
-🚀 Try AI Assistant
-</a>
-
-<button class="ai-btn-secondary">
-Continue in AEM Form
-</button>
-
-</div>
-
-`;
-
-document.body.appendChild(popup);
-
-/* close logic */
-
-popup.querySelector(".ai-close").onclick=closePopup;
-popup.querySelector(".ai-btn-secondary").onclick=closePopup;
-
-function closePopup(){
-popup.remove();
-}
-
-}
-
-window.launchAIAssistantPopup=launchAIAssistantPopup;
-
-})();
-
-
 student_course_withdrawal_student_course_withdrawal.generated_guideRootPanel_init0 = function (scope) {
     with(this) {
         with(scope) {
@@ -279,7 +23,6 @@ if (stepRef.value === null) {
     basicInformation.visible = false;
     NonMedicalWithdrawal.visible = false;
     mainSubmit.visible = false;
-  launchAIAssistantPopup("AI_FORM_URL_HERE");
 } else {
     withdrawalInstructions.visible = false;
     studentAgreement.visible = false;
@@ -707,22 +450,6 @@ student_course_withdrawal_student_course_withdrawal.generated_guideRootPanel_ini
 	}
 }
 /**
- * @function student_course_withdrawal_student_course_withdrawal.generated_studentUserid_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-student_course_withdrawal_student_course_withdrawal.generated_studentUserid_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if(stepRef.value === null){
-  this.visible = true;
-} else{
-  this.visible = false;
-}
-        }
-	}
-}
-/**
  * @function student_course_withdrawal_student_course_withdrawal.generated_withdrawalInstructionButton_click0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -731,7 +458,6 @@ student_course_withdrawal_student_course_withdrawal.generated_withdrawalInstruct
     with(this) {
         with(scope) {
             if (studentAgreement.value === '' || studentAgreement.value === null) {
-				
     showErrorModal("Alert!","Please accept that you have read and understood the process of medical and non-medical withdrawal");
     this.visible = true;
     medInstructionsPanel.visible = true;
@@ -799,35 +525,28 @@ function getStudentData() {
 
                 if (myresponse.Status == "Success") {
 
-                    var userValue = studentUserid.value;
+                    var userValue = myresponse.userId;
                     logUser.value = userValue;
                     if (stepRef.value === null) {
                         
                         
                         var userId = userValue; 
                         var typeOfWithdrawal = typeOfForm.value;
-                        var term = "2267"; // changed from 2237 to 2243 on 01112024                  
+                        var term = "2267"; // changed from 2263 to 2267 on 09092026
 						//userId = 'juwairiahansari';
                         $.ajax({
 
-                            /*type: 'GET',
-                            url: "/bin/getCourseInfoSpringFallSessionForTST",
+                            type: 'GET',
+
+                            url: "/bin/getCourseInfoSpringFallSession",
+
+
+
                             data: {
                                 userId: userId,
                                 term: term,
                                 typeOfWithdrawal: typeOfWithdrawal,
                                 typeOfForm:"regular"
-                            },*/
-							
-							url: window.location.origin + "/bin/fullertonProxy",
-					        type: 'GET',
-							data: {
-								path: "getCourseInfoSpringFallSessionForTST",
-								userId: "joelmoreno",
-								term: term,
-                                typeOfWithdrawal: typeOfWithdrawal,
-                                typeOfForm:"regular"
-								
                             },
 
                             dataType: 'json',
@@ -846,8 +565,7 @@ function getStudentData() {
                                     ProgramPlan.value = myresponse.PROGRAM_PLAN;
                                     LastName.value = myresponse.LNAME;
                                     FirstName.value = myresponse.FNAME;
-                                    //Email.value = myresponse.STUDENT_EMAIL;
-                                   Email.value = "yjayaram@fullerton.edu";
+                                    Email.value = myresponse.STUDENT_EMAIL;
                                     caseId.value = myresponse.CASEID;
                                     StudentID.value = myresponse.CWID;
                                     Major.value = myresponse.MAJOR_DESCR;
@@ -860,8 +578,8 @@ function getStudentData() {
                                     TelephoneNo.value = myresponse.STUDENT_PHONE;
                                     //TermCode.value = myresponse.STRM;
                                     //TermDesc.value = myresponse.TERM_DESCR;
-                                    TermCode.value = "2263"; // changed from 2237 to 2243 on 01112024    
-                                    TermDesc.value = "Spring 2026"; // changed from Fall 2023 to Spring 2024 on 01112024    
+                                    TermCode.value = "2267"; // changed from 2263 to 2267 on 09092026    
+                                    TermDesc.value = "Fall 2026"; // changed from Spring 2026 to Fall 2026 on 09092026  
                                     
                                     noRecordMsgNonMed.visible = false;
                                     noRecordMsgMed.visible = false;
@@ -1108,36 +826,29 @@ student_course_withdrawal_student_course_withdrawal.generated_typeOfForm_valueCo
 
                 if (myresponse.Status == "Success") {
 
-                    var userValue = studentUserid.value;
+                    var userValue = myresponse.userId;
                     logUser.value = userValue;
                     if (stepRef.value === null) {
                                           
                         var userId = userValue;
                       	//userId = "juwairiahansari";
                         var typeOfWithdrawal = typeOfForm.value;
-                        var term = "2267"; // changed from 2237 to 2243 on 01112024    
+                        var term = "2267"; // changed from 2263 to 2267 on 09092026   
                 
                         $.ajax({
-							
-							url: window.location.origin + "/bin/fullertonProxy",
-					        type: 'GET',
-							data: {
-								path: "getCourseInfoSpringFallSessionForTST",
-								userId: "joelmoreno",
-								term: term,
-                                typeOfWithdrawal: typeOfWithdrawal,
-                                typeOfForm:"regular"
-								
-                            },
 
-                            /*url: "/bin/getCourseInfoSpringFallSessionForTST",
+                            type: 'GET',
+
+                            url: "/bin/getCourseInfoSpringFallSession",
+
+
 
                             data: {
                                 userId: userId,
                                 term: term,
                                 typeOfWithdrawal: typeOfWithdrawal,
                                 typeOfForm:"regular"
-                            },*/
+                            },
 
                             dataType: 'json',
 
@@ -1156,8 +867,7 @@ student_course_withdrawal_student_course_withdrawal.generated_typeOfForm_valueCo
                                     ProgramPlan.value = myresponse.PROGRAM_PLAN;
                                     LastName.value = myresponse.LNAME;
                                     FirstName.value = myresponse.FNAME;
-                                    //Email.value = myresponse.STUDENT_EMAIL;
-                                    Email.value = "yjayaram@fullerton.edu";
+                                    Email.value = myresponse.STUDENT_EMAIL;
                                     caseId.value = myresponse.CASEID;
                                     StudentID.value = myresponse.CWID;
                                     Major.value = myresponse.MAJOR_DESCR;
@@ -1171,8 +881,8 @@ student_course_withdrawal_student_course_withdrawal.generated_typeOfForm_valueCo
                                     //TermCode.value = myresponse.STRM;
                                     //TermDesc.value = myresponse.TERM_DESCR;
                                     
-                                    TermCode.value = "2263"; // changed from 2237 to 2243 on 01112024    
-                                    TermDesc.value = "Spring 2026";    // changed from Fall 2023 to Spring 2024 on 01112024                                  
+                                    TermCode.value = "2267"; // changed from 2263 to 2267 on 09092026
+                                    TermDesc.value = "Fall 2026";    // changed from Spring 2026 to Fall 2026 on 09092026                             
                                     noRecordMsgNonMed.visible = false;
                                     noRecordMsgMed.visible = false;
                                     for (i = 0; i <myresponse.COURSES.length; i++) {
@@ -5812,6 +5522,104 @@ student_course_withdrawal_student_course_withdrawal.generated_ARSCSign_init0 = f
 	}
 }
 /**
+ * @function student_course_withdrawal_student_course_withdrawal.generated_generateDOR_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+student_course_withdrawal_student_course_withdrawal.generated_generateDOR_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(stepRef.value !== null){
+this.visible = true;
+}else{
+  this.visible = false;
+}
+        }
+	}
+}
+/**
+ * @function student_course_withdrawal_student_course_withdrawal.generated_generateDOR_click0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+student_course_withdrawal_student_course_withdrawal.generated_generateDOR_click0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(stepRef.value !== null){
+getPdf();
+}
+function getPdf() {
+    console.log("in view pdf");
+    window.guideBridge.getDataXML({
+        success: function(result) {
+            var jsonData = new FormData();
+            jsonData.append('data', result.data.replace(/&amp;/g, 'and'));
+            jsonData.append('formPath', '/content/forms/af/student-course-withdrawal/student_course_withdrawal');
+            jsonData.append('fileName', FirstName.value + "_" + LastName.value + "(" + StudentID.value + ")" + "_Student_Course_Withdrawal_Form_" + Date.now());          
+            console.log("jsonData: " + jsonData);
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/bin/getDoR', true);
+            xhr.responseType = 'blob';	
+            xhr.send(jsonData);	
+            xhr.onload  = function () {
+                if (this.status === 200) {
+                    var filename = "";
+                    var disposition = xhr.getResponseHeader('Content-Disposition');
+                    if (disposition && disposition.indexOf('attachment') !== -1) {
+                        var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                        var matches = filenameRegex.exec(disposition);
+                        if (matches !== null && matches[1]) filename = matches[1].replace(/['"]/g, '');
+                    }
+                    var type = xhr.getResponseHeader('Content-Type');
+
+                    var blob;
+                    if (typeof File === 'function') {
+                        try {
+                            blob = new File([this.response], filename, { type: type });
+                        } catch (e) { /* Edge */ }
+                    }
+                    if (typeof blob === 'undefined') {
+                        blob = new Blob([this.response], { type: type });
+                    }
+
+                    if (typeof window.navigator.msSaveBlob !== 'undefined') {
+                        // IE workaround for "HTML7007: One or more blob URLs were revoked by closing the blob for which they were created. These URLs will no longer resolve as the data backing the URL has been freed."
+                        window.navigator.msSaveBlob(blob, filename);
+                    } else {
+                        var URL = window.URL || window.webkitURL;
+                        var downloadUrl = URL.createObjectURL(blob);
+
+                        if (filename) {
+                            // use HTML5 a[download] attribute to specify filename
+                            var a = document.createElement("a");
+                            // safari doesn't support this yet
+                            if (typeof a.download === 'undefined') {
+                                window.location = downloadUrl;
+                            } else {
+                                a.href = downloadUrl;
+                                a.download = filename;
+                                document.body.appendChild(a);								
+                                a.click();
+                            }
+                        } else {
+                            window.location = downloadUrl;
+                        }
+                        setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 100); // cleanup
+                    }
+                }
+            };	      
+        },
+        error: function(guideResultObject) {
+            console.log("got error");
+        },
+        guideState: null,
+        boundData: true
+    });
+}
+        }
+	}
+}
+/**
  * @function student_course_withdrawal_student_course_withdrawal.generated_mainSubmit_click0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -5879,10 +5687,10 @@ if (typeOfForm.value == 1) {
 } else {
     termType = "Medical";
 }
-if (aftiaTextBox.value === null) {
+//if (aftiaTextBox.value === null) {
     aftiaTextBox.value = FirstName.value + " " + LastName.value + " " + StudentID.value + " Type: " + termType;
   	aftiaDescCWID.value = FirstName.value + " " + LastName.value + " " + StudentID.value + " Type: " + termType;
-}
+//}
 //Set Course list, class number,class section
 var rowCount5 = CourseRow.instanceManager.instanceCount;
 if(rowCount5 > 0){
@@ -5914,23 +5722,23 @@ if(rowCount5 > 0){
     }
 }
 //Set email address
-Email.value = "yjayaram@fullerton.edu";
-var testEmail = "yjayaram@fullerton.edu";
+//Email.value = "yjayaram@fullerton.edu";
+//var testEmail = "yjayaram@fullerton.edu";
 var resultArray = JSON.parse(LookupResult.value);
 for(j=0;j<resultArray.COURSES.length;j++){
- resultArray.COURSES[j].CHAIR_EMAIL = testEmail;
-  resultArray.COURSES[j].INSTR_EMAIL = testEmail;
+  //resultArray.COURSES[j].CHAIR_EMAIL = testEmail;
+  //resultArray.COURSES[j].INSTR_EMAIL = testEmail;
 }
 LookupResult.value = JSON.stringify(resultArray);
 console.log(LookupResult.value);
 
 //Set Email Subject
 SubjectLine.value = "";
-SubjectLine.value = ("Test - Student Course Withdrawal Request - " + StudentID.value);
+SubjectLine.value = ("Student Course Withdrawal Request - " + StudentID.value);
 SubjectLineARSC.value = "";
-SubjectLineARSC.value = ("Test - Student Course Withdrawal - ARSC Review " + StudentID.value);
+SubjectLineARSC.value = ("Student Course Withdrawal - ARSC Review " + StudentID.value);
 SubjectLineMedical.value = "";
-SubjectLineMedical.value = ("Test - Student Course Withdrawal - Medical Review " + StudentID.value);
+SubjectLineMedical.value = ("Student Course Withdrawal - Medical Review " + StudentID.value);
 //Supporting doc validation
 if (supportDoc1.fileAttachment.value === null && supportDoc2.fileAttachment.value === null && supportDoc3.fileAttachment.value === null && supportDoc4.fileAttachment.value === null  && typeOfForm.value == "2") {
 supDocErrorMessage.visible = true;  

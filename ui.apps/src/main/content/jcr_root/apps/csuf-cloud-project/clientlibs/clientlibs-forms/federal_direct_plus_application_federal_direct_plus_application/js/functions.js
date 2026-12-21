@@ -383,8 +383,8 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-                //StudentEmailId.value = response[0].PREF_EMAIL;
-                StudentEmailId.value = "chaitanya.sai@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
+               // StudentEmailId.value = "yjayaram@fullerton.edu";
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 firstName.enabled = false;
                 lastName.enabled = false;
@@ -637,8 +637,8 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal){
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
-                   /* showErrorModal("Alert!", "Duplicate submissions are not allowed");
-                    submit1575264176703.enabled = false;*/
+                    showErrorModal("Alert!", "Duplicate submissions are not allowed");
+                    submit1575264176703.enabled = false;
                 }
             },
         });
@@ -717,7 +717,7 @@ federal_direct_plus_application_federal_direct_plus_application.generated_Date_1
             this.enabled = false;
 if(StageIndicator.value === null){
 	  
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -725,8 +725,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1335,11 +1335,10 @@ function getPdf() {
 federal_direct_plus_application_federal_direct_plus_application.generated_submit1575264176703_click0 = function (scope) {
     with(this) {
         with(scope) {
-            
-if(StageIndicator.value === null){
+            if(StageIndicator.value === null){
   aftiaDescCWID.value = StudentName.value+" "+cwid.value;
-  EmailSubject.value = "Test - Adobe Sign Test - Federal Direct Plus Application - "+cwid.value;
-  documentNameForAdobeSign.value = "Test - Adobe Sign Test - Federal Direct Plus Application - " + formCode.value;
+  EmailSubject.value = "Federal Direct Plus Application - "+cwid.value;
+  documentNameForAdobeSign.value = "Federal Direct Plus Application - " + formCode.value;
 }
 if(ParentEmailAddress.value != ConfirmParentEmail.value){
   showErrorModal("Alert!", "Parent email does not match");
@@ -1358,7 +1357,6 @@ if(ParentEmailAddress.value != ConfirmParentEmail.value){
   	guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].Declaration[0].StudentDeclarationPanel[0].HSWithParentsCB[0]");
 }*/
 else{
-  StudentEmailId.value = "chaitanya.sai@thoughtfocus.com";
 guideBridge.submit();
 }
         }

@@ -680,15 +680,15 @@ golden_state_teacher_grant_certification_request_form_golden_state_teacher_grant
         with(scope) {
             this.enabled = false;
 if (StageIndicator.value === null) {
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1014,8 +1014,8 @@ if (Section1CB.value === null) {
 function submitAction() {
     aftiaDescCWID.value = firstName.value + " " + lastName.value + " " + cwid.value;
     EmailSubject.value = "Golden State Teacher Grant Certification Request Form - (" + cwid.value + ")";
-    var testEmail = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-    HiddenStudentEmail.value = testEmail; 
+    /*var testEmail = "yjayaram@fullerton.edu";
+    HiddenStudentEmail.value = testEmail; */
     guideBridge.submit();
 }
         }

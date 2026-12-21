@@ -25,10 +25,9 @@ if (StageIndicator.value === null && formSavedStatus.value != "1") {
               
                 $.ajax({
                     type: 'GET',
-                    url: "/bin/chrsIDUpdateServlet",
+                    url: "/bin/getNewPositionUserLookup",
                     data: {
-                        userId: userID,
-                        action: "NEW_PD_MPP_USER_CHRSID"
+                        userID: userID
                     },
                     dataType: 'json',
 
@@ -57,23 +56,19 @@ if (StageIndicator.value === null && formSavedStatus.value != "1") {
                           //Classification.value = myresponse[0].description;          
                           EmplRCD.value = myresponse[0].EMPL_RCD;
                           EmplID.value = myresponse[0].EMPLID;
-                          CHRSID.value = myresponse[0].CSU_CHRS_ID;
-                          UserLookUpToEmployeeLookUpFlag.value = myresponse[0].CSU_CHRS_ID;
-                         // UserLookUpToEmployeeLookUpFlag.value = myresponse[0].EMPLID;
+                          UserLookUpToEmployeeLookUpFlag.value = myresponse[0].EMPLID;
                           Classification.value = myresponse[0].DESCR;              
                           CMSPosition.value = myresponse[0].POSITION_NBR;
                           CBID.value = myresponse[0].UNION_CD;
                           WorkingTitle.value = myresponse[0].description;
 						  HiddenIncumbentUserId.value = myresponse[0].USERID;
 						  var incumbentEmailID = myresponse[0].USERID;
-						//  HiddenIncumbentEmail.value = incumbentEmailID.concat("@FULLERTON.EDU");
-                          HiddenIncumbentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+						  HiddenIncumbentEmail.value = incumbentEmailID.concat("@FULLERTON.EDU");
 						  HiddenIncumbentName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
                          
                           HiddenStaffMPPUserId.value = myresponse[0].USERID;
 						  var staffMPPEmailID = myresponse[0].USERID;
-						//  HiddenStaffMPPEmail.value = staffMPPEmailID.concat("@FULLERTON.EDU");
-                          HiddenIncumbentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+						  HiddenStaffMPPEmail.value = staffMPPEmailID.concat("@FULLERTON.EDU");
 						  HiddenStaffMPPName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
                           
                           gifModal.style.display = "none";
@@ -85,8 +80,6 @@ if (StageIndicator.value === null && formSavedStatus.value != "1") {
 
                             var col = [];
 
-                            col.push("CSU_CHRS_ID");
-                          
                             col.push("EMPLID");
 
                             col.push("LAST_NAME");
@@ -100,7 +93,7 @@ if (StageIndicator.value === null && formSavedStatus.value != "1") {
                             var table = document.createElement("table");
                             table.id = "tb";
                             var tr = table.insertRow(-1);
-                            var headings = ["", "Emp ID", "CWID", "Last Name", "First Name", "Department Id", "Department Name"];
+                            var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
                             for (var j = 0; j < headings.length; j++) {
                                 var th = document.createElement("th");
                                 th.innerHTML = headings[j];
@@ -146,7 +139,6 @@ if (StageIndicator.value === null && formSavedStatus.value != "1") {
                                     } else {
 									  
                                       EmplID.value = myresponse[n].EMPLID;
-                                      CHRSID.value = myresponse[n].CSU_CHRS_ID;
                                       IncumbentLastName.value = myresponse[n].LAST_NAME;
                                       IncumbentFirstName.value = myresponse[n].FIRST_NAME;
                                       HiddenFormInitiatorFirstName.value = myresponse[n].FIRST_NAME;
@@ -170,14 +162,12 @@ if (StageIndicator.value === null && formSavedStatus.value != "1") {
                                       CBID.value = myresponse[n].UNION_CD;
 									  HiddenIncumbentUserId.value = myresponse[0].USERID;
 									  var incumbentEmailID = myresponse[n].USERID;
-									//  HiddenIncumbentEmail.value = incumbentEmailID.concat("@FULLERTON.EDU");
-                                      HiddenIncumbentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+									  HiddenIncumbentEmail.value = incumbentEmailID.concat("@FULLERTON.EDU");
 									  HiddenIncumbentName.value = myresponse[n].FIRST_NAME + " " + myresponse[n].LAST_NAME;
                                       
                                       HiddenStaffMPPUserId.value = myresponse[n].USERID;
                                       var staffMPPEmailID = myresponse[n].USERID;
-                                    //  HiddenStaffMPPEmail.value = staffMPPEmailID.concat("@FULLERTON.EDU");
-                                      HiddenStaffMPPEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                      HiddenStaffMPPEmail.value = staffMPPEmailID.concat("@FULLERTON.EDU");
                                       HiddenStaffMPPName.value = myresponse[n].FIRST_NAME + " " + myresponse[n].LAST_NAME;
                                       
                                         rButtonStatus = true;
@@ -465,6 +455,218 @@ else{
 	}
 }
 /**
+ * @function new_position_description_new_position_managers_description.generated_guideRootPanel_init2
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+new_position_description_new_position_managers_description.generated_guideRootPanel_init2 = function (scope) {
+    with(this) {
+        with(scope) {
+            
+if (StageIndicator.value === null && formSavedStatus.value != "1") {
+
+        $.ajax({
+
+            type: 'GET',
+
+            url: "/bin/getLoggedUserId",
+            dataType: 'json',
+            success: function(myresopnse) {
+                
+                var userValue = myresopnse.userId;
+                var userID = userValue;
+                //var userID = "jmccoy";
+                logUser.value = userValue;
+              	workflow_initiator.value = userValue;
+              
+                $.ajax({
+                    type: 'GET',
+                    url: "/bin/chrsIDUpdateServlet",
+                    data: {
+                        userId: userID,
+                        action: "NEW_PD_MPP_USER_CHRSID"
+                    },
+                    dataType: 'json',
+
+                    success: function(myresponse) {
+
+                        var modal = document.getElementById('myModal');
+                        var span = document.getElementsByClassName("close")[0];
+                        var gifModal = document.getElementById('gifModal');
+                        if (myresponse.length === 1) {
+
+                          IncumbentLastName.value = myresponse[0].LAST_NAME;
+                          IncumbentFirstName.value = myresponse[0].FIRST_NAME;
+                          HiddenFormInitiatorFirstName.value = myresponse[0].FIRST_NAME;
+                          HiddenFormInitiatorLastName.value = myresponse[0].LAST_NAME;
+                          Department.value = myresponse[0].DEPTNAME;
+                          ManagementSupervisor.value = myresponse[0].SupervisorName;
+                          if(myresponse[0].FullTime == "1"){
+                            	TimebaseRB.value = 1;
+                          }
+                          if(myresponse[0].PartTime == "1"){
+                           		TimebaseRB.value = 2;
+                          }
+                          DeptID.value = myresponse[0].DEPTID;
+                          Range.value = myresponse[0].GRADE;
+                          SCOPosition.value = myresponse[0].SCONum;
+                          //Classification.value = myresponse[0].description;          
+                          EmplRCD.value = myresponse[0].EMPL_RCD;
+                          EmplID.value = myresponse[0].EMPLID;
+                          CHRSID.value = myresponse[0].CSU_CHRS_ID;
+                          UserLookUpToEmployeeLookUpFlag.value = myresponse[0].CSU_CHRS_ID;
+                         // UserLookUpToEmployeeLookUpFlag.value = myresponse[0].EMPLID;
+                          Classification.value = myresponse[0].DESCR;              
+                          CMSPosition.value = myresponse[0].POSITION_NBR;
+                          CBID.value = myresponse[0].UNION_CD;
+                          WorkingTitle.value = myresponse[0].description;
+						  HiddenIncumbentUserId.value = myresponse[0].USERID;
+						  var incumbentEmailID = myresponse[0].USERID;
+						  HiddenIncumbentEmail.value = incumbentEmailID.concat("@FULLERTON.EDU");
+						  HiddenIncumbentName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
+                         
+                          HiddenStaffMPPUserId.value = myresponse[0].USERID;
+						  var staffMPPEmailID = myresponse[0].USERID;
+						  HiddenStaffMPPEmail.value = staffMPPEmailID.concat("@FULLERTON.EDU");
+						  HiddenStaffMPPName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
+                          
+                          gifModal.style.display = "none";
+
+                        } else if (myresponse.length > 1) {
+
+                            gifModal.style.display = "none";
+                            modal.style.display = "block";
+
+                            var col = [];
+
+                            col.push("CSU_CHRS_ID");
+                          
+                            col.push("EMPLID");
+
+                            col.push("LAST_NAME");
+
+                            col.push("FIRST_NAME");
+
+                            col.push("DEPTID");
+
+                            col.push("DEPTNAME");
+
+                            var table = document.createElement("table");
+                            table.id = "tb";
+                            var tr = table.insertRow(-1);
+                            var headings = ["", "Emp ID", "CWID", "Last Name", "First Name", "Department Id", "Department Name"];
+                            for (var j = 0; j < headings.length; j++) {
+                                var th = document.createElement("th");
+                                th.innerHTML = headings[j];
+                                tr.appendChild(th);
+                            }
+                            for (var k = 0; k < myresponse.length; k++) {
+                                tr = table.insertRow(-1);
+                                // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                                var button = document.createElement("input");
+                                button.type = "radio";
+                                button.setAttribute("class", "rb");
+                                button.id = "rbtn";
+                                button.name = "group";
+                                button.value = "";
+
+
+                                var tabCell1 = tr.insertCell(-1);
+                                tabCell1.appendChild(button);
+                                for (var l = 0; l < col.length; l++) {
+                                    var tabCell = tr.insertCell(-1);
+                                    tabCell.innerHTML = myresponse[k][col[l]];
+                                }
+                            }
+
+                            var divContainer = document.getElementById("showData");
+                            divContainer.innerHTML = "";
+                            divContainer.appendChild(table);
+
+                            var footerModal = document.getElementById("modal_footer");
+                            var okButton = document.createElement("input");
+                            okButton.type = "button";
+                            okButton.setAttribute("class", "okBtn");
+                            //okButton.id = "okBtn";
+                            okButton.value = "Ok";
+                            okButton.onclick = function(event) {
+
+                                var n;
+                                var rButtonStatus;
+                                var rButtons = document.getElementsByClassName("rb");
+                                for (n = 0; n < rButtons.length; n++) {
+                                    if (rButtons[n].checked === false) {
+                                    rButtonStatus = false;
+                                    } else {
+									  
+                                      EmplID.value = myresponse[n].EMPLID;
+                                      CHRSID.value = myresponse[n].CSU_CHRS_ID;
+                                      IncumbentLastName.value = myresponse[n].LAST_NAME;
+                                      IncumbentFirstName.value = myresponse[n].FIRST_NAME;
+                                      HiddenFormInitiatorFirstName.value = myresponse[n].FIRST_NAME;
+                          			  HiddenFormInitiatorLastName.value = myresponse[n].LAST_NAME;
+                                      Department.value = myresponse[n].DEPTNAME;
+                                      ManagementSupervisor.value = myresponse[n].SupervisorName;
+                                      if(myresponse[n].FullTime == "1"){
+                                            TimebaseRB.value = 1;
+                                      }
+                                      if(myresponse[n].PartTime == "1"){
+                                            TimebaseRB.value = 2;
+                                      }
+                                      DeptID.value = myresponse[n].DEPTID;
+                                      Range.value = myresponse[n].GRADE;
+                                      SCOPosition.value = myresponse[n].SCONum;
+                                      Classification.value = myresponse[n].DESCR;          
+                                      EmplRCD.value = myresponse[n].EMPL_RCD;
+                                      HiddenIncumbentUserId.value = myresponse[0].USERID;                                      
+                                      WorkingTitle.value = myresponse[n].description;
+                                      CMSPosition.value = myresponse[n].POSITION_NBR;
+                                      CBID.value = myresponse[n].UNION_CD;
+									  HiddenIncumbentUserId.value = myresponse[0].USERID;
+									  var incumbentEmailID = myresponse[n].USERID;
+									  HiddenIncumbentEmail.value = incumbentEmailID.concat("@FULLERTON.EDU");
+									  HiddenIncumbentName.value = myresponse[n].FIRST_NAME + " " + myresponse[n].LAST_NAME;
+                                      
+                                      HiddenStaffMPPUserId.value = myresponse[n].USERID;
+                                      var staffMPPEmailID = myresponse[n].USERID;
+                                      HiddenStaffMPPEmail.value = staffMPPEmailID.concat("@FULLERTON.EDU");
+                                      HiddenStaffMPPName.value = myresponse[n].FIRST_NAME + " " + myresponse[n].LAST_NAME;
+                                      
+                                        rButtonStatus = true;
+                                        modal.style.display = "none";
+                                        break;
+                                    }
+                                }
+                                if (rButtonStatus === false) {
+                                    alert("Please select the department");
+                                    modal.style.display = "none";
+                                }
+                            };
+                            var footerModal = document.getElementById("modal_footer");
+
+                            footerModal.appendChild(okButton);
+
+                        } else {
+                            showErrorModal("Alert !","No matching records found");
+                          	gifModal.style.display = "none";							
+
+                        }
+
+                        span.onclick = function() {
+                            modal.style.display = "none";
+                        };
+
+                    }
+                });
+            }
+
+        });   
+}
+
+        }
+	}
+}
+/**
  * @function new_position_description_new_position_managers_description.generated_UpdatePDCHK_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -579,8 +781,7 @@ new_position_description_new_position_managers_description.generated_CHRSID_valu
                   	  HiddenIncumbentUserId.value = myresponse[0].USERID;
                   	  HiddenIncumbentName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
                   	  var incumbentEmail = myresponse[0].USERID;
-                  //    HiddenIncumbentEmail.value = incumbentEmail.concat("@FULLERTON.EDU");
-                      HiddenIncumbentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                      HiddenIncumbentEmail.value = incumbentEmail.concat("@FULLERTON.EDU");
                   	  EmployeeNamePage2.value = IncumbentFirstName.value + " " + IncumbentLastName.value;
                   	  EmployeeNamePage3.value = IncumbentFirstName.value + " " + IncumbentLastName.value; 
                   	  EmployeeNamePage4.value = IncumbentFirstName.value + " " + IncumbentLastName.value;  
@@ -763,8 +964,7 @@ new_position_description_new_position_managers_description.generated_EmplID_valu
                   	  HiddenIncumbentUserId.value = myresponse[0].USERID;
                   	  HiddenIncumbentName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
                   	  var incumbentEmail = myresponse[0].USERID;
-                  //    HiddenIncumbentEmail.value = incumbentEmail.concat("@FULLERTON.EDU");
-                      HiddenIncumbentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                      HiddenIncumbentEmail.value = incumbentEmail.concat("@FULLERTON.EDU");
                   	  EmployeeNamePage2.value = IncumbentFirstName.value + " " + IncumbentLastName.value;
                   	  EmployeeNamePage3.value = IncumbentFirstName.value + " " + IncumbentLastName.value; 
                   	  EmployeeNamePage4.value = IncumbentFirstName.value + " " + IncumbentLastName.value;  
@@ -925,8 +1125,7 @@ new_position_description_new_position_managers_description.generated_CMSPosition
                         ManagementSupervisor.value = myresponse[0].MANAGE_EMP_NAME + " - " + myresponse[0].SUPERVISORTITLE;
                         HiddenManagementSupervisorName.value = myresponse[0].MANAGE_EMP_NAME;
                         HiddenManagementSupervisorUserId.value = myresponse[0].MANAGER_EMP_USERID;
-                      //  HiddenManagementSupervisorEmail.value = myresponse[0].MANAGER_EMAIL_ID;
-                       HiddenManagementSupervisorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                        HiddenManagementSupervisorEmail.value = myresponse[0].MANAGER_EMAIL_ID;
                         //HiddenManagementSupervisorEmail.value = "hrcc@fullerton.edu";  
                         //HiddenManagementSupervisorEmail.value = "yjayaram@fullerton.edu";
 
@@ -937,8 +1136,7 @@ new_position_description_new_position_managers_description.generated_CMSPosition
                         AppropriateAdministrator.value = myresponse[0].ADMIN_EMP_NAME + " - " + myresponse[0].ADMIN_TITLE;
                         HiddenAppropriateAdminName.value = myresponse[0].ADMIN_EMP_NAME;
                         HiddenAppropriateAdminUserId.value = myresponse[0].ADMIN_EMP_USERID;
-                       // HiddenAppropriateAdminEmail.value = myresponse[0].ADMIN_EMAIL_ID;
-                       HiddenAppropriateAdminEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                        HiddenAppropriateAdminEmail.value = myresponse[0].ADMIN_EMAIL_ID;
                         //HiddenAppropriateAdminEmail.value = "hrcc@fullerton.edu";
                         //HiddenAppropriateAdminEmail.value = "yjayaram@fullerton.edu";
 
@@ -981,8 +1179,7 @@ function getHRCooDetailsForManagementSupervisor() {
                     if (departmentManagerUserId == vpUserId) {
                         HiddenManagementSupervisorName.value = delegateeResponse[0].HR_COO_FNAME + " " + delegateeResponse[0].HR_COO_LNAME;
                         HiddenManagementSupervisorUserId.value = delegateeResponse[0].HR_COO_USERID;
-                       // HiddenManagementSupervisorEmail.value = delegateeResponse[0].HR_COO_EMAIL;
-                       HiddenManagementSupervisorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                        HiddenManagementSupervisorEmail.value = delegateeResponse[0].HR_COO_EMAIL;
                         //HiddenManagementSupervisorEmail.value = "hrcc@fullerton.edu";
                         //HiddenManagementSupervisorEmail.value = "yjayaram@fullerton.edu";
 
@@ -1015,8 +1212,7 @@ function getHRCooDetailsForAdmin() {
                         AppropriateAdministratorSignature.enabled = true;
                         HiddenAppropriateAdminName.value = delegateeResponse[0].HR_COO_FNAME + " " + delegateeResponse[0].HR_COO_LNAME;
                         HiddenAppropriateAdminUserId.value = delegateeResponse[0].HR_COO_USERID;
-                       // HiddenAppropriateAdminEmail.value = delegateeResponse[0].HR_COO_EMAIL;
-                       HiddenAppropriateAdminEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                        HiddenAppropriateAdminEmail.value = delegateeResponse[0].HR_COO_EMAIL;
                         //HiddenAppropriateAdminEmail.value = "hrcc@fullerton.edu";
                         //HiddenAppropriateAdminEmail.value = "yjayaram@fullerton.edu";
 
@@ -1058,15 +1254,15 @@ new_position_description_new_position_managers_description.generated_DateInitiat
     with(this) {
         with(scope) {
             if(StageIndicator.value === null){
-var dateString = new Date().toLocaleString("en-US", {
+/*var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var dateInitiate = (curyear + "-" + curyearMonth + "-" + curyearDay);
-            DateInitiated.value = dateInitiate;
+            var dateInitiate = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+            DateInitiated.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1263,18 +1459,18 @@ new_position_description_new_position_managers_description.generated_managementS
 									if(mngmntSupervisorId == vpUserId){
 										HiddenManagementSupervisorUserId.value = delegateeResponse[0].HR_COO_USERID;
 										HiddenManagementSupervisorName.value = delegateeResponse[0].HR_COO_FNAME + " " + delegateeResponse[0].HR_COO_LNAME;
-										//HiddenManagementSupervisorEmail.value = delegateeResponse[0].HR_COO_EMPLID;    
+										HiddenManagementSupervisorEmail.value = delegateeResponse[0].HR_COO_EMPLID;    
 										//HiddenManagementSupervisorEmail.value = "hrcc@fullerton.edu";										
-										HiddenManagementSupervisorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+										//HiddenManagementSupervisorEmail.value = "yjayaram@fullerton.edu";
                                       
                                       	HrCOO_ManagementSupervisor.value = delegateeResponse[0].VP_FNAME + " " + delegateeResponse[0].VP_LNAME;
 									}										
 								}else{
 										HiddenManagementSupervisorUserId.value = myresponse[0].USER_ID;
 										HiddenManagementSupervisorName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
-										//HiddenManagementSupervisorEmail.value = myresponse[0].EMAIL_ID;    
+										HiddenManagementSupervisorEmail.value = myresponse[0].EMAIL_ID;    
 										//HiddenManagementSupervisorEmail.value = "hrcc@fullerton.edu";										
-                                  		HiddenManagementSupervisorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                  		//HiddenManagementSupervisorEmail.value = "yjayaram@fullerton.edu";
 									}
 							}
 						});
@@ -1421,8 +1617,7 @@ new_position_description_new_position_managers_description.generated_DepartmentH
 									DeptHeadSignature.enabled = true;
 									HiddenDepartmentHeadUserId.value = delegateeResponse[0].HR_COO_USERID;
 									HiddenDepartmentHeadName.value = delegateeResponse[0].HR_COO_FNAME + " " + delegateeResponse[0].HR_COO_LNAME;
-									//HiddenDepartmentHeadEmail.value = delegateeResponse[0].HR_COO_EMPLID;
-                                  HiddenDepartmentHeadEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+									HiddenDepartmentHeadEmail.value = delegateeResponse[0].HR_COO_EMPLID;    
 									//HiddenDepartmentHeadEmail.value = "hrcc@fullerton.edu";									
                                   	//HiddenDepartmentHeadEmail.value = "yjayaram@fullerton.edu";
                                   
@@ -1432,8 +1627,7 @@ new_position_description_new_position_managers_description.generated_DepartmentH
 							else{
 									HiddenDepartmentHeadUserId.value = myresponse[0].USER_ID;
 									HiddenDepartmentHeadName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
-									//HiddenDepartmentHeadEmail.value = myresponse[0].EMAIL_ID;
-                              HiddenDepartmentHeadEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+									HiddenDepartmentHeadEmail.value = myresponse[0].EMAIL_ID;  									
 									//HiddenDepartmentHeadEmail.value = "hrcc@fullerton.edu";
                               		//HiddenDepartmentHeadEmail.value = "yjayaram@fullerton.edu";
 							}
@@ -1590,9 +1784,9 @@ new_position_description_new_position_managers_description.generated_appropriate
 										AppropriateAdministratorSignature.enabled = true;
 										HiddenAppropriateAdminUserId.value = delegateeResponse[0].HR_COO_USERID;
 										HiddenAppropriateAdminName.value = delegateeResponse[0].HR_COO_FNAME + " " + delegateeResponse[0].HR_COO_LNAME;
-										//HiddenAppropriateAdminEmail.value = delegateeResponse[0].HR_COO_EMPLID;    
+										HiddenAppropriateAdminEmail.value = delegateeResponse[0].HR_COO_EMPLID;    
 										//HiddenAppropriateAdminEmail.value = "hrcc@fullerton.edu";										
-                                      	HiddenAppropriateAdminEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                      	//HiddenAppropriateAdminEmail.value = "yjayaram@fullerton.edu";
                                       
                                       	HrCOO_ApropriateAdmin.value = delegateeResponse[0].VP_FNAME + " " + delegateeResponse[0].VP_LNAME;
 									}									
@@ -1600,9 +1794,9 @@ new_position_description_new_position_managers_description.generated_appropriate
 								else{
 									HiddenAppropriateAdminUserId.value = myresponse[0].USER_ID;
 									HiddenAppropriateAdminName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
-									//HiddenAppropriateAdminEmail.value = myresponse[0].EMAIL_ID;    
+									HiddenAppropriateAdminEmail.value = myresponse[0].EMAIL_ID;    
 									//HiddenAppropriateAdminEmail.value = "hrcc@fullerton.edu";									
-                                  	HiddenAppropriateAdminEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                  	//HiddenAppropriateAdminEmail.value = "yjayaram@fullerton.edu";
 								}
 							}
 						});
@@ -1755,9 +1949,9 @@ new_position_description_new_position_managers_description.generated_vicePreside
 										VPSignature.enabled = true;
 										HiddenVicePresidentUserId.value = delegateeResponse[0].HR_COO_USERID;
 										HiddenVicePresidentName.value = delegateeResponse[0].HR_COO_FNAME + " " + delegateeResponse[0].HR_COO_LNAME;
-										//HiddenVicePresidentEmail.value = delegateeResponse[0].HR_COO_EMPLID;    
+										HiddenVicePresidentEmail.value = delegateeResponse[0].HR_COO_EMPLID;    
 										//HiddenVicePresidentEmail.value = "hrcc@fullerton.edu";										
-                                      	HiddenVicePresidentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                      	//HiddenVicePresidentEmail.value = "yjayaram@fullerton.edu";
                                       	
                                      	HrCOO_VP.value = delegateeResponse[0].VP_FNAME + " " + delegateeResponse[0].VP_LNAME;
 									}									
@@ -1765,9 +1959,9 @@ new_position_description_new_position_managers_description.generated_vicePreside
 								else{
 									HiddenVicePresidentUserId.value = myresponse[0].USER_ID;
 									HiddenVicePresidentName.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
-									//HiddenVicePresidentEmail.value = myresponse[0].EMAIL_ID;    
+									HiddenVicePresidentEmail.value = myresponse[0].EMAIL_ID;    
 									//HiddenVicePresidentEmail.value = "hrcc@fullerton.edu";
-									HiddenVicePresidentEmail.value = "shreyas.manjunatha@thoughtfocus.com";                                  	
+									//HiddenVicePresidentEmail.value = "yjayaram@fullerton.edu";                                  	
 								}
 							}
 						});
@@ -2848,10 +3042,10 @@ new_position_description_new_position_managers_description.generated_ManagerID_v
                     	HiddenVicePresidentUserId.value =  HiddenAppropriateAdminUserId.value;                     	
                   }*/
           		  
-          		  HiddenIncumbentEmail.value = "shreyas.manjunatha@thoughtfocus.com";  
-          		  HiddenManagementSupervisorEmail.value = "shreyas.manjunatha@thoughtfocus.com";                   
-                  HiddenAppropriateAdminEmail.value = "shreyas.manjunatha@thoughtfocus.com";  
-                  HiddenVicePresidentEmail.value = "shreyas.manjunatha@thoughtfocus.com";	
+          		  HiddenIncumbentEmail.value = "ajeet.chhonkar@thoughtfocus.com";  
+          		  HiddenManagementSupervisorEmail.value = "ajeet.chhonkar@thoughtfocus.com";                   
+                  HiddenAppropriateAdminEmail.value = "ajeet.chhonkar@thoughtfocus.com";  
+                  HiddenVicePresidentEmail.value = "ajeet.chhonkar@thoughtfocus.com";	
           
           		  HiddenManagementSupervisorName.value = firstNames[0] + " " + lastNames[0]; 
           		  HiddenAppropriateAdminName.value = firstNames[1] + " " + lastNames[1]; 
@@ -3090,12 +3284,12 @@ new_position_description_new_position_managers_description.generated_submit15728
         with(scope) {
             aftiaDescCWID.value = IncumbentLastName.value +", " + IncumbentFirstName.value + " " + EmplID.value;
 
-EmailSubject.value = "Test - Request for New Positions Description - Manager ("+ IncumbentFirstName.value + ", " + IncumbentLastName.value+")"; 
+EmailSubject.value = "Request for New Positions Description - Manager ("+ IncumbentFirstName.value + ", " + IncumbentLastName.value+")"; 
 
-
-var testEmail = "shreyas.manjunatha@thoughtfocus.com";
+/*
+//var testEmail = "ajeet.chhonkar@thoughtfocus.com";
 //var testEmail= "hrcc@fullerton.edu";
-//var testEmail = "yjayaram@fullerton.edu";
+var testEmail = "yjayaram@fullerton.edu";
 
 
 HiddenIncumbentEmail.value = testEmail;
@@ -3104,6 +3298,7 @@ HiddenManagementSupervisorEmail.value = testEmail;
 HiddenDepartmentHeadEmail.value = testEmail;
 HiddenAppropriateAdminEmail.value = testEmail;
 HiddenVicePresidentEmail.value = testEmail;
+*/
 
 var submitFlag = 0;
 if(ComplianceYes.value === null  && ComplianceNo.value === null){

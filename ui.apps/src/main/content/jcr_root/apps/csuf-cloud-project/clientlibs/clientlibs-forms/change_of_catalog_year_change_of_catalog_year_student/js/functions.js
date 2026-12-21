@@ -74,19 +74,11 @@ change_of_catalog_year_change_of_catalog_year_student.generated_guideRootPanel_i
             gifModal.style.display = "block";
             if (userValue !== "") {
                 $.ajax({
-                    /*type: 'GET',
+                    type: 'GET',
                     url: "/bin/getCatalogYearStudentData",
                     data: {
                         userId: userValue,
-                    },*/
-					
-					url: window.location.origin + "/bin/fullertonProxy",
-					type: 'GET',
-					data: {
-						path: "getCatalogYearStudentData",
-						 userId: userValue
-					},
-	
+                    },
                     dataType: 'json',
 
                     success: function(myresopnse) {
@@ -105,8 +97,8 @@ change_of_catalog_year_change_of_catalog_year_student.generated_guideRootPanel_i
                             Name.value = nameValue;
                             CWID.value = myresopnse[0].STUDENT_ID;
                             PhoneNumber.value = myresopnse[0].STUDENT_PHONE;
-                           // EmailAddress.value = myresopnse[0].STUDENT_EMAIL;
-                          EmailAddress.value = "yjayaram@fullerton.edu";
+                            EmailAddress.value = myresopnse[0].STUDENT_EMAIL;
+                          //EmailAddress.value = "yjayaram@fullerton.edu";
                             Major.value = myresopnse[0].PROGRAMS;
                             //SecondMajor.value = myresopnse[0].SecMajorMinCer;
                             from.value = myresopnse[0].TERM_DESCR;
@@ -191,8 +183,8 @@ change_of_catalog_year_change_of_catalog_year_student.generated_guideRootPanel_i
                                         Name.value = nameValue;
                                         CWID.value = myresopnse[n].STUDENT_ID;
                                         PhoneNumber.value = myresopnse[n].STUDENT_PHONE;
-                                        //EmailAddress.value = myresopnse[n].STUDENT_EMAIL;
-                                      	EmailAddress.value = "yjayaram@fullerton.edu";
+                                        EmailAddress.value = myresopnse[n].STUDENT_EMAIL;
+                                      	//EmailAddress.value = "yjayaram@fullerton.edu";
                                       Major.value = myresopnse[n].PROGRAMS;
                                         TransferAdmissionTerm.value = myresopnse[n].TERM_DESCR;
                                       var btn = document.getElementsByClassName("rb");
@@ -286,19 +278,11 @@ function getData(){
             gifModal.style.display = "block";
             if (userValue !== "") {
                 $.ajax({
-                    /*type: 'GET',
+                    type: 'GET',
                     url: "/bin/getCatalogYearStudentData",
                     data: {
                         userId: userValue,
-                    },*/
-					
-					url: window.location.origin + "/bin/fullertonProxy",
-					type: 'GET',
-					data: {
-						path: "getCatalogYearStudentData",
-						userId: userValue
-					},
-	
+                    },
                     dataType: 'json',
 
                     success: function(myresopnse) {
@@ -317,8 +301,8 @@ function getData(){
                             Name.value = nameValue;
                             CWID.value = myresopnse[0].STUDENT_ID;
                             PhoneNumber.value = myresopnse[0].STUDENT_PHONE;
-                           // EmailAddress.value = myresopnse[0].STUDENT_EMAIL;
-                          EmailAddress.value = "yjayaram@fullerton.edu";
+                            EmailAddress.value = myresopnse[0].STUDENT_EMAIL;
+                         // EmailAddress.value = "yjayaram@fullerton.edu";
                             Major.value = myresopnse[0].PROGRAMS;
                             //SecondMajor.value = myresopnse[0].SecMajorMinCer;
                             from.value = myresopnse[0].TERM_DESCR;
@@ -403,8 +387,8 @@ function getData(){
                                         Name.value = nameValue;
                                         CWID.value = myresopnse[n].STUDENT_ID;
                                         PhoneNumber.value = myresopnse[n].STUDENT_PHONE;
-                                       // EmailAddress.value = myresopnse[n].STUDENT_EMAIL;
-                                      EmailAddress.value = "yjayaram@fullerton.edu";
+                                        EmailAddress.value = myresopnse[n].STUDENT_EMAIL;
+                                      //EmailAddress.value = "yjayaram@fullerton.edu";
                                         Major.value = myresopnse[n].PROGRAMS;
                                         TransferAdmissionTerm.value = myresopnse[n].TERM_DESCR;
                                       var btn = document.getElementsByClassName("rb");
@@ -471,15 +455,8 @@ change_of_catalog_year_change_of_catalog_year_student.generated_CaseId_init0 = f
 if(StageIndicator.value === null){
     $.ajax({
 
-      /*type: 'GET', 
-      url:"/bin/getCaseID",*/
-	  
-	  url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
-	
+      type: 'GET', 
+      url:"/bin/getCaseID",
       dataType: 'json',
 
       success: function(myresponse){            
@@ -1098,8 +1075,8 @@ change_of_catalog_year_change_of_catalog_year_student.generated_submit1607673526
 /*AdvisorEmailID.value = "mdominguez@fullerton.edu";
 EmailAddress.value = "mdominguez@fullerton.edu"; */
 
-AdvisorEmailID.value = "yjayaram@fullerton.edu";
-EmailAddress.value = "yjayaram@fullerton.edu";
+//AdvisorEmailID.value = "yjayaram@fullerton.edu";
+//EmailAddress.value = "yjayaram@fullerton.edu";
 
 aftiaDescCWID.value = Name.value +" " + CWID.value;
 

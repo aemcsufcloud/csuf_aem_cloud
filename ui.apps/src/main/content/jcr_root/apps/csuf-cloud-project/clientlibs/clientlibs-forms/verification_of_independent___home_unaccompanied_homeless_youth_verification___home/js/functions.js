@@ -461,8 +461,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-                //StudentEmailId.value = response[0].PREF_EMAIL;
-                StudentEmailId.value = "soumya.ravindra@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentName.value = firstNameVal + " " + lastNameVal;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -656,13 +655,12 @@ function textChanger(financialAidYear) {
     var formtypeVal = "<p><b>"+formCode.value+"</b></p>";
     if(formType.value == "CDA"){
       headingTextVal = "<p><b>UNACCOMPANIED HOMELESS YOUTH VERIFICATION - HOME (".concat(financialAidYear).concat(")<br>CA Dream Act Application</b></p>");
-      
       if(taxFilingYear == "2024"){
-        instructionsHeaderTextVal = "<p>You indicated on your California Dream Act Application (CDA) that you are an unaccompanied homeless youth (<b>as defined below</b>) or were self-supporting and at risk of homelessness at any time on or after "+getUniqueStatementsVal.HeadingInstructionKey+".<i> Incomplete documents will not be returned. They will be disposed of in a secure manner, per university policy. This will delay processing.</i></p>";
-        instructionsTextVal = "<li><b>“Youth”</b> - you were 21 years of age or younger as of the date you signed the CDA.</li>";
-         checkboxOneTextVal = "<p><b>I was 21 years of age or younger as of the date I signed the CDA. I meet the definition of “<i>unaccompanied homeless youth</i>”, as defined above, and was homeless or at risk of homelessness on or after "+getUniqueStatementsVal.CheckBoxOneKey+".</b> By checking this box, you certify that you are able to provide verification of this status. You must sign this form and provide a written statement from:</p>";
-        checkboxTwoTextVal = "<p><b>I was 22 or 23 at the time my CDA was signed but was homeless or at risk of homelessness on or after "+getUniqueStatementsVal.CheckBoxTwoKey+".</b> If you are between the ages of 22 to 23 and believe you otherwise meet the criteria of an unaccompanied homeless youth, you may be eligible to have your dependency status updated by the Office of Financial Aid. Please complete and submit this form AND the "+financialAidYearVal+" Dependency Override Appeal Form, available on the Cal State Fullerton’s financial aid website at ".concat("<a href=".concat("https://www.fullerton.edu/financialaid ").concat("target=".concat("_blank")).concat(">www.fullerton.edu/financialaid</a> under “Forms & Appeals”, to the Office of Financial Aid.</p>"));
-         checkboxThreeTextVal = "<p><b>I was NOT homeless or at risk of homelessness on or after "+getUniqueStatementsVal.CheckBoxThreeKey+" and will provide parental information on the CDA.</b> You must correct the information on your CDA by providing your parental financial information. You and one parent must sign the CDA and submit it to the State processor. You can do so at ".concat("<a href=".concat("https://dream.csac.ca.gov/ ").concat("target=".concat("_blank")).concat(">https://dream.csac.ca.gov/</a>. A new item will be placed on your <i>To Do List</i> requesting parental information. If applicable, please check this box, sign below & submit to the Office of Financial Aid. </p>"));
+      instructionsTextVal = "<li><b>“Youth”</b> - you were 21 years of age or younger as of the date you signed the CDA.</li>";
+      instructionsHeaderTextVal = "<p>You indicated on your California Dream Act Application (CDA) that you are an unaccompanied homeless youth (<b>as defined below</b>) or were self-supporting and at risk of homelessness at any time on or after "+getUniqueStatementsVal.HeadingInstructionKey+".<i> Incomplete documents will not be returned. They will be disposed of in a secure manner, per university policy. This will delay processing.</i></p>";
+      checkboxOneTextVal = "<p><b>I was 21 years of age or younger as of the date I signed the CDA. I meet the definition of “<i>unaccompanied homeless youth</i>”, as defined above, and was homeless or at risk of homelessness on or after "+getUniqueStatementsVal.CheckBoxOneKey+".</b> By checking this box, you certify that you are able to provide verification of this status. You must sign this form and provide a written statement from:</p>";
+      checkboxTwoTextVal = "<p><b>I was 22 or 23 at the time my CDA was signed but was homeless or at risk of homelessness on or after "+getUniqueStatementsVal.CheckBoxTwoKey+".</b> If you are between the ages of 22 to 23 and believe you otherwise meet the criteria of an unaccompanied homeless youth, you may be eligible to have your dependency status updated by the Office of Financial Aid. Please complete and submit this form AND the "+financialAidYearVal+" Dependency Override Appeal Form, available on the Cal State Fullerton’s financial aid website at ".concat("<a href=".concat("https://www.fullerton.edu/financialaid ").concat("target=".concat("_blank")).concat(">www.fullerton.edu/financialaid</a> under “Forms & Appeals”, to the Office of Financial Aid.</p>"));
+        checkboxThreeTextVal = "<p><b>I was NOT homeless or at risk of homelessness on or after "+getUniqueStatementsVal.CheckBoxThreeKey+" and will provide parental information on the CDA.</b> You must correct the information on your CDA by providing your parental financial information. You and one parent must sign the CDA and submit it to the State processor. You can do so at ".concat("<a href=".concat("https://dream.csac.ca.gov/ ").concat("target=".concat("_blank")).concat(">https://dream.csac.ca.gov/</a>. A new item will be placed on your <i>To Do List</i> requesting parental information. If applicable, please check this box, sign below & submit to the Office of Financial Aid. </p>"));
         DeclrationInformationTwo.visible = false;
         DeclarationNoteText.visible = false;
       } else{
@@ -675,7 +673,6 @@ function textChanger(financialAidYear) {
         DeclrationInformationOne.visible = false;
          $("#VOIHDeclarationNote").html(noteTextVal);
       }
-       
       CDAInstructionTextChanger.value = getUniqueStatementsVal.HeadingInstructionKey;
       CDACheckBoxOne.value = getUniqueStatementsVal.CheckBoxOneKey; 
       CDACheckBoxTwo.value = getUniqueStatementsVal.CheckBoxTwoKey; 
@@ -689,10 +686,10 @@ function textChanger(financialAidYear) {
       checkboxOneTextVal = "<p><b>I was 21 years of age or younger as of the date I signed the FAFSA. I meet the definition of “<i>unaccompanied homeless youth</i>”, as defined above, and was homeless or at risk of homelessness on or after "+getUniqueStatementsVal.CheckBoxOneKey+".</b> By checking this box, you certify that you are able to provide verification of this status. You must sign this form and provide a written statement from:</p>";
        checkboxTwoTextVal = "<p><b>I was 22 or 23 at the time my FAFSA was signed but was homeless or at risk of homelessness on or after "+getUniqueStatementsVal.CheckBoxTwoKey+".</b> If you are between the ages of 22 to 23 and believe you otherwise meet the criteria of an unaccompanied homeless youth, you may be eligible to have your dependency status updated by the Office of Financial Aid. Please complete and submit this form AND the "+financialAidYearVal+" Dependency Override Appeal Form, available on the Cal State Fullerton’s financial aid website at ".concat("<a href=".concat("https://www.fullerton.edu/financialaid ").concat("target=".concat("_blank")).concat(">www.fullerton.edu/financialaid</a> under “Forms Bank”, to the Office of Financial Aid.</p>"));
         checkboxThreeTextVal = "<p><b>I was NOT homeless or at risk of homelessness on or after "+getUniqueStatementsVal.CheckBoxThreeKey+" and will provide parental information on the FAFSA.</b> You must correct the information on your FAFSA by providing your parental financial information. You and one parent must sign the FAFSA and submit it to the federal processor. You can do so at ".concat("<a href=".concat("https://www.fafsa.ed.gov ").concat("target=".concat("_blank")).concat(">www.fafsa.ed.gov</a>. A new item will be placed on your <i>To Do List</i> requesting parental information.</p>"));
-         DeclrationInformationTwo.visible = false;
+        DeclrationInformationTwo.visible = false;
         DeclarationNoteText.visible = false;
-        } else{
-          instructionsHeaderTextVal = "<p>You indicated on your Free Application for Federal Student Aid (FAFSA) that you are an unaccompanied homeless youth (<b>as defined below</b>) or were self-supporting and at risk of homelessness.</p>";
+      } else{
+        instructionsHeaderTextVal = "<p>You indicated on your Free Application for Federal Student Aid (FAFSA) that you are an unaccompanied homeless youth (<b>as defined below</b>) or were self-supporting and at risk of homelessness.</p>";
         instructionsTextVal = "<li><b>“Youth”</b> - you were 23 years of age or younger as of the date you signed the FAFSA.</li>";
          checkboxOneTextVal = "<p><b>I was under the age of 24. I meet the definition of “homeless”, as defined above, and was homeless or at risk of homelessness on or after June 28, 2023.</b> By checking this box, you certify that you are able to provide verification of this status. You must sign this form and provide a written statement from:</p>";
         checkboxTwoTextVal = "<p><b>I was under the age of 24 at the time my FAFSA was signed and was homeless or at risk of homelessness but cannot provide documentation as listed above.</b> Please complete and submit this form and a personal statement of your situation and circumstances</p>";
@@ -700,8 +697,7 @@ function textChanger(financialAidYear) {
         var noteTextVal2 = "<p><b>NOTE: If you inadvertently answered “Yes” to being homeless or at risk of homelessness on your FAFSA, but do not meet the definitions above, please correct your FAFSA by changing the answer to this question and providing parental information. You must submit a FAFSA correction before we can continue processing your application.</b></p>";
         DeclrationInformationOne.visible = false;
          $("#VOIHDeclarationNote").html(noteTextVal2);
-          
-        }
+      }
       
       FAFSAInstructionTextChanger.value = getUniqueStatementsVal.HeadingInstructionKey; 
       FAFSACheckBoxOne.value = getUniqueStatementsVal.CheckBoxOneKey; 
@@ -821,15 +817,15 @@ verification_of_independent___home_unaccompanied_homeless_youth_verification___h
         with(scope) {
             this.enabled = false;
 if (StageIndicator.value === null) {
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1223,9 +1219,8 @@ verification_of_independent___home_unaccompanied_homeless_youth_verification___h
         with(scope) {
             if (StageIndicator.value === null) {
     aftiaDescCWID.value = StudentName.value + " " + cwid.value;
-    EmailSubject.value = "Test - Unaccompanied Homeless Youth Verification - Home - " + cwid.value;
+    EmailSubject.value = "Unaccompanied Homeless Youth Verification - Home - " + cwid.value;
 }
-StudentEmailId.value = "soumya.ravindra@thoughtfocus.com";
 if (InstructionsCB.value != "1") {
     showErrorModal("Alert!", "Please read the instructions carefully and check the checkbox below");
     guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].Instructions[0].InstructionsCB[0]");

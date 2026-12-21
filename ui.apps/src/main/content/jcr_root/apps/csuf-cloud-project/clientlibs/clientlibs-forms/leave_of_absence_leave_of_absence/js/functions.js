@@ -334,6 +334,24 @@ else if(StageIndicator.value == "ToRecords"){
 	}
 }
 /**
+ * @function leave_of_absence_leave_of_absence.generated_guideRootPanel_init2
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+leave_of_absence_leave_of_absence.generated_guideRootPanel_init2 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+  this.enabled = false;
+  studentAgreement.visible = "hidden";
+withdrawalInstructionButton.visible = "hidden";
+   showErrorModal("Alert!","The submission deadline has passed!");
+}
+
+        }
+	}
+}
+/**
  * @function leave_of_absence_leave_of_absence.generated_withdrawalInstructionButton_click0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -405,8 +423,8 @@ function getLOADetails() {
             url: "/bin/getLoggedUserId",
             dataType: 'json',
             success: function(myresponse) {
-               //// var userValue = myresponse.userId;
-                var userValue = 'ntut';
+                var userValue = myresponse.userId;
+                //var userValue = 'yeatsliu';
 
                 if (StageIndicator.value === null) {
                     workflow_initiator.value = userValue;
@@ -417,8 +435,6 @@ function getLOADetails() {
                 //var userValue = 'hmoodalsaif';   //Undergraduate - International
                 //var userValue = 'emilyhna'; //Graduate - Non-international
                 //var userValue = 'frebba';   //PBAC - Grduate - Rare combination (PBAC & PB2BA)
-                //userValue = 'kurtlaiftsw';  //Graduate and International
-                userValue = 'vbrunovi';  //Graduate and Non-international
                 LogUser.value = userValue;
 
                 $.ajax({
@@ -438,7 +454,7 @@ function getLOADetails() {
                                 showErrorModal("Alert !", "No matching records found");
 
                             } else if (myresponse[0].LOA_FLAG == 'N') {
-                                showErrorModal("Alert !", "No matching records found");
+                                showErrorModal("Alert !", "Graduate and Credential students must have completed at least one semester of coursework, while in residence at Cal State Fullerton in order to qualify for a leave. Leave requests should be submitted before the first day of classes for the semester being requested.");
 
                             } else {
 
@@ -450,14 +466,13 @@ function getLOADetails() {
                                 StudentCity.value = myresponse[0].CITY;
                                 StudentState.value = myresponse[0].STATE;
                                 ZipCode.value = myresponse[0].POSTAL;
-                               // StudentEmail.value = myresponse[0].PREF_EMAIL;
-                                StudentEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                                StudentEmail.value = myresponse[0].PREF_EMAIL;
                                 DegreeObjective.value = myresponse[0].PROGRAMS;
                                 /*ChairCWID.value = myresponse[0].CHAIR_EMPLID;
                                 ChairName.value = myresponse[0].CHAIR_NAME;
                                 ChairUserID.value = myresponse[0].CHAIR_USERID;
                                 ChairEmail.value = myresponse[0].CHAIR_EMAIL;*/
-                                AcadCareer.value = myresponse[0].ACAD_CAREER;
+                                // AcadCareer.value = myresponse[0].ACAD_CAREER;
                                 HiddenDeptID.value = myresponse[0].DEPTID;
                                 HiddenDeptName.value = myresponse[0].DEPTNAME;
                                 HiddenAcadProg.value = myresponse[0].ACAD_PROG;
@@ -566,7 +581,7 @@ function getLOADetails() {
 
                                         } else if (myresponse[n].LOA_FLAG == 'N') {
 
-                                            showErrorModal("Alert !", "No matching records found");
+                                            showErrorModal("Alert !", "Graduate and Credential students must have completed at least one semester of coursework, while in residence at Cal State Fullerton in order to qualify for a leave. Leave requests should be submitted before the first day of classes for the semester being requested");
 
                                         } else {
                                             StudentCWID.value = myresponse[0].EMPLID;
@@ -577,8 +592,7 @@ function getLOADetails() {
                                             StudentCity.value = myresponse[n].CITY;
                                             StudentState.value = myresponse[n].STATE;
                                             ZipCode.value = myresponse[n].POSTAL;
-                                           // StudentEmail.value = myresponse[n].PREF_EMAIL;
-                                            StudentEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                                            StudentEmail.value = myresponse[n].PREF_EMAIL;
                                             DegreeObjective.value = myresponse[n].PROGRAMS;
                                             /*ChairCWID.value = myresponse[n].CHAIR_EMPLID;
                                             ChairName.value = myresponse[n].CHAIR_NAME;
@@ -673,8 +687,7 @@ $.ajax({
                 ChairCWID.value = myresopnse[0].CHAIR_EMPLID;
                 ChairUserID.value = myresopnse[0].CHAIR_USERID;
                 ChairName.value = myresopnse[0].CHAIR_NAME;
-               // ChairEmail.value = myresopnse[0].CHAIR_EMAIL;
-              ChairEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                ChairEmail.value = myresopnse[0].CHAIR_EMAIL;
 
             }
         }
@@ -2188,7 +2201,7 @@ leave_of_absence_leave_of_absence.generated_submitButton_click0 = function (scop
             
 aftiaDescCWID.value = StudentFirstName.value +", " + StudentLastName.value + " " + StudentCWID.value;
 
-EmailSubject.value = "Test - Request for leave of absence - " + StudentCWID.value;
+EmailSubject.value = "Request for leave of absence - " + StudentCWID.value;
 
 if(OnesemesterCHK.value !== null){
   	HiddenTermDescription.value = OneSemesterTerm.value;
@@ -2204,13 +2217,13 @@ else if(GraduateTwoSemesterCHK.value !== null){
   	HiddenTermDescription.value = GraduateTwoSemesterTerm1.value + ", " + GraduateTwoSemesterTerm2.value;
 }
 
-var testEmail = "chaitanya.sai@thoughtfocus.com";
+//var testEmail = "ajeet.chhonkar@thoughtfocus.com";
 //var testEmail = "rama.devi@thoughtfocus.com";
 //var testEmail = "yashovardhan.jayaram@thoughtfocus.com";
-//var testEmail = "yjayaram@fullerton.edu";
+/*var testEmail = "yjayaram@fullerton.edu";
 
 ChairEmail.value = testEmail;
-StudentEmail.value = testEmail;
+StudentEmail.value = testEmail;*/
 
 
 if(StudentStatusFlag.value == "UnderGrad" && OnesemesterCHK.value === null && TwosemesterCHK.value === null){

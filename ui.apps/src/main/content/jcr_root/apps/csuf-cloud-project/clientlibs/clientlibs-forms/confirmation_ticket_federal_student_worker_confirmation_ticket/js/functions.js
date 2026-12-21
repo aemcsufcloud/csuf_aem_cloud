@@ -122,7 +122,8 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_ClassCo
             if(StageIndicator.value === null){
 var classCodeVal = this.value;
 classCodeVal = classCodeVal.substring(0,4);
-if(classCodeVal === "1871" || classCodeVal === "1872" || classCodeVal === "1875" || classCodeVal === "1876" || classCodeVal === "1151" ){
+//if(classCodeVal === "1871" || classCodeVal === "1872" || classCodeVal === "1875" || classCodeVal === "1876" || classCodeVal === "1151" ){
+if(classCodeVal === "1871" || classCodeVal === "1872" || classCodeVal === "1875" || classCodeVal === "1876"){
   FormHeading.value="Federal Work-Study Student Worker Confirmation Ticket and Appointment Notification";
   FederalStudent.value = "1";
   federalInformation.visible = true;
@@ -150,21 +151,12 @@ classCodeVal = classCodeVal.substring(0,4);
  if(StageIndicator.value === null && ClassCodeDraft.value !== classCodeVal){   
    if(classCodeVal !== null && cwid !== null){
      $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getConfirmationTicket",
             data: {
                 cwid: cwid,
               	classCode : classCodeVal
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getConfirmationTicket",
-				cwid: cwid,
-              	classCode : classCodeVal
-			},
-	
+            },
             dataType: 'json',
 
             success: function(myresopnse) {
@@ -350,21 +342,13 @@ classCodeVal = classCodeVal.substring(0,4);
 function getDivisionData(deptId,cwid){
 if (this.value !== null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getDivisionData",
             data: {
                 deptId: deptId,
               	cwid: cwid
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getDivisionData",
-				deptId: deptId,
-              	cwid: cwid
-			},
-	
+               
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length === 1) {
@@ -401,21 +385,12 @@ classCodeVal = classCodeVal.substring(0,4);
    if(classCodeVal !== null){
      
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getConfirmationTicket",
             data: {
                 cwid: cwid,
               	classCode : classCodeVal
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getConfirmationTicket",
-				cwid: cwid,
-              	classCode : classCodeVal
-			},
-	
+            },
             dataType: 'json',
 
             success: function(myresopnse) {
@@ -608,32 +583,20 @@ if (this.value !== null) {
         TimekeeperName.value = "";
   		
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getTimekeeperData",
             data: {
                 deptId: deptId,
               	division : division,
                 agencyUnit: agencyUnit,
 				fieldVal:fieldVal
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getTimekeeperData",
-				deptId: deptId,
-              	division : division,
-                agencyUnit: agencyUnit,
-				fieldVal:fieldVal
-			},
-			
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length === 1) {
                   
                     TimekeeperName.value = myresponse[0].NAME;
-                 //   TimekeeperEmailId.value = myresponse[0].EMAILID;
-                    TimekeeperEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                    TimekeeperEmailId.value = myresponse[0].EMAILID;
                     TimekeeperUserId.value = myresponse[0].USERID;
 
                 } 
@@ -647,21 +610,13 @@ if (this.value !== null) {
 function getDivisionData(deptId,cwid){
 if (this.value !== null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getDivisionData",
             data: {
                 deptId: deptId,
               	cwid: cwid
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getDivisionData",
-				deptId: deptId,
-              	cwid: cwid
-			},
-	
+               
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length === 1) {
@@ -796,7 +751,7 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_LogUser
 confirmation_ticket_federal_student_worker_confirmation_ticket.generated_LogUser_init1 = function (scope) {
     with(this) {
         with(scope) {
-            if(StageIndicator.value === null){
+            
 $.ajax({
 
 type: 'GET', 
@@ -812,7 +767,7 @@ success: function(myresopnse){
 alert("error block="+error);
 }
 });
-}
+
         }
 	}
 }
@@ -849,32 +804,20 @@ if (this.value !== null) {
         TimekeeperName.value = "";
   		
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getTimekeeperData",
             data: {
                 deptId: deptId,
               	division : division,
                 agencyUnit: agencyUnit,
 				fieldVal:fieldVal
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getTimekeeperData",
-				deptId: deptId,
-              	division : division,
-                agencyUnit: agencyUnit,
-				fieldVal:fieldVal
-			},
-	
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length === 1) {
                   
                     TimekeeperName.value = myresponse[0].NAME;
-                  //  TimekeeperEmailId.value = myresponse[0].EMAILID;
-                    TimekeeperEmailId.value ="shreyas.manjunatha@thoughtfocus.com";
+                    TimekeeperEmailId.value = myresponse[0].EMAILID;
                     TimekeeperUserId.value = myresponse[0].USERID;
 
                 } 
@@ -935,7 +878,7 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_HiringD
         if (HiringDeptSign.value === null) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -985,7 +928,7 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_AuthDep
         if (AuthDeptSign.value === null) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -1035,7 +978,7 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_Financi
         if (FinanceDeptSign.value === null) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -1085,7 +1028,7 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_Payroll
         if (PayrollDeptSign.value === null) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -1247,7 +1190,7 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_submit1
         with(scope) {
             //TimekeeperEmailId.value = "pushpa.kawadi@thoughtfocus.com";
 //TimekeeperEmailId.value = "yjayaram@fullerton.edu";
-TimekeeperEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+//TimekeeperEmailId.value = "ram.singh@thoughtfocus.com";
 if(CWID.value !== null){
   EmailSubject.value = "Confirmation Ticket and Appointment Notification - "+ LastName.value+", "+FirstName.value+ "("+CWID.value+")";
 }else{

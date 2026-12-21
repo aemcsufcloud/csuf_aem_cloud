@@ -321,8 +321,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-                StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-                //StudentEmailId.value = response[0].PREF_EMAIL;
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentFullName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -598,7 +597,7 @@ student_asset_information_student_asset_information.generated_Date_1_init0 = fun
              this.enabled = false;
 if(StageIndicator.value === null){
 	 
-      var dateString = new Date().toLocaleString("en-US", {
+    /*  var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -606,8 +605,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -975,10 +974,8 @@ student_asset_information_student_asset_information.generated_submit157526417670
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = StudentFullName.value+" "+cwid.value;
-  EmailSubject.value = "Test - Student Asset Information - "+cwid.value;
+  EmailSubject.value = "Student Asset Information - "+cwid.value;
 }
- StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-
   guideBridge.submit();
 
 

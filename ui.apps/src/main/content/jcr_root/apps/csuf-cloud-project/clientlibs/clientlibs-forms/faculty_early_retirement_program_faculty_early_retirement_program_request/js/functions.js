@@ -6,175 +6,163 @@
 faculty_early_retirement_program_faculty_early_retirement_program_request.generated_guideRootPanel_init0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null) {
-    ParticipationDetails.enabled = true;
-    DeptCooPanel.visible = true;
-    FacultySignPanel.visible = false;
-    DeptChairSignPanel.visible = false;
-    DeanSignPanel.visible = false;
-    AVPSignPanel.visible = false;
-    HRSSignPanel.visible = false;
+            if(StageIndicator.value === null){
+  ParticipationDetails.enabled =true;
+  DeptCooPanel.visible = true;
+  FacultySignPanel.visible = false;
+  DeptChairSignPanel.visible = false;
+  DeanSignPanel.visible = false;
+  AVPSignPanel.visible = false;
+  HRSSignPanel.visible = false;
 }
 
-if (StageIndicator.value == "ToFaculty") {
-    ParticipationDetails.enabled = false;
-    //SupDocPanel.visible = false;
-    DeptCooPanel.visible = true;
-    DeptCooPanel.enabled = false;
-    FacultySignPanel.visible = true;
-    DeptChairSignPanel.visible = false;
-    DeanSignPanel.visible = false;
-    AVPSignPanel.visible = false;
-    HRSSignPanel.visible = false;
+if(StageIndicator.value == "ToFaculty"){
+  ParticipationDetails.enabled =false;
+  //SupDocPanel.visible = false;
+  DeptCooPanel.visible = true;
+  DeptCooPanel.enabled = false;
+  FacultySignPanel.visible = true;
+  DeptChairSignPanel.visible = false;
+  DeanSignPanel.visible = false;
+  AVPSignPanel.visible = false;
+  HRSSignPanel.visible = false;
 }
-if (StageIndicator.value == "ToChair") {
-    ParticipationDetails.enabled = false;
-    // SupDocPanel.visible = false;
-    DeptCooPanel.visible = true;
-    DeptCooPanel.enabled = false;
-    //FacultySignPanel.visible = true;
-    //FacultySignPanel.enabled = false;
-    DeptChairSignPanel.visible = true;
-    DeanSignPanel.visible = false;
-    AVPSignPanel.visible = false;
-    HRSSignPanel.visible = false;
-    if (FacultyCB.value == "1") {
+if(StageIndicator.value == "ToChair"){
+  ParticipationDetails.enabled =false;
+ // SupDocPanel.visible = false;
+  DeptCooPanel.visible = true;
+  DeptCooPanel.enabled = false;
+  //FacultySignPanel.visible = true;
+  //FacultySignPanel.enabled = false;
+  DeptChairSignPanel.visible = true;
+  DeanSignPanel.visible = false;
+  AVPSignPanel.visible = false;
+  HRSSignPanel.visible = false;
+   if (FacultyCB.value == "1") {
         FacultySignPanel.visible = true;
         FacultySignPanel.enabled = false;
     } else {
         FacultySignPanel.visible = false;
     }
 }
-if (StageIndicator.value == "ToDean") {
-    ParticipationDetails.enabled = false;
-    // SupDocPanel.visible = false;
-    DeptCooPanel.visible = true;
-    DeptCooPanel.enabled = false;
-    //FacultySignPanel.visible = true;
-    //FacultySignPanel.enabled = false;
-    DeptChairSignPanel.visible = true;
-    DeptChairSignPanel.enabled = false;
-    DeanSignPanel.visible = true;
-    AVPSignPanel.visible = false;
-    HRSSignPanel.visible = false;
-    if (FacultyCB.value == "1") {
+if(StageIndicator.value == "ToDean"){
+  ParticipationDetails.enabled =false;
+ // SupDocPanel.visible = false;
+  DeptCooPanel.visible = true;
+  DeptCooPanel.enabled = false;
+  //FacultySignPanel.visible = true;
+  //FacultySignPanel.enabled = false;
+  DeptChairSignPanel.visible = true;
+  DeptChairSignPanel.enabled = false;
+  DeanSignPanel.visible = true;
+  AVPSignPanel.visible = false;
+  HRSSignPanel.visible = false;
+   if (FacultyCB.value == "1") {
         FacultySignPanel.visible = true;
         FacultySignPanel.enabled = false;
     } else {
         FacultySignPanel.visible = false;
     }
 }
-if (StageIndicator.value == "ToVP") {
-    ParticipationDetails.enabled = false;
-    // SupDocPanel.visible = false;
-    DeptCooPanel.visible = true;
-    DeptCooPanel.enabled = false;
-    //FacultySignPanel.visible = true;
-    //FacultySignPanel.enabled = false;
-    DeptChairSignPanel.visible = true;
-    DeptChairSignPanel.enabled = false;
-    DeanSignPanel.visible = true;
-    DeanSignPanel.enabled = false;
-    AVPSignPanel.visible = true;
-    if (AHRCB.value !== null) {
-        HRSSignPanel.visible = false;
-        HRSSignPanel.enabled = false;
-    } else {
-        HRSSignPanel.visible = false;
-    }
-    if (FacultyCB.value == "1") {
+if(StageIndicator.value == "ToVP"){
+  ParticipationDetails.enabled =false;
+ // SupDocPanel.visible = false;
+  DeptCooPanel.visible = true;
+  DeptCooPanel.enabled = false;
+  //FacultySignPanel.visible = true;
+  //FacultySignPanel.enabled = false;
+  DeptChairSignPanel.visible = true;
+  DeptChairSignPanel.enabled = false;
+  DeanSignPanel.visible = true;
+  DeanSignPanel.enabled = false;
+  AVPSignPanel.visible = true;
+  if(AHRCB.value !== null){
+  HRSSignPanel.visible = false;
+  HRSSignPanel.enabled = false;
+  }else{
+  HRSSignPanel.visible = false; 
+  }
+   if (FacultyCB.value == "1") {
         FacultySignPanel.visible = true;
         FacultySignPanel.enabled = false;
     } else {
         FacultySignPanel.visible = false;
     }
 }
-if (StageIndicator.value == "ToHR" || StageIndicator.value == "ToHR2") {
-    ParticipationDetails.enabled = false;
-    // SupDocPanel.visible = false;
-    DeptCooPanel.visible = true;
-    DeptCooPanel.enabled = false;
-    //FacultySignPanel.visible = true;
-    //FacultySignPanel.enabled = false;
-    DeptChairSignPanel.visible = true;
-    DeptChairSignPanel.enabled = false;
-    DeanSignPanel.visible = true;
-    DeanSignPanel.enabled = false;
-    if (AVPCB.value !== null) {
-        AVPSignPanel.visible = true;
-        AVPSignPanel.enabled = false;
-        HRSSignPanel.visible = true;
-        HRSSignPanel.enabled = true;
-    } else {
-        AVPSignPanel.visible = false;
-        HRSSignPanel.visible = false;
-    }
-    if (FacultyCB.value == "1") {
-        FacultySignPanel.visible = true;
-        FacultySignPanel.enabled = false;
-    } else {
-        FacultySignPanel.visible = false;
-    }
-
-}
-if (StageIndicator.value == "ToRequestor") {
-    ParticipationDetails.enabled = true;
-    //SupDocPanel.visible = false;
-    DeptCooPanel.visible = false;
-    DeptCooPanel.enabled = false;
-    //FacultySignPanel.visible = false;
-    //FacultySignPanel.enabled = false;
-    DeptChairSignPanel.visible = false;
-    DeptChairSignPanel.enabled = false;
-    DeanSignPanel.visible = false;
-    DeanSignPanel.enabled = false;
-    AVPSignPanel.visible = false;
-    DeptCooPanel.visible = true;
-    DeptCooPanel.enabled = true;
+if(StageIndicator.value == "ToHR" || StageIndicator.value == "ToHR2"){
+  ParticipationDetails.enabled =false;
+ // SupDocPanel.visible = false;
+  DeptCooPanel.visible = true;
+  DeptCooPanel.enabled = false;
+  //FacultySignPanel.visible = true;
+  //FacultySignPanel.enabled = false;
+  DeptChairSignPanel.visible = true;
+  DeptChairSignPanel.enabled = false;
+  DeanSignPanel.visible = true;
+  DeanSignPanel.enabled = false;
+  if(AVPCB.value !== null){
+  AVPSignPanel.visible = true;
+  AVPSignPanel.enabled = false;
     HRSSignPanel.visible = true;
-    AHRSign.visible = false;
-    AHRDate.visible = false;
-    AHRCB.visible = false;
-    AHRComments.visible = true;
-    AHRComments.enabled = false;
-    /*if(AHRCB.value !== null){
+    HRSSignPanel.enabled = true;
+  }else{
+  AVPSignPanel.visible = false; 
     HRSSignPanel.visible = false;
-    HRSSignPanel.enabled = false;
-    }else{
-    HRSSignPanel.visible = false; 
-    }*/
-    if (FacultyCB.value == "1") {
+  }
+   if (FacultyCB.value == "1") {
         FacultySignPanel.visible = true;
         FacultySignPanel.enabled = false;
     } else {
         FacultySignPanel.visible = false;
     }
 }
-if (StageIndicator.value == "ToHR1") {
-    ParticipationDetails.enabled = false;
-    //SupDocPanel.visible = false;
-    DeptCooPanel.visible = true;
-    DeptCooPanel.enabled = false;
-    //FacultySignPanel.visible = false;
-    //FacultySignPanel.enabled = false;
-    DeptChairSignPanel.visible = false;
-    DeptChairSignPanel.enabled = false;
-    DeanSignPanel.visible = false;
-    DeanSignPanel.enabled = false;
-    AVPSignPanel.visible = false;
-    HRSSignPanel.enabled = false;
-    HRSSignPanel.visible = false;
-    AHRComments.visible = false;
-    AHRSign.visible = false;
-    AHRDate.visible = false;
-    AHRCB.visible = false;
-    if (FacultyCB.value == "1") {
-        FacultySignPanel.visible = true;
-        FacultySignPanel.enabled = false;
-    } else {
-        FacultySignPanel.visible = false;
-    }
-
+if(StageIndicator.value == "ToRequestor"){
+  ParticipationDetails.enabled =true;
+  //SupDocPanel.visible = false;
+  DeptCooPanel.visible = false;
+  DeptCooPanel.enabled = false;
+  FacultySignPanel.visible = false;
+  FacultySignPanel.enabled = false;
+  DeptChairSignPanel.visible = false;
+  DeptChairSignPanel.enabled = false;
+  DeanSignPanel.visible = false;
+  DeanSignPanel.enabled = false;
+  AVPSignPanel.visible = false;
+  DeptCooPanel.visible = true;
+  DeptCooPanel.enabled = true;
+  HRSSignPanel.visible = true;
+  AHRSign.visible = false;
+  AHRDate.visible = false;
+  AHRCB.visible = false;
+  AHRComments.visible = true;
+  AHRComments.enabled = false;
+  /*if(AHRCB.value !== null){
+  HRSSignPanel.visible = false;
+  HRSSignPanel.enabled = false;
+  }else{
+  HRSSignPanel.visible = false; 
+  }*/
+}
+if(StageIndicator.value == "ToHR1"){
+  debugger;
+  ParticipationDetails.enabled =false;
+  //SupDocPanel.visible = false;
+  DeptCooPanel.visible = true;
+  DeptCooPanel.enabled = false;
+  FacultySignPanel.visible = false;
+  FacultySignPanel.enabled = false;
+  DeptChairSignPanel.visible = false;
+  DeptChairSignPanel.enabled = false;
+  DeanSignPanel.visible = false;
+  DeanSignPanel.enabled = false;
+  AVPSignPanel.visible = false;  
+  HRSSignPanel.enabled = false; 
+  HRSSignPanel.visible = false; 
+  AHRComments.visible = false;
+  AHRSign.visible = false;
+  AHRDate.visible = false;
+  AHRCB.visible = false;
+  
 }
         }
 	}
@@ -272,8 +260,7 @@ if (StageIndicator.value === null) {
                                 DeptId.value = myresponse[0].DEPTID;
                                 Department.value = myresponse[0].DEPTNAME;
                                 FacultyUserId.value = myresponse[0].EMP_USERID;
-                                //FacultyEmail.value = myresponse[0].EMAILID;
-                              FacultyEmail.value = "chaitanya.sai@thoughtfocus.com";
+                                FacultyEmail.value = myresponse[0].EMAILID;
                               college.value = myresponse[0].FUL_COLLEGE;
                              if(myresponse[0].UNION_CD == "M80"|| myresponse[0].UNION_CD == "M98"){
                                   MPPCB.visible = true;
@@ -361,8 +348,7 @@ if (StageIndicator.value === null) {
                                             DeptId.value = myresponse[n].DEPTID;
                                             Department.value = myresponse[n].DEPTNAME;
                                             
-                                           // FacultyEmail.value = myresponse[n].EMAILID;
-                                           FacultyEmail.value = "chaitanya.sai@thoughtfocus.com";
+                                            FacultyEmail.value = myresponse[n].EMAILID;
                                           college.value = myresponse[n].FUL_COLLEGE;
                              if(myresponse[n].UNION_CD == "M80"|| myresponse[n].UNION_CD == "M98"){
                                   MPPCB.visible = true;
@@ -452,8 +438,7 @@ function getDeanData(college){
                         success: function(myresponse) {
                           DeanUserId.value = myresponse[0].EMP_USERID;
                           DeanName.value = myresponse[0].EMPNAME;
-                          //DeanEmail.value = myresponse[0].EMP_EMAIL;
-                          DeanEmail.value = "chaitanya.sai@thoughtfocus.com";
+                          DeanEmail.value = myresponse[0].EMP_EMAIL;
                            //DeanEmail.value = "yjayaram@fullerton.edu";
                         }
    });
@@ -1231,9 +1216,8 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
                                        // DeanEmail.value = "yjayaram@fullerton.edu";
                                         
                                         ChairUserId.value  = chairInfoResult[0].CHAIR_USERID;
-										//ChairEmail.value  = chairInfoResult[0].CHAIR_EMAIL;
+										ChairEmail.value  = chairInfoResult[0].CHAIR_EMAIL;
                                         ChairName.value =  chairInfoResult[0].CHAIR_NAME;
-                                      ChairEmail.value = "chaitanya.sai@thoughtfocus.com";
                                       	//ChairEmail.value = "yjayaram@fullerton.edu";
                                         
                                     }
@@ -1265,8 +1249,7 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
                   PreparerName.value = userValue;
-                  //InitiatorEmail.value = myresopnse[0].EMAILID;
-                  InitiatorEmail.value = "chaitanya.sai@thoughtfocus.com";
+                  InitiatorEmail.value = myresopnse[0].EMAILID;
                 },
                 error: function(error) {
                     alert("error block=" + error);
@@ -1299,8 +1282,7 @@ $.ajax({
                         success: function(myresponse) {
                           DeanUserId.value = myresponse[0].EMP_USERID;
                           DeanName.value = myresponse[0].EMPNAME;
-                          //DeanEmail.value = myresponse[0].EMP_EMAIL;
-                          DeanEmail.value = "chaitanya.sai@thoughtfocus.com";
+                          DeanEmail.value = myresponse[0].EMP_EMAIL;
                           // DeanEmail.value = "yjayaram@fullerton.edu";
                         }
    });
@@ -1779,12 +1761,12 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
             if(CWID.value !== null){
  aftiaDescCWID.value = PrintName.value + " "+ CWID.value ;
 }
-EmailSubject.value = "Test - Faculty Early Retirement Program Request - "+FacultyLastName.value+", "+FacultyFirstName.value;
+EmailSubject.value = "Faculty Early Retirement Program Request - "+FacultyLastName.value+", "+FacultyFirstName.value;
 
-DeanEmail.value = "chaitanya.sai@thoughtfocus.com";
-ChairEmail.value = "chaitanya.sai@thoughtfocus.com";
-FacultyEmail.value = "chaitanya.sai@thoughtfocus.com";
-InitiatorEmail.value = "chaitanya.sai@thoughtfocus.com";
+/*DeanEmail.value = "julnunez@fullerton.edu";
+ChairEmail.value = "julnunez@fullerton.edu";
+FacultyEmail.value = "julnunez@fullerton.edu";
+InitiatorEmail.value = "julnunez@fullerton.edu";*/
 
 var flag = 0;
 /*if(flag === 0){

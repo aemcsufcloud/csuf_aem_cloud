@@ -311,6 +311,7 @@ if(StageIndicator.value == "ToPayroll"){
   employeeInformation.enabled = false;
     CourseInformation.enabled = false;
     SupportingDocuments.enabled = false;
+    SubstituteSignaturePanel.enabled = false;
    if(OptionalReviewerSignature.value !== null){
     OptionalReviewerSignPanel.visible = true;
     OptionalReviewerSignPanel.enabled = false;
@@ -389,8 +390,7 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_guideRoo
                     dataType: 'json',
                     success: function(response) {                        
                         PreparedBy.value = response[0].EMP_NAME;
-                      //  PreparerEmail.value = response[0].EMAILID;
-                       PreparerEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                        PreparerEmail.value = response[0].EMAILID;
                       	PreparerUserID.value = response[0].EMP_USERID;
                         LoggedInUserDeptID.value = response[0].DEPTID;
                         Division.value = response[0].DIVSION;
@@ -472,8 +472,7 @@ if (StageIndicator.value === null && formSavedStatus.value !== "1") {
 					SubstituteFacultyUserID.value = response[0].EMP_USERID;
                                 SubstituteFacultyName.value = response[0].EMP_NAME;
                               
-                               // SubstituteFacultyEmail.value = response[0].EMAILID;
-                    SubstituteFacultyEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                SubstituteFacultyEmail.value = response[0].EMAILID;
                     gifModal.style.display = "none";
                     modal.style.display = "none";
 
@@ -562,8 +561,7 @@ if (StageIndicator.value === null && formSavedStatus.value !== "1") {
                               getChairDeanDetails(DeptId.value);
                                 SubstituteFacultyUserID.value = response[n].EMP_USERID;
                                 SubstituteFacultyName.value = response[n].EMP_NAME;
-                              //  SubstituteFacultyEmail.value = response[n].EMAILID;
-                               SubstituteFacultyEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                SubstituteFacultyEmail.value = response[n].EMAILID;
                                 rButtonStatus = true;
                                 break;
                             }
@@ -654,8 +652,7 @@ function getChairDeanDetails(deptId){
                 if(chairDeanDetails[0].CHAIR_NAME === ""){
                   hidden_chair_name.value = "Administrator";
                 }
-				//ChairEmail.value = chairDeanDetails[0].CHAIR_EMAIL;
-              ChairEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+				ChairEmail.value = chairDeanDetails[0].CHAIR_EMAIL;
               
 				//hidden_dean_userID.value = chairDeanDetails[0].DEAN_USERID;
 				//hidden_dean_name.value = chairDeanDetails[0].DEAN_NAME;
@@ -685,8 +682,7 @@ if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
         success: function(myresopnse) {
             if (myresopnse.length !== 0) {
            
-               // DeanEmail.value = myresopnse[0].EMP_EMAIL;
-               DeanEmail.value  = "shreyas.manjunatha@thoughtfocus.com";
+                DeanEmail.value = myresopnse[0].EMP_EMAIL;
                 DeanName.value = myresopnse[0].EMPNAME;
                 DeanUserID.value = myresopnse[0].EMP_USERID;
               
@@ -738,10 +734,8 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_employee
         with(scope) {
             if(StageIndicator.value === null){
   if(this.value !== null){
-    //SubstituteFacultyEmail.value = this.value;
-     SubstituteFacultyEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-  //  var email = this.value;
-     var email = "shreyas.manjunatha@thoughtfocus.com";
+    SubstituteFacultyEmail.value = this.value;
+    var email = this.value;
     if(email.includes("@")){
       SubstituteFacultyUserID.value = email.substring(0, email.indexOf("@"));
     }else{
@@ -896,8 +890,7 @@ function getChairDeanDetails(deptId){
                 if(chairDeanDetails[0].CHAIR_NAME === ""){
                   ChairName.value = "Administrator";
                 }
-				//ChairEmail.value = chairDeanDetails[0].CHAIR_EMAIL;
-              ChairEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+				ChairEmail.value = chairDeanDetails[0].CHAIR_EMAIL;
                
 			
 
@@ -921,8 +914,7 @@ function getDean(college){
         dataType: 'json',
         success: function(myresopnse) {
             if (myresopnse.length !== 0) {
-                //DeanEmail.value = myresopnse[0].EMP_EMAIL;
-               DeanEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                DeanEmail.value = myresopnse[0].EMP_EMAIL;
               	
                 DeanName.value = myresopnse[0].EMPNAME;
                 DeanUserID.value = myresopnse[0].EMP_USERID;
@@ -991,8 +983,7 @@ if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
               	//DeanEmail.value = "yjayaram@fulleron.edu";
                 //DeanName.value = myresopnse[0].DEAN_NAME;
                 //DeanUserID.value = myresopnse[0].DEAN_USERID;
-               // ChairEmail.value =  myresopnse[0].CHAIR_EMAIL;
-                ChairEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                ChairEmail.value =  myresopnse[0].CHAIR_EMAIL;
                 ChairUserID.value = myresopnse[0].CHAIR_USERID;
                 ChairName.value = myresopnse[0].CHAIR_NAME;
             } else {
@@ -1051,19 +1042,6 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_TermEndD
 	}
 }
 /**
- * @function ta_substitute_appointment_form_ta_substitute_appointment_form.generated_EnterLastNameText_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-ta_substitute_appointment_form_ta_substitute_appointment_form.generated_EnterLastNameText_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.enabled=true;
-
-        }
-	}
-}
-/**
  * @function ta_substitute_appointment_form_ta_substitute_appointment_form.generated_EnterLastNameText_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1089,8 +1067,7 @@ if ((StageIndicator.value === null) || (StageIndicator.value == "ToRequestor")) 
                     for (var i = 0; i < fundApproverResult.length; i++) {
                         var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
                         //var uid = fundApproverResult[i].USERID;
-                       // var uid = fundApproverResult[i].EMAILID;
-                       var uid = "shreyas.manjunatha@thoughtfocus.com";
+                        var uid = fundApproverResult[i].EMAILID;
                         var idItem = i + 1;
                         //var jbcode = item.text;
                         appResult.push(item + " - " + uid);
@@ -1110,81 +1087,6 @@ if ((StageIndicator.value === null) || (StageIndicator.value == "ToRequestor")) 
         });
     }
 }
-        }
-	}
-}
-/**
- * @function ta_substitute_appointment_form_ta_substitute_appointment_form.generated_EnterLastNameText_valueCommit1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-ta_substitute_appointment_form_ta_substitute_appointment_form.generated_EnterLastNameText_valueCommit1 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
-    var appResult = [];
-    if (this.value !== null) {
-        $.ajax({
-            type: 'GET',
-            url: "/bin/getFAERData",
-            data: {
-                action: "FAER_SEARCH_APPROVER",
-                lastName: this.value
-            },
-            dataType: 'json',
-            success: function(fundApproverResult) {
-                if (fundApproverResult.length !== 0) {
-                    //appResult.push("Select Optional Reviewer");
-                    for (var i = 0; i < fundApproverResult.length; i++) {
-                        var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
-                        //var uid = fundApproverResult[i].USERID;
-                     //   var uid = fundApproverResult[i].EMAILID;
-                        var uid = "shreyas.manjunatha@thoughtfocus.com";
-                        var idItem = i + 1;
-                        //var jbcode = item.text;
-                        appResult.push(item + " - " + uid);
-                    }
-                    OptionalReviewerDropDown.value = "";
-                    OptionalReviewerDropDown.items = appResult;
-
-                } else {
-                    showErrorModal("Alert!", "No matching records found");
-                    OptionalReviewerDropDown.items = [];
-                    OptionalReviewerDropDown.value = "";
-                    OptionalReviewerName.value = "";
-                    OptionalReviewerUserId.value = "";
-                    OptionalReviewerEmailId.value = "";
-                }
-            }
-        });
-    }
-}
-
-        }
-	}
-}
-/**
- * @function ta_substitute_appointment_form_ta_substitute_appointment_form.generated_OptionalReviewerDropDown_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-ta_substitute_appointment_form_ta_substitute_appointment_form.generated_OptionalReviewerDropDown_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.enabled=true;
-        }
-	}
-}
-/**
- * @function ta_substitute_appointment_form_ta_substitute_appointment_form.generated_OptionalReviewerDropDown_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-ta_substitute_appointment_form_ta_substitute_appointment_form.generated_OptionalReviewerDropDown_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.value= "Joseph Luzzi - shreyas.manjunatha@thoughtfocus.com";
-
         }
 	}
 }
@@ -1243,82 +1145,8 @@ function getEmployeeDetails(approverEmplId) {
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         OptionalReviewerUserId.value = myresopnse[0].EMP_USERID;
-                       // OptionalReviewerEmailId.value = myresopnse[0].EMAILID;  
-                        OptionalReviewerEmailId.value ="shreyas.manjunatha@thoughtfocus.com";
+                        OptionalReviewerEmailId.value = myresopnse[0].EMAILID;  
                         OptionalReviewerName.value = myresopnse[0].APPROVER_NAME;
-                    } else {
-                        OptionalReviewerName.value = "";
-                        OptionalReviewerUserId.value = "";
-                        OptionalReviewerEmailId.value = "";
-                    }
-                }
-            });
-        }
-    }
-}
-        }
-	}
-}
-/**
- * @function ta_substitute_appointment_form_ta_substitute_appointment_form.generated_OptionalReviewerDropDown_valueCommit1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-ta_substitute_appointment_form_ta_substitute_appointment_form.generated_OptionalReviewerDropDown_valueCommit1 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
-    var approverName = this.value;
-    var approverEmplId;
-    if (approverName != "Select Optional Reviewer" && approverName !== "") {
-        approverName = approverName.substr(0, approverName.indexOf(' - '));
-        OptionalReviewerName.value = approverName;
-        //BudgetAnalystName_1.value = approverName;
-        $.ajax({
-            type: 'GET',
-            url: "/bin/getFAERData",
-            data: {
-                action: "FAER_APPROVER_EMPID",
-                approverName: approverName
-            },
-            dataType: 'json',
-            success: function(myresopnse) {
-                if (myresopnse[0].EMPLID !== null) {
-                    approverEmplId = myresopnse[0].EMPLID;
-                    getEmployeeDetails(approverEmplId);
-                } else {
-                     OptionalReviewerName.value = "";
-                     OptionalReviewerUserId.value = "";
-                     OptionalReviewerEmailId.value = "";
-                }
-            }
-        });
-    } else {
-        OptionalReviewerName.value = "";
-        OptionalReviewerUserId.value = "";
-        OptionalReviewerEmailId.value = "";
-    }
-}
-
-function getEmployeeDetails(approverEmplId ) {
-    if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
-        if (approverEmplId !== null) {
-            $.ajax({
-                type: 'GET',
-                url: "/bin/getFAERData",
-                data: {
-                    action: "FAER_APPROVER_DETAILS",
-                    approverEmplID: approverEmplId
-                },
-                dataType: 'json',
-                success: function(myresopnse) {
-                    if (myresopnse.length !== 0) {
-                        OptionalReviewerUserId.value = myresopnse[0].EMP_USERID;
-                        //OptionalReviewerEmailId.value = myresopnse[0].EMAILID;
-                        // AcademicDepartmentReviewerEmailId.value = "yjayaram@fullerton.edu";    
-                        //OptionalReviewerEmailId.value = "julnunez@FULLERTON.EDU";
-                       // OptionalReviewerEmailId.value = "yjayaram@fullerton.edu";
-                       OptionalReviewerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
                     } else {
                         OptionalReviewerName.value = "";
                         OptionalReviewerUserId.value = "";
@@ -1469,8 +1297,7 @@ if(StageIndicator.value === null || StageIndicator.value == "ToRequestor"){
 				  
 				  if(departmentHeadInfo == key){				  
 					  departmentHeadActualInfoArray = departmentDetailsListObj[key].split(" - ");
-                    	//DeanDesigneeEmail.value = departmentHeadActualInfoArray[0];  
-                    DeanDesigneeEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                    	DeanDesigneeEmail.value = departmentHeadActualInfoArray[0];  
                     	DeanDesigneeUserID.value = departmentHeadActualInfoArray[1];                    
                         DeanDesigneeName.value = DeanNameSelectDD.value;
 
@@ -2069,19 +1896,16 @@ handleDraftSave(this);
 ta_substitute_appointment_form_ta_substitute_appointment_form.generated_submit1600234699256_click0 = function (scope) {
     with(this) {
         with(scope) {
-            /*var testEmail = "nvadlakunta@fullerton.edu";*/
+            /*var testEmail = "nvadlakunta@fullerton.edu";
 
-
-var testEmail = "shreyas.manjunatha@thoughtfocus.com";
 ChairEmail.value = testEmail;
 PreparerEmail.value = testEmail;
 DeanEmail.value = testEmail;
-SubstituteFacultyEmail.value = testEmail;
-
+SubstituteFacultyEmail.value = testEmail;*/
 
 if(CWID.value !== null){ 
  	aftiaDescCWID.value = EmpName.value + " "+ CWID.value;
- 	EmailSubject.value = "Test - TA Substitute Appointment Form - " +EmpName.value+", "+DeptUnitNum.value;
+ 	EmailSubject.value = "TA Substitute Appointment Form - " +EmpName.value+", "+DeptUnitNum.value;
 }
 
 guideBridge.submit();

@@ -338,29 +338,6 @@ alert("error block="+error);
 	}
 }
 /**
- * @function vision_life_ltd_enrollment_vision_life_ltd_enrollment.generated_workflow_initiator_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-vision_life_ltd_enrollment_vision_life_ltd_enrollment.generated_workflow_initiator_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            $.ajax({
-
-    type: 'GET',
-
-    url: "/bin/getLoggedUserId",
-    dataType: 'json',
-    success: function(myresopnse) {
-       // gifModal.style.display = "block";
-        
-      workflow_initiator.value = myresopnse.userId;
-    }
-});
-        }
-	}
-}
-/**
  * @function vision_life_ltd_enrollment_vision_life_ltd_enrollment.generated_changeTypePlan1_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -681,7 +658,7 @@ if(date_Initiated.value === null){
  var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
@@ -954,12 +931,9 @@ vision_life_ltd_enrollment_vision_life_ltd_enrollment.generated_saveguidedraft15
         with(scope) {
             if(ssn.value !== null){
   formSavedStatus.value = "1";
-  aftiaDescCWID.value = first_Name.value + " " + last_Name.value;
   handleDraftSave(this);
 }else{
-  aftiaDescCWID.value = first_Name.value + " " + last_Name.value;
   handleDraftSave(this);
-  
 }
 
 
@@ -1049,13 +1023,6 @@ if (ssn.value !== null && changeTypePlan1.value === null && changeTypePlan2.valu
 
 } else {
     modal.style.display = "none";
-  aftiaDescCWID.value = first_Name.value + " " + last_Name.value;
-  if(last_Name.value !== null){
-    EmailSubject.value = "Test - Vision LIFE-LTD Enrollment - "+last_Name.value;
-  }else{
-    EmailSubject.value = "Test - Vision LIFE-LTD Enrollment";
-  }
-  //employeeEmail.value = "DL-TotalWellness@fullerton.edu";
   employeeEmail.value = "yjayaram@fullerton.edu";
     guideBridge.submit();
 }

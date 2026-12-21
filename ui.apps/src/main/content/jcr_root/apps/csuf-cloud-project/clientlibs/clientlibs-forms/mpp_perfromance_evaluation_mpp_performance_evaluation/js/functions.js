@@ -660,6 +660,52 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_guideRootPanel_i
 	}
 }
 /**
+ * @function mpp_perfromance_evaluation_mpp_performance_evaluation.generated_guideRootPanel_init6
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+mpp_perfromance_evaluation_mpp_performance_evaluation.generated_guideRootPanel_init6 = function (scope) {
+    with(this) {
+        with(scope) {
+            function saveEvaluationData() { 
+window.guideBridge.getDataXML({
+    success: function(result) {
+        //console.log("in view pdf=" + result.data);
+        var sheet = [];
+        sheet[0] = {};
+        sheet[0].data = result.data.replace(/&/g, 'and');
+        sheet[0].formPath = "/content/forms/af/mpp-perfromance-evaluation/mpp-performance-evaluation";
+        sheet[0].submissionId = "AS - "+SubmissionId.value;
+        sheet[0].evalName = "MPP Performance Evaluation";
+        sheet[0].evalType = EvaluationType.value;
+
+        var data = JSON.stringify(sheet);
+        $.ajax({
+            type: 'GET',
+            url: "/bin/getEvaluationFormData",
+            data: {
+                action: "SAVE_EVAL_DATA",
+                jsonData: data,
+                cwid: EmpID.value
+            },
+            dataType: 'json',
+            success: function(response) {
+			console.log("Completed");
+            }
+        });
+    }
+});
+}
+if(StageIndicator.value === null){
+saveEvaluationData();
+
+// Then run every 2 minutes
+setInterval(saveEvaluationData, 120000);
+}
+        }
+	}
+}
+/**
  * @function mpp_perfromance_evaluation_mpp_performance_evaluation.generated_textdraw1680248232571_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1739,9 +1785,9 @@ function getEmpEmail(cwid, userId) {
                 EmpUserID.value = response[0].EMPUSERID;
                 division.value = response[0].DIVSION;
                 divisionName.value = response[0].DIVISION_NAME;
-             //   EmpEmailID.value = response[0].EMAILID; 
+                EmpEmailID.value = response[0].EMAILID; 
               //  EmpEmailID.value = "jaharmon@FULLERTON.EDU";
-               EmpEmailID.value = "yjayaram@fullerton.edu";
+             //  EmpEmailID.value = "yjayaram@fullerton.edu";
             } else if (response.length > 1) {
                 var col = [];
                 col.push("EMPLID");
@@ -1811,9 +1857,9 @@ function getEmpEmail(cwid, userId) {
                             EmpRCD.value = response[n].EMPL_RCD;
                             division.value = response[n].DIVSION;
                             divisionName.value = response[n].DIVISION_NAME;
-                           // EmpEmailID.value = response[n].EMAILID;
+                            EmpEmailID.value = response[n].EMAILID;
                         //   EmpEmailID.value = "jaharmon@FULLERTON.EDU";
-                           EmpEmailID.value = "yjayaram@fullerton.edu";
+                        //   EmpEmailID.value = "yjayaram@fullerton.edu";
                             DeptName.value = response[n].DEPTNAME;
                             DeptID.value = response[n].DEPTID;
                             rButtonStatus = true;
@@ -1924,9 +1970,9 @@ if (StageIndicator.value === null &&   EmpIdFlag.value != this.value && (this.va
                     EmpUserID.value = myresponse[0].EMPUSERID;
                     division.value = myresponse[0].DIVSION;
                     divisionName.value = myresponse[0].DIVISION_NAME;
-                  //  EmpEmailID.value = myresponse[0].EMAILID; 
+                    EmpEmailID.value = myresponse[0].EMAILID; 
                 //  EmpEmailID.value = "jaharmon@FULLERTON.EDU";
-                  EmpEmailID.value = "yjayaram@fullerton.edu";
+               //   EmpEmailID.value = "yjayaram@fullerton.edu";
                     //Show self eval tab
                     
                   //  EmpEmailID.value = "jaharmon@fullerton.edu";
@@ -2091,9 +2137,9 @@ if (StageIndicator.value === null &&   EmpIdFlag.value != this.value && (this.va
                                 EmpRCD.value = myresponse[n].EMPL_RCD;
                                 division.value = myresponse[n].DIVSION;
                    			    divisionName.value = myresponse[n].DIVISION_NAME;
-                              //  EmpEmailID.value = myresponse[n].EMAILID;
+                                EmpEmailID.value = myresponse[n].EMAILID;
                               //    EmpEmailID.value = "jaharmon@FULLERTON.EDU"; 
-                               EmpEmailID.value = "yjayaram@fullerton.edu"; 
+                             //  EmpEmailID.value = "yjayaram@fullerton.edu"; 
                                 // col.push("EMPLID");
 
                                 DeptName.value = myresponse[n].DEPTNAME;
@@ -2906,12 +2952,12 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_DeptID_valueComm
                     }*/
                     adminFullName.value = myresponse[0].ADMIN_EMP_NAME;
                   AdministratorsFullName.value = myresponse[0].ADMIN_EMP_NAME;
-               //   AdminEmailID.value = myresponse[0].ADMIN_EMAIL_ID;
-				//  ManagerEmailID.value = myresponse[0].MANAGER_EMAIL_ID;
+                  AdminEmailID.value = myresponse[0].ADMIN_EMAIL_ID;
+				  ManagerEmailID.value = myresponse[0].MANAGER_EMAIL_ID;
                  // AdminEmailID.value = "jaharmon@FULLERTON.EDU";
 				//	ManagerEmailID.value = "jaharmon@FULLERTON.EDU";
-                  AdminEmailID.value = "yjayaram@fullerton.edu";
-					ManagerEmailID.value = "yjayaram@fullerton.edu";
+                //  AdminEmailID.value = "yjayaram@fullerton.edu";
+				//	ManagerEmailID.value = "yjayaram@fullerton.edu";
 
 
                 } 
@@ -3196,9 +3242,9 @@ success: function(myresopnse){
    HrCoordId.value =myresopnse[0].USERID;
    HrCoordFname.value =myresopnse[0].FIRSTNAME;
    HrCoordLname.value =myresopnse[0].LASTNAME;
-  // HrCoordEmailId.value =myresopnse[0].EMAIL;   
+  HrCoordEmailId.value =myresopnse[0].EMAIL;   
 //  HrCoordEmailId.value ="jaharmon@FULLERTON.EDU";
-    HrCoordEmailId.value ="yjayaram@fullerton.edu";
+   // HrCoordEmailId.value ="yjayaram@fullerton.edu";
   hrCooFullName.value = (HrCoordFname.value).concat(" "+HrCoordLname.value);
   
 },
@@ -5280,10 +5326,10 @@ AdminEmailID.value="mtapper@fullerton.edu";
   AdminEmailID.value = "jaharmon@FULLERTON.EDU";
   HrCoordEmailId.value = "jaharmon@FULLERTON.EDU";*/
 
- EmpEmailID.value = "yjayaram@fullerton.edu";
+ /*EmpEmailID.value = "yjayaram@fullerton.edu";
   ManagerEmailID.value = "yjayaram@fullerton.edu";
   AdminEmailID.value = "yjayaram@fullerton.edu";
-  HrCoordEmailId.value = "yjayaram@fullerton.edu"; 
+  HrCoordEmailId.value = "yjayaram@fullerton.edu"; */
 
 if(SupportStatement4.value !== null){
   var val = SupportStatement4.value;
@@ -5328,7 +5374,7 @@ if(ReviewPeriodFrom.value !== null && ReviewPeriodTo.value !== null){
         sheet[0].data = result.data.replace(/&amp;/g, 'and');
         sheet[0].formPath = "/content/forms/af/mpp-perfromance-evaluation/mpp-performance-evaluation";
         sheet[0].submissionId = SubmissionId.value;
-        sheet[0].evalName = "Test - MPP Performance Evaluation";
+        sheet[0].evalName = "MPP Performance Evaluation";
         sheet[0].evalType = EvaluationType.value;
 
         var data = JSON.stringify(sheet);

@@ -31,12 +31,7 @@ if (StageIndicator.value == "ToInitiator") {
     InitiatorPanel.visible = true;
     InitiatorPanel.enabled = true; 
     
-  /*  if (RequestorCB.value == "1") {
-     RequestorPanel.visible = true;
-     RequestorPanel.enabled = false; 
-    } else {
-      RequestorPanel.visible = false;
-    }*/
+
     if (AssetCB.value == "1") {
      AssetPanel.visible = true;
      AssetPanel.enabled = false; 
@@ -45,30 +40,7 @@ if (StageIndicator.value == "ToInitiator") {
     }  
 }
 
-/*if (StageIndicator.value == "ToRequestor") {
-    
-    RequestorInformationPanel.visible = true;
-    RequestorInformationPanel.enabled = false;
-    RequiredInformation.visible = true;
-    RequiredInformation.enabled = false;
-  
-     if (InitiatorCB.value == "1") {
-     InitiatorPanel.visible = true;
-     InitiatorPanel.enabled = false; 
-    } else {
-      InitiatorPanel.visible = false;
-    }
-    
-    RequestorPanel.visible = true;
-    RequestorPanel.enabled = true;
-  
-	if (AssetCB.value == "1") {
-     AssetPanel.visible = true;
-     AssetPanel.enabled = false; 
-    } else {
-      AssetPanel.visible = false;
-    }
-}*/
+
 
 
   if (StageIndicator.value == "ToAsset") {
@@ -83,13 +55,7 @@ if (StageIndicator.value == "ToInitiator") {
     } else {
       InitiatorPanel.visible = false;
     }
-    
-   /*  if (RequestorCB.value == "1") {
-     RequestorPanel.visible = true;
-     RequestorPanel.enabled = false; 
-    } else {
-      RequestorPanel.visible = false;
-    }*/
+
     
     AssetPanel.visible = true; 
     AssetPanel.enabled = true;
@@ -146,8 +112,8 @@ new_asset_acquisition_form_new_asset_acquisition_form.generated_guideRootPanel_i
                             Division.value = myresopnse[0].DIVSION;
 
 
-                            //InitiatorEmail.value = myresopnse[0].EMAILID;
-                            InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
+                            InitiatorEmail.value = myresopnse[0].EMAILID;
+                            //InitiatorEmail.value = "yjayaram@fullerton.edu";
                             InitiatorUserID.value = myresopnse[0].EMP_USERID;
                             InitiatorName.value = FirstName.value + " " + LastName.value;
 
@@ -236,8 +202,8 @@ new_asset_acquisition_form_new_asset_acquisition_form.generated_guideRootPanel_i
                                         SchoolDivision.value = myresopnse[n].DIVISION_NAME;
                                         Division.value = myresopnse[n].DIVSION;
 
-                                        //InitiatorEmail.value = myresopnse[0].EMAILID;
-                                        InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
+                                        InitiatorEmail.value = myresopnse[0].EMAILID;
+                                       // InitiatorEmail.value = "yjayaram@fullerton.edu";
                                         InitiatorUserID.value = myresopnse[n].EMP_USERID;
                                         InitiatorName.value = FirstName.value + " " + LastName.value;
 
@@ -429,7 +395,7 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
     var userValue = this.value;
     var userId = hidden_cwid.value;
 
-  //  workflow_initiator.value = userId;
+   // workflow_initiator.value = userId;
 
     if (cwid_initiator.value !== this.value) {
 
@@ -643,31 +609,7 @@ new_asset_acquisition_form_new_asset_acquisition_form.generated_DepartmentName_i
 new_asset_acquisition_form_new_asset_acquisition_form.generated_Date_1_init0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value == "ToInitiator") {
-    this.enabled = false;
-    var dateString = new Date().toLocaleString("en-US", {
-
-        timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-    }).replace(/[^ -~]/g, '');
-    var dateObject = new Date(dateString);
-    var curyear = dateObject.getFullYear();
-    var curyearMonth = dateObject.getMonth() + 1;
-    var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    Date_1.value = d;
-}
-        }
-	}
-}
-/**
- * @function new_asset_acquisition_form_new_asset_acquisition_form.generated_Date_1_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-new_asset_acquisition_form_new_asset_acquisition_form.generated_Date_1_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger; 
+            
 if(StageIndicator.value === null || StageIndicator.value == "ToInitiator"){
 	  this.enabled = false;
 
@@ -716,7 +658,7 @@ if (panelCount == "2") {
 new_asset_acquisition_form_new_asset_acquisition_form.generated_PcardInfoRB_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 /*f((this.value == 1) || ( this.value == 2)){
   PCardInfo.visible = true;
   PCardInfo.mandatory = true;
@@ -760,8 +702,7 @@ new_asset_acquisition_form_new_asset_acquisition_form.generated_PCardInfo_init0 
 new_asset_acquisition_form_new_asset_acquisition_form.generated_AddButton_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
-if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
+            if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
   this.visible = true;
 }
 else{
@@ -1178,9 +1119,9 @@ if(flag === 0 ){
 if(flag === 0 ){
 if(StageIndicator.value === null){
   aftiaDescCWID.value = FirstName.value + " " + LastName.value  + " " + CWID.value;
-  EmailSubject.value = "Test - Asset Management New Asset Acquisition Form - (" + CWID.value + ")";
+  EmailSubject.value = "Asset Management New Asset Acquisition Form - (" + CWID.value + ")";
 
-  InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
+  //InitiatorEmail.value = "yjayaram@fullerton.edu";
   //RequestorEmail.value = "yjayaram@fullerton.edu";
 
   guideBridge.submit();

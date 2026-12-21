@@ -977,8 +977,7 @@ $.ajax({
             RequestorName.value = userValue;
             
             RequestorUserID.value = myresopnse[0].EMPUSERID;
-            //RequestorEmail.value = myresopnse[0].EMAILID;
-            RequestorEmail.value = "chaitanya.sai@thoughtfocus.com";
+            RequestorEmail.value = myresopnse[0].EMAILID;
             InitiatorUserName.value = userValue;
           },
           error: function(error) {
@@ -1111,7 +1110,7 @@ hr_access_request_hr_access_request_form.generated_guideRootPanel_init3 = functi
 
        //Delete incomplete rows
        if(TypeOfAccess.value == "1" ){
-       //    IsFAR.value = "0";
+          // IsFAR.value = "0";
 var rowcount1 = HumanResourcesDistributedRolesTable.instanceManager.instanceCount;
          CentralUser.value = "0";
 debugger;
@@ -1135,7 +1134,7 @@ while(n > 0) {
 }
 if(TypeOfAccess.value == "2"  ){
   CentralUser.value = "1";
-   //IsFAR.value = "0";
+  // IsFAR.value = "0";
   var rowcount2 = HumanResourcesCoreCentralRolesTable.instanceManager.instanceCount;
 if(rowcount2 >= 1){ 
   var k = HumanResourcesCoreCentralRolesTable.instanceManager.instanceCount;
@@ -1314,9 +1313,7 @@ ManagerEmail.value = "";
                             var span = document.getElementsByClassName("close")[0];
 
                             if (myresponse.length === 1) {
-                             CampusEmail.value = "soumya.ravindra@thoughtfocus.com"; 
-                              //  CampusEmail.value = myresponse[0].EMAIL;
-                              
+                                CampusEmail.value = myresponse[0].EMAIL;
                               	FirstName.value = myresponse[0].FIRST_NAME;
                                 LastName.value = myresponse[0].LAST_NAME;
                               EmployeeFullName.value = FirstName.value+" "+LastName.value;
@@ -1369,11 +1366,8 @@ ManagerEmail.value = "";
                                 } else if(empPosition == "Other"){
                                   EmploymentCatagory.value = "5";
                                 }
-                               
-                              EmployeeEmail.value = "soumya.ravindra@thoughtfocus.com";
-                              ManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
-                            //    EmployeeEmail.value = myresponse[0].EMAIL;
-                             // ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
+                                EmployeeEmail.value = myresponse[0].EMAIL;
+                              ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
                                 gifModal.style.display = "none";
                                 modal.style.display = "none";
 
@@ -1435,9 +1429,7 @@ ManagerEmail.value = "";
                                         if (rButtons[n].checked === false) {
                                             rButtonStatus = false;
                                         } else {
-                                          
-                                          CampusEmail.value = "soumya.ravindra@thoughtfocus.com";
-                                          //CampusEmail.value = myresponse[n].EMAIL;
+                                          CampusEmail.value = myresponse[n].EMAIL;
                                           FirstName.value = myresponse[n].FIRST_NAME;
                                           LastName.value = myresponse[n].LAST_NAME;
                                           EmployeeFullName.value = FirstName.value+" "+LastName.value;
@@ -1486,11 +1478,8 @@ ManagerEmail.value = "";
                                           } else if(empPosition == "Other"){
                                             EmploymentCatagory.value = "5";
                                           } 
-                                          
-                                          EmployeeEmail.value = "soumya.ravindra@thoughtfocus.com";
-                              ManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
-                                       //   EmployeeEmail.value = myresponse[n].EMAIL;
-                             // ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
+                                          EmployeeEmail.value = myresponse[n].EMAIL;
+                              ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
                                             rButtonStatus = true;
                                             break;
                                         }
@@ -1647,8 +1636,8 @@ if (StageIndicator.value === null) {
                         var span = document.getElementsByClassName("close")[0];
 
                         if (myresponse.length === 1) {
-                            CampusEmail.value = "soumya.ravindra@thoughtfocus.com";
-                            //  CampusEmail.value = myresponse[0].EMAIL;
+                           // CampusEmail.value = "soumya.ravindra@thoughtfocus.com";
+                            CampusEmail.value = myresponse[0].EMAIL;
 
                             FirstName.value = myresponse[0].FIRST_NAME;
                             LastName.value = myresponse[0].LAST_NAME;
@@ -1706,10 +1695,10 @@ if (StageIndicator.value === null) {
                                 EmploymentCatagory.value = "5";
                             }
 
-                            EmployeeEmail.value = "soumya.ravindra@thoughtfocus.com";
-                            ManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
-                            //    EmployeeEmail.value = myresponse[0].EMAIL;
-                            // ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
+                            //EmployeeEmail.value = "soumya.ravindra@thoughtfocus.com";
+                            //ManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
+                            EmployeeEmail.value = myresponse[0].EMAIL;
+                            ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
                             gifModal.style.display = "none";
                             modal.style.display = "none";
 
@@ -1777,8 +1766,8 @@ if (StageIndicator.value === null) {
                                         rButtonStatus = false;
                                     } else {
 
-                                        CampusEmail.value = "soumya.ravindra@thoughtfocus.com";
-                                        //CampusEmail.value = myresponse[n].EMAIL;
+                                       // CampusEmail.value = "soumya.ravindra@thoughtfocus.com";
+                                        CampusEmail.value = myresponse[n].EMAIL;
                                         FirstName.value = myresponse[n].FIRST_NAME;
                                         LastName.value = myresponse[n].LAST_NAME;
                                         chrsId.value = myresponse[n].CHRS_ID;
@@ -1831,10 +1820,10 @@ if (StageIndicator.value === null) {
                                             EmploymentCatagory.value = "5";
                                         }
 
-                                        EmployeeEmail.value = "soumya.ravindra@thoughtfocus.com";
-                                        ManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
-                                        //   EmployeeEmail.value = myresponse[n].EMAIL;
-                                        // ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
+                                        //EmployeeEmail.value = "soumya.ravindra@thoughtfocus.com";
+                                       // ManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
+                                        EmployeeEmail.value = myresponse[n].EMAIL;
+                                        ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
                                         rButtonStatus = true;
                                         break;
                                     }
@@ -1935,7 +1924,7 @@ hr_access_request_hr_access_request_form.generated_chrsId_init0 = function (scop
 hr_access_request_hr_access_request_form.generated_chrsId_init1 = function (scope) {
     with(this) {
         with(scope) {
-            //f (StageIndicator.value !== null) {
+            //if (StageIndicator.value !== null) {
   this.enabled = false;
 //}
         }
@@ -1949,7 +1938,7 @@ hr_access_request_hr_access_request_form.generated_chrsId_init1 = function (scop
 hr_access_request_hr_access_request_form.generated_chrsId_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 function getCaseId(){
   if(StageIndicator.value === null){
     $.ajax({
@@ -2021,11 +2010,10 @@ ManagerEmail.value = "";
 
                             var modal = document.getElementById('myModal');
                             var span = document.getElementsByClassName("close")[0];
-debugger;
                             if (myresponse.length === 1) {
                               CWID.value = myresponse[0].EMPLID;
-                                CampusEmail.value = "soumya.ravindra@thoughtfocus.com"; 
-                              //  CampusEmail.value = myresponse[0].EMAIL;
+                               // CampusEmail.value = "soumya.ravindra@thoughtfocus.com"; 
+                                CampusEmail.value = myresponse[0].EMAIL;
                               	FirstName.value = myresponse[0].FIRST_NAME;
                                 LastName.value = myresponse[0].LAST_NAME;
                               FirstNamePref.value = myresponse[0].PRE_FIRST_NAME;
@@ -2061,7 +2049,7 @@ debugger;
                                 } else {
                                   EmploymentType.value = "2";
                                 }
-                              debugger;
+
 
                               if(myresponse[0].EXPECTED_END_DATE.trim() !== "N/A"){
                                 var dateVal = myresponse[0].EXPECTED_END_DATE;                             
@@ -2080,10 +2068,10 @@ debugger;
                                 } else if(empPosition == "Other"){
                                   EmploymentCatagory.value = "5";
                                 }
-                                EmployeeEmail.value = "soumya.ravindra@thoughtfocus.com";
-                              ManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
-                            //    EmployeeEmail.value = myresponse[0].EMAIL;
-                             // ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
+                               // EmployeeEmail.value = "soumya.ravindra@thoughtfocus.com";
+                             // ManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
+                                EmployeeEmail.value = myresponse[0].EMAIL;
+                                ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
                                 gifModal.style.display = "none";
                                 modal.style.display = "none";
 
@@ -2092,7 +2080,6 @@ debugger;
                                 modal.style.display = "block";
 
                                 var col = [];
-                               // col.push("CHRS_ID");
                                 col.push("EMPLID");
                                 col.push("LAST_NAME");
                                 col.push("FIRST_NAME");
@@ -2119,11 +2106,10 @@ debugger;
                                     button.id = "rbtn";
                                     button.name = "group";
                                     button.value = "";
-									
+
                                     var tabCell1 = tr.insertCell(-1);
                                     tabCell1.appendChild(button);
-                                    var tabCell2 = tr.insertCell(-1);
-                         
+                                    var tabCell2 = tr.insertCell(-1);                 
                            			tabCell2.innerHTML = chrsId.value;
                                     for (var l = 0; l < col.length; l++) {
                                         var tabCell = tr.insertCell(-1);
@@ -2152,8 +2138,8 @@ debugger;
                                             rButtonStatus = false;
                                         } else {
                                           CWID.value = myresponse[n].EMPLID;
-                                          CampusEmail.value = "soumya.ravindra@thoughtfocus.com";
-                                          //CampusEmail.value = myresponse[n].EMAIL;
+                                         // CampusEmail.value = "soumya.ravindra@thoughtfocus.com";
+                                          CampusEmail.value = myresponse[n].EMAIL;
                                           FirstName.value = myresponse[n].FIRST_NAME;
                                           LastName.value = myresponse[n].LAST_NAME;
                                           FirstNamePref.value = myresponse[n].PRE_FIRST_NAME;
@@ -2204,10 +2190,10 @@ debugger;
                                           } else if(empPosition == "Other"){
                                             EmploymentCatagory.value = "5";
                                           } 
-                                          EmployeeEmail.value = "soumya.ravindra@thoughtfocus.com";
-                              ManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
-                                       //   EmployeeEmail.value = myresponse[n].EMAIL;
-                             // ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
+                                          //EmployeeEmail.value = "soumya.ravindra@thoughtfocus.com";
+                             // ManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
+                                          EmployeeEmail.value = myresponse[n].EMAIL;
+                             			  ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
                                             rButtonStatus = true;
                                             break;
                                         }
@@ -2285,18 +2271,6 @@ ManagerEmail.value = "";
 	}
 }
 /**
- * @function hr_access_request_hr_access_request_form.generated_CampusEmail_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-hr_access_request_hr_access_request_form.generated_CampusEmail_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.enabled=false;
-        }
-	}
-}
-/**
  * @function hr_access_request_hr_access_request_form.generated_FirstName_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -2317,6 +2291,18 @@ hr_access_request_hr_access_request_form.generated_LastName_init0 = function (sc
     with(this) {
         with(scope) {
             this.enabled = false;
+        }
+	}
+}
+/**
+ * @function hr_access_request_hr_access_request_form.generated_CampusEmail_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+hr_access_request_hr_access_request_form.generated_CampusEmail_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled=false;
         }
 	}
 }
@@ -2804,10 +2790,10 @@ hr_access_request_hr_access_request_form.generated_TypeOfAccess_valueCommit2 = f
     with(this) {
         with(scope) {
             if (StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor") {
-    debugger;
+
     if (this.value == 1) {
         SelectButton.enabled = true;
-var distrubetRolesArray = ["Student Appointment Processing", "TAE Appt Data Entry/Review", "TAE MPP Approver", "Recruiting", "Timekeeper", "MPP Time Approver Depts"];
+var distrubetRolesArray = ["TAE Appt Data Entry/Review", "TAE MPP Approver", "Recruiting - Student", "Recruiting - Staff", "Recruiting - Faculty", "Timekeeper", "MPP Time Approver Depts"];
        var rowcount1 = HumanResourcesDistributedRolesTable.instanceManager.instanceCount;
                     for (n = 0; n < rowcount1; n++) {
                         HumanResourcesDistributedRolesTable.instanceManager.instances[n].Role.items = distrubetRolesArray;
@@ -2844,7 +2830,7 @@ var distrubetRolesArray = ["Student Appointment Processing", "TAE Appt Data Entr
     }
     if (this.value == 2) {
         SelectButton.enabled = false;
-      var centralRolesArray = ["Benefits Staff", "Benefits Officer", "Talent Acquisition", "Payroll SME", "Payroll Staff", "TAE Payroll", "TAE Super User", "Student Assistant Appointment Processing", "Recruiting - Student", "Recruiting - Staff", "Recruiting - Faculty"]; 
+      var centralRolesArray = ["Student Appointment Processing", "Benefits Staff", "Benefits Officer", "Talent Acquisition", "Payroll SME", "Payroll Staff", "TAE Payroll", "TAE Super User", "Student Assistant Appointment Processing", "Recruiting"]; 
        var rowcount2 = HumanResourcesCoreCentralRolesTable.instanceManager.instanceCount;
                     for (n = 0; n < rowcount2; n++) {
                         HumanResourcesCoreCentralRolesTable.instanceManager.instances[n].CoreRole.items = centralRolesArray;
@@ -3326,8 +3312,7 @@ break;
 hr_access_request_hr_access_request_form.generated_Role_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
-var rowcount1 = HumanResourcesDistributedRolesTable.instanceManager.instanceCount;
+            var rowcount1 = HumanResourcesDistributedRolesTable.instanceManager.instanceCount;
 var optionVal = HumanResourcesDistributedRolesTable.instanceManager.instances[HumanResourcesDistributedRolesTable.instanceIndex].Option.value;
 var roleVal = HumanResourcesDistributedRolesTable.instanceManager.instances[HumanResourcesDistributedRolesTable.instanceIndex].Role.value;
 var fdrValidation = true;
@@ -3351,8 +3336,8 @@ if (optionVal !== null && roleVal !== null) {
             fdrValidation = false;
             break;
         }
-        if(((roleVal == "TAE Appt Data Entry/Review" && roleVal1 == "TAE MPP Approver" && optionVal1 == optionVal) || (roleVal == "TAE MPP Approver" && roleVal1 == "TAE Appt Data Entry/Review" && optionVal1 == optionVal)) && fdrValidation === true){
-          showErrorModal("Alert!", "You can only select one option. Please choose either TAE MPP Approver or TAE Appt Data Entry/Review.");
+        if(((roleVal == "TAE Appt Data Entry/Review" && roleVal1 == "TAE MPP Approver" && optionVal1 == "Add" && optionVal == "Add") || (roleVal == "TAE MPP Approver" && roleVal1 == "TAE Appt Data Entry/Review" && optionVal1 == "Add" && optionVal == "Add")) && fdrValidation === true){
+          showErrorModal("Alert!", "You can only select one TAE role, not both. You must select either the TAE Appt Data Entry/Review role OR the TAE MPP Approver role.");
           HumanResourcesDistributedRolesTable.instanceManager.instances[HumanResourcesDistributedRolesTable.instanceIndex].Option.value = null;
             HumanResourcesDistributedRolesTable.instanceManager.instances[HumanResourcesDistributedRolesTable.instanceIndex].Role.value = null;
             HumanResourcesDistributedRolesTable.instanceManager.removeInstance(HumanResourcesDistributedRolesTable.instanceIndex);
@@ -3361,7 +3346,6 @@ if (optionVal !== null && roleVal !== null) {
         }
     }
 }
-  
         }
 	}
 }
@@ -3459,7 +3443,7 @@ hr_access_request_hr_access_request_form.generated_FDRAddButton_click1 = functio
     var deptResult = [];
  /* var distrubetRolesArray = ["Student Appointment Processing", "Receives Confirmation Tickets via Email", "Student Time Reporting", "Student Job Roster", "PTF, Appointments/Contract Processing", "PTF Approval", "Recruiting", "Staff/MPP Roster", "CWID Search", "Faculty Roster", "Employee Funding and Dept Position Rosters", "LCD Reports (Labor Expense, Salary Expenditures &Projections and Salary Expenditures History Page)", "Funding Department Rosters", "Absence Management Timekeeper", "Emergency Contact Roster for Managers (*Managers Only)"];*/
   
-  var distrubetRolesArray = ["Student Appointment Processing", "TAE Appt Data Entry/Review", "TAE MPP Approver", "Recruiting", "Timekeeper", "MPP Time Approver Depts"];
+  var distrubetRolesArray = ["TAE Appt Data Entry/Review", "TAE MPP Approver", "Recruiting - Student", "Recruiting - Staff", "Recruiting - Faculty", "Timekeeper", "MPP Time Approver Depts"];
       
   HumanResourcesDistributedRolesTable.instanceManager.instances[lastRow].Role.items = distrubetRolesArray;
   /*  $.ajax({
@@ -4131,7 +4115,7 @@ hr_access_request_hr_access_request_form.generated_FDRAddButton_click10 = functi
     rowcount = HumanResourcesCoreCentralRolesTable.instanceManager.instanceCount;
     lastRow = rowcount - 1;
     var deptResult = [];
-var centralRolesArray = ["Benefits Staff", "Benefits Officer", "Talent Acquisition", "Payroll SME", "Payroll Staff", "TAE Payroll", "TAE Super User", "Student Assistant Appointment Processing", "Recruiting"];  
+var centralRolesArray = ["Student Appointment Processing", "Benefits Staff", "Benefits Officer", "Talent Acquisition", "Payroll SME", "Payroll Staff", "TAE Payroll", "TAE Super User", "Student Assistant Appointment Processing", "Recruiting"];  
   HumanResourcesCoreCentralRolesTable.instanceManager.instances[lastRow].CoreRole.items = centralRolesArray;
   /*  $.ajax({
         type: 'GET',
@@ -5146,22 +5130,131 @@ handleDraftSave(this);
 hr_access_request_hr_access_request_form.generated_submit1600234699256_click0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
-var email = "shreyas.manjunatha@thoughtfocus.com";
+            /*var email = "nvadlakunta@fullerton.edu";
 
 
 
 EmployeeEmail.value = email;
 ManagerEmail.value = email;
-RequestorEmail.value = email;
+RequestorEmail.value = email;*/
 
 if(CWID.value !== null){
  aftiaDescCWID.value = FirstName.value + " "+ LastName.value + " "+ CWID.value+", Form ID : "+CaseID.value;
- EmailSubject.value = "Test - HR Access Request Form ["+ CaseID.value+"] for Your Review and Approval";
- FinalEmailSubject.value = "Test - Congratulations, Access Granted to HR System";
-  ISORejectSubject.value = "Test - HR Access Request Form ["+ CaseID.value+"] Rejected by Information Security Officer";
-  RejectEmailSubject.value = "Test - HR Access Request Form ["+ CaseID.value+"] Rejected by Manager";
-  SecurityAdminCompletionEmailSubject.value = "Test - HR Access Request - "+LastName.value+", "+FirstName.value+" - "+CaseID.value;
+ EmailSubject.value = "HR Access Request Form ["+ CaseID.value+"] for Your Review and Approval";
+ FinalEmailSubject.value = "Congratulations, Access Granted to HR System";
+  ISORejectSubject.value = "HR Access Request Form ["+ CaseID.value+"] Rejected by Information Security Officer";
+  RejectEmailSubject.value = "HR Access Request Form ["+ CaseID.value+"] Rejected by Manager";
+  SecurityAdminCompletionEmailSubject.value = "HR Access Request - "+LastName.value+", "+FirstName.value+" - "+CaseID.value;
+}
+
+
+  if(InitiatorComments.value !== null ){
+/*  if(Comments.value !== null && (Comments.value).lastIndexOf(InitiatorComments.value) == -1){  
+  Comments.value = Comments.value+"\n"+"Initiator's Comments :"+InitiatorComments.value;*/
+  Comments.value = "Initiator Comments : "+ InitiatorComments.value;
+  }else{
+    Comments.value = "Initiator's Comments :";
+  }
+var valFlag = true;
+if(TypeOfAccess.value == "1" && valFlag === true && OthersHumanResource.value === null){
+  CentralUser.value = "0";
+var rowcount1 = HumanResourcesDistributedRolesTable.instanceManager.instanceCount;
+if(rowcount1 >= 1){
+for (n = 0; n < rowcount1; n++) {
+    var optionVal1 = HumanResourcesDistributedRolesTable.instanceManager.instances[n].Option.value;
+    var roleVal1 = HumanResourcesDistributedRolesTable.instanceManager.instances[n].Role.value;   
+   if(optionVal1 === null && roleVal1 === null){
+     showErrorModal("Alert!","Please select the roles");
+     guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].HumanResourcesDistributedRoles[0]");
+     valFlag = false;
+     break;
+   }
+   if((optionVal1 === null && roleVal1 !== null) || (optionVal1 !== null && roleVal1 === null)){
+     showErrorModal("Alert!","Please select the roles");
+     guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].HumanResourcesDistributedRoles[0]");
+     valFlag = false;
+     break;
+   }
+  if(roleVal1 == "PTF, Appointments/Contract Processing" || roleVal1 == "PTF Approval" || roleVal1 == "Recruiting" ){
+    IsFAR.value = "1";
+  }
+}
+}
+}
+if(TypeOfAccess.value == "2" && valFlag === true && OthersHumanResourceCore.value === null){
+  CentralUser.value = "1";
+  var rowcount1 = HumanResourcesCoreCentralRolesTable.instanceManager.instanceCount;
+if(rowcount1 >= 1){
+for (n = 0; n < rowcount1; n++) {
+    var optionVal1 = HumanResourcesCoreCentralRolesTable.instanceManager.instances[n].CoreOption.value;
+    var roleVal1 = HumanResourcesCoreCentralRolesTable.instanceManager.instances[n].CoreRole.value;   
+   if(optionVal1 === null && roleVal1 === null){
+     valFlag  = false;
+     showErrorModal("Alert!","Please select the roles");
+     guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].HumanResourcesCoreCentralRoles[0]");
+     break;
+   }
+   if((optionVal1 === null && roleVal1 !== null) || (optionVal1 !== null && roleVal1 === null)){
+     showErrorModal("Alert!","Please select the roles");
+     guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].HumanResourcesCoreCentralRoles[0]");
+     valFlag  = false;
+     break;
+   }
+   if(roleVal1 == "Recruiting" ){
+    IsFAR.value = "1";
+  }
+}
+}
+}
+
+var managerUserIDVal = ManagerUserID.value;
+//var managerEmailIDVal = ManagerEmail.value;
+var managerNameVal = ManagerName.value;
+
+if (managerUserIDVal !== null && managerNameVal !== null && managerUserIDVal !== "" && managerNameVal !== "") {
+    if (managerUserIDVal.toLowerCase().includes("admin") && managerNameVal.toLowerCase().includes("admin")) {
+        showErrorModal("Alert!", "Supervisor's information not found. Please contact help desk.");
+        valFlag = false;
+    }
+} else {
+    showErrorModal("Alert!", "Supervisor's information not found. Please contact help desk.");
+    valFlag = false;
+}
+
+if (valFlag === true) {
+    AccessTypeFlag.value = null;
+    guideBridge.submit();
+}
+
+
+
+
+        }
+	}
+}
+/**
+ * @function hr_access_request_hr_access_request_form.generated_submit1600234699256_click1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+hr_access_request_hr_access_request_form.generated_submit1600234699256_click1 = function (scope) {
+    with(this) {
+        with(scope) {
+            /*var email = "nvadlakunta@fullerton.edu";
+
+
+
+EmployeeEmail.value = email;
+ManagerEmail.value = email;
+RequestorEmail.value = email;*/
+
+if(CWID.value !== null){
+ aftiaDescCWID.value = FirstName.value + " "+ LastName.value + " "+ CWID.value+", Form ID : "+CaseID.value;
+ EmailSubject.value = "HR Access Request Form ["+ CaseID.value+"] for Your Review and Approval";
+ FinalEmailSubject.value = "Congratulations, Access Granted to HR System";
+  ISORejectSubject.value = "HR Access Request Form ["+ CaseID.value+"] Rejected by Information Security Officer";
+  RejectEmailSubject.value = "HR Access Request Form ["+ CaseID.value+"] Rejected by Manager";
+  SecurityAdminCompletionEmailSubject.value = "HR Access Request - "+LastName.value+", "+FirstName.value+" - "+CaseID.value;
 }
 
 
@@ -5217,7 +5310,7 @@ for (n = 0; n < rowcount1; n++) {
      valFlag  = false;
      break;
    }
-  /* if(roleVal1 == "Recruiting" ){
+ /*  if(roleVal1 == "Recruiting" ){
     IsFAR.value = "1";
   }*/
 }
@@ -5225,7 +5318,7 @@ for (n = 0; n < rowcount1; n++) {
 }
 
 var managerUserIDVal = ManagerUserID.value;
-var managerEmailIDVal = ManagerEmail.value;
+//var managerEmailIDVal = ManagerEmail.value;
 var managerNameVal = ManagerName.value;
 
 if (managerUserIDVal !== null && managerNameVal !== null && managerUserIDVal !== "" && managerNameVal !== "") {

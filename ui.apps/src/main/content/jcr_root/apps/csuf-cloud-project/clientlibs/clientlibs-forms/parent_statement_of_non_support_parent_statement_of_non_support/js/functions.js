@@ -59,8 +59,7 @@ function getStudentDetails(userValue) {
        // StudentFullName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
         studentIDNumber.value = response[0].EMPLID;
         //  studentIDNumber.value = response[0].student_ID;
-        //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-        HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+        HiddenStudentEmail.value = response[0].PREF_EMAIL;
         HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
         //StudentCWID.value = response[0].student_ID;
 
@@ -364,9 +363,7 @@ function getStudentDetails(userValue) {
                 // StudentFullName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 studentIDNumber.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].student_ID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-               HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].student_ID;
 
@@ -570,6 +567,7 @@ function checkforDuplicateSubmissions(formCodeVal,financialAidYearVal) {
         });
     }
 }
+
         }
 	}
 }
@@ -642,7 +640,7 @@ parent_statement_of_non_support_parent_statement_of_non_support.generated_Date_1
             
 if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+      /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -650,8 +648,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1234,15 +1232,14 @@ if(StageIndicator.value === null){
   else if(aidYear.value == "2022"){
     	documentNameForAdobeSign.value = "Parent Statement of Non-Support - F1PNSP";
   }
-  documentNameForAdobeSign.value = "Parent Statement of Non-Support - "+formCode.value;
+   documentNameForAdobeSign.value = "Parent Statement of Non-Support - "+formCode.value;
   /*if(parentEmail2.value === null){
         Parent2Flag.value="No";      
     } 
   if (parentEmail2.value !== null) {
         Parent2Flag.value="Yes"; 
     }*/
-//HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
- HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com"; 
+  
 guideBridge.submit();
 }
         }

@@ -50,19 +50,12 @@ appeal_of_a_declined_fee_waiver_request_appeal_of_a_declined_fee_waiver_request.
 
 function getFeeWaiverHolderDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getAppealofaDeclinedFeeWaiverRequestData",
         data: {
             action: "FEE_WAIVER_HOLDER_USER_ID_LOOKUP",
             userid: userValue
-        },*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getAppealofaDeclinedFeeWaiverRequestData",
-			action: "FEE_WAIVER_HOLDER_USER_ID_LOOKUP",
-            userid: userValue
-		},
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length >= 1) {
@@ -74,9 +67,8 @@ function getFeeWaiverHolderDetails(userValue) {
                 FeeWaiverHolderUserId.value = userValue;
                 FeeWaiverHolderCWID.value = response[0].EMPLID;
                 FeeWaiverHolderContactTelephone.value = response[0].WORK_PHONE;
-                //FeeWaiverHolderEmailAddress.value = response[0].EMAILID; 
-                FeeWaiverHolderEmailAddress.value = "anupama.dhar@thoughtfocus.com";
-                //FeeWaiverHolderEmailAddress.value = "shreyas.manjunatha@thoughtfocus.com";
+                FeeWaiverHolderEmailAddress.value = response[0].EMAILID; 
+                //FeeWaiverHolderEmailAddress.value = "yjayaram@fullerton.edu";
                 getFacultyOrStaffStatus(response[0].EMPLID);
                 gifModal.style.display = "none";
             } else {
@@ -93,20 +85,12 @@ function getFeeWaiverHolderDetails(userValue) {
 
 function getFacultyOrStaffStatus(cwid) {
     $.ajax({
-       /* type: 'GET',
+        type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
             cwid: cwid,
             action: "FS_EMP_DATA"
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getFinancialARFData",
-			cwid: cwid,
-            action: "FS_EMP_DATA"
-		},
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length >= 1) {
@@ -138,14 +122,8 @@ appeal_of_a_declined_fee_waiver_request_appeal_of_a_declined_fee_waiver_request.
             this.enabled = false;
 if (StageIndicator.value === null) {
     $.ajax({
-        /*type: 'GET',
-        url: "/bin/getCaseID",*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
+        type: 'GET',
+        url: "/bin/getCaseID",
         dataType: 'json',
         success: function(myresponse) {
             caseId.value = myresponse.CASEID;
@@ -558,7 +536,7 @@ appeal_of_a_declined_fee_waiver_request_appeal_of_a_declined_fee_waiver_request.
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = FeeWaiverHolderFullName.value+" "+FeeWaiverHolderCWID.value;
-  EmailSubject.value = "Test - Appeal of a Declined Fee Waiver Request - "+FeeWaiverHolderFullName.value+" "+FeeWaiverHolderCWID.value;
+  EmailSubject.value = "Appeal of a Declined Fee Waiver Request - "+FeeWaiverHolderFullName.value+" "+FeeWaiverHolderCWID.value;
   if(AppealRequestedForTermRB.value !== null){
     var termVal = "";
     if(AppealRequestedForTermRB.value == "1"){
@@ -572,8 +550,8 @@ appeal_of_a_declined_fee_waiver_request_appeal_of_a_declined_fee_waiver_request.
   }
 }
 
-FeeWaiverHolderEmailAddress.value="anupama.dhar@thoughtfocus.com";
-//FeeWaiverHolderEmailAddress.value="shreyas.manjunatha@thoughtfocus.com";
+//FeeWaiverHolderEmailAddress.value = "yjayaram@fullerton.edu";
+
 if(FeeWaiverRequestRB.value == "1" && supportDoc1.value === "" && supportDoc2.value === "" && supportDoc3.value === ""){
   showErrorModal("Alert!", "Please attach a copy of U.S. military compulsory orders");
 }else{

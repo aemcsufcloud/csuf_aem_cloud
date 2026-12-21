@@ -202,9 +202,7 @@ function getAuthApproverData(deptId, division, agencyUnit, fieldVal) {
         success: function(result) {
             if (result.length === 1) {
                 ManagerName.value = result[0].NAME;
-                //    ManagerEmailId.value = result[0].EMAILID;
-              //  ManagerEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-                ManagerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                ManagerEmailId.value = result[0].EMAILID;
                 ManagerUserId.value = result[0].USERID;
             }
         }
@@ -261,7 +259,7 @@ function getEmployemployeeEmployeeDetails() {
 
                 //col.push("EMPLID");
 
-                col.push("FIRST_NAME");
+                col.push("INITIALS");
 
                 col.push("LAST_NAME");
 
@@ -736,7 +734,7 @@ if (StageIndicator.value === null || StageIndicator.value == "ToRequestor" || St
             alert("error block=" + error);
         }
     });
-    var arr = ["","(OTPR) = Overtime Paid @ 1.5", "(OTST) = Overtime Paid @ 1.0", "(SHE08) = Shift - Evening R08 (.23)", "(SHGRV) = Shift - Graveyard (2.30)", "(SHN08) = Shift - Night R08 (2.20)", "(SHSWG) = Shift - Swing (1.35)", "(SHG06) = Shift – Graveyard R06 (2.30)", "(SHU06) = Shift – Sunday R06 Diff (1.30)", "(SHS06) = Shift – Swing R06 Diff (1.30)", "(SHG99) = Shift – Graveyard Cadet (.28)", "(SHS99) = Shift – Swing Cadet Diff (.23)", "(HG5) = Planned Holiday Pay @1.0", "(HG6) = Planned Holiday Pay @1.5", "(ASBES) = Asbestos HazMat Hndl Diff (3.00)"];
+    var arr = ["(OTPR) = Overtime Paid @ 1.5", "(OTST) = Overtime Paid @ 1.0", "(SHE08) = Shift - Evening R08 (.23)", "(SHGRV) = Shift - Graveyard (2.30)", "(SHN08) = Shift - Night R08 (2.20)", "(SHSWG) = Shift - Swing (1.35)", "(SHG06) = Shift – Graveyard R06 (2.30)", "(SHU06) = Shift – Sunday R06 Diff (1.30)", "(SHS06) = Shift – Swing R06 Diff (1.30)", "(SHG99) = Shift – Graveyard Cadet (.28)", "(SHS99) = Shift – Swing Cadet Diff (.23)", "(HG5) = Planned Holiday Pay @1.0", "(HG6) = Planned Holiday Pay @1.5", "(ASBES) = Asbestos HazMat Hndl Diff (3.00)"];
     debugger;
     var rowcount = Row1.instanceManager.instanceCount;
                 if (rowcount !== null) {
@@ -762,9 +760,7 @@ if (StageIndicator.value === null || StageIndicator.value == "ToRequestor" || St
 
                 if (myresopnse.length !== 0) {
                     RequestorUserId.value = myresopnse[0].EMP_USERID;
-                    //RequestorEmail.value = myresopnse[0].EMAILID;
-                  //  RequestorEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-                   RequestorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                    RequestorEmail.value = myresopnse[0].EMAILID;
                     RequestorName.value = myresopnse[0].EMP_NAME;
                     EmpID.value = myresopnse[0].EMPLID;
                 }
@@ -888,6 +884,7 @@ if ((StageIndicator.value === null || StageIndicator.value == "ToRequestor") && 
                         DeptID.value = myresopnse[0].DEPTID;
                         Class.value = myresopnse[0].Jobcode;
                         EmpID.value = myresopnse[0].EMPLID;
+                        EmpFullName.value = Initials.value + " " + Lname.value;
 
 
                         gifModal.style.display = "none";
@@ -964,6 +961,7 @@ if ((StageIndicator.value === null || StageIndicator.value == "ToRequestor") && 
                                     DeptID.value = myresopnse[n].DEPTID;
                                     Class.value = myresopnse[n].Jobcode;
                                     EmpID.value = myresopnse[n].EMPLID;
+                                    EmpFullName.value = Initials.value + " " + Lname.value;
 
 
                                     rButtonStatus = true;
@@ -1075,11 +1073,11 @@ ot_sd_request_combo_new_distributed_ot_sd_request_combo_new_distributed.generate
     with(this) {
         with(scope) {
             if(StageIndicator.value === null){
-  //getAuthApproverData(DeptID.value,Ful_Division.value,Unit.value,Field_Value_2.value);
-  getAuthApproverData(DeptID.value,Ful_Division.value,Field_Value_2.value);
+ // getAuthApproverData(DeptID.value,Ful_Division.value,Unit.value,Field_Value_2.value);
+  getpayrollAuthApproverData(DeptID.value,Ful_Division.value,Field_Value_2.value);
 }
 
-function getAuthApproverData(deptId,division,fieldVal){
+function getpayrollAuthApproverData(deptId,division,fieldVal){
 
 		ManagerUserId.value = "";
         ManagerName.value = "";
@@ -1096,15 +1094,13 @@ function getAuthApproverData(deptId,division,fieldVal){
             success: function(result) {
                 if (result.length === 1) {                  
                     ManagerName.value = result[0].NAME;
-                   // ManagerEmailId.value = result[0].EMAILID;
-                  //  ManagerEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-                    ManagerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                    ManagerEmailId.value = result[0].EMAILID;
                     ManagerUserId.value = result[0].USERID;
                 }                 
             }
         });
     }
-/*
+
 function getAuthApproverData(deptId,division,agencyUnit,fieldVal){
 
 		ManagerUserId.value = "";
@@ -1123,14 +1119,12 @@ function getAuthApproverData(deptId,division,agencyUnit,fieldVal){
             success: function(result) {
                 if (result.length === 1) {                  
                     ManagerName.value = result[0].NAME;
-                   // ManagerEmailId.value = result[0].EMAILID;
-                  //  ManagerEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-                    ManagerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                    ManagerEmailId.value = result[0].EMAILID;
                     ManagerUserId.value = result[0].USERID;
                 }                 
             }
         });
-    }*/
+    }
         }
 	}
 }
@@ -1306,11 +1300,14 @@ if (StageIndicator.value === null) {
         var numberOfDays = getDaysInMonth(MonthPeriod.value, YearPeriod.value);
         for (var i = 0; i < numberOfDays; i++) {
             var num = i + 1;
-          var monthNo = String(monthNumber).padStart(2, '0');
-          var no = String(num).padStart(2, '0');
             //  Row1.instanceManager.instances[i].Line.value = num;
            // Row1.instanceManager.instances[i].Date_1.value = YearPeriod.value + "-" + monthNumber + "-" + num;
+            //var monthNo = String(monthNumber).padStart(2, '0');
+            var monthNo = (monthNumber < 10 ? '0' : '') + monthNumber;
+           // var no = String(num).padStart(2, '0');
+            var no = (num < 10 ? '0' : '') + num;
 			Row1.instanceManager.instances[i].Date_1.value = YearPeriod.value + "-" + monthNo + "-" + no;
+
             Row1.instanceManager.instances[i].Line.enabled = true;
             Row1.instanceManager.instances[i].TRC.enabled = true;
             Row1.instanceManager.instances[i].Date_1.enabled = true;
@@ -1557,10 +1554,12 @@ if (StageIndicator.value === null) {
         var numberOfDays = getDaysInMonth(MonthPeriod.value, YearPeriod.value);
         for (var i = 0; i < numberOfDays; i++) {
             var num = i + 1;
-            var monthNo = String(monthNumber).padStart(2, '0');
-          var no = String(num).padStart(2, '0');
             //  Row1.instanceManager.instances[i].Line.value = num;
            // Row1.instanceManager.instances[i].Date_1.value = YearPeriod.value + "-" + monthNumber + "-" + num;
+			//var monthNo = String(monthNumber).padStart(2, '0');
+            var monthNo = (monthNumber < 10 ? '0' : '') + monthNumber;
+           // var no = String(num).padStart(2, '0');
+            var no = (num < 10 ? '0' : '') + num;
 			Row1.instanceManager.instances[i].Date_1.value = YearPeriod.value + "-" + monthNo + "-" + no;
             Row1.instanceManager.instances[i].Line.enabled = true;
             Row1.instanceManager.instances[i].TRC.enabled = true;
@@ -1811,8 +1810,8 @@ if (this.value == 1) {
         }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
-        var curyearMonth = dateObject.getMonth() + 1;
-        var curyearDay = dateObject.getDate();
+        var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+        var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
         AuthDate.value = d;
 
@@ -1898,8 +1897,8 @@ if (this.value == 1) {
         }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
-        var curyearMonth = dateObject.getMonth() + 1;
-        var curyearDay = dateObject.getDate();
+        var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+        var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
         ManagerDate.value = d;
 
@@ -1971,8 +1970,8 @@ if (this.value == 1) {
         }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
-        var curyearMonth = dateObject.getMonth() + 1;
-        var curyearDay = dateObject.getDate();
+        var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+        var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
         PayRollDate.value = d;
 
@@ -2329,11 +2328,8 @@ ot_sd_request_combo_new_distributed_ot_sd_request_combo_new_distributed.generate
 emailSubject.value = "Overtime and Shift Differential Request (OT&SD) - ("+CHRSId.value+", Unit: "+Unit.value+")";
 EmailSubjectCompleted.value = "Overtime and Shift Differential Request (OT&SD) - Completed ("+CHRSId.value+", Unit: "+Unit.value+")";
 
-RequestorEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-ManagerEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-
-//RequestorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-//ManagerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+/*RequestorEmail.value = "yjayaram@fullerton.edu";
+ManagerEmailId.value = "yjayaram@fullerton.edu";*/
 
 if(submitFlag === 0){
   guideBridge.submit();

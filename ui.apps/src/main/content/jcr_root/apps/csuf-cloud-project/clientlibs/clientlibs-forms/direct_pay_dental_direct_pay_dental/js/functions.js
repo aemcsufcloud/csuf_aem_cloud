@@ -197,7 +197,7 @@ direct_pay_dental_direct_pay_dental.generated_EmpCB1_valueCommit0 = function (sc
         var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
@@ -244,7 +244,7 @@ direct_pay_dental_direct_pay_dental.generated_EmpCB2_valueCommit0 = function (sc
         var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;

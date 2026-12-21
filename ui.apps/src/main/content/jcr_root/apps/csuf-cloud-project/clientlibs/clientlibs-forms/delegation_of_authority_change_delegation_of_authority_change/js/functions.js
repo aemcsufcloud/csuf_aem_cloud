@@ -1490,6 +1490,13 @@ else if(stage_indicator.value == "ToDivisionHead"){
 	else{
 			DivisionHeadSignaturePanel.visible = false;
 	}	
+  if(college_dean_CHK.value == "1"){
+    CollegeDeanSignaturePanel.visible = true;
+    CollegeDeanSignaturePanel.enabled = false;
+  }else{
+     CollegeDeanSignaturePanel.visible = false;
+  }
+  
 }
 else if(stage_indicator.value == "ToPayroll"){
   	gifModal.style.display = "none";
@@ -1662,7 +1669,7 @@ else if(stage_indicator.value == "ToPayroll"){
 	else{
 			DepartmentHeadSignaturePanel.visible = false;
 	}	
-	if((college_approver_names.value !== null) && (college_approver_names.value != "Select College Dean")){
+	if((college_approver_names.value !== null) && (college_approver_names.value !== '-') && (college_approver_names.value != "Select College Dean")){
 			CollegeDeanSignaturePanel.visible = true;
 			CollegeDeanSignaturePanel.enabled = false;
 	}
@@ -1677,6 +1684,14 @@ else if(stage_indicator.value == "ToPayroll"){
 	else{
 			DivisionHeadSignaturePanel.visible = false;
 	}	
+  
+  if(college_dean_CHK.value == "1"){
+    CollegeDeanSignaturePanel.visible = true;
+    CollegeDeanSignaturePanel.enabled = false;
+  }else{
+     CollegeDeanSignaturePanel.visible = false;
+  }
+  
 }
 
 
@@ -1696,30 +1711,20 @@ delegation_of_authority_change_delegation_of_authority_change.generated_guideRoo
             
 if(stage_indicator.value === null && formSavedStatus.value != "1"){
     var gifModal = document.getElementById('gifModal');
-	//gifModal.style.display = "block";
+	gifModal.style.display = "block";
 	
 	var userCWID="";
 
 	$.ajax({
 
-		/*type: 'GET', 
-		url:"/bin/getAllLoggedInUserDetailsLookup",*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getAllLoggedInUserDetailsLookup",
-			action: "STUDENT_TIMESHEET_EMP_DETAILS_CHRSID",
-			chrsId: chrsID
-		},
-	
+		type: 'GET', 
+		url:"/bin/getAllLoggedInUserDetailsLookup",
 		dataType: 'json',
 		success: function(myresponse){
 			if(myresponse.length > 0){
 				for(var a = 0; a < myresponse.length; a++){
 					userCWID = myresponse[0].EMPLOYEEID;
-                  //	userCWID = '897240602';
-                   //userCWID = "894698125";
+                  	//userCWID = '888869971';
                   	hidden_cwid.value = userCWID;
                   	workflow_initiator.value = myresponse[0].USERID;
 				}
@@ -1751,7 +1756,7 @@ if(stage_indicator.value === null && formSavedStatus.value != "1"){
 								  var allDetailsArrayParsed = "";
                               		
                               	  hidden_name.value = myresponse[0].NAME;							
-                              
+                              debugger;
 								  for(var allDetailsValue=0; allDetailsValue < myresponse.length; allDetailsValue++){
 										allDetailsArray.push(myresponse[allDetailsValue]);         
 										all_user_data_details_json.value = JSON.stringify(allDetailsArray);
@@ -1797,15 +1802,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_effectiv
     with(this) {
         with(scope) {
             if(stage_indicator.value === null){
-  	var dateString = new Date().toLocaleString("en-US", {
+  /*	var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);
-            this.value = dateInitiated;
+            var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+            this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1888,7 +1893,8 @@ delegation_of_authority_change_delegation_of_authority_change.generated_division
 				}						
 		}
 		
-		var fullDivisionValue = hidden_division_code.value;
+		var fullDivisionValue = hidden_division_code.value;debugger;
+        var deptCode = hidden_department_ID.value;
       	var userCWID = hidden_cwid.value;
 
 		$.ajax({
@@ -1930,22 +1936,23 @@ delegation_of_authority_change_delegation_of_authority_change.generated_division
                               collegeListVal.appendChild(opt1);
                             }
                         }
-						
+						debugger;
 						$.ajax({
 
 								type: 'GET', 
 
-								url:"/bin/getCollegeDeanAndDivisionHeadDetailsLookUp",
-
+								//url:"/bin/getCollegeDeanAndDivisionHeadDetailsLookUp",
+								url:"/bin/getDepartmentHeadDetailsLookUp",
 								data: {
-									  deptID: fullDivisionValue,
-									  unionCD: 'M80'
+								  //deptCode: fullDivisionValue,								    
+                                  divisonCode:fullDivisionValue,
+                                  unionCD: 'M80'
 								},
 
 								dataType: 'json',
 
 								success: function(myresponse){               
-
+debugger;
 									if(myresponse.length > 0){
 										for(var divisionHeadNameList=0; divisionHeadNameList < myresponse.length; divisionHeadNameList++){
 											divisionHeadNamesArray.push(myresponse[divisionHeadNameList].NAME);
@@ -1988,104 +1995,106 @@ delegation_of_authority_change_delegation_of_authority_change.generated_division
 delegation_of_authority_change_delegation_of_authority_change.generated_college_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (stage_indicator.value === null && formSavedStatus.value != "1") {
-    var gifModal = document.getElementById('gifModal');
-    gifModal.style.display = "block";
-
-    timeKeeper_primary_add.items = "";
-    timeKeeper_alternate_add.items = "";
-    timeKeeper_approving_official_add.items = "";
-    student_primary_add.items = "";
-    student_alternate_add.items = "";
-    approving_official_cd_add.items = "";
-    warrant_primary_add.items = "";
-    warrant_alternate_add.items = "";
-    cms_student_primary_add.items = "";
-    cms_student_alternate_add.items = "";
-    timeKeeper_primary_delete.items = "";
-    timeKeeper_alternate_delete.items = "";
-    timeKeeper_approving_official_delete.items = "";
-    student_primary_delete.items = "";
-    student_alternate_delete.items = "";
-    approving_official_cd_delete.items = "";
-    warrant_primary_delete.items = "";
-    warrant_alternate_delete.items = "";
-    cms_student_primary_delete.items = "";
-    cms_student_alternate_delete.items = "";
-
-    all_department_IDs.value = null;
-    // debugger;
-    var rowcountRemoveAll = Row1.instanceManager.instanceCount;
-    //var lastRow = rowcountRemoveAll - 1;
-
-    for (i = 0; i <= rowcountRemoveAll; i++) {
-        Row1.instanceManager.removeInstance(Row1.instanceIndex);
-    }
-
+            if(stage_indicator.value === null && formSavedStatus.value != "1"){
+	var gifModal = document.getElementById('gifModal');
+	gifModal.style.display = "block"; 
+  
+      timeKeeper_primary_add.items = "";
+      timeKeeper_alternate_add.items = "";
+      timeKeeper_approving_official_add.items = "";                            
+      student_primary_add.items = "";
+      student_alternate_add.items = "";
+      approving_official_cd_add.items = "";
+      warrant_primary_add.items = "";
+      warrant_alternate_add.items = "";
+      cms_student_primary_add.items = "";
+      cms_student_alternate_add.items = "";
+      timeKeeper_primary_delete.items = "";
+      timeKeeper_alternate_delete.items = "";
+      timeKeeper_approving_official_delete.items = "";
+      student_primary_delete.items = "";
+      student_alternate_delete.items = "";
+      approving_official_cd_delete.items = "";
+      warrant_primary_delete.items = "";
+      warrant_alternate_delete.items = "";
+      cms_student_primary_delete.items = "";
+      cms_student_alternate_delete.items = "";
+   
+  	  all_department_IDs.value = null;
+  	 // debugger;
+  	  var rowcountRemoveAll = Row1.instanceManager.instanceCount;
+  	  //var lastRow = rowcountRemoveAll - 1;
+  	 
+      for(i=0; i<=rowcountRemoveAll;i++){        
+        Row1.instanceManager.removeInstance(Row1.instanceIndex);                
+      }   		
+  	
     data_table.Row1.department_Id.value = null;
     data_table.Row1.department_Id.items = "";
     data_table.Row1.department_Id.enabled = true;
     data_table.Row1.agency_unit.value = null;
     data_table.Row1.agency_unit.items = "";
-
-
-    if (this.value !== null) { //debugger;
-
-        var collegeSelected = this.value;
-        var collegeSelectedValue = collegeSelected.split(" - ");       
-
-        /*Start of logic for Scenarios like IT - Internet Technologies */
-        if (collegeSelectedValue.length == 2) {
-            var collegeSelectedActualValue = collegeSelectedValue[0].trim();
-        } else {
-            var collegeSelectedActualValue = collegeSelectedValue[0].trim() + " - " + collegeSelectedValue[1].trim();
+  	  
+	
+  	if(this.value !== null){    	//debugger;
+						
+        var collegeSelected = this.value;		
+		var collegeSelectedValue = collegeSelected.split(" - ");
+      	
+		/*Start of logic for Scenarios like IT - Internet Technologies */
+      	if(collegeSelectedValue.length == 2){
+          	var collegeSelectedActualValue = collegeSelectedValue[0].trim();
         }
-        /*End of logic for Scenarios like IT - Internet Technologies */
-
-        var deptIDListObj = {};
-        var deptIDListArray = [];
-        var collegeDeanArray = [];
-        var collegeDeanAllDetailsArray = [];
-        var departmentIDListArray = [];
-
-        deptIDListArray = JSON.parse(all_details_from_division_json.value);
-
-        for (var departmentIDListValue = 0; departmentIDListValue < deptIDListArray.length; departmentIDListValue++) {
-
-            deptIDListObj = deptIDListArray[departmentIDListValue];
-            for (var key in deptIDListObj) {
-                if (collegeSelectedActualValue == key) {
-                    hidden_college_code.value = deptIDListObj[key].trim();
-                }
-            }
+		else{
+          	var collegeSelectedActualValue = collegeSelectedValue[0].trim()+ " - "+collegeSelectedValue[1].trim();
         }
+		/*End of logic for Scenarios like IT - Internet Technologies */
 
-        var actualCollegeCodeValue = hidden_college_code.value;
-        var actualDivisionCodeValue = hidden_division_code.value;
+	    var deptIDListObj = {};
+	    var deptIDListArray = [];	    				
+		var collegeDeanArray = [];
+      	var collegeDeanAllDetailsArray = [];
+		var departmentIDListArray = [];
+		
+		deptIDListArray = JSON.parse(all_details_from_division_json.value);
+		
+		for (var departmentIDListValue = 0; departmentIDListValue < deptIDListArray.length; departmentIDListValue++){
+				
+				deptIDListObj = deptIDListArray[departmentIDListValue];					
+				for(var key in deptIDListObj){					
+					if(collegeSelectedActualValue == key){                      	
+						hidden_college_code.value = deptIDListObj[key].trim();						
+					}
+               }						
+		}
+		
+		var actualCollegeCodeValue = hidden_college_code.value;  
+		var actualDivisionCodeValue = hidden_division_code.value;
 
-        $.ajax({
+		$.ajax({
 
-            type: 'GET',
+			type: 'GET', 
 
-            url: "/bin/getDepartmentIDList",
+			url:"/bin/getDepartmentIDList",
 
-            data: {
-                collegeCode: actualCollegeCodeValue,
-                divisionCode: actualDivisionCodeValue
-            },
+			data: {
+				  collegeCode: actualCollegeCodeValue,
+				  divisionCode: actualDivisionCodeValue
+			},
 
-            dataType: 'json',
+			dataType: 'json',
 
-            success: function(myresponse) {
-                if (myresponse.length > 0) {
-                    for (var m = 0; m < myresponse.length; m++) {
-                        departmentIDListArray.push(myresponse[m].DEPTID);
-                    }
-                    //debugger;
-
-                    department_Id.items = departmentIDListArray;
-
-                    /* $.ajax({
+			success: function(myresponse){             
+				if(myresponse.length > 0){						
+					for(var m=0; m < myresponse.length; m++){
+						//departmentIDListArray.push(myresponse[m].DEPTID);
+						departmentIDListArray.push(myresponse[m].DEPTID+"="+myresponse[m].DEPTID+" - "+myresponse[m].DEPTNAME);
+					}
+							//debugger;
+							
+					department_Id.items = departmentIDListArray;	
+						
+					  /* $.ajax({
 
 							type: 'GET', 
 
@@ -2116,179 +2125,183 @@ delegation_of_authority_change_delegation_of_authority_change.generated_college_
 									approving_official_cd_add.items = approvingOfficialUsersToAddArray;
                                   	
 								}*/
-                    //else{
-                    $.ajax({
+								//else{
+				  $.ajax({
 
-                        type: 'GET',
+						type: 'GET', 
 
-                        url: "/bin/getUsersAndApprovingOfficialListToAdd",
+						url:"/bin/getUsersAndApprovingOfficialListToAdd",
 
-                        data: {
-                            divisionCode: actualDivisionCodeValue,
-                            unionCode: 'M80'
-                        },
+						data: {													
+								divisionCode: actualDivisionCodeValue,
+								unionCode: 'M80'
+						},
 
-                        dataType: 'json',
+						dataType: 'json',
 
-                        success: function(myresponse) {
-
-                            if (myresponse.length > 0) {
-
-                                var approvingOfficialUsersToAddArray = [];
-                                var approvingOfficialAddNamesArray = [];
-                                for (var approvingOfficialUserNamesList = 0; approvingOfficialUserNamesList < myresponse.length; approvingOfficialUserNamesList++) 								   {
-                                    approvingOfficialUsersToAddArray.push(myresponse[approvingOfficialUserNamesList].NAME);
-                                    approvingOfficialAddNamesArray.push(myresponse[approvingOfficialUserNamesList]);
-                                    approving_official_add_names_json.value = JSON.stringify(approvingOfficialAddNamesArray);
-                                }
-                              
-                                timeKeeper_approving_official_add.items = approvingOfficialUsersToAddArray;
-                                approving_official_cd_add.items = approvingOfficialUsersToAddArray;
-                            }
-                        },
-                    });
-
-                    /* Start of the scenario for VP Academic Affairs - NP where the result is returning 3335 users to be added */
+						success: function(myresponse){  
+							
+							if(myresponse.length > 0){
+								 
+								var approvingOfficialUsersToAddArray = [];		
+								var approvingOfficialAddNamesArray = [];
+								for(var approvingOfficialUserNamesList=0; approvingOfficialUserNamesList<myresponse.length; approvingOfficialUserNamesList++)
+								{
+									approvingOfficialUsersToAddArray.push(myresponse[approvingOfficialUserNamesList].NAME);
+									approvingOfficialAddNamesArray.push(myresponse[approvingOfficialUserNamesList]);
+									approving_official_add_names_json.value = JSON.stringify(approvingOfficialAddNamesArray);
+									
+								}
+								timeKeeper_approving_official_add.items = approvingOfficialUsersToAddArray;
+								approving_official_cd_add.items = approvingOfficialUsersToAddArray;
+								
+							}
+						},
+				   });
+				   
+				   /* Start of the scenario for VP Academic Affairs - NP where the result is returning 3335 users to be added */
 				   if(actualDivisionCodeValue == 10237){
 					    getUserListToAddWithDivisonAndCollege();
 				   }
 				   else {
 						getUserListToAddWithDivison();
 				   }
-				    /*End of the scenario for VP Academic Affairs - NP where the result is returning 3335 users to be added */
-                    
-                    getCollegeDeanAndDivisionHeadDetails(); /* Function to get the college dean list */
-
-                    gifModal.style.display = "none";
-                  
-                } else {
-                    showErrorModal("Alert !", "No matching records found");
-                    gifModal.style.display = "none";
-                }
-            },
-        });
-    } else if (this.value === null) {
-        gifModal.style.display = "none";
-        college_approver_names.value = "";
-        department_Id.value = null;
-        agency_unit.value = null;
-
-    }
+				   /* End of the scenario for VP Academic Affairs - NP where the result is returning 3335 users to be added */
+							 
+					getCollegeDeanAndDivisionHeadDetails();  /* Function to get the college dean list */
+							 
+				    gifModal.style.display = "none";
+				}
+				else{
+					  showErrorModal("Alert !", "No matching records found");						
+					  gifModal.style.display = "none";
+				} 					
+			},
+	  });
+	}			 
+	else if(this.value === null){
+    	gifModal.style.display = "none";
+    	college_approver_names.value = "";
+      	department_Id.value = null;
+  		agency_unit.value = null; 
+		
+  }
 }
 
 
 
-function getUserListToAddWithDivison() {
+function getUserListToAddWithDivison(){
+	
+	$.ajax({
 
-    $.ajax({
+			type: 'GET', 
 
-        type: 'GET',
+			url:"/bin/getUsersAndApprovingOfficialListToAdd",
 
-        url: "/bin/getUsersAndApprovingOfficialListToAdd",
+			data: {
+					//collegeCode: actualCollegeCodeValue,
+					divisionCode: actualDivisionCodeValue
+			},
 
-        data: {
-            //collegeCode: actualCollegeCodeValue,
-            divisionCode: actualDivisionCodeValue
-        },
+			dataType: 'json',
 
-        dataType: 'json',
-
-        success: function(myresponse) {
-
-            if (myresponse.length > 0) {
-
-                var usersToAddArray = [];
-                var timeKeeperAddNamesArray = [];
-                for (var userNamesList = 0; userNamesList < myresponse.length; userNamesList++) {
-                  	if(myresponse[userNamesList].NAME){
-                       	usersToAddArray.push(myresponse[userNamesList].NAME);                      	
-                      	timeKeeperAddNamesArray.push(myresponse[userNamesList]);                    	
-                    }
-                }
-              	timeKeeper_add_names_json.value = JSON.stringify(timeKeeperAddNamesArray);
-              
-                timeKeeper_primary_add.items = usersToAddArray;
-                timeKeeper_alternate_add.items = usersToAddArray;
-                student_primary_add.items = usersToAddArray;
-                student_alternate_add.items = usersToAddArray;
-                warrant_primary_add.items = usersToAddArray;
-                warrant_alternate_add.items = usersToAddArray;
-                cms_student_primary_add.items = usersToAddArray;
-                cms_student_alternate_add.items = usersToAddArray;
-            }
-        },
-    });
+			success: function(myresponse){  
+				
+				if(myresponse.length > 0){
+					 
+					var usersToAddArray = [];
+					var timeKeeperAddNamesArray = [];
+					for(var userNamesList=0; userNamesList<myresponse.length; userNamesList++)
+					{
+                      	if(myresponse[userNamesList].NAME){
+                          	usersToAddArray.push(myresponse[userNamesList].NAME);
+							timeKeeperAddNamesArray.push(myresponse[userNamesList]);
+                        }						
+						timeKeeper_add_names_json.value = JSON.stringify(timeKeeperAddNamesArray);
+					}
+					timeKeeper_primary_add.items = usersToAddArray;
+					timeKeeper_alternate_add.items = usersToAddArray;
+					student_primary_add.items = usersToAddArray;
+					student_alternate_add.items = usersToAddArray;
+					warrant_primary_add.items = usersToAddArray;
+					warrant_alternate_add.items = usersToAddArray;
+					cms_student_primary_add.items = usersToAddArray;
+					cms_student_alternate_add.items = usersToAddArray;	
+				}
+			},
+	   }); 	
 }
 
-function getUserListToAddWithDivisonAndCollege() {
+function getUserListToAddWithDivisonAndCollege(){
+	
+	$.ajax({
 
-    $.ajax({
+			type: 'GET', 
 
-        type: 'GET',
+			url:"/bin/getUsersAndApprovingOfficialListToAdd",
 
-        url: "/bin/getUsersAndApprovingOfficialListToAdd",
+			data: {
+					collegeCode: actualCollegeCodeValue,
+					divisionCode: actualDivisionCodeValue
+			},
 
-        data: {
-            collegeCode: actualCollegeCodeValue,
-            divisionCode: actualDivisionCodeValue
-        },
+			dataType: 'json',
 
-        dataType: 'json',
-
-        success: function(myresponse) {
-
-            if (myresponse.length > 0) {
-                
-                var usersToAddArray = [];
-                var timeKeeperAddNamesArray = [];
-                for (var userNamesList = 0; userNamesList < myresponse.length; userNamesList++) {
-                  	if(myresponse[userNamesList].NAME){ 
-                      	usersToAddArray.push(myresponse[userNamesList].NAME);
-                      	timeKeeperAddNamesArray.push(myresponse[userNamesList]);
-                    }
-                }
-              	timeKeeper_add_names_json.value = JSON.stringify(timeKeeperAddNamesArray);              
-              
-                timeKeeper_primary_add.items = usersToAddArray;
-                timeKeeper_alternate_add.items = usersToAddArray;
-                student_primary_add.items = usersToAddArray;
-                student_alternate_add.items = usersToAddArray;
-                warrant_primary_add.items = usersToAddArray;
-                warrant_alternate_add.items = usersToAddArray;
-                cms_student_primary_add.items = usersToAddArray;
-                cms_student_alternate_add.items = usersToAddArray;	
-            }
-        },
-    });
+			success: function(myresponse){  
+				
+				if(myresponse.length > 0){
+					 
+					var usersToAddArray = [];
+					var timeKeeperAddNamesArray = [];
+					for(var userNamesList=0; userNamesList<myresponse.length; userNamesList++)
+					{
+                      	if(myresponse[userNamesList].NAME){
+                          	usersToAddArray.push(myresponse[userNamesList].NAME);
+                          	timeKeeperAddNamesArray.push(myresponse[userNamesList]);
+                        }
+						timeKeeper_add_names_json.value = JSON.stringify(timeKeeperAddNamesArray);
+					}
+					timeKeeper_primary_add.items = usersToAddArray;
+					timeKeeper_alternate_add.items = usersToAddArray;
+					student_primary_add.items = usersToAddArray;
+					student_alternate_add.items = usersToAddArray;
+					warrant_primary_add.items = usersToAddArray;
+					warrant_alternate_add.items = usersToAddArray;
+					cms_student_primary_add.items = usersToAddArray;
+					cms_student_alternate_add.items = usersToAddArray;	
+				}
+			},
+	   }); 	
 }
 
-function getCollegeDeanAndDivisionHeadDetails() {
+function getCollegeDeanAndDivisionHeadDetails(){
+	
+	 $.ajax({
 
-    $.ajax({
+		type: 'GET', 
+		url:"/bin/getCollegeDeanAndDivisionHeadDetailsLookUp",
+		data: {
+			  collegeCode: actualCollegeCodeValue
+			  
+		},
 
-        type: 'GET',
-        url: "/bin/getCollegeDeanAndDivisionHeadDetailsLookUp",
-        data: {
-            collegeCode: actualCollegeCodeValue
-
-        },
-
-        dataType: 'json',
-        success: function(myresponse) {
-            if (myresponse.length > 0) {
-                for (var collegeDeanList = 0; collegeDeanList < myresponse.length; collegeDeanList++) {
-                    collegeDeanArray.push(myresponse[collegeDeanList].NAME);
-
-                    collegeDeanAllDetailsArray.push(myresponse[collegeDeanList]);
-                    college_dean_details_json.value = JSON.stringify(collegeDeanAllDetailsArray);
-                }
-                college_approver_names.items = collegeDeanArray;                
-            }
-            /*	else{
+		dataType: 'json',
+		success: function(myresponse){              
+			if(myresponse.length > 0){
+				for(var collegeDeanList=0; collegeDeanList < myresponse.length; collegeDeanList++){
+						collegeDeanArray.push(myresponse[collegeDeanList].NAME);
+				  
+						collegeDeanAllDetailsArray.push(myresponse[collegeDeanList]);
+						college_dean_details_json.value = JSON.stringify(collegeDeanAllDetailsArray);
+				}
+				college_approver_names.items = collegeDeanArray; 
+				//college_approver_names.items = ["Joseph Luzzi=Joseph Luzzi"];
+			}
+		  /*	else{
 				showErrorModal("Alert !", "This college does not have any college dean");
-			}	*/
-        }
-    });
+			}	*/		
+		}													
+	});	
 }
         }
 	}
@@ -2331,7 +2344,7 @@ if(stage_indicator.value === null){
         gifModal.style.display = "block"; 
       	agency_unit.enabled = true;
       	//agency_unit.value = null;
-      
+      debugger;
       	hidden_department_ID.value = this.value;
 
         var totalRowCountForAddNames = Row1.instanceManager.instanceCount;
@@ -2365,48 +2378,50 @@ if(stage_indicator.value === null){
 
 				$.ajax({
 
-				  /*type: 'GET', 
+				  type: 'GET', 
 
 				  url:"/bin/getDepartmentIDList", 
 
 				  data: {
 						deptID: deptValue
-				  },*/
+				  },
 
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getDepartmentIDList",
-					deptID: deptValue
-				},
 				  dataType: 'json',
 
 				  success: function(myresponse){               
 						  
 						  if(myresponse.length > 0){ 
 								
-								for(a=0; a < myresponse.length; a++){
+						/*		for(a=0; a < myresponse.length; a++){
 									Row1.instanceManager.instances[lastRowForAgencyUnit].agency_unit.items = myresponse[a].csuUnitAndAgency;
-								}                                              
+								}              */ //commented line 79 - 81 on 01182024 as we checked for one issue and below for loop code makes sense
+                            
+                            var arr = [];
+                            for(a=0; a < myresponse.length; a++){
+                              if(myresponse[a].hasOwnProperty("csuUnitAndAgency") && myresponse[a].csuUnitAndAgency !== null){
+                                arr.push(myresponse[a].csuUnitAndAgency);
+                              }
+                            }
+                            for (var i = 0; i < arr.length; i++) {
+    if (arr[i].trim().startsWith("-")) {
+        arr[i] = "242 " + arr[i].trim();
+    }
+}
+                            Row1.instanceManager.instances[lastRowForAgencyUnit].agency_unit.items = arr;
+                            
+                            
 
 								if(departmentIDtoCheckDuplicate.length == 0){
 
 									$.ajax({
 
-										  /*type: 'GET', 
+										  type: 'GET', 
 										  url:"/bin/getDepartmentHeadDetailsLookUp",
 										  data: {
 												deptID: actualDeptIDValueForAddNames,
 												unionCD: 'M80'
-										  },*/
-										  
-										  url: window.location.origin + "/bin/fullertonProxy",
-											type: 'GET',
-											data: {
-												path: "getDepartmentHeadDetailsLookUp",
-												deptID: actualDeptIDValueForAddNames,
-												unionCD: 'M80'
-											},
+										  },
+
 										  dataType: 'json',
 
 										  success: function(myresponse){
@@ -2468,22 +2483,14 @@ if(stage_indicator.value === null){
 
 
 function getDepartmentHeadDetailsWithDivisionCode(divisionCode){
-	
+	debugger;
 	$.ajax({
-			  /*type: 'GET', 
+			  type: 'GET', 
 			  url:"/bin/getDepartmentHeadDetailsLookUp",
 			  data: {
 					divisonCode: divisionCode,
 					unionCD: 'M80'
-			  },*/
-			  
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getDepartmentHeadDetailsLookUp",
-				divisonCode: divisionCode,
-				unionCD: 'M80'
-			},
+			  },
 
 			  dataType: 'json',
 
@@ -2537,7 +2544,7 @@ if((stage_indicator.value === null)){
       	//debugger;
       	var totalRowCountForDeleteNames = Row1.instanceManager.instanceCount;
       	//console.log("rowcount= " + totalRowCountForDeleteNames);
-		debugger;
+
         for(var ab = 0; ab < totalRowCountForDeleteNames ; ab++){
             deptValueForDeleteNames = deptValueForDeleteNames + Row1.instanceManager.instances[ab].department_Id.value+ ",";
             actualDeptIDValueForDeleteNames = deptValueForDeleteNames.replace(/,(\s+)?$/, '');    
@@ -2552,7 +2559,7 @@ if((stage_indicator.value === null)){
 
 		$.ajax({
 
-		  /*type: 'GET',
+		  type: 'GET',
 		  
 		  url:"/bin/getDeleteColumnNamesList",
 		  
@@ -2563,19 +2570,7 @@ if((stage_indicator.value === null)){
 				departmentID: actualDeptIDValueForDeleteNames,
 				csuUnit: actualAgencyUnitValueForDeleteNames,
 				deleteFlag: 'N'
-		  }, */
-		  
-		  url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getDeleteColumnNamesList",
-				divisionCode: hidden_division_code.value, 
-				collegeCode: hidden_college_code.value,
-				//departmentID: hidden_department_ID.value, 
-				departmentID: actualDeptIDValueForDeleteNames,
-				csuUnit: actualAgencyUnitValueForDeleteNames,
-				deleteFlag: 'N'
-			},
+		  }, 
 		  
 		  dataType: 'json',
 
@@ -2950,19 +2945,11 @@ delegation_of_authority_change_delegation_of_authority_change.generated_add_clic
 
 		$.ajax({
 
-			/*type: 'GET', 
+			type: 'GET', 
 			url:"/bin/getDepartmentIDList",
 			data: {
 				  collegeCode: actualCollegeCodeValue,
 				  divisionCode: actualDivisionCodeValue
-			},*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getDepartmentIDList",
-				collegeCode: actualCollegeCodeValue,
-				 divisionCode: actualDivisionCodeValue
 			},
 			dataType: 'json',
 
@@ -2971,7 +2958,8 @@ delegation_of_authority_change_delegation_of_authority_change.generated_add_clic
 				if(myresponse.length > 0){
 						
 						for(var m=0; m < myresponse.length; m++){
-								departmentIDListArray.push(myresponse[m].DEPTID);
+                          departmentIDListArray.push(myresponse[m].DEPTID+"="+myresponse[m].DEPTID+" - "+myresponse[m].DEPTNAME);
+								//departmentIDListArray.push(myresponse[m].DEPTID);
 						}
 						
 						Row1.instanceManager.instances[lastRow].department_Id.items = departmentIDListArray;					 
@@ -3086,13 +3074,6 @@ if(stage_indicator.value === null){
 					unionCD: 'M80'
 				  },
 
-			url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getDepartmentHeadDetailsLookUp",
-					deptID: actualDeptIDValueForAddNames,
-					unionCD: 'M80'
-				},
 				  dataType: 'json',
 
 				  success: function(myresponse){
@@ -3138,20 +3119,12 @@ if(stage_indicator.value === null){
 function getDepartmentHeadDetailsWithDivisionCode(divisionCode){
 	
 	$.ajax({
-			  /*type: 'GET', 
+			  type: 'GET', 
 			  url:"/bin/getDepartmentHeadDetailsLookUp",
 			  data: {
 					divisonCode: divisionCode,
 					unionCD: 'M80'
-			  },*/
-			  
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getDepartmentHeadDetailsLookUp",
-				divisonCode: divisionCode,
-				unionCD: 'M80'
-			},
+			  },
 
 			  dataType: 'json',
 
@@ -3205,7 +3178,7 @@ function getDeleteNames(){
 
 		$.ajax({
 
-		 /* type: 'GET',
+		  type: 'GET',
 		  
 		  url:"/bin/getDeleteColumnNamesList",
 		  
@@ -3216,19 +3189,7 @@ function getDeleteNames(){
 				departmentID: actualDeptIDValueForDeleteNames,
 				csuUnit: actualAgencyUnitValueForDeleteNames,
 				deleteFlag: 'N'
-		  }, */
-		  
-		  url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getDeleteColumnNamesList",
-				divisionCode: hidden_division_code.value, 
-				collegeCode: hidden_college_code.value,
-				//departmentID: hidden_department_ID.value, 
-				departmentID: actualDeptIDValueForDeleteNames,
-				csuUnit: actualAgencyUnitValueForDeleteNames,
-				deleteFlag: 'N'
-			},
+		  }, 
 		  
 		  dataType: 'json',
 
@@ -3656,21 +3617,13 @@ function getCollegeList(){
 
 	$.ajax({
 
-		/*type: 'GET', 
+		type: 'GET', 
 
 		url:"/bin/getCollegeList",
 
 		data: {
 			  cwid: userCWID,
 			  divisionCode: fullDivisionValue
-		},*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCollegeList",
-			cwid: userCWID,
-			divisionCode: fullDivisionValue
 		},
 
 		dataType: 'json',
@@ -3763,7 +3716,7 @@ if((stage_indicator.value === null) && (this.value !== null)){
       	guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].DelegationOfAuthorityChangeActions[0].FacultyStaffAttendancePanel[0].FacultyStaffAttendancePrimaryPanel[0].timeKeeper_primary_add[0]"); 
       	this.value = null;
     }
-  	else{ */
+  	else{ */     
           var primaryTimeKeeperInfo = this.value;
           var primaryTimeKeeperDetailsArray = [];
           var primaryTimeKeeperActualInfoArray = [];
@@ -3782,13 +3735,12 @@ if((stage_indicator.value === null) && (this.value !== null)){
                             //console.log("primaryTimeKeeperActualInfoArray= " + primaryTimeKeeperActualInfoArray);
                             //hidden_department_approver_name.value = this.value;					  
                             hidden_primary_timekeeper_userID.value = primaryTimeKeeperActualInfoArray[0];					  
-                        //    hidden_primary_timekeeper_email.value = primaryTimeKeeperActualInfoArray[1];
-                            hidden_primary_timekeeper_email.value ="shreyas.manjunatha@thoughtfocus.com";
+                            hidden_primary_timekeeper_email.value = primaryTimeKeeperActualInfoArray[1];
                             hidden_primary_timekeeper_emplID.value = primaryTimeKeeperActualInfoArray[2];				                        
                         }
                   }						
           }		
-      //}
+     // }
 }
 else if((this.value === null) || (this.value == "Select Department Approver")){ 
     	gifModal.style.display = "none";
@@ -3851,7 +3803,7 @@ if((stage_indicator.value === null) && (this.value !== null)){
       	this.value = null;
       	
 	}
-  	else*/
+  	else{*/
       
         var alternateTimeKeeperInfo = this.value;
         var alternateTimeKeeperDetailsArray = [];
@@ -3871,8 +3823,7 @@ if((stage_indicator.value === null) && (this.value !== null)){
                           //console.log("alternateTimeKeeperActualInfoArray= " + alternateTimeKeeperActualInfoArray);
                           //hidden_department_approver_name.value = this.value;					  
                           hidden_alternate_timekeeper_userID.value = alternateTimeKeeperActualInfoArray[0];					  
-                         // hidden_alternate_timekeeper_email.value =  alternateTimeKeeperActualInfoArray[1];
-                          hidden_alternate_timekeeper_email.value =  "shreyas.manjunatha@thoughtfocus.com";
+                          hidden_alternate_timekeeper_email.value =  alternateTimeKeeperActualInfoArray[1];
                           hidden_alternate_timekeeper_emplID.value =  alternateTimeKeeperActualInfoArray[2];
                       }
                 }						
@@ -3943,8 +3894,7 @@ if(stage_indicator.value === null){
 
                           hidden_official_approver_name.value = this.value;
                           hidden_official_approver_userID.value = timeKeeperApprovingOfficialActualInfoArray[0];
-                          //hidden_official_approver_email.value =  timeKeeperApprovingOfficialActualInfoArray[1];
-                        hidden_official_approver_email.value =  "shreyas.manjunatha@thoughtfocus.com";
+                          hidden_official_approver_email.value =  timeKeeperApprovingOfficialActualInfoArray[1];
                           hidden_official_approver_emplID.value = timeKeeperApprovingOfficialActualInfoArray[2];                          					  
                       }
                 }						
@@ -3992,15 +3942,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_approvin
 	approving_official_signature.enabled = false;
 	
 	if (approving_official_date.value === null) {
-		var dateString = new Date().toLocaleString("en-US", {
+		/*var dateString = new Date().toLocaleString("en-US", {
 		  timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-		}).replace(/[^ -~]/g, '');
+		}).replace(/[^ -~]/g, ' ');
 		var dateObject = new Date(dateString);
 		var curyear = dateObject.getFullYear();
 		var curyearMonth = dateObject.getMonth() + 1;
 		var curyearDay = dateObject.getDate();
-		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-		approving_official_date.value = d;
+		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+		approving_official_date.value = getDateforAdaptiveForm();
 		approving_official_signature.enabled = false;
 	}
 	else {
@@ -4114,8 +4064,7 @@ else{*/
                           //console.log("primaryStudentTimeKeeperActualInfoArray= " + primaryStudentTimeKeeperActualInfoArray);
                           //hidden_department_approver_name.value = this.value;					  
                           hidden_primary_student_timekeeper_userID.value = primaryStudentTimeKeeperActualInfoArray[0];					  
-                        //  hidden_primary_student_timekeeper_email.value =  primaryStudentTimeKeeperActualInfoArray[1];	
-                          hidden_primary_student_timekeeper_email.value = "shreyas.manjunatha@thoughtfocus.com";	
+                          hidden_primary_student_timekeeper_email.value =  primaryStudentTimeKeeperActualInfoArray[1];	
                           hidden_primary_student_timekeeper_emplID.value =  primaryStudentTimeKeeperActualInfoArray[2];
                       }
                 }						
@@ -4201,8 +4150,7 @@ else{*/
                           //console.log("alternateStudentTimeKeeperActualInfoArray= " + alternateStudentTimeKeeperActualInfoArray);
                           //hidden_department_approver_name.value = this.value;					  
                           hidden_alternate_student_timekeeper_userID.value = alternateStudentTimeKeeperActualInfoArray[0];					  
-                        //  hidden_alternate_student_timekeeper_email.value =  alternateStudentTimeKeeperActualInfoArray[1];
-                          hidden_alternate_student_timekeeper_email.value =  "shreyas.manjunatha@thoughtfocus.com";
+                          hidden_alternate_student_timekeeper_email.value =  alternateStudentTimeKeeperActualInfoArray[1];
                           hidden_alternate_student_timekeeper_emplID.value =  alternateStudentTimeKeeperActualInfoArray[2];
                       }
                 }						
@@ -4275,8 +4223,7 @@ if(stage_indicator.value === null){
 
                           hidden_official_cd_approver_name.value = this.value;
                           hidden_official_cd_approver_userID.value = studentApprovingOfficialActualInfoArray[0];
-                       //   hidden_official_cd_approver_email.value = studentApprovingOfficialActualInfoArray[1];
-                          hidden_official_cd_approver_email.value = "shreyas.manjunatha@thoughtfocus.com";
+                          hidden_official_cd_approver_email.value = studentApprovingOfficialActualInfoArray[1];
                           hidden_official_cd_approver_emplID.value = studentApprovingOfficialActualInfoArray[2];                          				  
                       }
                 }						
@@ -4308,15 +4255,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_approvin
 	approving_official_cd_signature.enabled = false;
 	
 	if (approving_official_cd_date.value === null) {
-		var dateString = new Date().toLocaleString("en-US", {
+		/*var dateString = new Date().toLocaleString("en-US", {
 		  timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-		}).replace(/[^ -~]/g, '');
+		}).replace(/[^ -~]/g, ' ');
 		var dateObject = new Date(dateString);
 		var curyear = dateObject.getFullYear();
 		var curyearMonth = dateObject.getMonth() + 1;
 		var curyearDay = dateObject.getDate();
-		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-		approving_official_cd_date.value = d;
+		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+		approving_official_cd_date.value = getDateforAdaptiveForm();
 		approving_official_cd_signature.enabled = false;
 	}
 	else {
@@ -4394,12 +4341,12 @@ if(stage_indicator.value === null && (this.value !== null)){
 			this.value = null;
     }
   
-  	/*if((this.value !== null) && (this.value == warrant_alternate_delete.items)){
+  	if((this.value !== null) && (this.value == warrant_alternate_delete.items)){
       	showErrorModal("Alert !", "Alternate warrant coordinator and primary warrant coordinator cannot be the same"); 
           guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].DelegationOfAuthorityChangeActions[0].WarrantCoordinatorPanel[0].WarrantCoordinatorPrimaryPanel[0].warrant_primary_add[0]"); 
           this.value = null;
       }
-  else{*/
+  else{
 
         var primaryWarrantInfo = this.value;
 		var primaryWarrantDetailsArray = [];        
@@ -4419,13 +4366,12 @@ if(stage_indicator.value === null && (this.value !== null)){
 
                           hidden_primary_warrant_approver_name.value = this.value;
                           hidden_primary_warrant_approver_userID.value = primaryWarrantActualInfoArray[0];
-                         // hidden_primary_warrant_approver_email.value = primaryWarrantActualInfoArray[1];
-                          hidden_primary_warrant_approver_email.value = "shreyas.manjunatha@thoughtfocus.com";
+                          hidden_primary_warrant_approver_email.value = primaryWarrantActualInfoArray[1];
                           hidden_primary_warrant_approver_emplID.value = primaryWarrantActualInfoArray[2];                          				  
                       }
                 }						
         }								
-  //}
+  }
 }
 else{
   		if(stage_indicator.value === null && (this.value === null)){  
@@ -4474,12 +4420,12 @@ if(stage_indicator.value === null && (this.value !== null)){
 			this.value = null;
     }
 	
-  	/*if(this.value == warrant_primary_delete.items){
+  	if(this.value == warrant_primary_delete.items){
       	showErrorModal("Alert !", "Primary warrant coordinator and alternate warrant coordinator cannot be the same"); 
             guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].DelegationOfAuthorityChangeActions[0].WarrantCoordinatorPanel[0].WarrantCoordinatorAlternatePanel[0].warrant_alternate_add[0]"); 
             this.value = null;
         }
-    else{*/
+    else{
    
           var alternateWarrantInfo = this.value;
           var alternateWarrantDetailsArray = [];        
@@ -4500,13 +4446,12 @@ if(stage_indicator.value === null && (this.value !== null)){
 
                             hidden_alternate_warrant_approver_name.value = this.value;
                             hidden_alternate_warrant_approver_userID.value = alternateWarrantActualInfoArray[0];
-                           // hidden_alternate_warrant_approver_email.value = alternateWarrantActualInfoArray[1];
-                           hidden_alternate_warrant_approver_email.value = "shreyas.manjunatha@thoughtfocus.com";
+                            hidden_alternate_warrant_approver_email.value = alternateWarrantActualInfoArray[1];
                             hidden_alternate_warrant_approver_emplID.value = alternateWarrantActualInfoArray[2];                           					  
                         }
                   }						
           }								
-      //}
+      }
 }
 else{
   	if(stage_indicator.value === null && (this.value === null)){ 
@@ -4533,15 +4478,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_primary_
 	warrant_corrdinator_primary_signature.enabled = false;
 	
 	if (warrant_corrdinator_primary_date.value === null) {
-		var dateString = new Date().toLocaleString("en-US", {
+		/*var dateString = new Date().toLocaleString("en-US", {
 		  timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-		}).replace(/[^ -~]/g, '');
+		}).replace(/[^ -~]/g, ' ');
 		var dateObject = new Date(dateString);
 		var curyear = dateObject.getFullYear();
 		var curyearMonth = dateObject.getMonth() + 1;
 		var curyearDay = dateObject.getDate();
-		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-		warrant_corrdinator_primary_date.value = d;
+		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+		warrant_corrdinator_primary_date.value = getDateforAdaptiveForm();
 		warrant_corrdinator_primary_signature.enabled = false;
 	}
 	else {
@@ -4598,15 +4543,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_alternat
 	warrant_corrdinator_alternate_signature.enabled = false;
 	
 	if (warrant_corrdinator_alternate_date.value === null) {
-		var dateString = new Date().toLocaleString("en-US", {
+		/*var dateString = new Date().toLocaleString("en-US", {
 		  timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-		}).replace(/[^ -~]/g, '');
+		}).replace(/[^ -~]/g, ' ');
 		var dateObject = new Date(dateString);
 		var curyear = dateObject.getFullYear();
 		var curyearMonth = dateObject.getMonth() + 1;
 		var curyearDay = dateObject.getDate();
-		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-		warrant_corrdinator_alternate_date.value = d;
+		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+		warrant_corrdinator_alternate_date.value = getDateforAdaptiveForm();
 		warrant_corrdinator_alternate_signature.enabled = false;
 	}
 	else {
@@ -4684,12 +4629,12 @@ if(stage_indicator.value === null && this.value !== null){
 			this.value = null;
     }
 
-   /*if(this.value == cms_student_primary_delete.items){
+   if(this.value == cms_student_primary_delete.items){
       	showErrorModal("Alert !", "Alternate student timekeeper and primary student timekeeper cannot be the same"); 
             guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].DelegationOfAuthorityChangeActions[0].CmsStudentConfirmationTicketsPanel[0].CMSStudentAlternatePanel[0].cms_student_alternate_add[0]"); 
             this.value = null;
         }
-    else{ */
+    else{ 
       
         var cmsStudentPrimaryInfo = this.value;
 		var cmsStudentPrimaryDetailsArray = [];       
@@ -4709,13 +4654,12 @@ if(stage_indicator.value === null && this.value !== null){
 
                           hidden_primary_cms_student_approver_name.value = this.value;
                           hidden_primary_cms_student_approver_userID.value = cmsStudentPrimaryActualInfoArray[0];
-                        //  hidden_primary_cms_student_approver_email.value = cmsStudentPrimaryActualInfoArray[1];
-                         hidden_primary_cms_student_approver_email.value = "shreyas.manjunatha@thoughtfocus.com";
+                          hidden_primary_cms_student_approver_email.value = cmsStudentPrimaryActualInfoArray[1];
                           hidden_primary_cms_student_approver_emplID.value = cmsStudentPrimaryActualInfoArray[2];                          		  
                       }
                 }						
         }								
-    //}
+    }
 }
 else{
   	if(stage_indicator.value === null && this.value === null){
@@ -4763,12 +4707,12 @@ if(stage_indicator.value === null && this.value !== null){
 			this.value = null;
     }
 
-  	/*if(this.value == cms_student_primary_delete.items){
+  	if(this.value == cms_student_primary_delete.items){
       	showErrorModal("Alert !", "Primary CMS student timekeeper and alternate CMS student timekeeper cannot be the same"); 
           guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].DelegationOfAuthorityChangeActions[0].CmsStudentConfirmationTicketsPanel[0].CMSStudentAlternatePanel[0].cms_student_alternate_add[0]"); 
           this.value = null;
       }
-  else{  */
+  else{  
     
         var cmsStudentAlternateInfo = this.value;
 		var cmsStudentAlternateDetailsArray = [];       
@@ -4789,13 +4733,12 @@ if(stage_indicator.value === null && this.value !== null){
 
                           hidden_alternate_cms_student_approver_name.value = this.value;
                           hidden_alternate_cms_student_approver_userID.value = cmsStudentAlternateActualInfoArray[0];
-                         // hidden_alternate_cms_student_approver_email.value = cmsStudentAlternateActualInfoArray[1];
-                           hidden_alternate_cms_student_approver_email.value = "shreyas.manjunatha@thoughtfocus.com";
+                          hidden_alternate_cms_student_approver_email.value = cmsStudentAlternateActualInfoArray[1];
                           hidden_alternate_cms_student_approver_emplID.value = cmsStudentAlternateActualInfoArray[2];                         				  
                       }
                 }						
         }								
-   // }	
+    }	
 }
 else{
       if(stage_indicator.value === null && this.value === null){
@@ -4822,15 +4765,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_primary_
 	cms_student_primary_signature.enabled = false;
 	
 	if (cms_student_primary_date) {
-		var dateString = new Date().toLocaleString("en-US", {
+		/*var dateString = new Date().toLocaleString("en-US", {
 		  timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-		}).replace(/[^ -~]/g, '');
+		}).replace(/[^ -~]/g, ' ');
 		var dateObject = new Date(dateString);
 		var curyear = dateObject.getFullYear();
 		var curyearMonth = dateObject.getMonth() + 1;
 		var curyearDay = dateObject.getDate();
-		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-		cms_student_primary_date.value = d;
+		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+		cms_student_primary_date.value = getDateforAdaptiveForm();
 		cms_student_primary_signature.enabled = false;
 	}
 	else {
@@ -4887,15 +4830,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_alternat
 	cms_student_alternate_signature.enabled = false;
 	
 	if (cms_student_alternate_date) {
-		var dateString = new Date().toLocaleString("en-US", {
+	/*	var dateString = new Date().toLocaleString("en-US", {
 		  timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-		}).replace(/[^ -~]/g, '');
+		}).replace(/[^ -~]/g, ' ');
 		var dateObject = new Date(dateString);
 		var curyear = dateObject.getFullYear();
 		var curyearMonth = dateObject.getMonth() + 1;
 		var curyearDay = dateObject.getDate();
-		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-		cms_student_alternate_date.value = d;
+		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+		cms_student_alternate_date.value = getDateforAdaptiveForm();
 		cms_student_alternate_signature.enabled = false;
 	}
 	else {
@@ -4976,8 +4919,7 @@ if((stage_indicator.value === null) && (this.value !== null) && (this.value != "
                       //departmentHeadActualInfoArray = departmentDetailsListObj[key];                      
 					  hidden_department_approver_name.value = this.value;
 					  hidden_department_approver_userID.value = departmentHeadActualInfoArray[1];
-                     // hidden_department_approver_email.value =  departmentHeadActualInfoArray[2];     
-                     hidden_department_approver_email.value =  "shreyas.manjunatha@thoughtfocus.com";     
+                      hidden_department_approver_email.value =  departmentHeadActualInfoArray[2];                      			  
 				  }
 			}						
 	}								
@@ -5028,13 +4970,12 @@ if((stage_indicator.value === null) && (this.value !== null)){
                       
 					  hidden_college_approver_name.value = this.value;
 					  hidden_college_approver_userID.value = collegeDeanActualInfoArray[1];
-                    //  hidden_college_approver_email.value =  collegeDeanActualInfoArray[1].concat("@FULLERTON.EDU");  
-                     hidden_college_approver_email.value = "shreyas.manjunatha@thoughtfocus.com";  
+                      hidden_college_approver_email.value =  collegeDeanActualInfoArray[1].concat("@fullerton.edu");                      				  
 				  }
 			}						
 	}								
 }
-else if((this.value === null) || (this.value == "Select College Dean")){ 
+else if((this.value === null) || (this.value == "Select College Dean") || (this.value == "-")){ 
     	gifModal.style.display = "none";
     	college_flag.value = null;
 }
@@ -5082,8 +5023,7 @@ if((stage_indicator.value === null) && (this.value !== null) && (this.value != "
                       //divisionHeadActualInfoArray = departmentDetailsListObj[key];                      
 					  hidden_division_approver_name.value = this.value;
 					  hidden_division_approver_userID.value = divisionHeadActualInfoArray[1];
-                   //   hidden_division_approver_email.value =  divisionHeadActualInfoArray[2];   
-                     hidden_division_approver_email.value =  "shreyas.manjunatha@thoughtfocus.com";     
+                      hidden_division_approver_email.value =  divisionHeadActualInfoArray[2];                     				  
 				  }
 			}						
 	}								
@@ -5110,15 +5050,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_departme
 	department_head_name.enabled = false;
 	
 	if (department_head_date) {
-		var dateString = new Date().toLocaleString("en-US", {
+	/*	var dateString = new Date().toLocaleString("en-US", {
 		  timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-		}).replace(/[^ -~]/g, '');
+		}).replace(/[^ -~]/g, ' ');
 		var dateObject = new Date(dateString);
 		var curyear = dateObject.getFullYear();
 		var curyearMonth = dateObject.getMonth() + 1;
 		var curyearDay = dateObject.getDate();
-		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-		department_head_date.value = d;
+		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+		department_head_date.value = getDateforAdaptiveForm();
 		department_head_signature.enabled = false;
 	}
 	else {
@@ -5189,15 +5129,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_college_
 	college_dean_name.enabled = false;
 	
 	if (college_dean_date) {
-		var dateString = new Date().toLocaleString("en-US", {
+		/*var dateString = new Date().toLocaleString("en-US", {
 		  timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-		}).replace(/[^ -~]/g, '');
+		}).replace(/[^ -~]/g, ' ');
 		var dateObject = new Date(dateString);
 		var curyear = dateObject.getFullYear();
 		var curyearMonth = dateObject.getMonth() + 1;
 		var curyearDay = dateObject.getDate();
-		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-		college_dean_date.value = d;
+		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+		college_dean_date.value = getDateforAdaptiveForm();
 		college_dean_signature.enabled = false;
 	}
 	else {
@@ -5267,15 +5207,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_division
 	division_head_name.enabled = false;
 	
 	if (division_head_date) {
-		var dateString = new Date().toLocaleString("en-US", {
+	/*	var dateString = new Date().toLocaleString("en-US", {
 		  timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-		}).replace(/[^ -~]/g, '');
+		}).replace(/[^ -~]/g, ' ');
 		var dateObject = new Date(dateString);
 		var curyear = dateObject.getFullYear();
 		var curyearMonth = dateObject.getMonth() + 1;
 		var curyearDay = dateObject.getDate();
-		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-		division_head_date.value = d;
+		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+		division_head_date.value = getDateforAdaptiveForm();
 		division_head_signature.enabled = false;
 	}
 	else {
@@ -5344,15 +5284,15 @@ delegation_of_authority_change_delegation_of_authority_change.generated_payroll_
 	payroll_signature.enabled = false;
 	
 	if (payroll_siganture_date) {
-		var dateString = new Date().toLocaleString("en-US", {
+		/*var dateString = new Date().toLocaleString("en-US", {
 		  timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-		}).replace(/[^ -~]/g, '');
+		}).replace(/[^ -~]/g, ' ');
 		var dateObject = new Date(dateString);
 		var curyear = dateObject.getFullYear();
 		var curyearMonth = dateObject.getMonth() + 1;
 		var curyearDay = dateObject.getDate();
-		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-		payroll_siganture_date.value = d;
+		var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+		payroll_siganture_date.value = getDateforAdaptiveForm();
 		payroll_signature.enabled = false;
 	}
 	else {
@@ -5500,18 +5440,6 @@ delegation_of_authority_change_delegation_of_authority_change.generated_generate
 	}
 }
 /**
- * @function delegation_of_authority_change_delegation_of_authority_change.generated_resetButton_click0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-delegation_of_authority_change_delegation_of_authority_change.generated_resetButton_click0 = function (scope) {
-    with(this) {
-        with(scope) {
-            location = window.location;
-        }
-	}
-}
-/**
  * @function delegation_of_authority_change_delegation_of_authority_change.generated_saveguidedraft1620198028691_click0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -5545,7 +5473,9 @@ delegation_of_authority_change_delegation_of_authority_change.generated_submit15
     with(this) {
         with(scope) {
             
-hidden_email_subject.value = "Test - Request for delegation of authority change - " + hidden_cwid.value; 
+aftiaDescCWID.value =  hidden_name.value + " " + hidden_cwid.value;
+
+hidden_email_subject.value = "Request for delegation of authority change - " + hidden_cwid.value; 
 
 
 var rowCount = Row1.instanceManager.instanceCount; 
@@ -5578,13 +5508,12 @@ else{
 	}
 }
 
-aftiaDescCWID.value =  "Dept IDs: " + all_deptID_submit.value;
 
-//var testEmail = "";
-//var testEmail = "nvadlakunta@fullerton.edu";
-var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-
-
+/*
+//var testEmail = "pushpa.kawadi@thoughtfocus.com";
+//var testEmail = "yjayaram@fullerton.edu";
+//var testEmail = "ram.singh@thoughtfocus.com"; 
+var testEmail = "yjayaram@fullerton.edu";
 
 hidden_primary_timekeeper_email.value =  testEmail;
 hidden_alternate_timekeeper_email.value =  testEmail;
@@ -5601,6 +5530,7 @@ hidden_alternate_cms_student_approver_email.value =  testEmail;
 hidden_department_approver_email.value =  testEmail;
 hidden_college_approver_email.value =  testEmail;	
 hidden_division_approver_email.value =  testEmail;
+*/
 
  //TO BE REMOVED After TESTING
 /*

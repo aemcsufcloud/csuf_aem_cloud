@@ -841,7 +841,7 @@ certificate_of_eligibility_certificate_of_eligibility.generated_HumanResourceSta
             if (HumanResourceDate.value === null) {
   var dateString = new Date().toLocaleString("en-US", {
     timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-  }).replace(/[^ -~]/g, '');
+  }).replace(/[^ -~]/g, ' ');
   var dateObject = new Date(dateString);
   var curyear = dateObject.getFullYear();
   var curyearMonth = dateObject.getMonth() + 1;

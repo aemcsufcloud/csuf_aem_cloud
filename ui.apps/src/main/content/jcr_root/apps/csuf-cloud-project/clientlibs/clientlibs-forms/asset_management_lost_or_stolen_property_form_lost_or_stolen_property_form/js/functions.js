@@ -125,19 +125,11 @@ if (StageIndicator.value === null){
 				workflow_initiator.value = userValue;
 
 				$.ajax({
-					/*type: 'GET',
+					type: 'GET',
 					url: "/bin/getEvaluationFormData",
 					data: {
 						action: "EMP_DETAILS"
-					},*/
-					
-					url: window.location.origin + "/bin/fullertonProxy",
-					type: 'GET',
-					data: {
-						path: "getEvaluationFormData",
-						action: "EMP_DETAILS"
 					},
-				
 					dataType: 'json',
 					success: function(myresopnse) {
 
@@ -157,8 +149,8 @@ if (StageIndicator.value === null){
                             Division.value = myresopnse[0].DIVSION;
                             School.value = myresopnse[0].DIVISION_NAME;
 
-							//InitiatorEmail.value = myresopnse[0].EMAILID;
-                            InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
+							InitiatorEmail.value = myresopnse[0].EMAILID;
+                           // InitiatorEmail.value = "yjayaram@fullerton.edu";
 							InitiatorUserID.value = myresopnse[0].EMP_USERID;
 							EmpName.value = FirstName.value + " " + LastName.value;
                             InitiatorName.value = FirstName.value + " " + LastName.value;
@@ -246,8 +238,8 @@ if (StageIndicator.value === null){
                                         
                                         School.value = myresopnse[n].DIVISION_NAME;
 
-										//InitiatorEmail.value = myresopnse[n].EMAILID;
-                                        InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
+										InitiatorEmail.value = myresopnse[n].EMAILID;
+                                       // InitiatorEmail.value = "yjayaram@fullerton.edu";
 										InitiatorUserID.value = myresopnse[n].EMP_USERID;
 										EmpName.value = FirstName.value + " " + LastName.value;
                                         InitiatorName.value = FirstName.value + " " + LastName.value;
@@ -355,9 +347,9 @@ if (StageIndicator.value === null){
 asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_guideRootPanel_init2 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 guideBridge.on("validationComplete", function(event, payload) {
-  debugger;
+ 
 
 if (StageIndicator.value == "ToEmployee") {
     var rowData = []; 
@@ -389,60 +381,6 @@ if (StageIndicator.value == "ToEmployee") {
 	}
 }
 /**
- * @function asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_guideRootPanel_init3
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_guideRootPanel_init3 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger;
-//if((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToEmployee" )){
-  getAddminData(Division.value);
-
-//}
-
-function getAddminData(division){
-	var gifModal = document.getElementById('gifModal');
-	gifModal.style.display = "block";
-
-	$.ajax({
-		/*type: 'GET',
-		url: "/bin/propertyManagementServlet",
-
-		data: {
-			action: 'DEPT_ADMIN_DATA', 
-          division: division
-		},*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "propertyManagementServlet",
-			action: 'DEPT_ADMIN_DATA', 
-			division: division
-		},
-
-		dataType: 'json',
-
-		success: function(myresponse) {
-			if (myresponse.length >= 1) {
-				var progarray = [];
-				for (var i = 0; i < myresponse.length; i++) {
-					var item = myresponse[i].EMP_NAME + " - " + myresponse[i].EMAILID;
-					progarray.push(item);
-				}
-				AdminNameDD.items = progarray.sort();
-				approverJSONDetails.value = JSON.stringify(myresponse);
-			}
-			gifModal.style.display = "none";
-		}
-	});
-}
-        }
-	}
-}
-/**
  * @function asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_caseId_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -453,14 +391,8 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
             if(StageIndicator.value === null){
 $.ajax({
 
-/*type: 'GET',
-url:"/bin/getCaseID",*/
-url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getCaseID"
-	},
-	
+type: 'GET',
+url:"/bin/getCaseID",
 dataType: 'json',
 
 success: function(myresponse){
@@ -514,7 +446,7 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
 asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_CWID_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
   if((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToEmployee"  && RequestorUserID.value !== null)){
     var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
@@ -522,26 +454,18 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
     var userValue = this.value;
     var userId = hidden_cwid.value;
 
-    workflow_initiator.value = userId;
+
 
     if (cwid_initiator.value !== this.value) {
 
         $.ajax({
 
-            /*type: 'GET',
+            type: 'GET',
             url: '/bin/getSubstituteFacultyData',
             data: {
                 action: "SUB_FACULTY_CWID_LOOKUP",
                 cwid: userValue
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getSubstituteFacultyData",
-				action: "SUB_FACULTY_CWID_LOOKUP",
-                cwid: userValue
-			},
+            },
             dataType: 'json',
 
             success: function(myresponse) {
@@ -695,21 +619,16 @@ function getAddminData(division){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		/*type: 'GET',
-		url: "/bin/propertyManagementServlet",
-		data: {
-		  action: 'DEPT_ADMIN_DATA', 
-          division: division
-		},*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
 		type: 'GET',
+		url: "/bin/propertyManagementServlet",
+
 		data: {
-			path: "propertyManagementServlet",
 			action: 'DEPT_ADMIN_DATA', 
-			division: division
+          division: division
 		},
+
 		dataType: 'json',
+
 		success: function(myresponse) {
 			if (myresponse.length >= 1) {
 				var progarray = [];
@@ -774,10 +693,9 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
 asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_DeptID_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 //if((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToEmployee" )){
   getAddminData(Division.value);
-
 //}
 
 function getAddminData(division){
@@ -785,20 +703,12 @@ function getAddminData(division){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		/*type: 'GET',
+		type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
 			action: 'DEPT_ADMIN_DATA', 
           division: division
-		},*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "propertyManagementServlet",
-			action: 'DEPT_ADMIN_DATA', 
-            division: division
 		},
 
 		dataType: 'json',
@@ -833,76 +743,6 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
 	}
 }
 /**
- * @function asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_Department_valueCommit0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_Department_valueCommit0 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger;
-//if((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToEmployee" )){
-  getAddminData(Division.value);
-
-//}
-
-function getAddminData(division){
-	var gifModal = document.getElementById('gifModal');
-	gifModal.style.display = "block";
-
-	$.ajax({
-		/*type: 'GET',
-		url: "/bin/propertyManagementServlet",
-
-		data: {
-			action: 'DEPT_ADMIN_DATA', 
-          division: division
-		},*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "propertyManagementServlet",
-			action: 'DEPT_ADMIN_DATA', 
-            division: division
-		},
-
-		dataType: 'json',
-
-		success: function(myresponse) {
-			if (myresponse.length >= 1) {
-				var progarray = [];
-				for (var i = 0; i < myresponse.length; i++) {
-					var item = myresponse[i].EMP_NAME + " - " + myresponse[i].EMAILID;
-					progarray.push(item);
-				}
-				AdminNameDD.items = progarray.sort();
-				approverJSONDetails.value = JSON.stringify(myresponse);
-			}
-			gifModal.style.display = "none";
-		}
-	});
-}
-        }
-	}
-}
-/**
- * @function asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_Department_valueCommit1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_Department_valueCommit1 = function (scope) {
-    with(this) {
-        with(scope) {
-            if(StageIndicator.value === "ToEmployee"){
-  RequestorUserID.value = "1";
-}else{
-  RequestorUserID.value = "";
-}
-        }
-	}
-}
-/**
  * @function asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_School_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -923,7 +763,7 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
     with(this) {
         with(scope) {
             
-if(StageIndicator.value === null || StageIndicator.value == "ToInitiator"){
+if(StageIndicator.value === null || StageIndicator.value == "ToEmployee"){
 	  this.enabled = false;
 
   TodayDate.value = getDateforAdaptiveForm();
@@ -939,8 +779,8 @@ if(StageIndicator.value === null || StageIndicator.value == "ToInitiator"){
 asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_AdminNameDD_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
- //if((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToEmployee" )){
+            
+ 
     var ChairNameDropDownVal = AdminNameDD.value;
     ChairNameDropDownVal = ChairNameDropDownVal.substr(0, ChairNameDropDownVal.indexOf(' - '));
     DeptAdminName.value = ChairNameDropDownVal;
@@ -965,13 +805,13 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
 
             DeptAdminName.value = chairDetailsListObj["EMP_NAME"];
             DeptHeadUserID.value = chairDetailsListObj["EMP_USERID"];
-            //DeptHeadEmail.value = chairDetailsListObj["EMAILID"];                        
-            DeptHeadEmail.value = "soumya.ravindra@thoughtfocus.com";
+            DeptHeadEmail.value = chairDetailsListObj["EMAILID"];                        
+           // DeptHeadEmail.value = "yjayaram@fullerton.edu";
  
         }
     }
 
- //}
+
             
         }
 	}
@@ -1049,26 +889,18 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
     with(this) {
         with(scope) {
             
-if((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToEmployee" && RequestorUserID.value === "1")){
+if((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToEmployee" )){
 //if(RequestorPanel.visible === false){
 var tagNo = PropertyTN.value;
 
 
 $.ajax({
-    /*type: 'GET',
+    type: 'GET',
     url: "/bin/propertyManagementServlet",
     data: {
         action: "ASSET_DETAILS",
         tagNumber: tagNo
-    },*/
-	url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "propertyManagementServlet",
-		action: "ASSET_DETAILS",
-        tagNumber: tagNo
-	},
-	
+    },
     dataType: 'json',
     success: function(response) {
 
@@ -1084,23 +916,14 @@ $.ajax({
                 AssetDescription.value = desc + " ," + model;
             }
         } else if (response.length === 0 || (AssetDescription.value === "")) {
-debugger;
+
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url: "/bin/getAssetManagementPropertyAssetData",
                 data: {
                     action: "ASSET_API_LOOKUP",
                     assetId: tagNo
-                },*/
-				
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getAssetManagementPropertyAssetData",
-					action: "ASSET_API_LOOKUP",
-                    assetId: tagNo
-				},
-				
+                },
                 dataType: 'json',
                 success: function(myresponse) {
 
@@ -1122,13 +945,11 @@ debugger;
                         }
                         if (serialNo !== "" && model !== "") {
                             AssetDescription.value = model + " ," + serialNo;
-                        }else {
+                        }
+
+                    } else {
                         AssetDescription.value = "";
                     }
-
-                    } /*else {
-                        AssetDescription.value = "";
-                    }*/
                 },
 
                 error: function(error) {
@@ -1172,7 +993,7 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
 asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_AddDetails_click0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 if((StageIndicator.value === null || StageIndicator.value == "ToEmployee")){
    if (EquipmentPanel.instanceManager.instances[0].Remove.visible === false) {
     EquipmentPanel.instanceManager.instances[0].Remove.visible = true;
@@ -1196,15 +1017,9 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
         if (EmpSign.value === null) {           
             InitiatorDate.enabled = false;
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},*/
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getEvaluationFormData",
-					action: "EMP_DETAILS"
-				},
+				data: {action: "EMP_DETAILS"},
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1262,16 +1077,9 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
         if (RequestorSignDate.value === null) {           
             RequestorSignDate.enabled = false;
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},*/
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getEvaluationFormData",
-					action: "EMP_DETAILS"
-				},
-				
+				data: {action: "EMP_DETAILS"},
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1329,23 +1137,15 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
         if (DeptHeadSignDate.value === null) {           
             DeptHeadSignDate.enabled = false;
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},*/
-				
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getEvaluationFormData",
-					action: "EMP_DETAILS"
-				},
-				
+				data: {action: "EMP_DETAILS"},
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
                   DeptAdminSign.value = userValue;
                    DeptAdminNameS.value = userValue;
-                  deptuseridcopy.value = myresopnse[0].EMPUSERID;
+                  deptuseridcopy.value = myresopnse[0].EMP_USERID;
                   DeptHeadSignDate.value = myresopnse[0].SERVER_DATE;
                 },
                 error: function(error) {
@@ -1412,16 +1212,9 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
         if (OfficeDate.value === null) {           
             OfficeDate.enabled = false;
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},*/
-				
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getEvaluationFormData",
-					action: "EMP_DETAILS"
-				},
+				data: {action: "EMP_DETAILS"},
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1500,8 +1293,7 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
 asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_deptuseridcopy_init0 = function (scope) {
     with(this) {
         with(scope) {
-             
-if(StageIndicator.value == "ToDeptHead"){
+            if(StageIndicator.value == "ToDeptHead"){
     if(this.value !== DeptHeadUserID.value){
   AckCB.value = null;
 }
@@ -1660,7 +1452,7 @@ handleDraftSave(this);
 asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.generated_submit1600234699256_click0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 var flag = 0;
 
 var cwidValue = CWID.value;
@@ -1687,25 +1479,16 @@ if (flag === 0) {
         }
     }
 }
-/*if(flag === 0){
-if((LostCB.value === null) && (StolenCB.value === null)){
-  flag = 1;
-  showErrorModal("Alert !", "Please select the Asset Lost/Stolen checkbox "); 
-  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].RequiredInformation[0].EquipmentPanel[0].LostCB[0]");
-  }
-else{
-  flag = 0;
-}
-}*/
+
 if(flag === 0){
 if(StageIndicator.value === null){
- // aftiaDescCWID.value = FirstName.value + " " + LastName.value + " " + CWID.value;
- aftiaDescCWID.value = EmpName.value + " " + CWID.value;
-  EmailSubject.value = "Test -  Asset Management Lost or Stolen Property Form - (" + CWID.value + ")";
 
-  InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
- // RequestorEmail.value = "soumya.ravindra@thoughtfocus.com";
-  DeptHeadEmail.value = "soumya.ravindra@thoughtfocus.com";
+ aftiaDescCWID.value = EmpName.value + " " + CWID.value;
+  EmailSubject.value = "Asset Management Lost or Stolen Property Form - (" + CWID.value + ")";
+
+ // InitiatorEmail.value = "yjayaram@fullerton.edu";
+
+ // DeptHeadEmail.value = "yjayaram@fullerton.edu";
 
   guideBridge.submit();
 }

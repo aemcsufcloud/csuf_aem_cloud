@@ -35,8 +35,7 @@ incomplete_grade_incomplete_grades.generated_guideRootPanel_init0 = function (sc
                     var span = document.getElementsByClassName("close")[0];
                     var gifModal = document.getElementById('gifModal');
                     if (myresopnse.length !== 0) {
-                       // InstructorEmail.value = myresopnse[0].instEmail;
-                       InstructorEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                        InstructorEmail.value = myresopnse[0].instEmail;
                       InstructorCWID.value = myresopnse[0].instCwid;
                      
                         var classCourseNoList = [];
@@ -61,7 +60,7 @@ incomplete_grade_incomplete_grades.generated_guideRootPanel_init0 = function (sc
 
                     } else {
                         gifModal.style.display = "none";
-                        showErrorModal("Alert!", "No matcing records found");
+                        showErrorModal("Alert!", "No matching records found");
                     }
                     ////////////////////////////////////////////
 
@@ -83,25 +82,9 @@ incomplete_grade_incomplete_grades.generated_guideRootPanel_init0 = function (sc
 incomplete_grade_incomplete_grades.generated_guideRootPanel_init1 = function (scope) {
     with(this) {
         with(scope) {
-            if(StageIndicator.value === null){  
-  var modal= document.getElementById("errorPopup");
-    	var modalHeaderMsg = document.getElementById("modal-text");
-
-    	modalHeaderMsg.innerHTML = "";
-    	modalHeaderMsg.innerHTML = "Alert!";
-		var footerModal = document.getElementById("errorPopup-footer");
-		var okButton = document.createElement("input");
-		okButton.type = "button";
-		okButton.setAttribute("class", "okBtn");
-		//okButton.id = "okBtn";
-		okButton.value = "Ok";
-		okButton.onclick = function(event) {
-		modal.style.display = "none";                                  
-		};
-		footerModal.appendChild(okButton);
-		modal.style.display = "block";
-		this.enabled = false;
-		submit1607673526985.enabled = false;
+            if(StageIndicator.value === null){
+  this.enabled = false;
+  submit1599730371564.visible = false;
 }
         }
 	}
@@ -144,7 +127,7 @@ if(StageIndicator.value === null){
 incomplete_grade_incomplete_grades.generated_TermAndYear_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null && (this.value !==  InitialAjaxCallStatus.value)) {
+            if (StageIndicator.value === null && (this.value !== InitialAjaxCallStatus.value)) {
     $.ajax({
 
         type: 'GET',
@@ -157,7 +140,7 @@ incomplete_grade_incomplete_grades.generated_TermAndYear_valueCommit0 = function
             var userID = userValue;
             InstructorUserId.value = userValue;
             var term = TermAndYear.value;
-          InitialAjaxCallStatus.value = TermAndYear.value;
+            InitialAjaxCallStatus.value = TermAndYear.value;
             $.ajax({
                 type: 'GET',
                 url: "/bin/getIGradeLoggedinUserID",
@@ -175,12 +158,11 @@ incomplete_grade_incomplete_grades.generated_TermAndYear_valueCommit0 = function
                     if (myresopnse.length !== 0) {
                         ScheduleNo.value = myresopnse[0].scheduleNbr;
                         Units.value = myresopnse[0].unitTaken;
-                      InstructorCWID.value = myresopnse[0].instCwid;
-                   //   InstructorEmail.value = myresopnse[0].instEmail;
-                       InstructorEmail.value ="shreyas.manjunatha@thoughtfocus.com";
-                       //InstructorEmail.value = "pushpa.kawadi@thoughtfocus.com";
+                        InstructorCWID.value = myresopnse[0].instCwid;
+                        InstructorEmail.value = myresopnse[0].instEmail;
+                        InstructorName.value = myresopnse[0].instrName;
                         var classCourseNoList = [];
-                       
+
                         for (var i = 0; i < myresopnse.length; i++) {
 
                             var item1 = (myresopnse[i].classNumber);
@@ -193,33 +175,33 @@ incomplete_grade_incomplete_grades.generated_TermAndYear_valueCommit0 = function
                             }
 
                         }
-						ClassNumber.value = "";
-                      	DeptOrCourseNo.value = "";
+                        ClassNumber.value = "";
+                        DeptOrCourseNo.value = "";
                         ScheduleNo.value = "";
-                        Units.value = "";  
-                      CWID.value = "";
+                        Units.value = "";
+                        CWID.value = "";
                         StudentName.value = "";
-                       StudentEmail.value = "";
-                        Address1.value = ""; 
-                      ClassNumberAndName.value = "";
+                        StudentEmail.value = "";
+                        Address1.value = "";
+                        ClassNumberAndName.value = "";
                         ClassNumberAndName.items = classCourseNoList;
                         //DeptOrCourseNo.items = courseNameList;
                         gifModal.style.display = "none";
-                      
+
 
                     } else {
                         ClassNumber.value = "";
-                      	DeptOrCourseNo.value = "";
-                      	ClassNumberAndName.value = "";
+                        DeptOrCourseNo.value = "";
+                        ClassNumberAndName.value = "";
                         ScheduleNo.value = "";
-                        Units.value = "";        
+                        Units.value = "";
                         CWID.value = "";
                         StudentName.value = "";
-                       StudentEmail.value = "";
-                        Address1.value = "";   
-                      	ClassNumberAndName.items = "";
+                        StudentEmail.value = "";
+                        Address1.value = "";
+                        ClassNumberAndName.items = "";
                         gifModal.style.display = "none";
-                        showErrorModal("Alert!", "No matcing records found");
+                        showErrorModal("Alert!", "No matching records found");
                     }
                     ////////////////////////////////////////////
 
@@ -230,7 +212,6 @@ incomplete_grade_incomplete_grades.generated_TermAndYear_valueCommit0 = function
 
     });
 }
-
         }
 	}
 }
@@ -299,7 +280,7 @@ function getScheduleAndUnits(argClassNo,argCourseName){
 
                     } else {
                         gifModal.style.display = "none";
-                        showErrorModal("Alert!", "No matcing schedule and units found");
+                        showErrorModal("Alert!", "No matching schedule and units found");
                     }
                     ////////////////////////////////////////////
 
@@ -346,8 +327,7 @@ var crse_name = DeptOrCourseNo.value;
  					gifModal.style.display = "none";
                    showErrorModal("Alert!","No matching records found. Please enter the valid Campus Wide ID");                 
                 } else{
-                 // DeptChairEmail.value = myresopnse[0].CHAIR_EMAIL_ADDRESS;
-                   DeptChairEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                  DeptChairEmail.value = myresopnse[0].CHAIR_EMAIL_ADDRESS;
                    DeptId.value = myresopnse[0].DEPTID;
                   DepartmentName.value = myresopnse[0].DEPARTMENT;
                   ChairUserId.value = myresopnse[0].CHAIR_USERID;
@@ -464,11 +444,9 @@ var crse_name = DeptOrCourseNo.value;
  					
                     StudentName.value = myresopnse[0].NAME;
                     Address1.value = myresopnse[0].Complete_Address;
-                  //  StudentEmail.value = myresopnse[0].PREF_EMAIL;
-                  StudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                    StudentEmail.value = myresopnse[0].PREF_EMAIL;
                     
-                 //   DeptChairEmail.value = myresopnse[0].CHAIR_EMAIL_ADDRESS;  
-                   DeptChairEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                    DeptChairEmail.value = myresopnse[0].CHAIR_EMAIL_ADDRESS;               
                  
                   DeptId.value = myresopnse[0].DEPTID;
                   DepartmentName.value = myresopnse[0].DEPARTMENT;
@@ -547,8 +525,8 @@ incomplete_grade_incomplete_grades.generated_WorkCompletionDate_init0 = function
 var today = new Date();
 //alert(today);
 var curyear = today.getFullYear();
-var curyearMonth = today.getMonth() + 1;
-var curyearDay = today.getDate();
+var curyearMonth = (today.getMonth() + 1 < 10 ? '0' : '') + (today.getMonth() + 1);
+var curyearDay = (today.getDate() < 10 ? '0' : '') + today.getDate();
 var nextYear = curyear + 1;
 //var d = new Date(lastYear, 3, 16);
 var d = (nextYear+"-"+curyearMonth+"-"+curyearDay);
@@ -569,15 +547,17 @@ incomplete_grade_incomplete_grades.generated_WorkCompletionDate_valueCommit0 = f
 var today = new Date();
 var curyear = today.getFullYear();
 var nextYear = curyear + 1;
-var curyearMonth = today.getMonth() + 1;
-var curyearDay = today.getDate();
+//var curyearMonth = String(today.getMonth() + 1).padStart(2, '0');
+var curyearMonth = (today.getMonth() + 1 < 10 ? '0' : '') + (today.getMonth() + 1);
+//var curyearDay = String(today.getDate()).padStart(2, '0');
+var curyearDay = (today.getDate() < 10 ? '0' : '') + today.getDate();
 //var d = new Date(lastYear, 3, 16);
 var next_dt = (nextYear+"-"+curyearMonth+"-"+curyearDay);
 var today_dt = (curyear+"-"+curyearMonth+"-"+curyearDay);
 debugger;
 var d = this.value;
-if(d < today_dt || d > next_dt){  
-
+//if(d < today_dt || d > next_dt){  
+if(Date.parse(d)<Date.parse(today_dt) || Date.parse(d)>Date.parse(next_dt) ){
 //var d = new Date(lastYear, 3, 16);
 this.value = next_dt;
   showErrorModal("Alert!","Please select any date before 1 year from the current date");
@@ -596,26 +576,30 @@ incomplete_grade_incomplete_grades.generated_supportDoc1_valueCommit0 = function
     with(this) {
         with(scope) {
             
+
+  var filePath = supportDoc1.fileAttachment.value;
+var extension = filePath.substring(filePath.lastIndexOf(".")+1,filePath.length);
+//alert(extension);
+extension = extension.toLowerCase();
+//var isImageOrPdf = (/\.(gif|jpe?g|tiff|tif|png|pdf)$/i).test(filePath);
+  
+if(extension !== "pdf" && extension !== "jpeg" && extension !== "jpg" && extension !== "png" && extension !== "tif" && extension !== "tiff"){
+ 
+  supportDoc1.fileAttachment.value = null;
+  showErrorModal("Alert!","Only PDF, JPEG, PNG, JPG, TIF, TIFF files are allowed");
+ 
+}
+var format = /[`~*+:'’?<>-|.,&{}#!@$%^=;\[\]\s()]/; 
+if(format.test(supportDoc1.fileAttachment.value) === true){
+  var doc1NewName = ((supportDoc1.fileAttachment.value.replace(/[.](?=.*[.])/g, "")).replace(/\s+/g, '')).replace(/`|’|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g,'');
+ 
+  supportDoc1.fileAttachment.value = doc1NewName;
+ 
+ 
+}
   
 
 
-var filePath = supportDoc1.fileAttachment.value;
-var flag = 0;
-if(flag === 0){
-if(checkSupDocMimeType(filePath) === true){
-  showErrorModal("Älert!","Only PDF, JPEG, PNG, JPG, TIF, TIFF files are allowed");
-  supportDoc1.fileAttachment.value = null; 
-  flag = 1;
-}else{
-  flag = 0;
-}
-}
-if(flag === 0){
-var fname = replaceSplCharInFileName(filePath);
-if(fname !== false){
-  supportDoc1.fileAttachment.value = fname;
-}
-}
         }
 	}
 }
@@ -641,9 +625,9 @@ if(extension !== "pdf" && extension !== "jpeg" && extension !== "jpg" && extensi
   showErrorModal("Alert!","Only PDF, JPEG, PNG, JPG, TIF, TIFF files are allowed");
  
 }
-var format = /[`~*+:'?<>-|.,&{}#!@$%^=;\[\]\s()]/;
+var format = /[`~*’+:'?<>-|.,&{}#!@$%^=;\[\]\s()]/;
 if(format.test(supportDoc2.fileAttachment.value) === true){
-  var doc2NewName = ((supportDoc2.fileAttachment.value.replace(/[.](?=.*[.])/g, "")).replace(/\s+/g, '')).replace(/`|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g,'');
+  var doc2NewName = ((supportDoc2.fileAttachment.value.replace(/[.](?=.*[.])/g, "")).replace(/\s+/g, '')).replace(/`|’|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g,'');
  
   supportDoc2.fileAttachment.value = doc2NewName;
  
@@ -757,9 +741,6 @@ InstructorEmail.value = "nvadlakunta@fullerton.edu";*/
 DeptChairEmail.value = "yjayaram@fullerton.edu";
 InstructorEmail.value = "yjayaram@fullerton.edu";*/
 
-StudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-DeptChairEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-InstructorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
 
 //Validating for required fields
  if(ClassNumberAndName.value === null){
@@ -782,7 +763,7 @@ else if( WorkCompletionDate.value === null){
   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].mainPanel[0].requirementsPanel[0].WorkCompletionDate[0]");
   showErrorModal("Alert!","Please enter the completion date");
 }else{
-  EmailSubject.value = "Test - Request for Incomplete(I) Grade - "+CWID.value;
+  EmailSubject.value = "Request for Incomplete(I) Grade - "+CWID.value;
 guideBridge.submit();
 }
 

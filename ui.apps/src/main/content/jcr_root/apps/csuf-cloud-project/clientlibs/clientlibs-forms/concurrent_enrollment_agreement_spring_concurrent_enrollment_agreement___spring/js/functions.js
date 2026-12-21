@@ -31,21 +31,12 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getCitizenShipData",
         data: {
             action: "CV_USER_DETAILS",
             userID: userValue
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action: "CV_USER_DETAILS",
-            userID: userValue
-		},
-	
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length >= 1) {
@@ -57,7 +48,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -71,21 +62,12 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentCWID) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTaxFilingStatementDetails",
-			action: 'STUDENT_DETAILS',
-            cwid: studentCWID
-		},
-		
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length > 0) {
@@ -251,7 +233,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
     var faDecision = "1";
     if (StageIndicator.value === null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
@@ -263,23 +245,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
                 faDecision: faDecision,
                 financialAidYear: financialAidYearVal,
                 financialAidYearColumn: financialAidYearColumnName
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getCitizenShipData",
-				action: 'CV_UPDATED_DUPLICATE_CHECK',
-                cwid: cwid.value,
-                faDecisionColumnName: financialAidDecisionColumnName,
-                tableName: tableName,
-                formCodeColumnName: formCodeColumnName,
-                formCode: formCodeVal,
-                faDecision: faDecision,
-                financialAidYear: financialAidYearVal,
-                financialAidYearColumn: financialAidYearColumnName
-			},
-	
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
@@ -351,21 +317,12 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getCitizenShipData",
         data: {
             action: "CV_USER_DETAILS",
             userID: userValue
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action: "CV_USER_DETAILS",
-            userID: userValue
-		},
-	
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length >= 1) {
@@ -377,9 +334,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -393,21 +348,12 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentCWID) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTaxFilingStatementDetails",
-			action: 'STUDENT_DETAILS',
-            cwid: studentCWID
-		},
-	
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length > 0) {
@@ -578,7 +524,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
     var faDecision = "1";
     if (StageIndicator.value === null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
@@ -590,23 +536,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
                 faDecision: faDecision,
                 financialAidYear: financialAidYearVal,
                 financialAidYearColumn: financialAidYearColumnName
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getCitizenShipData",
-				action: 'CV_UPDATED_DUPLICATE_CHECK',
-                cwid: cwid.value,
-                faDecisionColumnName: financialAidDecisionColumnName,
-                tableName: tableName,
-                formCodeColumnName: formCodeColumnName,
-                formCode: formCodeVal,
-                faDecision: faDecision,
-                financialAidYear: financialAidYearVal,
-                financialAidYearColumn: financialAidYearColumnName
-			},
-	
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
@@ -618,6 +548,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
         });
     }
 }
+
         }
 	}
 }
@@ -632,19 +563,23 @@ concurrent_enrollment_agreement_spring_concurrent_enrollment_agreement___spring.
             if (StageIndicator.value === null) {
     $.ajax({
 
-/*type: 'GET',
+ 
 
-url:"/bin/getCaseID",*/
+type: 'GET',
 
-url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getCaseID"
-	},
+ 
+
+url:"/bin/getCaseID",
+
+         
 
 dataType: 'json',
 
+         
+
 success: function(myresponse){              
+
+                 
 
                    caseId.value = myresponse.CASEID;
 
@@ -704,16 +639,16 @@ concurrent_enrollment_agreement_spring_concurrent_enrollment_agreement___spring.
              this.enabled = false;
 if(StageIndicator.value === null){
 	 
-      var dateString = new Date().toLocaleString("en-US", {
+    /*  var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1052,12 +987,11 @@ function submitAction() {
 
 if(StageIndicator.value === null){
   aftiaDescCWID.value = HiddenStudentName.value+" "+cwid.value;
-  EmailSubject.value = "Test - Concurrent Enrollment Agreement Spring - "+cwid.value;
+  EmailSubject.value = "Concurrent Enrollment Agreement Spring - "+cwid.value;
 }
 documentNameForAdobeSign.value = "Concurrent Enrollment Agreement Spring - "+formCode.value;
   
-// HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+  //HiddenStudentEmail.value = "yjayaram@fullerton.edu";
   guideBridge.submit();
 }
 

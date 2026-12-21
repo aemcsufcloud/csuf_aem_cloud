@@ -109,7 +109,7 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_guideRootPane
                         if (deptIdResult.length !== 0) {
                          // if(StageIndicator.value === null){
                             DeptCooEmail.value = deptIdResult[0].DEPT_COO_EMAIL;                            
-                            DeptCooEmail.value = "swathi.kumari@thoughtfocus.com";
+                            //DeptCooEmail.value = "yjayaram@fullerton.edu";
                         //  }
                             DeptCooEmpId.value = deptIdResult[0].EMPLID;
                             var deptIdSelect = document.querySelector(".DeptIdSelect select");
@@ -199,7 +199,7 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_Department_va
                                         DeanUserId.value  = chairInfoResult[0].DEAN_USERID;
                                       //if(StageIndicator.value === null){
 										DeanEmail.value  = chairInfoResult[0].DEAN_EMAIL;
-                                        DeanEmail.value = "swathi.kumari@thoughtfocus.com";
+                                        //DeanEmail.value = "yjayaram@fullerton.edu";
                                       //}
                                         DeanName.value  = chairInfoResult[0].DEAN_NAME;
                                     }
@@ -334,7 +334,7 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_SearchRecords
             if (StageIndicator.value === null || StageIndicator.value === "ToDeptCoo") {
     var gifModal = document.getElementById('gifModal');
     var flag = 1;
-   if (flag === 0 && Department.value === null) {
+    if (flag === 0 && Department.value === null) {
         flag = 1;
         gifModal.style.display = "none";
         showErrorModal("Alert!", "Please select department");
@@ -372,13 +372,11 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_SearchRecords
     if (flag === 0) {
       var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
-debugger;
+
         //var job_code = (JobCode.value).substring(0, 4);
-        
+         matches = JobCode.value.match(/\d{4}\b/g); 
             var k = 0; 
       var job_code = "";
-       if(JobCode.value !== null){
-          matches = JobCode.value.match(/\d{4}\b/g); 
 		   for(k=0;k<matches.length;k++){
 		  // alert(matches[k])
 		  if(job_code === ""){
@@ -387,14 +385,12 @@ debugger;
              job_code = job_code+","+matches[k];
           }
            }
-       }
       //job_code = matches;
-      debugger;
+      
         var dept_id = (Department.value).substring(0, 5);
         var from_dt = FromDate.value;
         var through_dt = ThroughDate.value;
 		var empId = "";
-        
       
         $.ajax({
             type: 'GET',
@@ -405,8 +401,7 @@ debugger;
                 dept_id: dept_id,
                 from_dt: from_dt,
                 through_dt: through_dt,
-                emp_id : empId
-
+				emp_id:empId
             },
 
             dataType: 'json',
@@ -452,7 +447,7 @@ debugger;
                    var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
                   dateString = dateString.replaceAll(",","");
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
@@ -473,7 +468,7 @@ debugger;
                     ReportingUnit.value = null;
                    var rowcountRemoveAll2 = Row1.instanceManager.instanceCount;
                     for (n = 0; n < rowcountRemoveAll2; n++) {
-                      debugger;
+                      
                        /* Row1.instanceManager.instances[n].EmpName.value = null;
                         Row1.instanceManager.instances[n].EmpId.value = null;
                         Row1.instanceManager.instances[n].Red.value = null;
@@ -518,7 +513,6 @@ debugger;
             }
         });
     }
-     gifModal.style.display = "none";
 }
         }
 	}
@@ -701,7 +695,7 @@ if(this.value == 1){
   var userValue;
   if(DeptCooSignedDate.value === null){
     
-   var dateString = new Date().toLocaleString("en-US", {
+/*   var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -710,7 +704,7 @@ if(this.value == 1){
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-DeptCooSignedDate.value = d;
+DeptCooSignedDate.value = d;*/
   
    DeptCooSignedDate.enabled = false;
 }
@@ -728,6 +722,7 @@ dataType: 'json',
 success: function(myresopnse){
   userValue = myresopnse.userName;
    DeptCooSignature.value =  userValue;
+   DeptCooSignedDate.value = myresopnse.SERVER_DATE;
   // EmpSign.mandatory = "";
 },
   error: function(error){
@@ -784,7 +779,7 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_ChairCB_value
 if(this.value == 1){
   var userValue;
   if(ChairSignedDate.value === null){
-   var dateString = new Date().toLocaleString("en-US", {
+ /*  var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -793,7 +788,7 @@ if(this.value == 1){
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-  ChairSignedDate.value = d;
+  ChairSignedDate.value = d; */
   
    ChairSignedDate.enabled = false;
 }
@@ -807,6 +802,7 @@ dataType: 'json',
 success: function(myresopnse){
   userValue = myresopnse.userName;
    ChairSignature.value =  userValue;
+   ChairSignedDate.value = myresopnse.SERVER_DATE;
   // EmpSign.mandatory = "";
 },
   error: function(error){
@@ -863,7 +859,7 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_DeanCB_valueC
 if(this.value == 1){
   var userValue;
   if(DeanSignedDate.value === null){
-  var dateString = new Date().toLocaleString("en-US", {
+ /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -872,7 +868,7 @@ if(this.value == 1){
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-DeanSignedDate.value = d;
+DeanSignedDate.value = d;*/
   
    DeanSignedDate.enabled = false;
 }
@@ -886,6 +882,7 @@ dataType: 'json',
 success: function(myresopnse){
   userValue = myresopnse.userName;
    DeanSignature.value =  userValue;
+  DeanSignedDate.value = myresopnse.SERVER_DATE;
   // EmpSign.mandatory = "";
 },
   error: function(error){
@@ -942,7 +939,7 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_PayrollCB_val
 if(this.value == 1){
   var userValue;
   if(PayrollSignedDate.value === null){
-  var dateString = new Date().toLocaleString("en-US", {
+ /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -951,7 +948,7 @@ if(this.value == 1){
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-PayrollSignedDate.value = d;
+PayrollSignedDate.value = d;*/
   
    PayrollSignedDate.enabled = false;
 }
@@ -965,6 +962,7 @@ dataType: 'json',
 success: function(myresopnse){
   userValue = myresopnse.userName;
    PayrollSignature.value =  userValue;
+   PayrollSignedDate.value = myresopnse.SERVER_DATE;
   // EmpSign.mandatory = "";
 },
   error: function(error){
@@ -1015,6 +1013,7 @@ $.ajax({
                 var userValue = myresopnse.userId;
               LogUser.value  = userValue;
               DeptCooUserId.value = userValue;
+              workflow_initiator.value = userValue;
             }
         }
             });
@@ -1223,10 +1222,9 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_submit1597053
             if (Department.value!==null && JobCode.value !== null && FromDate.value!== null && ThroughDate.value !==null) {   
 
 if(DeptHidden.value == Department.value && JobCodeHidden.value == JobCode.value && FromDateHidden.value == FromDate.value && ThroughDateHidden.value== ThroughDate.value){
- /* DeanEmail.value = "yjayaram@fullerton.edu";
-  DeptCooEmail.value = "yjayaram@fullerton.edu"; */
-   DeanEmail.value = "ram.singh@thoughtfocus.com";
-  DeptCooEmail.value = "ram.singh@thoughtfocus.com"; 
+  //DeanEmail.value = "yjayaram@fullerton.edu";
+  //DeptCooEmail.value = "yjayaram@fullerton.edu";
+    
   EmailSubject1.value = "Faculty Payroll Report - Pending Approval - Unit "+ ReportingUnit.value+"/Dept "+(Department.value).substring(0,5);
   EmailSubject2.value = "Faculty Payroll Report - Return for Review - Unit "+ ReportingUnit.value+"/Dept "+(Department.value).substring(0,5);
   EmailSubject3.value = "Faculty Payroll Report - Pending Action - Unit "+ ReportingUnit.value+"/Dept "+(Department.value).substring(0,5);

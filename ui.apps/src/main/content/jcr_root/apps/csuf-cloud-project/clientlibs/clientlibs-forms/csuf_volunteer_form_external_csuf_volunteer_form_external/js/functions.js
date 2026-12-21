@@ -249,6 +249,41 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_caseId_init1
 	}
 }
 /**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_middleName_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_middleName_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null || StageIndicator.value == "ToInitiator") {
+  this.mandatory = true;
+}
+else{
+   this.mandatory = false;
+}
+
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CSUFstudent_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CSUFstudent_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null || StageIndicator.value === "ToInitiator") {
+  this.mandatory = true;
+}
+else{
+  this.mandatory = false;
+}
+        }
+	}
+}
+/**
  * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CSUFstudent_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -282,8 +317,13 @@ if(this.value == "0"){
 csuf_volunteer_form_external_csuf_volunteer_form_external.generated_textdraw_18677962761782834496361_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFstudent.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
         }
 	}
 }
@@ -295,8 +335,30 @@ this.visible = false;
 csuf_volunteer_form_external_csuf_volunteer_form_external.generated_AcademicCredit_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFstudent.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CSUFEmployee_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CSUFEmployee_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null || StageIndicator.value === "ToInitiator") {
+  this.mandatory = true;
+}
+else{
+  this.mandatory = false;
+}
         }
 	}
 }
@@ -345,8 +407,13 @@ if(this.value == "0"){
 csuf_volunteer_form_external_csuf_volunteer_form_external.generated_textdraw_2969402881782836731117_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFEmployee.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
         }
 	}
 }
@@ -358,8 +425,13 @@ this.visible = false;
 csuf_volunteer_form_external_csuf_volunteer_form_external.generated_WorkSupervisorName_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFEmployee.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
         }
 	}
 }
@@ -371,8 +443,13 @@ this.visible = false;
 csuf_volunteer_form_external_csuf_volunteer_form_external.generated_WorkSupervisorExt_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFEmployee.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
         }
 	}
 }
@@ -384,8 +461,13 @@ this.visible = false;
 csuf_volunteer_form_external_csuf_volunteer_form_external.generated_textdraw_12553088181782837394455_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFEmployee.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
         }
 	}
 }
@@ -930,12 +1012,12 @@ if (StageIndicator.value === null)   {
      approverEmailId = approverName.substr(approverName.indexOf(' - ')+2, approverName.length-1);
      approverUserId =  approverEmailId.substr(1, approverEmailId.indexOf('@')-1);
      SupervisorSearchUserId.value = approverUserId;
-   SupervisorEmail.value = "mepacheco@fullerton.edu";
+   //SupervisorEmail.value = "mepacheco@fullerton.edu";
    //  SupervisorEmail.value = "csufaemform@gmail.com";
-    //  SupervisorEmail.value =  approverEmailId;
-    //  SupervisorSearchEmailId.value = approverEmailId;
-    //  SupervisorSearchEmailId.value = "csufaemform@gmail.com";
-   SupervisorSearchEmailId.value = "mepacheco@fullerton.edu";
+      SupervisorEmail.value =  approverEmailId;
+      SupervisorSearchEmailId.value = approverEmailId;
+    // SupervisorSearchEmailId.value = "csufaemform@gmail.com";
+  // SupervisorSearchEmailId.value = "mepacheco@fullerton.edu";
     if(this.value !== null){
       $.ajax({
         	type: 'GET',
@@ -1055,6 +1137,96 @@ EndDate.value = dateObj.toISOString().split('T')[0];
 	}
 }
 /**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_LabRoom_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_LabRoom_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_LabPhone_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_LabPhone_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerService_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerService_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerRole_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerRole_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerDuty_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerDuty_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
  * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SupervisorNoCB2_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1081,6 +1253,24 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_textdraw_131
     with(this) {
         with(scope) {
             this.visible = false;
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerTravel_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerTravel_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
         }
 	}
 }
@@ -1463,18 +1653,6 @@ if ((SupervisorNoCB.value == "2") && (AutoPCB.value === null && VanPCB.value ===
 	}
 }
 /**
- * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_textdraw_1_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-csuf_volunteer_form_external_csuf_volunteer_form_external.generated_textdraw_1_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.visible = false;
-        }
-	}
-}
-/**
  * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_OCB_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1508,6 +1686,18 @@ else{
 	}
 }
 /**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_textdraw_1_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_textdraw_1_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.visible = false;
+        }
+	}
+}
+/**
  * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_textdraw_123_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1528,6 +1718,109 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_Occupants_in
     with(this) {
         with(scope) {
             this.visible = false;
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerEquipment_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerEquipment_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerEquipment_valueCommit0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_VolunteerEquipment_valueCommit0 = function (scope) {
+    with(this) {
+        with(scope) {
+            debugger;
+
+if (this.value == "0") {
+  AutoclavesCB.enabled = true;
+  BloodCB.enabled = true;
+  CentrifugeCB.enabled = true; 
+  ChemicalsCB.enabled = true;
+  CompressedCB.enabled = true;
+  CryoCB.enabled = true;
+   DCMCB.enabled = true;
+   FormalCB.enabled = true;
+  LasersCB.enabled = true;
+  PaintsCB.enabled = true;
+  PowerCB.enabled = true;
+  RadiationCB.enabled = true;
+  SawsCB.enabled = true;
+  SharpsCB.enabled = true;
+  WorkCB.enabled = true;
+  SupervisorOtherCB.enabled = true;
+  SupervisorOtherTF.enabled = true;
+  NoneOfTheAbove.enabled = true;
+
+}
+else{ 
+  AutoclavesCB.enabled = false;
+  AutoclavesCB.value = null;
+  BloodCB.enabled = false;
+  BloodCB.value = null;
+  CentrifugeCB.enabled = false;
+  CentrifugeCB.value = null;
+  ChemicalsCB.enabled = false;
+  ChemicalsCB.value = null;
+  CompressedCB.enabled = false;
+  CompressedCB.value = null;
+  CryoCB.enabled = false;
+  CryoCB.value = null;
+  DCMCB.enabled = false;
+  DCMCB.value = null;
+  FormalCB.enabled = false;
+  FormalCB.value = null;
+  LasersCB.enabled = false;  
+  LasersCB.value = null; 
+  PaintsCB.enabled = false; 
+  PaintsCB.value = null;
+  PowerCB.enabled = false; 
+  PowerCB.value = null;
+  RadiationCB.enabled = false;
+  RadiationCB.value = null;  
+  SawsCB.enabled = false; 
+  SawsCB.value = null;
+  SharpsCB.enabled = false; 
+  SharpsCB.value = null;
+  WorkCB.enabled = false; 
+  WorkCB.value = null;
+  SupervisorOtherCB.enabled = false; 
+  SupervisorOtherCB.value = null;
+  SupervisorOtherTF.enabled = false; 
+  SupervisorOtherTF.value = null;
+  NoneOfTheAbove.enabled = false; 
+  NoneOfTheAbove.value = null;
+
+}
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_AutoclavesCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_AutoclavesCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1554,13 +1847,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_AutoclavesCB
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_BloodCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_BloodCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1587,13 +1892,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_BloodCB_valu
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+  //showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+   // guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CentrifugeCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CentrifugeCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1620,13 +1937,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CentrifugeCB
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+//  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_ChemicalsCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_ChemicalsCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1653,13 +1982,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_ChemicalsCB_
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+//    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CompressedCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CompressedCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1686,13 +2027,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CompressedCB
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CryoCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CryoCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1719,13 +2072,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_CryoCB_value
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_DCMCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_DCMCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1752,13 +2117,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_DCMCB_valueC
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_FormalCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_FormalCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1785,13 +2162,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_FormalCB_val
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_LasersCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_LasersCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1818,13 +2207,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_LasersCB_val
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+//  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_PaintsCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_PaintsCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1851,13 +2252,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_PaintsCB_val
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_PowerCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_PowerCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1884,13 +2297,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_PowerCB_valu
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_RadiationCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_RadiationCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1917,13 +2342,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_RadiationCB_
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+//  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+//    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SawsCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SawsCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1950,13 +2387,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SawsCB_value
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+//  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+//    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SharpsCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SharpsCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1983,13 +2432,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SharpsCB_val
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_WorkCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_WorkCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2016,13 +2477,25 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_WorkCB_value
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+//  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SupervisorOtherCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SupervisorOtherCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2059,8 +2532,8 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SupervisorOt
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null && CryoCB.value === null && DCMCB.value === null && PaintsCB.value === null && PowerCB.value === null && SawsCB.value === null && WorkCB.vale === null){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+//  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
@@ -2075,6 +2548,18 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SupervisorOt
  * @param {scope} scope in which code inside function will be executed.
  */
 csuf_volunteer_form_external_csuf_volunteer_form_external.generated_SupervisorOtherTF_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
+        }
+	}
+}
+/**
+ * @function csuf_volunteer_form_external_csuf_volunteer_form_external.generated_NoneOfTheAbove_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+csuf_volunteer_form_external_csuf_volunteer_form_external.generated_NoneOfTheAbove_init0 = function (scope) {
     with(this) {
         with(scope) {
             this.enabled = false;
@@ -2114,8 +2599,8 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_NoneOfTheAbo
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null && CryoCB.value === null && DCMCB.value === null && PaintsCB.value === null && PowerCB.value === null && SawsCB.value === null && WorkCB.vale === null){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
@@ -2981,8 +3466,8 @@ if (StageIndicator.value == "ToDepartmentCoordinator")   {
      approverEmailId = approverName.substr(approverName.indexOf(' - ')+2, approverName.length-1);
      approverUserId =  approverEmailId.substr(1, approverEmailId.indexOf('@')-1);
      ChairSearchUserId.value = approverUserId;
-   //  ChairSearchEmailId.value = approverEmailId;
-   ChairSearchEmailId.value = "mepacheco@fullerton.edu";
+     ChairSearchEmailId.value = approverEmailId;
+//   ChairSearchEmailId.value = "mepacheco@fullerton.edu";
 //  ChairSearchEmailId.value = "csufaemform@gmail.com";
     
   }
@@ -3122,9 +3607,9 @@ if (StageIndicator.value == "ToDepartmentCoordinator")   {
      approverEmailId = approverName.substr(approverName.indexOf(' - ')+2, approverName.length-1);
      approverUserId =  approverEmailId.substr(1, approverEmailId.indexOf('@')-1);
      DeanSearchUserId.value = approverUserId;
-   //  DeanSearchEmailId.value = approverEmailId;
-     DeanSearchEmailId.value = "mepacheco@fullerton.edu"; 
-   //  DeanSearchEmailId.value = "csufaemform@gmail.com";
+    DeanSearchEmailId.value = approverEmailId;
+   //  DeanSearchEmailId.value = "mepacheco@fullerton.edu"; 
+  //   DeanSearchEmailId.value = "csufaemform@gmail.com";
     
   }
 }
@@ -3390,8 +3875,8 @@ if (StageIndicator.value == "ToSupervisor")   {
      approverEmailId = approverName.substr(approverName.indexOf(' - ')+2, approverName.length-1);
      approverUserId =  approverEmailId.substr(1, approverEmailId.indexOf('@')-1);
      DeptCoSearchUserId.value = approverUserId;
-   //  DeptCoSearchEmailId.value = approverEmailId;
-    DeptCoSearchEmailId.value = "mepacheco@fullerton.edu"; 
+     DeptCoSearchEmailId.value = approverEmailId;
+   // DeptCoSearchEmailId.value = "mepacheco@fullerton.edu"; 
    // DeptCoSearchEmailId.value = "csufaemform@gmail.com";
   }
 }
@@ -3787,7 +4272,7 @@ else if(ContactName.value === null && ContactNumber.value === null ){
     guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].RequiredInformation[0].CSUFStudentCB[0]");
 }*/
 else if((NoCB2.value === null && YesCB2.value === null) || (NoCB1.value === null && YesCB1.value === null) || (NoCB3.value === null && YesCB3.value === null) || (NoCB4.value === null && YesCB4.value === null)) {
-  showErrorModal("Alert !", "Please ensure that the following required fields are completed: 1. Do you have a Campus Wide Identification Number (CWID)? || 2. Have you ever been convicted of or charged with a crime? || 3. Are you 18 years of age or older? If no, please provide your date of birth. || 4. Have you volunteered at Cal State Fullerton in the past?");
+  showErrorModal("Alert !", "Please ensure that the following required fields are completed: 1. Do you have a Campus Wide Identification Number (CWID)? || 2. Have you ever been convicted of or charged with a crime? || 3. Are you 18 years of age or older? || 4. Have you volunteered at Cal State Fullerton in the past?");
     guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].RequiredInformation[0].panel1694627557860[0].NoCB1[0]");
 }
 /*else if(YesCB1.value == "1" && cwid.value !== null){
@@ -3835,10 +4320,10 @@ DeptCoSearchEmailId.value = "lpogge@fullerton.edu";
 DeanSearchEmailId.value = "lpogge@fullerton.edu";
 ChairSearchEmailId.value = "lpogge@fullerton.edu";*/
  
-SupervisorSearchEmailId.value = "mepacheco@fullerton.edu";
+/*SupervisorSearchEmailId.value = "mepacheco@fullerton.edu";
 DeptCoSearchEmailId.value = "mepacheco@fullerton.edu";
 DeanSearchEmailId.value = "mepacheco@fullerton.edu";
-ChairSearchEmailId.value = "mepacheco@fullerton.edu";
+ChairSearchEmailId.value = "mepacheco@fullerton.edu";*/
   
 /*SupervisorSearchEmailId.value = "csufaemform@gmail.com";
 DeptCoSearchEmailId.value = "csufaemform@gmail.com";

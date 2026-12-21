@@ -405,10 +405,9 @@ function getLOADetails() {
             url: "/bin/getLoggedUserId",
             dataType: 'json',
             success: function(myresponse) {
-             //   var userValue = myresponse.userId;
-           //   var userValue = 'Josue.Hernandez';
-            //  var userValue = 'lgutierre0148';
-             var userValue = 'Naaomii.v';
+                var userValue = myresponse.userId;
+              // var userValue = 'ntut';
+             //  var userValue = 'lgutierre0148';
 
                 if (StageIndicator.value === null) {
                     workflow_initiator.value = userValue;
@@ -445,8 +444,8 @@ function getLOADetails() {
                                 StudentCity.value = myresponse[0].CITY;
                                 StudentState.value = myresponse[0].STATE;
                                 ZipCode.value = myresponse[0].POSTAL;
-                               // StudentEmail.value = myresponse[0].PREF_EMAIL;
-                               StudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                StudentEmail.value = myresponse[0].PREF_EMAIL;
+                             //  StudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
                               // StudentEmail.value = "yjayaram@fullerton.edu";
                                 DegreeObjective.value = myresponse[0].PROGRAMS;
                                 /*ChairCWID.value = myresponse[0].CHAIR_EMPLID;
@@ -565,7 +564,7 @@ function getLOADetails() {
                                             showErrorModal("Alert !", "No matching records found");
 
                                         } else {
-                                            StudentCWID.value = myresponse[0].EMPLID;
+                                            StudentCWID.value = myresponse[n].EMPLID;
                                             StudentFirstName.value = myresponse[n].FIRST_NAME;
                                             StudentLastName.value = myresponse[n].LAST_NAME;
                                             StudentCellPhone.value = myresponse[n].CELL_PHONE;
@@ -573,8 +572,8 @@ function getLOADetails() {
                                             StudentCity.value = myresponse[n].CITY;
                                             StudentState.value = myresponse[n].STATE;
                                             ZipCode.value = myresponse[n].POSTAL;
-                                          //  StudentEmail.value = myresponse[n].PREF_EMAIL;
-                                           StudentEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                                           StudentEmail.value = myresponse[n].PREF_EMAIL;
+                                         //  StudentEmail.value ="shreyas.manjunatha@thoughtfocus.com";
                                           // StudentEmail.value ="yjayaram@fullerton.edu";
                                             DegreeObjective.value = myresponse[n].PROGRAMS;
                                             /*ChairCWID.value = myresponse[n].CHAIR_EMPLID;
@@ -670,8 +669,8 @@ $.ajax({
                 ChairCWID.value = myresopnse[0].CHAIR_EMPLID;
                 ChairUserID.value = myresopnse[0].CHAIR_USERID;
                 ChairName.value = myresopnse[0].CHAIR_NAME;
-               // ChairEmail.value = myresopnse[0].CHAIR_EMAIL;
-               ChairEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                ChairEmail.value = myresopnse[0].CHAIR_EMAIL;
+              // ChairEmail.value = "shreyas.manjunatha@thoughtfocus.com";
               // ChairEmail.value = "yjayaram@fullerton.edu";
 
             }
@@ -766,243 +765,6 @@ retroactive_leave_of_absence_leave_of_absence.generated_StudentInformationPanel_
     with(this) {
         with(scope) {
             this.enabled = false
-        }
-	}
-}
-/**
- * @function retroactive_leave_of_absence_leave_of_absence.generated_StudentCWID_valueCommit0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-retroactive_leave_of_absence_leave_of_absence.generated_StudentCWID_valueCommit0 = function (scope) {
-    with(this) {
-        with(scope) {
-            
-if(StageIndicator.value === null){
-    var gifModal = document.getElementById('gifModal');
-    gifModal.style.display = "block";
-
-	var userValue = this.value; 
-	var underGrad;
-
-		$.ajax({
-
-			type: 'GET', 
-			url: '/bin/leaveOfAbsenceCWIDLookUp', 
-			data: {
-				cwid: userValue
-			},
-
-			dataType: 'json', 
-			success: function(myresponse){
-				gifModal.style.display = "none";
-				if(myresponse.length === 1){
-					
-					//if(myresponse[0].ACAD_CAREER == "EXED" || myresponse[0].LOA_FLAG == 'N'){
-					if(myresponse[0].ACAD_CAREER == "EXED"){
-							showErrorModal("Alert !","No matching records found");
-					}
-					else{
-					
-						  StudentCWID.value = myresponse[0].EMPLID;
-						  StudentFirstName.value = myresponse[0].FIRST_NAME;
-						  StudentLastName.value = myresponse[0].LAST_NAME;                             
-						  StudentCellPhone.value = myresponse[0].CELL_PHONE;
-						  StudentStreet.value = myresponse[0].Complete_Address; 
-						  StudentCity.value = myresponse[0].CITY; 
-						  StudentState.value = myresponse[0].STATE; 
-						  ZipCode.value = myresponse[0].POSTAL;                         
-						//  StudentEmail.value = myresponse[0].PREF_EMAIL; 
-                       StudentEmail.value ="shreyas.manjunatha@thoughtfocus.com";
-						  DegreeObjective.value = myresponse[0].PROGRAMS;  
-						  ChairCWID.value = myresponse[0].CHAIR_EMPLID;
-						  ChairName.value = myresponse[0].CHAIR_NAME;
-						  ChairUserID.value = myresponse[0].CHAIR_USERID;
-						 // ChairEmail.value = myresponse[0].CHAIR_EMAIL;
-                       ChairEmail.value ="shreyas.manjunatha@thoughtfocus.com";
-						 // AcadCareer.value = myresponse[0].ACAD_CAREER;
-						  HiddenDeptID.value = myresponse[0].DEPTID;
-						  HiddenDeptName.value = myresponse[0].DEPTNAME;
-						  HiddenAcadProg.value = myresponse[0].ACAD_PROG;
-						  HiddenInterNationalFlag.value = myresponse[0].INTERNATIONAL_FLAG;
-						  HiddenLOAFlag.value = myresponse[0].LOA_FLAG;
-						  
-						  var underGrad = myresponse[0].ACAD_CAREER;
-						  var acadCareerValue;
-						  
-						  if(underGrad == "UGRD" && (HiddenAcadProg.value == "EECR" || HiddenAcadProg.value == "UGCSC" || HiddenAcadProg.value == "UGCSO" || HiddenAcadProg.value == "UGD" || HiddenAcadProg.value == "UGECT" || HiddenAcadProg.value == "UGED" || HiddenAcadProg.value == "UGT" || HiddenAcadProg.value == "PBERT")){								
-								acadCareerValue = "UGRD";
-								AcadCareer.value = "UGRD";
-						  }
-						  else if(underGrad == "PBAC" && (HiddenAcadProg.value == "CS2BA" || HiddenAcadProg.value == "EE2BA" || HiddenAcadProg.value == "PB2BA")){
-								acadCareerValue = "UGRD";
-								AcadCareer.value = "UGRD";
-						  }
-						  else if(underGrad == "PBAC" && (HiddenAcadProg.value == "GRCSO" || HiddenAcadProg.value == "GRD" || HiddenAcadProg.value == "GRED" || HiddenAcadProg.value == "GROT" || HiddenAcadProg.value == "PBCRD" || HiddenAcadProg.value == "PBCRT" || HiddenAcadProg.value == "PBCSC" || HiddenAcadProg.value == "PBCT" || HiddenAcadProg.value == "PBECT"  || HiddenAcadProg.value == "PBT" || HiddenAcadProg.value == "PBUND")){
-								acadCareerValue = "PBAC";
-								AcadCareer.value = "PBAC";
-						  }
-						  
-						  if(acadCareerValue === "UGRD"){
-								StudentStatusFlag.value = "UnderGrad";
-								UndergraduateAndSecondBachelorDegreePanel.visible = true;
-								UnderGraduatePolicyText.visible = true;
-								GraduatePolicyText.visible = false;
-								GraduateDegreePanel.visible = false;
-						  }else if(acadCareerValue === "PBAC"){
-								StudentStatusFlag.value = "Grad";
-								GraduateDegreePanel.visible = true;
-								GraduatePolicyText.visible = true;
-								UnderGraduatePolicyText.visible = false;
-								UndergraduateAndSecondBachelorDegreePanel.visible = false;
-						  }
-					}
-				}
-			   else if(myresponse.length > 1){
-					//if(myresponse[0].ACAD_CAREER == "EXED" || myresponse[0].LOA_FLAG == 'N'){
-					if(myresponse[0].ACAD_CAREER == "EXED"){
-						
-							showErrorModal("Alert !","No matching records found");
-							
-					}else{	
-						  
-						var modal = document.getElementById('myModal');
-						
-						gifModal.style.display = "none";
-						modal.style.display = "block";
-
-						var col = [];
-
-						col.push("PROGRAMS");
-
-						col.push("DEGREE");
-						  
-						col.push("DEPTNAME");  
-
-						var table = document.createElement("table");
-						table.id = "tb";
-						var tr = table.insertRow(-1);
-						var headings = ["", "Program", "Degree", "Department Name"];
-						for (var j = 0; j < headings.length; j++) {
-							var th = document.createElement("th");
-							th.innerHTML = headings[j];
-							tr.appendChild(th);
-						}
-						for (var k = 0; k < myresponse.length; k++) {
-							tr = table.insertRow(-1);
-
-							var button = document.createElement("input");
-							button.type = "radio";
-							button.setAttribute("class", "rb");
-							button.id = "rbtn";
-							button.name = "group";
-							button.value = "";
-
-
-							var tabCell1 = tr.insertCell(-1);
-							tabCell1.appendChild(button);
-							for (var l = 0; l < col.length; l++) {
-								var tabCell = tr.insertCell(-1);
-								tabCell.innerHTML = myresponse[k][col[l]];
-							}
-						}
-
-						var divContainer = document.getElementById("showData");
-						divContainer.innerHTML = "";
-						divContainer.appendChild(table);
-
-						var footerModal = document.getElementById("modal_footer");
-						var okButton = document.createElement("input");
-						okButton.type = "button";
-						okButton.setAttribute("class", "okBtn");
-						//okButton.id = "okBtn";
-						okButton.value = "Ok";
-						okButton.onclick = function(event) {
-
-						var n;
-						var rButtonStatus;
-						var rButtons = document.getElementsByClassName("rb");
-						for (n = 0; n < rButtons.length; n++) {
-							if (rButtons[n].checked === false) {
-								rButtonStatus = false;
-							} else {
-
-								  StudentFirstName.value = myresponse[n].FIRST_NAME;
-								  StudentLastName.value = myresponse[n].LAST_NAME;                             
-								  StudentCellPhone.value = myresponse[n].CELL_PHONE;
-								  StudentStreet.value = myresponse[n].Complete_Address; 
-								  StudentCity.value = myresponse[n].CITY; 
-								  StudentState.value = myresponse[n].STATE; 
-								  ZipCode.value = myresponse[n].POSTAL;                          
-								//  StudentEmail.value = myresponse[n].PREF_EMAIL;  
-                               StudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-								  DegreeObjective.value = myresponse[n].PROGRAMS;  
-								  ChairCWID.value = myresponse[n].CHAIR_EMPLID;
-								  ChairName.value = myresponse[n].CHAIR_NAME;
-								  ChairUserID.value = myresponse[n].CHAIR_USERID;
-								 // ChairEmail.value = myresponse[n].CHAIR_EMAIL;
-                               ChairEmail.value ="shreyas.manjunatha@thoughtfocus.com";
-								  AcadCareer.value = myresponse[n].ACAD_CAREER;
-								  HiddenDeptID.value = myresponse[n].DEPTID;
-								  HiddenDeptName.value = myresponse[n].DEPTNAME;
-								  HiddenAcadProg.value = myresponse[n].ACAD_PROG;
-								  HiddenInterNationalFlag.value = myresponse[n].INTERNATIONAL_FLAG;
-								  HiddenLOAFlag.value = myresponse[n].LOA_FLAG;    
-								  //debugger;
-								  var underGrad = myresponse[n].ACAD_CAREER;
-								  var acadCareerValue;
-								  
-								  if(underGrad == "UGRD" && (HiddenAcadProg.value == "EECR" || HiddenAcadProg.value == "UGCSC" || HiddenAcadProg.value == "UGCSO" || HiddenAcadProg.value == "UGD" || HiddenAcadProg.value == "UGECT" || HiddenAcadProg.value == "UGED" || HiddenAcadProg.value == "UGT")){
-										
-										acadCareerValue = "UGRD";
-										AcadCareer.value = "UGRD";
-								  }
-								  else if(underGrad == "PBAC" && (HiddenAcadProg.value == "CS2BA" || HiddenAcadProg.value == "EE2BA" || HiddenAcadProg.value == "PB2BA")){
-										
-										acadCareerValue = "UGRD";
-										AcadCareer.value = "UGRD";
-								  }
-								  else if(underGrad == "PBAC" && (HiddenAcadProg.value == "GRCSO" || HiddenAcadProg.value == "GRD" || HiddenAcadProg.value == "GRED" || HiddenAcadProg.value == "GROT" || HiddenAcadProg.value == "PBCRD" || HiddenAcadProg.value == "PBCRT" || HiddenAcadProg.value == "PBCSC" || HiddenAcadProg.value == "PBCT" || HiddenAcadProg.value == "PBECT" || HiddenAcadProg.value == "PBERT" || HiddenAcadProg.value == "PBT" || HiddenAcadProg.value == "PBUND")){
-										
-										acadCareerValue = "PBAC";
-										AcadCareer.value = "PBAC";
-								  }
-								  
-								if(acadCareerValue === "UGRD"){
-									
-									StudentStatusFlag.value = "UnderGrad";
-									UndergraduateAndSecondBachelorDegreePanel.visible = true;
-									UnderGraduatePolicyText.visible = true;
-									GraduatePolicyText.visible = false;
-									GraduateDegreePanel.visible = false;
-								}else if(acadCareerValue === "PBAC"){
-									
-									StudentStatusFlag.value = "Grad";
-									GraduateDegreePanel.visible = true;
-									GraduatePolicyText.visible = true;
-									UnderGraduatePolicyText.visible = false;
-									UndergraduateAndSecondBachelorDegreePanel.visible = false;
-								}
-								rButtonStatus = true;
-								modal.style.display = "none";
-								break;
-							}
-						}
-						if (rButtonStatus === false) {
-							showErrorModal("Alert!", "Please select the program");
-							modal.style.display = "block";
-						}
-					};
-						footerModal.appendChild(okButton);
-			  }
-				
-			}else{
-					showErrorModal("Alert !", "No matching records found");
-			}
-		}		
-	});
-}
-
         }
 	}
 }
@@ -2181,7 +1943,7 @@ retroactive_leave_of_absence_leave_of_absence.generated_submitButton_click0 = fu
         with(scope) {
             aftiaDescCWID.value = StudentFirstName.value +", " + StudentLastName.value + " " + StudentCWID.value;
 
-EmailSubject.value = "Test - Retroactive Leave of Absence - " + StudentCWID.value;
+EmailSubject.value = "Retroactive Leave of Absence - " + StudentCWID.value;
 
 if(OnesemesterCHK.value !== null){
   	HiddenTermDescription.value = OneSemesterTerm.value;
@@ -2197,12 +1959,12 @@ else if(GraduateTwoSemesterCHK.value !== null){
   	HiddenTermDescription.value = GraduateTwoSemesterTerm1.value + ", " + GraduateTwoSemesterTerm2.value;
 }
 
-var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-//var testEmail = "anupama.dhar@thoughtfocus.com";
-//var testEmail = "yjayaram@fullerton.edu";
+/*var testEmail = "shreyas.manjunatha@thoughtfocus.com";
+var testEmail = "anupama.dhar@thoughtfocus.com";
+var testEmail = "yjayaram@fullerton.edu";
 
 ChairEmail.value = testEmail;
-StudentEmail.value = testEmail;
+StudentEmail.value = testEmail;*/
 
 
 if(StudentStatusFlag.value == "UnderGrad" && OnesemesterCHK.value === null && TwosemesterCHK.value === null){

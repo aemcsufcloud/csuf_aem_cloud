@@ -323,8 +323,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-                StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-                //StudentEmailId.value = response[0].PREF_EMAIL;
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentFullName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -604,7 +603,7 @@ study_abroad_academic_transcript_submission_form_study_abroad_academic_transcrip
              this.enabled = false;
 if(StageIndicator.value === null){
 	 
-      var dateString = new Date().toLocaleString("en-US", {
+   /*   var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -612,8 +611,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -983,11 +982,10 @@ study_abroad_academic_transcript_submission_form_study_abroad_academic_transcrip
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = StudentFullName.value+" "+cwid.value;
-  EmailSubject.value = "Test - Study Abroad Academic Transcript Submission Form - "+cwid.value;
+  EmailSubject.value = "Study Abroad Academic Transcript Submission Form - "+cwid.value;
 
 }
 
-StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
 if(SummerTermCB.value === null && FallTermCB.value === null && SpringTermCB.value === null){
    showErrorModal("Alert!", "Please select the term(s) when you were abroad");
    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].DeclarationPanel[0].DeclarationStudentPanel[0].SummerTermCB[0]");

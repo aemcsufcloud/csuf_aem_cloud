@@ -55,8 +55,7 @@ if(result === true ){
                                 First_Name.value = myresponse[0].FIRST_NAME;
                                 Last_Name.value = myresponse[0].LAST_NAME;
                                 Partner_Name.value = myresponse[0].PartnerName;                            	
-								//EmpEmailAddress.value = myresponse[0].EMP_EMAIL_ID; 
-                            	EmpEmailAddress.value = "shreyas.manjunatha@thoughtfocus.com"; 
+								EmpEmailAddress.value = myresponse[0].EMP_EMAIL_ID; 
                                 
                                 gifModal.style.display = "none";
                                 modal.style.display = "none";
@@ -129,8 +128,7 @@ if(result === true ){
 										lNameHidden.value = myresponse[n].LAST_NAME;
 										emplRCDHidden.value = myresponse[n].EMPL_RCD;
                                   		HiddenPartnerName.value = myresponse[n].PartnerName;
-                                      //  EmpEmailAddress.value= myresponse[n].EMP_EMAIL_ID;
-                                  EmpEmailAddress.value="shreyas.manjunatha@thoughtfocus.com";
+                                        EmpEmailAddress.value= myresponse[n].EMP_EMAIL_ID;
                                        
                                   		
 										rButtonStatus = true;
@@ -221,15 +219,15 @@ initial_cobra_initial_cobra.generated_Empl_RCD_init0 = function (scope) {
 initial_cobra_initial_cobra.generated_DateInitiated_init0 = function (scope) {
     with(this) {
         with(scope) {
-            var dateString = new Date().toLocaleString("en-US", {
+            /*var dateString = new Date().toLocaleString("en-US", {
 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
 }).replace(/[^ -~]/g, ' ');
 var dateObject = new Date(dateString);
 var curyear = dateObject.getFullYear();
 var curyearMonth = dateObject.getMonth() + 1;
 var curyearDay = dateObject.getDate();
-var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);
-this.value = dateInitiated;
+var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+this.value = getDateforAdaptiveForm();
 
 
 //this.enabled = false;

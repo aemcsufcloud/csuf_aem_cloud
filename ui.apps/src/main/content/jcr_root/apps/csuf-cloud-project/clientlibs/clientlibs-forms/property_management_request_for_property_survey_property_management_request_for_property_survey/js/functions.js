@@ -416,7 +416,7 @@ property_management_request_for_property_survey_property_management_request_for_
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_guideRootPanel_init2 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 
 if (StageIndicator.value === null) {
 
@@ -908,9 +908,8 @@ property_management_request_for_property_survey_property_management_request_for_
                             SchoolDivision.value = myresopnse[0].DIVISION_NAME;
                             Division.value = myresopnse[0].DIVSION;
 
-                            //InitiatorEmail.value = myresopnse[0].EMAILID;
-                            // InitiatorEmail.value = "yjayaram@fullerton.edu";
-                            InitiatorEmail.value = "csufaemform@gmail.com";
+                            InitiatorEmail.value = myresopnse[0].EMAILID;
+                            
                             InitiatorUserID.value = myresopnse[0].EMP_USERID;
                             InitiatorName.value = firstName.value + " " + lastName.value;
 
@@ -997,9 +996,8 @@ property_management_request_for_property_survey_property_management_request_for_
                                         SchoolDivision.value = myresopnse[n].DIVISION_NAME;
                                         Division.value = myresopnse[n].DIVSION;
 
-                                        //InitiatorEmail.value = myresopnse[n].EMAILID;
-                                        // InitiatorEmail.value = "yjayaram@fullerton.edu";
-                                        InitiatorEmail.value = "csufaemform@gmail.com";
+                                        InitiatorEmail.value = myresopnse[n].EMAILID;
+                                       
                                         InitiatorUserID.value = myresopnse[n].EMP_USERID;
                                         InitiatorName.value = firstName.value + " " + lastName.value;
 
@@ -1105,9 +1103,9 @@ property_management_request_for_property_survey_property_management_request_for_
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_guideRootPanel_init5 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 guideBridge.on("validationComplete", function(event, payload) {
-debugger; 
+
 
 if (StageIndicator.value == "ToInitiator") {
     var rowData = []; 
@@ -1199,7 +1197,7 @@ property_management_request_for_property_survey_property_management_request_for_
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_cwid_requestor_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 //if ((StageIndicator.value === null || StageIndicator.value == "ToInitiator") && (Test_Panel.visible === false)) {
 //if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value === "ToInitiator")) {
 if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToInitiator" && RefreshFlag.value !== null)) {
@@ -1232,7 +1230,7 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 
                             var modal = document.getElementById('myModal');
                             var span = document.getElementsByClassName("close")[0];
-                            debugger;
+                      
                             if (myresopnse.length === 1 && myresopnse[0].EMPLID !== undefined) {
 
                                 //cwid_initiator.value = myresopnse[0].EMPLID;
@@ -1246,9 +1244,8 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 							RequestorUserID.value = myresopnse[0].EMP_USERID;
 							RequestorName.value = firstName.value + " " + lastName.value; */
 
-                                //DeptAssetRecordKeeperEmail.value = myresopnse[0].EMAILID;
-                                // DeptAssetRecordKeeperEmail.value = "yjayaram@fullerton.edu";
-                                DeptAssetRecordKeeperEmail.value = "csufaemform@gmail.com";
+                                DeptAssetRecordKeeperEmail.value = myresopnse[0].EMAILID;
+                              
                                 DeptAssetRecordKeeperUserID.value = myresopnse[0].EMP_USERID;
                                 DeptAssetRecordKeeperName.value = firstName.value + " " + lastName.value;
 
@@ -1257,7 +1254,7 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
                                 DeptName.value = myresopnse[0].DEPTNAME;
                                 SchoolDivision.value = myresopnse[0].DIVISION_NAME;
                                 Division.value = myresopnse[0].DIVSION;
-                                debugger;
+                              
                                 getAssetCoData(Division.value, DeptID.value);
                                 RecordKeeperName.value = "";
                                 getAddminData(Division.value);
@@ -1343,9 +1340,8 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 										RequestorName.value = firstName.value + " " + lastName.value; */
 
 
-                                            //DeptAssetRecordKeeperEmail.value = myresopnse[n].EMAILID;
-                                            //  DeptAssetRecordKeeperEmail.value = "yjayaram@fullerton.edu";
-                                            DeptAssetRecordKeeperEmail.value = "csufaemform@gmail.com";
+                                            DeptAssetRecordKeeperEmail.value = myresopnse[n].EMAILID;
+                                         
                                             DeptAssetRecordKeeperUserID.value = myresopnse[n].EMP_USERID;
                                             DeptAssetRecordKeeperName.value = firstName.value + " " + lastName.value;
 
@@ -1354,7 +1350,7 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
                                             DeptName.value = myresopnse[n].DEPTNAME;
                                             SchoolDivision.value = myresopnse[n].DIVISION_NAME;
                                             Division.value = myresopnse[n].DIVSION;
-                                            debugger;
+                                     
                                             getAssetCoData(Division.value, DeptID.value);
                                             RecordKeeperName.value = "";
                                             getAddminData(Division.value);
@@ -1458,7 +1454,7 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
     }
 }
 
-debugger;
+
 
 function getAssetCoData(division, deptId) {
     var gifModal = document.getElementById('gifModal');
@@ -1493,7 +1489,7 @@ function getAssetCoData(division, deptId) {
 }
 
 
-debugger;
+
 
 function getAddminData(division) {
     var gifModal = document.getElementById('gifModal');
@@ -1572,14 +1568,14 @@ property_management_request_for_property_survey_property_management_request_for_
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_DeptID_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+             
 //if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
  // if ((StageIndicator.value === null || StageIndicator.value == "ToInitiator") && (Test_Panel.visible === false)) {
     if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value === "ToInitiator")) {
   getAssetCoData(Division.value,DeptID.value);
 }
 
-debugger; 
+ 
 function getAssetCoData(division,deptId){
 	var gifModal = document.getElementById('gifModal');
 	gifModal.style.display = "block";
@@ -1641,14 +1637,14 @@ property_management_request_for_property_survey_property_management_request_for_
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_DeptName_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 //if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
  // if ((StageIndicator.value === null || StageIndicator.value == "ToInitiator") && (Test_Panel.visible === false)) {
     if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value === "ToInitiator")) {
   getAddminData(Division.value);
 }
 
-debugger; 
+
 function getAddminData(division){
 	var gifModal = document.getElementById('gifModal');
 	gifModal.style.display = "block";
@@ -1725,7 +1721,7 @@ property_management_request_for_property_survey_property_management_request_for_
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_Date_1_init1 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 if(StageIndicator.value === null || StageIndicator.value == "ToInitiator"){
 	  this.enabled = false;
 
@@ -1837,12 +1833,12 @@ if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator" && R
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_RecordKeeperName_valueCommit1 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator" && RefreshFlag.value == "true") ) {
  // if ((StageIndicator.value === null) || (StageIndicator.value === "ToInitiator")) {
     //if ((StageIndicator.value === null || StageIndicator.value == "ToInitiator") && (Test_Panel.visible === false)) {
     //  if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value === "ToInitiator")) {
-  debugger;
+  
     var assetCoDropDownVal = RecordKeeperName.value;
     assetCoDropDownVal = assetCoDropDownVal.substr(0, assetCoDropDownVal.indexOf(' - '));
     DeptAssetRecordKeeperName.value = assetCoDropDownVal;
@@ -1865,9 +1861,9 @@ if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator" && R
         chairDetailsListObj = chairInfoArray[chairDetails];
         if (chairInfo == chairDetailsListObj["ASSET_COORDINATOR_NAME"]) {
             DeptAssetRecordKeeperName.value = chairDetailsListObj["ASSET_COORDINATOR_NAME"];
-            DeptAssetRecordKeeperUserID.value = chairDetailsListObj["ASSET_COORDINATOR_USERID"];                   
-            DeptAssetRecordKeeperEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-          //DeptAssetRecordKeeperEmail.value = "yjayaram@fullerton.edu";
+            DeptAssetRecordKeeperUserID.value = chairDetailsListObj["ASSET_COORDINATOR_USERID"];  
+            DeptAssetRecordKeeperEmail.value = chairDetailsListObj["ASSET_COORDINATOR_EMAILID"];
+           
  
         }
     }
@@ -1971,12 +1967,12 @@ if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator" && R
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_ApproverName_valueCommit1 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator" && RefreshFlag.value == "true") ) {
   //if ((StageIndicator.value === null) || (StageIndicator.value === "ToInitiator")) {
    // if ((StageIndicator.value === null || StageIndicator.value == "ToInitiator") && (Test_Panel.visible === false)) {
      // if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value === "ToInitiator")) {
-  debugger;
+
     var ChairNameDropDownVal = ApproverName.value;
     ChairNameDropDownVal = ChairNameDropDownVal.substr(0, ChairNameDropDownVal.indexOf(' - '));
     //DeptHeadName.value = ChairNameDropDownVal;
@@ -2010,9 +2006,8 @@ if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator" && R
           
             DeptAdminApproverName.value = chairDetailsListObj["EMP_NAME"];
             DeptAdminApproverUserID.value = chairDetailsListObj["EMP_USERID"];
-            //DeptAdminApproverEmail.value = chairDetailsListObj["EMAILID"];                        
-           // DeptAdminApproverEmail.value = "yjayaram@fullerton.edu";
-            DeptAdminApproverEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+            DeptAdminApproverEmail.value = chairDetailsListObj["EMAILID"];                        
+           
  
         }
     }
@@ -2200,12 +2195,12 @@ $.ajax({
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_TagNo_valueCommit2 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 //if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
 //if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToInitiator")) {
 if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToInitiator" && RefreshFlag.value !== null)) {
     var assetID = this.value;
-    debugger;
+ 
 
 
 
@@ -2237,7 +2232,7 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
                     CurrentValue.value = cost;
                 }
             } else if (response.length === 0 || (Description.value === "") || (Location.value === "") || (CurrentValue.value === "")) {
-                debugger;
+       
                 $.ajax({
                     type: 'GET',
                     url: "/bin/getAssetManagementPropertyAssetData",
@@ -2461,7 +2456,7 @@ property_management_request_for_property_survey_property_management_request_for_
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_RequestorCB_valueCommit1 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (this.value == 1) {
    // if ((StageIndicator.value == "ToDepartmentAssetRecordKeeper") || (StageIndicator.value === null)) {
        if (StageIndicator.value == "ToAssetCoordinator"){
@@ -2859,18 +2854,10 @@ handleDraftSave(this);
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_submit1600234699256_click0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if(StageIndicator.value === null){
   aftiaDescCWID.value = firstName.value + " " + lastName.value  + " " + cwid_requestor.value;
-  EmailSubject.value = "Test - Asset Management-Property Management Request For Property Survey - (" + cwid_requestor.value + ")";
-
- // InitiatorEmail.value = "yjayaram@fullerton.edu";
- // RequestorEmail.value = "yjayaram@fullerton.edu";
- // DeptHeadEmail.value = "yjayaram@fullerton.edu";
-  
-   InitiatorEmail.value = "csufaemform@gmail.com";
-   DeptAssetRecordKeeperEmail.value = "csufaemform@gmail.com";
-   DeptAdminApproverEmail.value = "csufaemform@gmail.com";
+  EmailSubject.value = "Asset Management - Property Management Request For Property Survey Form - (" + cwid_requestor.value + ")";
 
   guideBridge.submit();
 }
@@ -2888,7 +2875,7 @@ if(StageIndicator.value === null){
 property_management_request_for_property_survey_property_management_request_for_property_survey.generated_submit1600234699256_click1 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 
 if (StageIndicator.value === null || StageIndicator.value == "ToInitiator") {
     var rowData = []; 

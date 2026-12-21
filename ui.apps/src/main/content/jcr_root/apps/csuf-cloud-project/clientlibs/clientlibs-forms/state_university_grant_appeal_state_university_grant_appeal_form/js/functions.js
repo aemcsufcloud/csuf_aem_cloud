@@ -59,8 +59,8 @@ function getStudentDetails(userValue) {
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
                 SCwid.value = studentCWID;
-                //StudentEmail.value = response[0].student_Email;
-                StudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                StudentEmail.value = response[0].PREF_EMAIL;
+               // StudentEmail.value = "yjayaram@fullerton.edu";
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 Name.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 Address.value = response[0].ADDRESS1;
@@ -417,8 +417,8 @@ if(StageIndicator.value=="ToEOP"){
   EopPanel.enabled=false; 
   EOPSignaturePanel.visible=true;
   EOPSignaturePanel.enabled=true;
-}
 
+}
 
 if(StageIndicator.value=="ToFinancialAid"){
   StudentInformation.visible=true;
@@ -432,15 +432,12 @@ if(StageIndicator.value=="ToFinancialAid"){
   FinancialAidSignaturePanel.visible=true;
   FinancialAidSignaturePanel.enabled=true;
   SupportingDocumentsPanel.visible = false;
-  if(YesCB.value == "1"){
+  
   EopPanel.visible=true;
   EopPanel.enabled=false; 
   EOPSignaturePanel.visible=true;
   EOPSignaturePanel.enabled=false;
-  }else{
-  EOPSignaturePanel.visible=false;
-  EOPSignaturePanel.enabled=false;
-  }
+
 }
         }
 	}
@@ -507,7 +504,7 @@ function getStudentDetails(userValue) {
                 cwid.value = studentCWID;
                 SCwid.value = studentCWID;
                 //StudentEmail.value = response[0].student_Email;
-                StudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                StudentEmail.value = response[0].PREF_EMAIL;
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 Name.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 Address.value = response[0].ADDRESS1;
@@ -632,8 +629,8 @@ function singleAidYear() {
     var financialAidYearVal = "";
     var formCodeVal = "";
   
-    //var financialAidvalues = getAidYearValuesOnSingleAidYear();
-    var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated(); 
+    //var financialAidvalues = getAidYearValuesOnSingleAidYear(); 
+    var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated();
   
     if (typeOfAidYear == '0') {
         financialAidYearVal = financialAidvalues.FinAidYearZero;
@@ -694,7 +691,8 @@ function getCDAFinancialAidYear(financialAidYear) {
 
     var awardYearTextVal = "<p><b>Effective ".concat(AwardYearTextChange).concat(" award year, undergraduate students may appeal for a one-term (ONLY) extension of State University Grant Eligibility with a documented plan to finish the degree/program within one remaining term.</b></p>");
 
-   // var declarationTextTwo = "# units Summer ".concat(taxFilingYear).concat(":");
+  //  var declarationTextTwo = "# units Summer ".concat(taxFilingYear).concat(":");
+
     var declarationTextTwo;
     var declarationTextThree;
     if(aidYear.value == "2024"){
@@ -706,8 +704,8 @@ function getCDAFinancialAidYear(financialAidYear) {
      declarationTextThree = "Fall ".concat(taxFilingYear).concat(":");
      Summer2022Units.visible = false;
     }
- 
-   // var declarationTextThree = "units/Fall ".concat(taxFilingYear).concat(":");
+  
+  //  var declarationTextThree = "units/Fall ".concat(taxFilingYear).concat(":");
 
     var declarationTextFour = "units/Spring ".concat(aidYearVal).concat(":");
   
@@ -820,6 +818,69 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
 	}
 }
 /**
+ * @function state_university_grant_appeal_state_university_grant_appeal_form.generated_guideRootPanel_init3
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+state_university_grant_appeal_state_university_grant_appeal_form.generated_guideRootPanel_init3 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {  
+  
+    EOPSignaturePanel.visible=false;
+    FinancialAidSignaturePanel.visible=false;
+  	
+  	$.getJSON("https://api.ipify.org?format=json", function(data) {                
+        ipAddress.value = data.ip;            	
+    });
+  
+}
+
+if(StageIndicator.value=="ToEOP"){
+  StudentInformation.visible=true;
+  StudentInformation.enabled=false;
+  
+  Instructions_2021.visible=true;
+  Instructions_2021.enabled=false;
+
+  StudentSignaturePanel.visible=true;
+  StudentSignaturePanel.enabled=false;
+  FinancialAidSignaturePanel.visible=false;
+  SupportingDocumentsPanel.visible = false;
+
+  EopPanel.visible=true;
+  EopPanel.enabled=false; 
+  EOPSignaturePanel.visible=true;
+  EOPSignaturePanel.enabled=true;
+}
+
+
+if(StageIndicator.value=="ToFinancialAid"){
+  StudentInformation.visible=true;
+  StudentInformation.enabled=false;
+  
+  Instructions_2021.visible=true;
+  Instructions_2021.enabled=false;
+
+  StudentSignaturePanel.visible=true;
+  StudentSignaturePanel.enabled=false;
+  FinancialAidSignaturePanel.visible=true;
+  FinancialAidSignaturePanel.enabled=true;
+  SupportingDocumentsPanel.visible = false;
+  if(YesCB.value == "1"){
+  EopPanel.visible=true;
+  EopPanel.enabled=false; 
+  EOPSignaturePanel.visible=true;
+  EOPSignaturePanel.enabled=false;
+  }else{
+  EOPSignaturePanel.visible=false;
+  EOPSignaturePanel.enabled=false;
+  }
+}
+        }
+	}
+}
+/**
  * @function state_university_grant_appeal_state_university_grant_appeal_form.generated_caseId_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -887,16 +948,16 @@ state_university_grant_appeal_state_university_grant_appeal_form.generated_Date_
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -938,37 +999,6 @@ state_university_grant_appeal_state_university_grant_appeal_form.generated_Degre
 	}
 }
 /**
- * @function state_university_grant_appeal_state_university_grant_appeal_form.generated_textdraw1658831982025_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-state_university_grant_appeal_state_university_grant_appeal_form.generated_textdraw1658831982025_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (aidYear.value == "2025") {
-    this.visible = false;
-}
-
-        }
-	}
-}
-/**
- * @function state_university_grant_appeal_state_university_grant_appeal_form.generated_Summer2022Units_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-state_university_grant_appeal_state_university_grant_appeal_form.generated_Summer2022Units_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (aidYear.value == "2025") {
-    Summer2022Units.visible = false;
-}else{
-  Summer2022Units.visible = true;
-}
-        }
-	}
-}
-/**
  * @function state_university_grant_appeal_state_university_grant_appeal_form.generated_YesCB_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -976,12 +1006,12 @@ state_university_grant_appeal_state_university_grant_appeal_form.generated_Summe
 state_university_grant_appeal_state_university_grant_appeal_form.generated_YesCB_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (this.value !== null) {
+            	
+if (this.value !== null) {
     NoCB.value = null;
 }else{
   this.value = null;
 }
-
         }
 	}
 }
@@ -1091,7 +1121,7 @@ state_university_grant_appeal_state_university_grant_appeal_form.generated_EOPLa
                 } else {
                     showErrorModal("Alert!", "No matching records found");
                     EOPName.items = [];
-                    appResult.push("Select Counselor");
+                    //appResult.push("Select Counselor");
                     EOPName.items = appResult;
                     EOPName.value = "";
                     EOPLastName.value = "";
@@ -1159,8 +1189,8 @@ function getEmployeeDetails(EMPLID) {
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         EOPUserID.value = myresopnse[0].EMP_USERID;
-                        // EOPEmail.value = myresopnse[0].EMAILID;
-                        EOPEmail.value = "soumya.ravindra@thoughtfocus.com";
+                         EOPEmail.value = myresopnse[0].EMAILID;
+                       // EOPEmail.value = "yjayaram@fullerton.edu";
                     } else {
                         EOPEmail.value = "";
                         EOPUserID.value = "";
@@ -1574,7 +1604,7 @@ function getPdf() {
 state_university_grant_appeal_state_university_grant_appeal_form.generated_submit1575264176703_click0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 var flag = 0;
 if(StageIndicator.value === null){
   if (YesCB.value === null && NoCB.value === null) {
@@ -1585,10 +1615,8 @@ if(StageIndicator.value === null){
   if(flag === 0){
   aftiaDescCWID.value = StudentName.value+" "+cwid.value;
   EmailSubject.value = "Test - State University Grant Appeal Form - "+cwid.value;
- // StudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  //EOPEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  StudentEmail.value = "soumya.ravindra@thoughtfocus.com";
-  EOPEmail.value = "soumya.ravindra@thoughtfocus.com";
+ /* StudentEmail.value = "soumya.ravindra@thoughtfocus.com";
+  EOPEmail.value = "soumya.ravindra@thoughtfocus.com";*/
 guideBridge.submit();
 }
 }

@@ -55,8 +55,8 @@ function getStudentDetails(userValue) {
                 StudentCwid.value = response[0].EMPLID;
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //  studentIDNumber.value = response[0].student_ID;
-               // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "anupama.dhar@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
+               // HiddenStudentEmail.value = "yjayaram@fullerton.edu";
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
 
             } else {
@@ -375,9 +375,7 @@ function getStudentDetails(userValue) {
                 StudentCwid.value = response[0].EMPLID;
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //  studentIDNumber.value = response[0].student_ID;
-               // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                // HiddenStudentEmail.value = "anupama.dhar@thoughtfocus.com";
-               HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
 
             } else {
@@ -652,15 +650,15 @@ student_non_filer_certification_student_non_filer_certification.generated_Date_1
         with(scope) {
             this.enabled = false;
 if (StageIndicator.value === null) {
-    var dateString = new Date().toLocaleString("en-US", {
+    /*var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var date = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = date;
+    var date = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -778,7 +776,7 @@ student_non_filer_certification_student_non_filer_certification.generated_suppor
     var filePath = supportDoc2.fileAttachment.value;
     var extension = filePath.substring(filePath.lastIndexOf(".") + 1, filePath.length);
     extension = extension.toLowerCase();
-    var format = /[`~*+:’'?<>-|.,&{}#!@$%^=;\[\]\s()]/;
+    var format = /[&{}#!@$%^=;\[\]]/;
     if (format.test(supportDoc2.fileAttachment.value) === true) {
         var doc2NewName = ((filePath.replace(/[.](?=.*[.])/g, "_")).replace(/\s+/g, '_')).replace(/`|’|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g, '_');
         supportDoc2.fileAttachment.value = doc2NewName;
@@ -806,7 +804,7 @@ student_non_filer_certification_student_non_filer_certification.generated_suppor
     var filePath = supportDoc3.fileAttachment.value;
     var extension = filePath.substring(filePath.lastIndexOf(".") + 1, filePath.length);
     extension = extension.toLowerCase();
-    var format = /[`~*+:’'?<>-|.,&{}#!@$%^=;\[\]\s()]/;
+    var format = /[&{}#!@$%^=;\[\]]/;
     if (format.test(supportDoc3.fileAttachment.value) === true) {
         var doc2NewName = ((filePath.replace(/[.](?=.*[.])/g, "_")).replace(/\s+/g, '_')).replace(/`|’|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g, '_');
         supportDoc3.fileAttachment.value = doc2NewName;
@@ -1107,9 +1105,8 @@ student_non_filer_certification_student_non_filer_certification.generated_submit
 function submitAction() {
     aftiaDescCWID.value = firstName.value + " " + lastName.value + " " + cwid.value;
     EmailSubject.value = "Student Non-Filer Certification - " + cwid.value;
-   // var testEmail = "anupama.dhar@thoughtfocus.com";
-   var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-    HiddenStudentEmail.value = testEmail;
+   // var testEmail = "yjayaram@fullerton.edu";
+   // HiddenStudentEmail.value = testEmail;
     guideBridge.submit();
 }
         }

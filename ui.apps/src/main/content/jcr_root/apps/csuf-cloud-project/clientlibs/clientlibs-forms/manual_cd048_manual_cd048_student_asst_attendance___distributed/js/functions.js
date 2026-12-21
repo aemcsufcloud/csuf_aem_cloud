@@ -221,6 +221,25 @@ else if(StageIndicator.value == "ToPayroll"){
 	}
 }
 /**
+ * @function manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_guideRootPanel_init2
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_guideRootPanel_init2 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value === null){
+  showErrorModal("Alert!", "This form is no longer available");
+  this.enabled = false;
+  generateDOR.visible = false;
+  reset1622019301108.visible = false;
+  saveguidedraft1613552039038.visible = false;
+  submit_13966870281576568571969.visible = false;
+}
+        }
+	}
+}
+/**
  * @function manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_Unit_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -251,13 +270,14 @@ function getUserDetails(){
 				//CSU_Agency_Unit.value = result[0].CSU_UNIT;
                 //Unit.value = CSU_Agency_Unit.value;
 				Ful_Division.value = result[0].FUL_DIVISION;
-                getAuthApproverData();				
+                //getAuthApproverData();	
+                getPayrollAuthApproverData();
 			}                 
 		}
 	});
 }
 
-function getAuthApproverData(){
+function getPayrollAuthApproverData(){
 	//AuthApproverUserId.value = "";
 	//AuthApproverName.value = "";
 	//AuthApproverEmailId.value = "";
@@ -274,14 +294,13 @@ function getAuthApproverData(){
 			if (result.length >= 1) {                  
 				AuthApproverName.value = result[0].NAME;				
 				AuthApproverUserId.value = result[0].USERID;
-				//AuthApproverEmailId.value = result[0].EMAILID;		
-              AuthApproverEmailId.value = "shreyas.manjunatha@thoughtfocus.com";		
+				AuthApproverEmailId.value = result[0].EMAILID;				
 			}                 
 		}
 	});
 }
 
-/*function getAuthApproverData(){
+function getAuthApproverData(){
 	//AuthApproverUserId.value = "";
 	//AuthApproverName.value = "";
 	//AuthApproverEmailId.value = "";
@@ -299,12 +318,11 @@ function getAuthApproverData(){
 			if (result.length >= 1) {                  
 				AuthApproverName.value = result[0].NAME;				
 				AuthApproverUserId.value = result[0].USERID;
-				//AuthApproverEmailId.value = result[0].EMAILID;		
-              AuthApproverEmailId.value = "shreyas.manjunatha@thoughtfocus.com";		
+				AuthApproverEmailId.value = result[0].EMAILID;				
 			}                 
 		}
 	});
-}*/
+}
         }
 	}
 }
@@ -3520,7 +3538,7 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_AuthCB
             if(StageIndicator.value === null){
 if (this.value == 1) {
     
-       /* var dateString = new Date().toLocaleString("en-US", {
+        /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -3528,8 +3546,8 @@ if (this.value == 1) {
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
-        
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
+        AuthDate.value = d;*/
 
         AuthDate.enabled = false;
          $.ajax({
@@ -3541,12 +3559,11 @@ if (this.value == 1) {
                 success: function(myresopnse) {
                     var userValue = myresopnse.userName;
                     AuthSign.value = userValue;
-                    if(timekeeper_email.value === null){
-                    	//timekeeper_email.value = TimekeeperEmailId.value;
-                      timekeeper_email.value = "shreyas.manjunatha@thoughtfocus.com";
-                    }
-                    timekeeper_email.enabled = true;
+                    /*if(timekeeper_email.value === null){
+                    	timekeeper_email.value = TimekeeperEmailId.value;
+                    }*/
                     AuthDate.value = myresopnse.SERVER_DATE;
+                    timekeeper_email.enabled = true;
                 },
                 error: function(error) {
                     alert("error block=" + error);
@@ -3612,8 +3629,8 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_Approv
     with(this) {
         with(scope) {
             if(StageIndicator.value == "ToApprovingOfficial"){
-  AuthCB.enabled = false;
- // this.value = 1;
+ // AuthCB.enabled = false;
+  //this.value = 1;
   if (this.value == 1) {
 
           /*var dateString = new Date().toLocaleString("en-US", {
@@ -3624,8 +3641,11 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_Approv
           var curyear = dateObject.getFullYear();
           var curyearMonth = dateObject.getMonth() + 1;
           var curyearDay = dateObject.getDate();
-          var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
-            $.ajax({
+          var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
+          ApprovingOfficialDate.value = d;
+          ApprovingOfficialDate.enabled = false;
+          ApprovingOfficialSign.value = AuthApproverName.value;*/
+    $.ajax({
 
                 type: 'GET',
 
@@ -3641,7 +3661,6 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_Approv
                     alert("error block=" + error);
                 }
             });
-          
 
   } else {
       ApprovingOfficialSign.value = "";
@@ -3684,12 +3703,12 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_Manage
     with(this) {
         with(scope) {
             if(StageIndicator.value == "ToManager"){
-  //this.value = 1;
+  /*this.value = 1;
   AuthCB.enabled = false;
-  ApprovingOfficialCB.enabled = false;
+  ApprovingOfficialCB.enabled = false;*/
 if (this.value == 1) {
     
-        /*var dateString = new Date().toLocaleString("en-US", {
+       /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -3697,8 +3716,12 @@ if (this.value == 1) {
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
-         $.ajax({
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
+        ManagerDate.value = d;
+
+        ManagerDate.enabled = false;
+		ManagerSign.value = ManagerName.value;*/
+   $.ajax({
 
                 type: 'GET',
 
@@ -3714,7 +3737,6 @@ if (this.value == 1) {
                     alert("error block=" + error);
                 }
             });
-       
     
 } else {
     ManagerDate.value = "";
@@ -3772,8 +3794,8 @@ if (this.value == 1) {
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
-        
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
+        PayRollDate.value = d;*/
 
         PayRollDate.enabled = false;
          $.ajax({
@@ -3785,7 +3807,7 @@ if (this.value == 1) {
                 success: function(myresopnse) {
                     var userValue = myresopnse.userName;
                     PayRollSign.value = userValue;
-                  PayRollDate.value = myresopnse.SERVER_DATE;
+                   PayRollDate.value = myresopnse.SERVER_DATE;
                     //payroll_email.value = "yjayaram@fullerton.edu";
                     //payroll_email.enabled = true;
                 },
@@ -3841,19 +3863,6 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_PayRol
     with(this) {
         with(scope) {
             this.enabled = false;
-        }
-	}
-}
-/**
- * @function manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_hiddenPanel_valueCommit0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_hiddenPanel_valueCommit0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.enabled=false;
-
         }
 	}
 }
@@ -4199,16 +4208,11 @@ if(DeptID.value !== null){
         aftiaDescCWID.value = AuthSign.value + " DeptId : " + DeptID.value + " " + MonthPeriod.value + " " + YearPeriod.value;   
 }
 
-EmailSubject.value = "Test - Request for Manual CD048 Student Assistant Attendance";  
+EmailSubject.value = "Request for Manual CD048 Student Assistant Attendance";  
 noOfEmployees.value = 0;
 
-
-TimekeeperEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-AuthApproverEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-
-
-/*TimekeeperEmailId.value = "chaitanya.sai@thoughtfocus.com";
-AuthApproverEmailId.value = "chaitanya.sai@thoughtfocus.com";*/
+/*TimekeeperEmailId.value = "ajeet.chhonkar@thoughtfocus.com";
+AuthApproverEmailId.value = "ajeet.chhonkar@thoughtfocus.com";*/
 
 /*
 TimekeeperEmailId.value = "yjayaram@fullerton.edu";

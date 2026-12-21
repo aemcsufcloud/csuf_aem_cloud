@@ -75,8 +75,8 @@ if (StageIndicator.value === null) {
         url: "/bin/getLoggedUserId",
         dataType: 'json',
         success: function(response) {
-            //var userValue = response.userId;
-          var userValue = "hgueta";
+            var userValue = response.userId;
+          //var userValue = "mariana2";
           //  var userValue = "gys";
             workflow_initiator.value = userValue;
           getStudentDetails(userValue);
@@ -106,8 +106,8 @@ function getStudentDetails(userValue) {
                 StudentLastName.value = response[0].STUDENT_LNAME;
                 StudentUserId.value = response[0].STUDENT_USERID;
                 StudentPhone.value = response[0].STUDENT_PHONE;                
-				//StudentEmail.value = response[0].STUDENT_EMAIL;
-                StudentEmail.value = "yjayaram@fullerton.edu"; 
+				StudentEmail.value = response[0].STUDENT_EMAIL;
+               // StudentEmail.value = "yjayaram@fullerton.edu"; 
                 StudentFullName.value = StudentFirstName.value + " " + StudentLastName.value;
                 AdmittedTerm.value = response[0].ADMIT_TERM_DESCR;
                 StudentMajor.value = response[0].PROGRAMS;
@@ -621,7 +621,7 @@ university_withdrawal_form_university_withdrawal_form.generated_submit1607673526
     with(this) {
         with(scope) {
             aftiaDescCWID.value = StudentFullName.value + " " + CWID.value;
-EmailSubject.value = "Test - University Withdrawal Form - " + StudentFullName.value + " - " + CWID.value;
+EmailSubject.value = "University Withdrawal Form - " + StudentFullName.value + " - " + CWID.value;
 guideBridge.submit();
  
 

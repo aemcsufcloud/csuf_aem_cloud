@@ -35,19 +35,14 @@ gifModal.style.display = "block";
       //alert("Reset Clicked");
         $.ajax({
 
-           /*type: 'GET',
+           type: 'GET',
+
                 url: "/bin/getCobraEmpLookup",
+
 
               data:  {
                      cwid: EmpId
-              },*/
-			  
-			  url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getCobraEmpLookup",
-					 cwid: EmpId
-				},
+              },
 
               dataType: 'JSON',
 
@@ -64,8 +59,7 @@ gifModal.style.display = "block";
                     City.value = myresponse[0].CITY;
                     State.value = myresponse[0].STATE;
                     Zip.value = myresponse[0].POSTAL;
-                   // EmailAddress.value = myresponse[0].EMP_EMAIL_ID;
-                    EmailAddress.value = "shreyas.manjunatha@thoughtfocus.com";
+                    EmailAddress.value = myresponse[0].EMP_EMAIL_ID;
                   
                   
                   var fname = First_Name.value;
@@ -78,15 +72,15 @@ gifModal.style.display = "block";
                     //myresponse[0].JOBCODE;
                    // if(Date_Initiated.value == null){
                       //alert("Value is ="+Date_Initiated.value);
-                      var dateString = new Date().toLocaleString("en-US", {
+                     /* var dateString = new Date().toLocaleString("en-US", {
                         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
                         }).replace(/[^ -~]/g, ' ');
                         var dateObject = new Date(dateString);
                         var curyear = dateObject.getFullYear();
                         var curyearMonth = dateObject.getMonth() + 1;
                         var curyearDay = dateObject.getDate();
-                        var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);
-                        Date_Initiated.value = dateInitiated;
+                        var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+                        Date_Initiated.value = getDateforAdaptiveForm();
                    // }
 
                     gifModal.style.display = "none";
@@ -183,8 +177,7 @@ gifModal.style.display = "block";
                                 stateHidden.value = myresponse[n].STATE;  
                                 HiddenDeptName.value = myresponse[n].DEPTNAME;
                                 HiddenJobCode.value = myresponse[n].JOBCODE;
-                              // EmailAddress.value = myresponse[n].EMP_EMAIL_ID;
-                              EmailAddress.value = "shreyas.manjunatha@thoughtfocus.com";
+                               EmailAddress.value = myresponse[n].EMP_EMAIL_ID;
                                
                                 rButtonStatus = true;
                                 break;
@@ -209,15 +202,15 @@ gifModal.style.display = "block";
                           EmployeeName.value  = formerEmpName;
 
                             // alert("Value is ="+Date_Initiated.value);
-                             var dateString = new Date().toLocaleString("en-US", {
+                           /*  var dateString = new Date().toLocaleString("en-US", {
                                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
                                 }).replace(/[^ -~]/g, ' ');
                               var dateObject = new Date(dateString);
                               var curyear = dateObject.getFullYear();
                               var curyearMonth = dateObject.getMonth() + 1;
                               var curyearDay = dateObject.getDate();
-                              var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);
-                              Date_Initiated.value = dateInitiated;
+                              var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+                              Date_Initiated.value = getDateforAdaptiveForm();
 
                             // gifModal.style.display = "none";
                             modal.style.display = "none";
@@ -424,19 +417,15 @@ if(this.value !== null){
 
       $.ajax({
 
-         /*type: 'GET',
-              url: "/bin/getCobraBenefitLookup",    
+         type: 'GET',
+
+              //url: "/bin/getCobraBenefitLookup",
+              url: "/bin/getCobraBenefitNewLookup",    
+
             data:  {
                    cwid: EmpId
-            },*/
+            },
 
-		url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getCobraBenefitLookup",
-				cwid: EmpId
-			},
-	
             dataType: 'JSON',
 
           success: function(myresponse) {       
@@ -1534,7 +1523,7 @@ cobrafinalnotice_cobra_final_notice.generated_CobraEnds_init0 = function (scope)
 cobrafinalnotice_cobra_final_notice.generated_HCRAYear_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled=false;
+            //this.enabled=false;
 
 var d = new Date();
 this.value = d.getFullYear();
@@ -1785,7 +1774,7 @@ cobrafinalnotice_cobra_final_notice.generated_DependentName1_valueCommit0 = func
 if(this.value !== null){
     $.ajax({
 
-        /*type: 'GET',
+        type: 'GET',
 
         url: "/bin/getCobraDependentNameLookup",
 
@@ -1793,15 +1782,7 @@ if(this.value !== null){
 
             cwid: emplID,
             dependentName: this.value      
-        },  */
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCobraDependentNameLookup",
-			cwid: emplID,
-            dependentName: this.value
-		},
+        },  
 
         datatype: 'JSON',
 
@@ -1884,7 +1865,7 @@ cobrafinalnotice_cobra_final_notice.generated_DependentName2_valueCommit0 = func
 if(this.value !== null){
     $.ajax({
 
-        /*type: 'GET',
+        type: 'GET',
 
         url: "/bin/getCobraDependentNameLookup",
 
@@ -1892,15 +1873,7 @@ if(this.value !== null){
 
             cwid: emplID,
             dependentName: this.value      
-        },  */
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCobraDependentNameLookup",
-			cwid: emplID,
-				dependentName: this.value
-		},
+        },  
 
         datatype: 'JSON',
 
@@ -1983,20 +1956,15 @@ cobrafinalnotice_cobra_final_notice.generated_DependentName3_valueCommit0 = func
 if(this.value !== null){
     $.ajax({
 
-        /*type: 'GET',
+        type: 'GET',
+
         url: "/bin/getCobraDependentNameLookup",
+
         data:	{
+
             cwid: emplID,
             dependentName: this.value      
-        },  */
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCobraDependentNameLookup",
-			 cwid: emplID,
-            dependentName: this.value
-	},
+        },  
 
         datatype: 'JSON',
 
@@ -2081,20 +2049,15 @@ if(this.value !== null){
 
     $.ajax({
 
-        /*type: 'GET',
+        type: 'GET',
+
         url: "/bin/getCobraDependentNameLookup",
-        data:	
+
+        data:	{
+
             cwid: emplID,
             dependentName: this.value      
-        }, */
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCobraDependentNameLookup",
-			cwid: emplID,
-            dependentName: this.value 
-		},
+        },  
 
         datatype: 'JSON',
 
@@ -2178,20 +2141,15 @@ cobrafinalnotice_cobra_final_notice.generated_DependentName5_valueCommit0 = func
 if(this.value !== null){
     $.ajax({
 
-        /*type: 'GET',
+        type: 'GET',
+
         url: "/bin/getCobraDependentNameLookup",
+
         data:	{
+
             cwid: emplID,
             dependentName: this.value      
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCobraDependentNameLookup",
-			cwid: emplID,
-            dependentName: this.value
-		},
+        },  
 
         datatype: 'JSON',
 
@@ -2658,14 +2616,14 @@ cobrafinalnotice_cobra_final_notice.generated_submit1573212270182_click0 = funct
 //EmailAddress.value = "rama.devi@thoughtfocus.com";
 //EmailAddress.value = "pushpa.kawadi@thoughtfocus.com";
 //EmailAddress.value = "ram.singh@thoughtfocus.com";
-EmailAddress.value = "shreyas.manjunatha@thoughtfocus.com";
+
 var empRcd = EMPL_RCD.value;
 var submitFlag = 0;
 
 if(Last_Name.value !== null){
-	EmailSubject.value = "Test -COBRA Final Notice Form - "+ Last_Name.value;
+	EmailSubject.value = "COBRA Final Notice Form - "+ Last_Name.value;
 }else{
- 	EmailSubject.value = "Test COBRA Final Notice Form"; 
+ 	EmailSubject.value = "COBRA Final Notice Form"; 
 }
 
 if(empRcd !== null && empRcd.length > 3){	 

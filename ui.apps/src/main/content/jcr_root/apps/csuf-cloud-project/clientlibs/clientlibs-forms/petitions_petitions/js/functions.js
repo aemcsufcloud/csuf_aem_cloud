@@ -39,6 +39,7 @@ petitions_petitions.generated_guideRootPanel_init0 = function (scope) {
         PetitionBPanel.visible = false;
         PetitionCPanel.visible = false;
         PetitionDPanel.visible = false;
+        PetitionAFeesTextStudentTab.visible = true;
         PetitionType.value = "1";
         modal.style.display = "none";
 
@@ -91,16 +92,13 @@ function getStudentDetails() {
             success: function(myresponse) {
 
                 gifModal.style.display = "block";
-               var userId = myresponse.userId;
+                var userId = myresponse.userId;
                 //var userId = "michelle.kao";  		// UnderGraduate Spring 2020, COVID-19, Petition B
-                //var userId = "naltuwaijri";  	// Graduate
+                //var userId = "gvasquez11";  	// Graduate
                 //var userId = "cheygarcia"; 		// UnderGraduate Spring 2019, Non-COVID-19 
                 //var userId = 'anthonyvaldovinos17'; //Graduate Summer 2020, Non-COVID-19
-                //var userId = 'antrap'; // EIP='Y' Petition A
-                //commented on 03/27
-                //var userId = 'stucker.ericd'; //EIP='Y' Graduate
-              	//var userId = 'trankendall123';
-              	//var userId = "andresmanuel";
+                //var userId = 'j23torres'; // EIP='Y' Petition A
+                //var userId = 'mcguirec'; //EIP='Y' Graduate
                 //var userId = 'normapena';   // EIP = 'N' & UGRD Petition A   
                 //var userId = 'alygar';   // EIP = 'N' & PBAC Petition A
                 //var userId = 'licastanos';   // User with current term 2215 data - Petition A - Graduate
@@ -110,8 +108,6 @@ function getStudentDetails() {
 				//var userId = 'james129';
 				//var userId = 'sehamnabilsi';
 				//userId = 'l.g_camacho';//prod sub error 12/19/2021
-			//	userId = 'diazstephany127';
-              userId = 'sethajohn172';
                 StudentUserID.value = userId;
                 workflow_initiator.value = userId;
 
@@ -137,9 +133,8 @@ function getStudentDetails() {
                                 LastName.value = myresponse[0].LAST_NAME;
                                 StudentFullName.value = FName.value + " " + LastName.value;
                                 CWID.value = myresponse[0].EMPLID;
-                                //EmailAddress.value = myresponse[0].PREF_EMAIL;
-                               // EmailAddress.value = "yjayaram@fullerton.edu"; 
-                              EmailAddress.value = "shreyas.manjunatha@thoughtfocus.com"; 
+                                EmailAddress.value = myresponse[0].PREF_EMAIL;
+                                //EmailAddress.value = "yjayaram@fullerton.edu";                                
                                 if (myresponse[0].CELL_PHONE === undefined || myresponse[0].CELL_PHONE === null) {
                                     PhoneNumber.value = myresponse[0].HOME_PHONE;
                                 } else {
@@ -155,9 +150,6 @@ function getStudentDetails() {
                                 EIPFlag.value = myresponse[0].EIP_FLG;
 								college_name.value = myresponse[0].FUL_COLLEGE_NAME;
 								college_code.value = myresponse[0].FUL_COLLEGE;
-                             // ChairName.value = myresponse[0].CHAIR_NAME;
-                             // ChairEmail.value = myresponse[0].CHAIR_EMAIL;
-                             // ChairUserId.value = myresponse[0].CHAIR_USERID;
                                 if (myresponse[0].ACAD_CAREER == "UGRD") {
                                     UndergraduateStudents.visible = true;
                                     GraduateStudents.visible = false;
@@ -234,9 +226,8 @@ function getStudentDetails() {
                                             LastName.value = myresponse[n].LAST_NAME;
                                             StudentFullName.value = myresponse[n].FIRST_NAME + " " + myresponse[n].LAST_NAME;
                                             CWID.value = myresponse[n].EMPLID;
-                                            //EmailAddress.value = myresponse[n].PREF_EMAIL;                                            
-                                           // EmailAddress.value = "yjayaram@fullerton.edu";
-                                           EmailAddress.value = "shreyas.manjunatha@thoughtfocus.com";
+                                            EmailAddress.value = myresponse[n].PREF_EMAIL;                                            
+                                            //EmailAddress.value = "yjayaram@fullerton.edu";
                                             if (myresponse[n].CELL_PHONE === undefined || myresponse[n].CELL_PHONE === null) {
                                                 PhoneNumber.value = myresponse[n].HOME_PHONE;
                                             } else {
@@ -251,9 +242,6 @@ function getStudentDetails() {
                                           	EIPFlag.value = myresponse[n].EIP_FLG;
                                           	college_name.value = myresponse[n].FUL_COLLEGE_NAME;
 											college_code.value = myresponse[n].FUL_COLLEGE;
-                                            //ChairName.value = myresponse[n].CHAIR_NAME;
-                              				//ChairEmail.value = myresponse[n].CHAIR_EMAIL;
-                              				//ChairUserId.value = myresponse[n].CHAIR_USERID;
                                             if (myresponse[n].ACAD_CAREER == "UGRD") {
                                                 UndergraduateStudents.visible = true;
                                                 GraduateStudents.visible = false;
@@ -309,19 +297,16 @@ petitions_petitions.generated_guideRootPanel_init1 = function (scope) {
 	EvaluatorsSignaturePanel.visible = false;
 	EIPSignaturePanel.visible = false;
 	RecordsSignatureSection.visible = false;
-    headerItem16787037371461678703739313.visible = false;
-  headerItem17133738770441713373878223.visible = false;
+   headerItem16808399227731680839924213.visible = false;
+   headerItem17135061198901713506120547.visible = false;
   ChairSignaturePanel.visible = false;
-
 }
-if (StageIndicator.value == "ToInstructor") { debugger;
+if (StageIndicator.value == "ToInstructor") { 
 	StudentInformation.enabled = false;
 	PetitionInfo.enabled = false;
 	attachment1.enabled = false;
 	attachment2.enabled = false;
 	petitionVisible();
-    
-    PDF_Change_of_Grade_Panel.visible=true;
   
 	StudentSignaturePanel.visible = true;
 	StudentSignaturePanel.enabled = false;  
@@ -331,8 +316,7 @@ if (StageIndicator.value == "ToInstructor") { debugger;
 	EvaluatorsSignaturePanel.visible = false;
 	EIPSignaturePanel.visible = false;
 	RecordsSignatureSection.visible = false;
-	ChairSignaturePanel.visible = false;
-  
+  	ChairSignaturePanel.visible = false;
 	
 	if(PetitionType.value == 3){
 		petitionC_instructor_signChk.visible = true;
@@ -346,7 +330,6 @@ if (StageIndicator.value == "ToInstructor") { debugger;
 		//InstructorAttachmentMessageText.visible = true;
 	}
 }
-//New code added for chair
 if (StageIndicator.value == "ToChair") { debugger;
 	StudentInformation.enabled = false;
 	PetitionInfo.enabled = false;
@@ -354,7 +337,7 @@ if (StageIndicator.value == "ToChair") { debugger;
 	attachment2.enabled = false;
 	petitionVisible();
     
-    PDF_Change_of_Grade_Panel.visible=true;
+   // PDF_Change_of_Grade_Panel.visible=true;
   
 	StudentSignaturePanel.visible = true;
 	StudentSignaturePanel.enabled = false;  
@@ -380,6 +363,7 @@ if (StageIndicator.value == "ToChair") { debugger;
 	}
 InstructorSignaturePanel.enabled = false;
 }
+
 if (StageIndicator.value == "ToAssociateDean") {
 	StudentInformation.enabled = false;
 	PetitionInfo.enabled = false;
@@ -396,14 +380,13 @@ if (StageIndicator.value == "ToAssociateDean") {
 	RecordsSignatureSection.visible = false;
 	EIPSignaturePanel.visible = false;
 	PetitionCoordinatorSignaturePanel.visible = false;
-  if(ChairCB.value !== null){
+	  if(ChairCB.value !== null){
   ChairSignaturePanel.visible = true;
   ChairSignaturePanel.enabled = false;
   }else{
     ChairSignaturePanel.visible = false;
   ChairSignaturePanel.enabled = false;
   }
-	
 	if(PetitionType.value == 2 && AcadCareer.value == "PBAC"){
 		InstructorSignaturePanel.visible = false;
 		PetitionCoordinatorSignaturePanel.visible = false;
@@ -448,7 +431,6 @@ if (StageIndicator.value == "ToEvaluator") {
 	StudentSignaturePanel.enabled = false;
 	InstructorSignaturePanel.visible = false;	
   	ChairSignaturePanel.visible = false;
-  
 	if(PetitionType.value == 2 && AcadCareer.value == "UGRD"){	
 		AssociateDeanSignaturePanel.visible = false;
 		PetitionCoordinatorSignaturePanel.visible = false;			
@@ -482,7 +464,7 @@ if (StageIndicator.value == "ToGraduateStudies") {
 	petitionVisible();
   
 	StudentSignaturePanel.visible = true;
-	StudentSignaturePanel.enabled = false;		
+	StudentSignaturePanel.enabled = false;	
   if(ChairCB.value !== null){
   ChairSignaturePanel.visible = true;
   ChairSignaturePanel.enabled = false;
@@ -874,7 +856,7 @@ function petitionVisible(){
 		PetitionDPanel.visible = false;
 		add_button.visible = false;
 		remove_button.visible = false;
-        if(StageIndicator.value == "ToInstructor"){
+       if(StageIndicator.value == "ToInstructor"){
           if(petitionA_term.value !== null){
 			var rowCount = petitionA_Row1.instanceManager.instanceCount;
 		    PetitionInfo.enabled = true;
@@ -893,7 +875,7 @@ function petitionVisible(){
               petitionA_Row1.instanceManager.instances[petitionA].petitionA_Grade.mandatory = true;
 			}
 		}
-        }
+       }
 	}
 	else if(PetitionType.value == 2){			
 		PetitionAPanel.visible = false;
@@ -953,11 +935,11 @@ petitions_petitions.generated_Date_1_init0 = function (scope) {
       var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
-        var curyearMonth = dateObject.getMonth() + 1;
-        var curyearDay = dateObject.getDate();
+        var curyearMonth = String(dateObject.getMonth() + 1).padStart(2, '0');
+        var curyearDay = String(dateObject.getDate()).padStart(2, '0');
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
   Date_1.value = d;
 }
@@ -973,6 +955,24 @@ petitions_petitions.generated_EmailAddress_init0 = function (scope) {
     with(this) {
         with(scope) {
             this.enabled = false;
+        }
+	}
+}
+/**
+ * @function petitions_petitions.generated_PetitionAFeesTextStudentTab_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+petitions_petitions.generated_PetitionAFeesTextStudentTab_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.visible = false;
+if(StageIndicator.value === null && PetitionType.value === "1"){
+  this.visible = true;
+}else{
+  this.visible = false;
+}
+
         }
 	}
 }
@@ -1005,6 +1005,7 @@ petitions_petitions.generated_petitionA_term_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
             if (StageIndicator.value === null) {
+  debugger;
     if ((this.value !== null) && (CWID.value !== null)) {
         var gifModal = document.getElementById('gifModal');
       	gifModal.style.display = "block";
@@ -1158,15 +1159,67 @@ petitions_petitions.generated_petitionA_term_valueCommit1 = function (scope) {
 		else if(this.value == "Winter 2021"){
 			termCode = '2211';			
 		}
+     	else if(this.value == "Winter 2022"){
+			termCode = '2221';			
+		}
       	else if(this.value == "Spring 2022"){
-			termCode = '2223';		
+			termCode = '2223';			
 		}
-        else if(this.value == "Winter 2025"){
-			termCode = '2251';			
+        else if(this.value == "Summer 2022"){
+			termCode = '2225';			
 		}
-        else if(this.value == "Fall 2024"){
+      	else if(this.value == "Fall 2022"){
+			termCode = '2227';			
+		}
+      
+        else if(this.value == "Winter 2023"){
+			termCode = '2231';			
+		}
+        else if(this.value == "Spring 2023"){
+          termCode = '2233';
+        }
+        else if(this.value == "Summer 2023"){
+          termCode = '2235';
+        }
+        else if(this.value == "Fall 2023"){
+          termCode = '2237';
+        }
+      
+        else if(this.value == "Winter 2024"){
+			termCode = '2241';			
+		}
+        else if(this.value == "Spring 2024"){
+			termCode = '2243';			
+		}
+        else if(this.value == "Summer 2024"){
+			termCode = '2245';			
+		}
+       else if(this.value == "Fall 2024"){
 			termCode = '2247';			
 		}
+      else if(this.value == "Winter 2025"){
+			termCode = '2251';			
+		}
+      else if(this.value == "Spring 2025"){
+			termCode = '2253';			
+		}
+       else if(this.value == "Summer 2025"){
+			termCode = '2255';			
+		}
+       else if(this.value == "Fall 2025"){
+			termCode = '2257';			
+		}
+      else if(this.value == "Winter 2026"){
+			termCode = '2261';			
+		}
+      else if(this.value == "Spring 2026"){
+			termCode = '2263';			
+		}
+      else if(this.value == "Summer 2026"){
+			termCode = '2265';			
+		}
+      
+        //Spring 2022
 		
 		TermCode.value = termCode;
 		
@@ -1213,7 +1266,7 @@ petitions_petitions.generated_petitionA_scheduleNumber_valueCommit0 = function (
     with(this) {
         with(scope) {
             var gifModal = document.getElementById('gifModal');
-debugger;
+
 var classNumberValue = this.value;
 var pattern = /^.\d{4}$/;
 var result = pattern.test(classNumberValue);
@@ -1328,7 +1381,6 @@ if (StageIndicator.value === null) {
                                 button.onclick = function(event) {
                                     //alert("xcvbn");
                                     //debugger;
-                                    debugger;
                                     hiddenInstructorFirstName = event.currentTarget.parentNode.parentElement.childNodes[1].innerText;
                                     hiddenInstructorLastName = event.currentTarget.parentNode.parentElement.childNodes[2].innerText;
                                     hiddenInstructorUserID = event.currentTarget.parentNode.parentElement.childNodes[3].innerText;
@@ -1357,7 +1409,6 @@ if (StageIndicator.value === null) {
                             //okButton.id = "okBtn";
                             okButton.value = "OK";
                             okButton.onclick = function(event) {
-                              debugger;
                                 /*if (cbidHidden.value === null) {
                                     alert("Please select any one of the Staff");
                                     modal.style.display = "block";
@@ -1583,6 +1634,7 @@ petitions_petitions.generated_add_button_click0 = function (scope) {
     with(this) {
         with(scope) {
             var isAddRowAllowed = false;
+debugger;
 if(petitionA_Row1.instanceManager.instanceCount >= 1 && petitionA_Row1.instanceManager.instanceCount <= 5){
    for(var count = 0; count < petitionA_Row1.instanceManager.instanceCount; count++){
       if(petitionA_Row1.instanceManager.instances[count]._children[1].value === null){
@@ -1624,7 +1676,7 @@ petitions_petitions.generated_remove_button_click0 = function (scope) {
         with(scope) {
             
 try{
- 
+ debugger;
 	var rowCount = petitionA_Row1.instanceManager.instanceCount;
 	//Commented by Swathi on 06/06/2022 as a fix to the issue where popup comes up for duplicate class number
 	//var lastRowClassNumber = petitionA_Row1.instanceManager.instances[rowCount-1]._children[0].value;
@@ -1651,7 +1703,6 @@ try{
 		petitionA_Row1.instanceManager.instances[0]._children[1].value = null;
 		petitionA_Row1.instanceManager.instances[0]._children[2].value = null;
 		petitionA_Row1.instanceManager.instances[0]._children[3].value = null;
-        petitionA_Row1.instanceManager.instances[0]._children[4].value = null;
 		petitionA_Row1.instanceManager.instances[0]._children[1].enabled = true;
         classNumber_list.value = null;
 		all_course_data.value = null; 
@@ -2301,14 +2352,34 @@ petitions_petitions.generated_student_signDate_init0 = function (scope) {
 	}
 }
 /**
- * @function petitions_petitions.generated_InstructorAttachmentMessageText_init0
+ * @function petitions_petitions.generated_textdraw_19217579921689919417198_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
  */
-petitions_petitions.generated_InstructorAttachmentMessageText_init0 = function (scope) {
+petitions_petitions.generated_textdraw_19217579921689919417198_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.visible=false;
+            if(PetitionType.value == 3){
+  this.visible = "false";
+} else{
+  this.visible = "true";
+}
+        }
+	}
+}
+/**
+ * @function petitions_petitions.generated_petitionC_instructor_signChk_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+petitions_petitions.generated_petitionC_instructor_signChk_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value == "ToInstructor"){
+  this.mandatory = true;
+}else{
+  this.mandatory = false;
+}
         }
 	}
 }
@@ -2321,7 +2392,7 @@ petitions_petitions.generated_petitionC_instructor_signChk_valueCommit0 = functi
     with(this) {
         with(scope) {
             if(StageIndicator.value == "ToInstructor"){
-	if (this.value == "1") {      
+	if (this.value == "1" || this.value == "2") {      
   
       	$.ajax({
 
@@ -2357,10 +2428,22 @@ petitions_petitions.generated_InstructorSignatureCB_init0 = function (scope) {
     with(this) {
         with(scope) {
             if(StageIndicator.value == "ToInstructor"){
-  this.mandatory = true;
+  InstructorSignatureCB.mandatory = true;
 }else{
-  this.mandatory = false;
+  InstructorSignatureCB.mandatory = false;
 }
+        }
+	}
+}
+/**
+ * @function petitions_petitions.generated_InstructorSignatureCB_init1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+petitions_petitions.generated_InstructorSignatureCB_init1 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.visible = false;
         }
 	}
 }
@@ -2459,30 +2542,6 @@ petitions_petitions.generated_ChairCB_valueCommit0 = function (scope) {
       ChairSignatureDate.value = "";
   }
 }
-        }
-	}
-}
-/**
- * @function petitions_petitions.generated_ChairSignature_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-petitions_petitions.generated_ChairSignature_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.enabled = false;
-        }
-	}
-}
-/**
- * @function petitions_petitions.generated_ChairSignatureDate_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-petitions_petitions.generated_ChairSignatureDate_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.enabled = false;
         }
 	}
 }
@@ -2972,8 +3031,7 @@ petitions_petitions.generated_DeptCourse_valueCommit0 = function (scope) {
                     if (myresopnse.length !== 0) {
                         InstName.value = myresopnse[0].INSTR_NAME;
                         InstructorName.value = myresopnse[0].INSTR_NAME;
-                       // InstructorEmail.value = myresopnse[0].INSTR_EMAIL;
-                       InstructorEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                        InstructorEmail.value = myresopnse[0].INSTR_EMAIL;
                         InstructorUserId.value = myresopnse[0].INSTR_USERID;
                       	TermCode.value = myresopnse[0].TERM_CODE;
                         gifModal.style.display = "none";
@@ -3026,26 +3084,121 @@ petitions_petitions.generated_college_code_valueCommit0 = function (scope) {
               	if(collageCode == "10093"){
                   	DeanName.value = "Aimee Nelson";
                 	DeanUserId.value = 'anelson';
-                	//DeanEmail.value = 'anelson@FULLERTON.EDU';
-                  DeanEmail.value = 'shreyas.manjunatha@thoughtfocus.com';
+                	DeanEmail.value = 'anelson@FULLERTON.EDU';
                 }
-              	else{ debugger;
-                    var deanDetails = getAlternativeDean(response[0].EMP_USERID);
+              	else{
+                   var deanDetails = getAlternativeDean(response[0].EMP_USERID);
                              
-                            if(deanDetails !== null){
-							  DeanName.value = deanDetails[0].DEAN_NAME ;
-							  DeanUserId.value = deanDetails[0].DEAN_USERID ;
-							 // DeanEmail.value = deanDetails[0].DEAN_EMAIL ;
-                               DeanEmail.value = 'shreyas.manjunatha@thoughtfocus.com' ;
-                            }else{
+                              if(deanDetails !== null){
+                                DeanName.value = deanDetails[0].DEAN_NAME ;
+                                DeanUserId.value = deanDetails[0].DEAN_USERID ;
+                                DeanEmail.value = deanDetails[0].DEAN_EMAIL ;
+                              }else{
                   	DeanName.value = response[0].EMPNAME;
                 	DeanUserId.value = response[0].EMP_USERID;
-                	//DeanEmail.value = response[0].EMP_EMAIL;
-                    DeanEmail.value = 'shreyas.manjunatha@thoughtfocus.com';
+                	DeanEmail.value = response[0].EMP_EMAIL;
                             }
                 }                
             }
         }
+    });
+}
+        }
+	}
+}
+/**
+ * @function petitions_petitions.generated_generateDOR_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+petitions_petitions.generated_generateDOR_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value !== null){
+this.visible = true;
+}else{
+  this.visible = false;
+}
+        }
+	}
+}
+/**
+ * @function petitions_petitions.generated_generateDOR_click0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+petitions_petitions.generated_generateDOR_click0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value !== null){
+getPdf();
+}
+function getPdf() {
+    console.log("in view pdf");
+    window.guideBridge.getDataXML({
+        success: function(result) {
+            var jsonData = new FormData();
+            jsonData.append('data', result.data.replace(/&amp;/g, 'and'));
+            jsonData.append('formPath', '/content/forms/af/petitions/petitions');
+            jsonData.append('fileName', FName.value + "_" + LastName.value + "(" + CWID.value + ")" + "_Petitions_Form_" + Date.now());          
+            console.log("jsonData: " + jsonData);
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/bin/getDoR', true);
+            xhr.responseType = 'blob';	
+            xhr.send(jsonData);	
+            xhr.onload  = function () {
+                if (this.status === 200) {
+                    var filename = "";
+                    var disposition = xhr.getResponseHeader('Content-Disposition');
+                    if (disposition && disposition.indexOf('attachment') !== -1) {
+                        var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                        var matches = filenameRegex.exec(disposition);
+                        if (matches !== null && matches[1]) filename = matches[1].replace(/['"]/g, '');
+                    }
+                    var type = xhr.getResponseHeader('Content-Type');
+
+                    var blob;
+                    if (typeof File === 'function') {
+                        try {
+                            blob = new File([this.response], filename, { type: type });
+                        } catch (e) { /* Edge */ }
+                    }
+                    if (typeof blob === 'undefined') {
+                        blob = new Blob([this.response], { type: type });
+                    }
+
+                    if (typeof window.navigator.msSaveBlob !== 'undefined') {
+                        // IE workaround for "HTML7007: One or more blob URLs were revoked by closing the blob for which they were created. These URLs will no longer resolve as the data backing the URL has been freed."
+                        window.navigator.msSaveBlob(blob, filename);
+                    } else {
+                        var URL = window.URL || window.webkitURL;
+                        var downloadUrl = URL.createObjectURL(blob);
+
+                        if (filename) {
+                            // use HTML5 a[download] attribute to specify filename
+                            var a = document.createElement("a");
+                            // safari doesn't support this yet
+                            if (typeof a.download === 'undefined') {
+                                window.location = downloadUrl;
+                            } else {
+                                a.href = downloadUrl;
+                                a.download = filename;
+                                document.body.appendChild(a);								
+                                a.click();
+                            }
+                        } else {
+                            window.location = downloadUrl;
+                        }
+                        setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 100); // cleanup
+                    }
+                }
+            };	      
+        },
+        error: function(guideResultObject) {
+            console.log("got error");
+        },
+        guideState: null,
+        boundData: true
     });
 }
         }
@@ -3059,8 +3212,7 @@ petitions_petitions.generated_college_code_valueCommit0 = function (scope) {
 petitions_petitions.generated_submit1608529416101_click0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
-if(PetitionType.value == 1){
+            if(PetitionType.value == 1){
 	petitionAValidations();	
 }
 else if(PetitionType.value == 2){
@@ -3069,10 +3221,9 @@ else if(PetitionType.value == 2){
 else if(PetitionType.value == 3){
 	petitionCValidations();
 }
-//ChairEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-ChairEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+
 /* Submit action function implementation*/
-function submitMethod(){debugger;
+function submitMethod(){
 	var petitionTypeVal;
 	var courseNumberList = [];
 	 	
@@ -3088,7 +3239,7 @@ function submitMethod(){debugger;
 		}		
 		course_name.value = courseNumberList;
       
-      	//petitionA_instructorEmail.value = "swathi.kumari@thoughtfocus.com";
+      	//petitionA_instructorEmail.value = "yjayaram@fullerton.edu";
 	}
 	else if(PetitionType.value == 2){
 		petitionTypeVal = "B";
@@ -3120,30 +3271,30 @@ function submitMethod(){debugger;
 			}
 		}		
 		course_name.value = courseNumberList;
-      //	petitionC_instructorEmail.value = "swathi.kumari@thoughtfocus.com";
+      	//petitionC_instructorEmail.value = "yjayaram@fullerton.edu";
       	
 	}
 	
 	aftiaDescCWID.value = StudentFullName.value+ " " + CWID.value;
-	EmailSubject.value = "Test - Request for Petition - " + petitionTypeVal;
+	EmailSubject.value = "Request for Petition - " + petitionTypeVal;
   	if(DeanName.value === null){
       	DeanName.value = "Admin Admin";
     }
   	if(DeanUserId.value === null){
       	DeanUserId.value = 'admin';
     }
-  
-  	var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-  	//var testEmail = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+  /*
+  	var testEmail = "ajeet.chhonkar@thoughtfocus.com";
+  	//var testEmail = "yjayaram@fullerton.edu";
   	DeanEmail.value = testEmail;
-  	EmailAddress.value = testEmail;
+  	EmailAddress.value = testEmail; */
   
 	guideBridge.submit();
 }
 
 
 /* Petition A Validation function implementation*/
-function petitionAValidations(){	debugger;	
+function petitionAValidations(){		
   	var rowCount = petitionA_Row1.instanceManager.instanceCount;
 	if(petitionA_term.value === null){
 		showErrorModal("Alert!","Please select the term");

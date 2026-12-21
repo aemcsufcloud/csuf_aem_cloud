@@ -34,21 +34,12 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getCitizenShipData",
         data: {
             action: "CV_USER_DETAILS",
             userID: userValue
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action: "CV_USER_DETAILS",
-            userID: userValue
-		},
-				
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length >= 1) {
@@ -62,8 +53,7 @@ function getStudentDetails(userValue) {
                 cwid.value = studentCWID;
                 Phone.value = response[0].CELL_PHONE;
                 Address.value = response[0].ADDRESS1;
-                //StudentEmailId.value = response[0].PREF_EMAIL;
-                StudentEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 Name.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 SCwid.enabled = false;
                 Name.enabled = false;
@@ -79,21 +69,12 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentCWID) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTaxFilingStatementDetails",
-			action: 'STUDENT_DETAILS',
-            cwid: studentCWID
-		},
-			
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length > 0) {
@@ -263,7 +244,7 @@ function checkforDuplicateSubmissions(formCodeVal) {
     var faDecision = "1";
     if (StageIndicator.value === null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
                 action: 'CV_DUPLICATE_CHECK_DETAILS',
@@ -273,20 +254,7 @@ function checkforDuplicateSubmissions(formCodeVal) {
                 formCodeColumnName: formCodeColumnName,
                 formCode: formCodeVal,
                 faDecision: faDecision
-            },*/
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getCitizenShipData",
-				action: 'CV_DUPLICATE_CHECK_DETAILS',
-                cwid: cwid.value,
-                faDecisionColumnName: financialAidDecisionColumnName,
-                tableName: tableName,
-                formCodeColumnName: formCodeColumnName,
-                formCode: formCodeVal,
-                faDecision: faDecision
-			},
-	
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
@@ -362,7 +330,9 @@ if (StageIndicator.value == "ToFinancialAid") {
 f1auct_unit_cap_appeal_unit_cap_appeal.generated_guideRootPanel_init2 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null) {
+            
+
+  if (StageIndicator.value === null) {
     $.ajax({
         type: 'GET',
         url: "/bin/getLoggedUserId",
@@ -374,7 +344,8 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_guideRootPanel_init2 = function
             //var userValue = 'majesticallexi'; // one Aid Year
             //var userValue = 'mchoi88';			 	// no Aid Year
             workflow_initiator.value = userValue;
-            getStudentDetails(userValue);
+            //getStudentDetails(userValue);
+            showErrorModal("Alert!","This form is no longer available!");
         },
         error: function(error) {
             alert("error block=" + error);
@@ -403,9 +374,7 @@ function getStudentDetails(userValue) {
                 cwid.value = studentCWID;
                 Phone.value = response[0].CELL_PHONE;
                 Address.value = response[0].ADDRESS1;
-                //StudentEmailId.value = response[0].PREF_EMAIL;
-               // StudentEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-               StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 Name.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 SCwid.enabled = false;
                 Name.enabled = false;
@@ -605,6 +574,30 @@ function checkforDuplicateSubmissions(formCodeVal,financialAidYearVal) {
         });
     }
 }
+
+
+
+        }
+	}
+}
+/**
+ * @function f1auct_unit_cap_appeal_unit_cap_appeal.generated_guideRootPanel_init3
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+f1auct_unit_cap_appeal_unit_cap_appeal.generated_guideRootPanel_init3 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value === null){
+  showErrorModal("Alert!","This form is no longer available!");
+   var elements = document.getElementsByClassName('guideTopNavIcon');
+    for (var i = 0; i < elements.length; i++) {
+        elements[i].style.display = "none";
+    }
+  submit1607673526985.visible = false;
+   this.enabled = false; 
+//  getData();
+}
         }
 	}
 }
@@ -619,15 +612,8 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_caseId_init0 = function (scope)
             this.enabled = false;
 if (StageIndicator.value === null) {
     $.ajax({
-        /*type: 'GET',
-        url: "/bin/getCaseID",*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getCaseID"
-			},
-			
+        type: 'GET',
+        url: "/bin/getCaseID",
         dataType: 'json',
         success: function(myresponse) {
             caseId.value = myresponse.CASEID;
@@ -683,15 +669,15 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_Date_1_init0 = function (scope)
         with(scope) {
             this.enabled = false;
 if (StageIndicator.value === null) {
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -775,20 +761,12 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_textbox1658833379799_valueCommi
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getFAERData",
             data: {
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
-            },*/
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getFAERData",
-				action: "FAER_SEARCH_APPROVER",
-                lastName: this.value
-			},
-	
+            },
             dataType: 'json',
             success: function(fundApproverResult) {
                 if (fundApproverResult.length !== 0) {
@@ -835,20 +813,12 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_AcademicDepartmentDropDown_valu
         AcademicDepartmentReviewerName.value = approverName;
         //BudgetAnalystName_1.value = approverName;
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getFAERData",
             data: {
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getFAERData",
-				action: "FAER_APPROVER_EMPID",
-                approverName: approverName
-			},
+            },
             dataType: 'json',
             success: function(myresopnse) {
                 if (myresopnse[0].EMPLID !== null) {
@@ -872,28 +842,18 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === null) {
         if (approverEmplId !== null) {
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
-                },*/
-				
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getFAERData",
-					action: "FAER_APPROVER_DETAILS",
-                    approverEmplID: approverEmplId
-				},
-			
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         AcademicDepartmentReviewerUserId.value = myresopnse[0].EMP_USERID;
-                        //AcademicDepartmentReviewerEmailId.value = myresopnse[0].EMAILID;
-                       // AcademicDepartmentReviewerEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-                       AcademicDepartmentReviewerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                        AcademicDepartmentReviewerEmailId.value = myresopnse[0].EMAILID;
+                        // AcademicDepartmentReviewerEmailId.value = "yjayaram@fullerton.edu";    
                     } else {
                         AcademicDepartmentReviewerName.value = "";
                         AcademicDepartmentReviewerUserId.value = "";
@@ -919,21 +879,12 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_textbox_11821518121658833672145
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getFAERData",
             data: {
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getFAERData",
-				action: "FAER_SEARCH_APPROVER",
-                lastName: this.value
-			},
-	
+            },
             dataType: 'json',
             success: function(fundApproverResult) {
                 if (fundApproverResult.length !== 0) {
@@ -979,20 +930,12 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_AcademicAdvisiongOfficeDropDown
         AcademicAdvisingOfficeReviewerName.value = approverName;
         //BudgetAnalystName_1.value = approverName;
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getFAERData",
             data: {
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getFAERData",
-				action: "FAER_APPROVER_EMPID",
-                approverName: approverName
-			},
+            },
             dataType: 'json',
             success: function(myresopnse) {
                 if (myresopnse[0].EMPLID !== null) {
@@ -1016,28 +959,18 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === null) {
         if (approverEmplId !== null) {
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
-                },*/
-				
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getFAERData",
-					action: "FAER_APPROVER_DETAILS",
-                    approverEmplID: approverEmplId
-				},
-	
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         AcademicAdvisingOfficeReviewerUserId.value = myresopnse[0].EMP_USERID;
-                        //AcademicAdvisingOfficeReviewerEmailId.value = myresopnse[0].EMAILID;
-                       // AcademicAdvisingOfficeReviewerEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com"; 
-                       AcademicAdvisingOfficeReviewerEmailId.value = "shreyas.manjunatha@thoughtfocus.com"; 
+                        AcademicAdvisingOfficeReviewerEmailId.value = myresopnse[0].EMAILID;
+                        //AcademicAdvisingOfficeReviewerEmailId.value = "yjayaram@fullerton.edu";    
                     } else {
                         AcademicAdvisingOfficeReviewerName.value = "";
                         AcademicAdvisingOfficeReviewerUserId.value = "";
@@ -1440,13 +1373,12 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_submit1607673526985_click0 = fu
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = Name.value+" "+cwid.value;
-  EmailSubject.value = "Test - Unit Cap Appeal - "+cwid.value;
+  EmailSubject.value = "Unit Cap Appeal - "+cwid.value;
 }
-//var email = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-var email = "shreyas.manjunatha@thoughtfocus.com";
+/*var email = "yjayaram@fullerton.edu";
 StudentEmailId.value = email;
 AcademicDepartmentReviewerEmailId.value = email;
-AcademicAdvisingOfficeReviewerEmailId.value = email;
+AcademicAdvisingOfficeReviewerEmailId.value = email;*/
 
 guideBridge.submit();
 

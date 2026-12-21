@@ -15,7 +15,7 @@ loan_status_verification_loan_status_verification.generated_guideRootPanel_init0
             // gifModal.style.display = "block";
 
             var userValue = response.userId;
-           //var userValue = 'veronica.maciel'; // two Aid Year
+          // var userValue = 'mariana2'; // two Aid Year
            // var userValue = 'majesticallexi'; // one Aid Year
            // var userValue = 'mchoi88';			 	// no Aid Year
             workflow_initiator.value = userValue;
@@ -54,8 +54,7 @@ function getStudentDetails(userValue) {
             //    PrintStudentCWID.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].EMPLID;
-               // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].EMPLID;
 
@@ -364,9 +363,7 @@ function getStudentDetails(userValue) {
                 //    PrintStudentCWID.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].EMPLID;
-                // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-               HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].EMPLID;
 
@@ -423,12 +420,12 @@ function getStudentAidYearDetails(CWID) {
                     // aidYearPopup();
                     singleAidYear();
                 } else {
-                   // showErrorModal("Alert !", "No matching records found for the Aid Year");
-                  singleAidYear();
+                    //showErrorModal("Alert !", "No matching records found for the Aid Year");
+                    singleAidYear();
                 }
             } else {
-               // showErrorModal("Alert !", "No matching records found");
-              singleAidYear();
+                //showErrorModal("Alert !", "No matching records found");
+                singleAidYear();
             }
         }
     });
@@ -576,6 +573,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
         });
     }
 }
+
         }
 	}
 }
@@ -649,7 +647,7 @@ loan_status_verification_loan_status_verification.generated_Date_1_init0 = funct
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+      /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -657,8 +655,8 @@ loan_status_verification_loan_status_verification.generated_Date_1_init0 = funct
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        this.value = date;
+        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1239,10 +1237,9 @@ function submitAction(){
   aftiaDescCWID.value = firstName.value+ " " + lastName.value + " " + cwid.value;
   EmailSubject.value = "Loan Status Verification - " + cwid.value;
   
- //var testEmail = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-   var testEmail = "shreyas.manjunatha@thoughtfocus.com";
+ // var testEmail = "yjayaram@fullerton.edu";
   
-  HiddenStudentEmail.value = testEmail;
+  //HiddenStudentEmail.value = testEmail;
   guideBridge.submit();
 }
         }

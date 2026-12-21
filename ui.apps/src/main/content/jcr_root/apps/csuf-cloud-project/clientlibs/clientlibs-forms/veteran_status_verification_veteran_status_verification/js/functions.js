@@ -108,9 +108,9 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-                //StudentEmailId.value = "yjayaram@fullerton.edu";
-                StudentEmailId.value = "soumya.ravindra@thoughtfocus.com"; 
-                //StudentEmailId.value = "anupama.dhar@thoughtfocus.com";
+                StudentEmailId.value = "yjayaram@fullerton.edu";
+                //StudentEmailId.value = "soumya.ravindra@thoughtfocus.com"; 
+                StudentEmailId.value = "anupama.dhar@thoughtfocus.com";
                 //StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentFullName.value = firstNameVal + " " + lastNameVal;
             } else {
@@ -434,11 +434,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-
-                //StudentEmailId.value = "yjayaram@fullerton.edu";
-              StudentEmailId.value = "soumya.ravindra@thoughtfocus.com";
-
-                //StudentEmailId.value = response[0].PREF_EMAIL;
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentFullName.value = firstNameVal + " " + lastNameVal;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -741,7 +737,7 @@ veteran_status_verification_veteran_status_verification.generated_Date_1_init0 =
             this.enabled = false;
 if(StageIndicator.value === null){
 	  
-      var dateString = new Date().toLocaleString("en-US", {
+   /*   var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -749,25 +745,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
-}
-        }
-	}
-}
-/**
- * @function veteran_status_verification_veteran_status_verification.generated_Date_1_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-veteran_status_verification_veteran_status_verification.generated_Date_1_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger; 
-if(StageIndicator.value === null){
-	  this.enabled = false;
-
-  Date_1.value = getDateforAdaptiveForm();
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1118,10 +1097,8 @@ veteran_status_verification_veteran_status_verification.generated_submit15752641
             
 if (StageIndicator.value === null) {
     aftiaDescCWID.value = StudentFullName.value + " " + cwid.value;
-    EmailSubject.value = "Test - Veteran Status Verification - " + cwid.value;
+    EmailSubject.value = "Veteran Status Verification - " + cwid.value;
 }
-StudentEmailId.value = "soumya.ravindra@thoughtfocus.com";
-
 
 if(InstructionsCB.value === null){
    showErrorModal("Alert !", "Please check the 'I have read the instructions' checkbox in Instructions & Declaration Section");

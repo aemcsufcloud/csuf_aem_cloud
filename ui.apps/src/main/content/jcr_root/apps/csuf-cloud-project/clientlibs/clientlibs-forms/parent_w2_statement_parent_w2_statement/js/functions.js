@@ -452,329 +452,7 @@ function getStudentDetails(userValue) {
                 cwid.value = response[0].EMPLID;
                 //studentIDNumber.value = response[0].student_ID;
                 studentCWID.value = response[0].EMPLID;
-                //HiddenStudentEmail.value = response[0].student_Email;
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-                HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
-            } else {
-                showErrorModal("Alert!", "No matching records found");
-            }
-        },
-        error: function(error) {
-            alert("error block=" + error);
-        }
-    });
-} 
-
-
-function getStudentAidYearDetails(studentCWID) {
-    $.ajax({
-        type: 'GET',
-        url: "/bin/getTaxFilingStatementDetails",
-        data: {
-            action: 'STUDENT_DETAILS',
-            cwid: studentCWID
-        },
-        dataType: 'json',
-        success: function(response) {
-            if (response.length > 0) {
-                var aidYears = [];
-                var aidYearsObj = {};
-                var identifyAidYearFlag;
-                for (var a = 0; a < response.length; a++) {
-                    aidYears.push(response[a]);
-                }
-                for (var b = 0; b < aidYears.length; b++) {
-                    aidYearsObj = aidYears[b];
-                    for (var key in aidYearsObj) {
-                        if ("AID_YEAR" == key) {
-                            identifyAidYearFlag = "OneAidYear";
-                        } else if ("SECOND_AID_YEAR" == key) {
-                            identifyAidYearFlag = "TwoAidYear";
-                        }
-                    }
-                }
-                var typeOfAidYear = "";
-                typeOfAidYear = getUrlParameters('aidYear');
-                if (typeOfAidYear == "0") {
-                    singleAidYear();
-                } else if (typeOfAidYear == "1") {
-                    singleAidYear();
-                } else if (identifyAidYearFlag == "OneAidYear" && (typeOfAidYear != "0" || typeOfAidYear != "1")) {
-                    singleAidYear();
-                } else if (identifyAidYearFlag == "TwoAidYear" && (typeOfAidYear != "0" || typeOfAidYear != "1")) {
-                   // aidYearPopup();
-                    singleAidYear();
-                } else {
-                   // showErrorModal("Alert !", "No matching records found for the Aid Year");
-                    singleAidYear();
-                }
-            } else {
-               // showErrorModal("Alert !", "No matching records found");
-                singleAidYear();
-            }
-        }
-    });
-}
-
-function aidYearPopup() {
-    var financialAidPopupValues = getAidYearValuesOnPopup(); 
-    var modal = document.getElementById("myModal");
-    var span = document.getElementsByClassName("close")[0];
-    var formCodeVal = "";
-    modal.style.display = "block";
-    span.onclick = function() {
-        if ((document.getElementById("button1").checked === false) && (document.getElementById("button2").checked === false)) {
-            modal.style.display = "block";
-            showErrorModal("Alert!", "Please select the financial aid year");
-        } else {
-            modal.style.display = "none";
-        }
-    };
-    document.getElementById("button1").onclick = function() {
-        modal.style.display = "none";
-        var prefixVal = financialAidPopupValues.FinAidYearFormCodeOne;
-        var financialAidYearVal = financialAidPopupValues.FinAidYearOne;
-        aidYear.value = financialAidPopupValues.AidYearOne;
-        financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYear.value;
-        formCode.value = prefixVal+"W2SP";
-        formCodeVal = prefixVal+"W2SP";
-        getFAFSAFinancialAidYear(aidYearValue);
-        checkforDuplicateSubmissions(formCodeVal,financialAidYearVal);
-    };
-    document.getElementById("button2").onclick = function() {
-        modal.style.display = "none";
-        var prefixVal = financialAidPopupValues.FinAidYearFormCodeTwo;
-        var financialAidYearVal = financialAidPopupValues.FinAidYearTwo;
-        aidYear.value = financialAidPopupValues.AidYearTwo;
-        financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYear.value;
-        formCode.value = prefixVal+"W2SP";
-        formCodeVal = prefixVal+"W2SP";
-        getFAFSAFinancialAidYear(aidYearValue);
-        checkforDuplicateSubmissions(formCodeVal,financialAidYearVal);
-    };
-}  
-
-function singleAidYear() {
-    var typeOfAidYear = getUrlParameters('aidYear');
-    var financialAidYearVal = "";
-    var formCodeVal = "";
-    var singleFinancialAidvalues = getAidYearValuesOnSingleAidYear();
-    if (typeOfAidYear == '0') {
-        financialAidYearVal = singleFinancialAidvalues.FinAidYearZero;
-        aidYear.value = singleFinancialAidvalues.AidYearZero;
-        financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYear.value;
-        formCode.value = "F0W2SP";
-        formCodeVal = "F0W2SP";
-        getFAFSAFinancialAidYear(aidYearValue);
-        checkforDuplicateSubmissions(formCodeVal,financialAidYearVal);
-    } else if (typeOfAidYear == '1') {
-        financialAidYearVal = singleFinancialAidvalues.FinAidYearOne;
-        aidYear.value = singleFinancialAidvalues.AidYearOne;
-        financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYear.value;
-        formCode.value = "F1W2SP";
-        formCodeVal = "F1W2SP";
-        getFAFSAFinancialAidYear(aidYearValue);
-        checkforDuplicateSubmissions(formCodeVal,financialAidYearVal);
-    } else {
-        var prefixVal = singleFinancialAidvalues.FormCodeGeneral;
-        financialAidYearVal = singleFinancialAidvalues.FinAidYearGeneral;
-        aidYear.value = singleFinancialAidvalues.AidYearGeneral;
-        financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYear.value;
-        formCode.value = prefixVal+"W2SP";
-        formCodeVal = prefixVal+"W2SP";
-        getFAFSAFinancialAidYear(aidYearValue);
-        checkforDuplicateSubmissions(formCodeVal,financialAidYearVal);
-    }
-
-
-}
-
-if (StageIndicator.value !== null) {
-    aidYearValue = financialAidYear.value;
-    getFAFSAFinancialAidYear(aidYearValue);
-}
-
-function getFAFSAFinancialAidYear(aidYearValue) {
-
-   var financialAidYearVal = financialAidYear;
-   var taxFilingYear = aidYear.value - 3;
-   var taxFilingAidYear = aidYear.value;
-
-  var formCodeTextVal = "<p><b>"+formCode.value+"</b></p>";
-  var titleTextVal = "<p><b>PARENT "+taxFilingYear+" W-2 STATEMENT ("+financialAidYear.value+")</b></p>";
-  var textOneVal = "<p>Additional parental information is needed before we can continue with the processing of the ".concat(aidYearValue).concat(" Free Application for Federal Student Aid (FAFSA).<i> Incomplete documents will not be returned. They will be disposed of in a secure manner, per university policy. This will delay processing.</i></p>");
-  var textTwoVal = "<p>Select the category below which best describes your employment status in "+taxFilingYear+" and provide the requested documentation:</p>";
-  var textThreeVal = "<p>Employed in "+taxFilingYear+" <b><i>and</i></b> filed a federal tax return:</p>";
-  var textFourVal = "<p>Employed in "+taxFilingYear+" and <b><i>not required</i></b> to file a federal tax return.</p>";
-  var textFiveVal = "<p>Employed in "+taxFilingYear+", but no W-2 or 1099 form(s) were issued to me/us (explain below).</p>";
-  var textSixVal = "<p>Self-employed in "+taxFilingYear+", and I/we have attached all photocopies of W-2 or 1099 form(s).</p>";
-  var textSevenVal = "<p>Self-employed in "+taxFilingYear+", and no W-2 or 1099 form(s) were issued to me/us.</p>";
-  var textEightVal = "<p>Did not work in "+taxFilingYear+", therefore, no W-2 or 1099 forms were issued.</p>";
-  var textNineVal = "<p><i><b>Must:</b> <u>Attach all "+taxFilingYear+" W2s equaling the value listed.</u></i></p>";
-  var textTenVal = "<p><i><b>Must:</b> <u>Attach all "+taxFilingYear+" W2s equaling the value listed.</u></i></p>";
-  var textElevenVal = "<p><i><b>Must:</b> <u>Attach all "+taxFilingYear+" W2s.</u></i></p>";
-  var changingTexts = getUniqueStatements("PARENT_W2_STATEMENT",taxFilingAidYear,"");
-  var cellOneVal = "<p>"+changingTexts.CellOneKey+"</p>";
-  Year1.value = changingTexts.CellOneKey;
-  var cellTwoVal = "<p>"+changingTexts.CellTwoKey+"</p>";
-  Year1_1.value = changingTexts.CellTwoKey;
-  var cellThreeVal = "<p>"+changingTexts.CellThreeKey+"</p>";
-  Year2.value = changingTexts.CellThreeKey;
-  var cellFourVal = "<p>"+changingTexts.CellFourKey+"</p>";
-  Year2_1.value = changingTexts.CellFourKey;
-  var cellFiveVal = "<p>"+changingTexts.CellFiveKey+"</p>";
-  Year3.value = changingTexts.CellFiveKey;
-  var cellSixVal = "<p>"+changingTexts.CellSixKey+"</p>";
-  Year4.value = changingTexts.CellSixKey;
-  var headingTextVal = "<p><b>"+changingTexts.TableHeadingKey+"</b></p>";
-  Year5.value = changingTexts.TableHeadingKey;
-  Heading.value = changingTexts.CheckBoxOneSubCheckBoxOneKey;
-  var array = []; 
-  var sentence = "1="+changingTexts.CheckBoxOneSubCheckBoxOneKey;
-  array.push(sentence);
-  CheckLine7.items = array;  
-  var CheckBoxOneSubCheckBoxTwoPresence = changingTexts.CheckBoxOneSubCheckBoxTwoPresenceKey;
-  if(CheckBoxOneSubCheckBoxTwoPresence == "visible"){
-    CheckLine1.visible = true;
-    Line1.visible = true;
-    textdraw_13077357131659416438152_copy_2_copy_1.visible = true;
-  }else{
-    CheckLine1.visible = false;
-    Line1.visible = false;
-    textdraw_13077357131659416438152_copy_2_copy_1.visible = false;
-  }
-  Year_Instructions.value = CheckBoxOneSubCheckBoxTwoPresence; 
-    
-
-  
-    $("#formCodeText").html(formCodeTextVal);
-    $("#HeadingText").html(titleTextVal);
-    $("#f0w2ssInstructionsText").html(textOneVal);
-    $("#f0w2ssActionText").html(textTwoVal);
-    $("#checkBox1").html(textThreeVal);
-    $("#checkBox2").html(textFourVal);
-    $("#checkBox3").html(textFiveVal);
-    $("#checkBox4").html(textSixVal);
-    $("#checkBox5").html(textSevenVal);
-    $("#checkBox6").html(textEightVal);
-    $("#mustText1").html(textNineVal);
-    $("#mustText2").html(textTenVal);
-    $("#mustText3").html(textElevenVal);
-    $("#tableHeading").html(headingTextVal);
-    $("#cell1").html(cellOneVal);
-    $("#cell2").html(cellTwoVal);
-    $("#cell3").html(cellThreeVal);
-    $("#cell4").html(cellFourVal);
-    $("#cell5").html(cellFiveVal);
-    $("#cell6").html(cellSixVal);
-}
-
-function checkforDuplicateSubmissions(formCodeVal,financialAidYearVal) {
-    var tableName = "AEM_PARENT_W2_STATEMENT";
-    var financialAidDecisionColumnName = "FINANCIAL_AID_DECISION";
-    var financialAidYearColumnName = "FINANCIAL_AID_YEAR";
-    var formCodeColumnName = "FORM_CODE";
-    var faDecision = "Approved";
-    if (StageIndicator.value === null) {
-        $.ajax({
-            type: 'GET',
-            url: "/bin/getCitizenShipData",
-            data: {
-                action: 'CV_UPDATED_DUPLICATE_CHECK',
-                cwid: cwid.value,
-                faDecisionColumnName: financialAidDecisionColumnName,
-                tableName: tableName,
-                formCodeColumnName: formCodeColumnName,
-                formCode: formCodeVal,
-                faDecision: faDecision, 
-                financialAidYear: financialAidYearVal,
-                financialAidYearColumn: financialAidYearColumnName
-            },
-            dataType: 'json',
-            success: function(myresponse) {
-                if (myresponse.length >= 1) {
-                    showErrorModal("Alert!", "Duplicate submissions are not allowed");
-                    submit1608529416101.enabled = false;
-                }
-            },
-        });
-    }
-}
-        }
-	}
-}
-/**
- * @function parent_w2_statement_parent_w2_statement.generated_guideRootPanel_init3
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-parent_w2_statement_parent_w2_statement.generated_guideRootPanel_init3 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (StageIndicator.value === null) {
-    /*var gifModal = document.getElementById('gifModal');
-    gifModal.style.display = "none";*/
-    loggedInDetails();
-}
-
-function loggedInDetails() {
-    $.ajax({
-        type: 'GET',
-        url: "/bin/getLoggedUserId",
-        dataType: 'json',
-        success: function(response) {
-            // gifModal.style.display = "block";
-            var userValue = response.userId;
-            //var userValue = 'veronica.maciel';	 	  	// two Aid Year
-            //var userValue = 'majesticallexi'; // one Aid Year
-            //var userValue = 'mchoi88';			 	// no Aid Year
-            workflow_initiator.value = userValue;
-            caseID();
-            getStudentDetails(userValue);
-        },
-        error: function(error) {
-            alert("error block=" + error);
-        }
-    });
-}
-
-function caseID() {
-    $.ajax({
-        type: 'GET',
-        url: "/bin/getCaseID",
-        dataType: 'json',
-        success: function(response) {
-            caseId.value = response.CASEID;
-        },
-    });
-}
-
-function getStudentDetails(userValue) {
-    $.ajax({
-        type: 'GET',
-        url: "/bin/getCitizenShipData",
-        data: {
-            action: "CV_USER_DETAILS",
-            userID: userValue
-        },
-        dataType: 'json',
-        success: function(response) {
-            if (response.length >= 1) {
-                var studentCWIDVal = response[0].EMPLID;
-                getStudentAidYearDetails(studentCWIDVal);
-                lastName.value = response[0].LAST_NAME;
-                firstName.value = response[0].FIRST_NAME;
-                HiddenStudentUserID.value = response[0].USERID;
-                cwid.value = response[0].EMPLID;
-                //studentIDNumber.value = response[0].student_ID;
-                studentCWID.value = response[0].EMPLID;
-                //HiddenStudentEmail.value = response[0].student_Email;
-                HiddenStudentEmail.value = "yjayaram@fullerton.edu";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -1020,8 +698,8 @@ function checkforDuplicateSubmissions(formCodeVal,financialAidYearVal) {
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
-                   // showErrorModal("Alert!", "Duplicate submissions are not allowed");
-                   // submit1608529416101.enabled = false;
+                    showErrorModal("Alert!", "Duplicate submissions are not allowed");
+                    submit1608529416101.enabled = false;
                 }
             },
         });
@@ -1064,7 +742,7 @@ parent_w2_statement_parent_w2_statement.generated_Date_1_init0 = function (scope
         with(scope) {
             if (StageIndicator.value === null) {
     this.enabled = false;
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
 
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, '');
@@ -1072,8 +750,8 @@ parent_w2_statement_parent_w2_statement.generated_Date_1_init0 = function (scope
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    Date_1.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1779,10 +1457,9 @@ parent_w2_statement_parent_w2_statement.generated_submit1608529416101_click0 = f
 
 function submitAction() {
     aftiaDescCWID.value = firstName.value + " " + lastName.value + " " + cwid.value;
-    EmailSubject.value = "Adobe Sign Test - Parent W-2 Statement - (" + cwid.value + ")";
-    var testEmail = "yjayaram@fullerton.edu";
-    HiddenStudentEmail.value = testEmail;
-    documentNameForAdobeSign.value = "Adobe Sign Test-Parent W-2 Statement - " + formCode.value;
+    EmailSubject.value = "Parent W-2 Statement - (" + cwid.value + ")";
+
+    documentNameForAdobeSign.value = "Parent W-2 Statement - " + formCode.value;
     guideBridge.submit();
 }
         }

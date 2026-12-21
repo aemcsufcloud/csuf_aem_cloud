@@ -20,7 +20,7 @@ function getData(){
 if (StageIndicator.value === null) {
    var tableName = "";
   
-  TermName.value = "Spring 2026";
+  TermName.value = "Fall 2026";
   
   if(TermName.value=="Summer 2022"){
     tableName = "AR_SESSION_COURSE_WITHDRAWAL";
@@ -44,7 +44,7 @@ if (StageIndicator.value === null) {
 
             //userValue = "mark.ghoubrial"; 
             //userValue = "chank"; 
-            userValue = "alov2468"; 
+            //userValue = "Jessica.g201085"; 
 
             if (StageIndicator.value === null) {
                 workflow_initiator.value = userValue;
@@ -94,8 +94,8 @@ if (StageIndicator.value === null) {
                         FirstName.value = response[0].FNAME;
                         LastName.value = response[0].LNAME;
                         PhoneNo.value = response[0].STUDENT_PHONE;
-                        //Email.value = response[0].STUDENT_EMAIL;                        
-                        Email.value = "yjayaram@fullerton.edu";                        
+                        Email.value = response[0].STUDENT_EMAIL;                        
+                        //Email.value = "yjayaram@fullerton.edu";                        
                         StudentName.value = response[0].FNAME + " " + response[0].LNAME;
 
                         gifModal.style.display = "none";
@@ -282,7 +282,7 @@ section_change_request_for_section_change.generated_DeptCourse_Drop_valueCommit0
             InstructorName_Drop.value = departmentDetailsListObj["INSTR_NAME"];
             InstructorUserIdDrop.value = departmentDetailsListObj["INSTR_USERID"];
             InstructorEmailDrop.value = departmentDetailsListObj["INSTR_EMAIL"];
-            InstructorEmailDrop.value = "yjayaram@fullerton.edu";
+            //InstructorEmailDrop.value = "yjayaram@fullerton.edu";
             
           
 
@@ -322,7 +322,7 @@ section_change_request_for_section_change.generated_DeptCourse_Add_valueCommit0 
     var gifModal = document.getElementById('gifModal');
     var courseName = this.value;
     var term = Term.value;
-    term = "2263";
+    term = "2267";
     gifModal.style.display = "none";
     $.ajax({
         type: 'GET',
@@ -395,7 +395,7 @@ section_change_request_for_section_change.generated_Section_Add_valueCommit0 = f
 
             InstructorUserIdAdd.value = departmentDetailsListObj1["INSTR_USERID"];
             InstructorEmailAdd.value = departmentDetailsListObj1["INSTR_EMAIL"];                        
-            InstructorEmailAdd.value = "yjayaram@fullerton.edu";
+            //InstructorEmailAdd.value = "yjayaram@fullerton.edu";
             Schedule_Add.value = departmentDetailsListObj1["CLASS_NBR"];
             FNAME_ADDIns.value = departmentDetailsListObj1["INSTR_F_NAME"];
             LNAME_ADDIns.value = departmentDetailsListObj1["INSTR_L_NAME"];
@@ -672,7 +672,7 @@ section_change_request_for_section_change.generated_submit1600234699256_click0 =
         with(scope) {
             if (StageIndicator.value === null) {
     aftiaDescCWID.value = StudentName.value + " " + Cwid.value;
-    EmailSubject.value = "Test - Request For Section Change - " + Cwid.value;
+    EmailSubject.value = "Request For Section Change - " + Cwid.value;
 }
 guideBridge.submit();
 if (flag === 0) {

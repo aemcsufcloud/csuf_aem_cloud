@@ -1,9 +1,9 @@
 /**
- * @function authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init0
+ * @function authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
  */
-authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init0 = function (scope) {
+authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init0 = function (scope) {
     with(this) {
         with(scope) {
             if ((StageIndicator.value === null)){
@@ -19,15 +19,9 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
 				var userValue = myresponse.userId;
 				workflow_initiator.value = userValue;
                   $.ajax({
-					/*type: 'GET',
+					type: 'GET',
 					url: "/bin/getEvaluationFormDataCHRSID",
 					data: {
-						action: "EMP_DETAILS"
-					},*/
-					url: window.location.origin + "/bin/fullertonProxy",
-					type: 'GET',
-					data: {
-						path: "getEvaluationFormDataCHRSID",
 						action: "EMP_DETAILS"
 					},
 					dataType: 'json',
@@ -48,8 +42,8 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
                             DeptId.value = myresopnse[0].DEPTID;
                             DeptName.value = myresopnse[0].DEPTNAME;
                             Division.value = myresopnse[0].DIVSION;                           
-						//	Email.value = myresopnse[0].EMAILID;
-                          Email.value = "csufaemform@gmail.com";
+							Email.value = myresopnse[0].EMAILID;
+                         
 							DriverUserId.value = myresopnse[0].EMP_USERID;
                         } 
                       
@@ -63,11 +57,12 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
                             col.push("LAST_NAME");
                             col.push("FIRST_NAME");
                             col.push("DEPTID");
+                        	col.push("DEPTNAME");
 
                             var table = document.createElement("table");
                             table.id = "tb";
                             var tr = table.insertRow(-1);
-                            var headings = ["", "Emp ID", "Last Name", "First Name", "Dept ID"];
+                            var headings = ["", "Emp ID", "Last Name", "First Name", "Dept ID", "Dept Name"];
                             for (var j = 0; j < headings.length; j++) {
                                 var th = document.createElement("th");
                                 th.innerHTML = headings[j];
@@ -123,8 +118,8 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
                             DeptId.value = myresopnse[n].DEPTID;
                             DeptName.value = myresopnse[n].DEPTNAME;
                             Division.value = myresopnse[n].DIVSION;                           
-						//	Email.value = myresopnse[n].EMAILID;
-							 Email.value = "csufaemform@gmail.com";
+							Email.value = myresopnse[n].EMAILID;
+							
 							DriverUserId.value = myresopnse[n].EMP_USERID;
                				gifModal.style.display = "none";
 							modal.style.display = "none";
@@ -216,11 +211,66 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
 	}
 }
 /**
- * @function authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init1
+ * @function authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init1
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
  */
-authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init1 = function (scope) {
+authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init1 = function (scope) {
+    with(this) {
+        with(scope) {
+            
+if (StageIndicator.value === null) {
+  $.ajax({
+    type: 'GET',
+    url: "/bin/getLoggedUserId",
+    dataType: 'json',
+    success: function(myresponse) {
+      var userValue = myresponse.userId;
+      workflow_initiator.value = userValue;
+
+      var cwidValue = CWID.value;
+      if (cwidValue !== null) {
+        $.ajax({          
+          type: 'GET',
+          url: "/bin/getFinancialARFData",
+          data: {
+            cwid: cwidValue,
+            action: "FS_EMP_DATA"
+          },
+          dataType: 'json',
+          success: function(myresponse) {
+            var empPosition = myresponse[0].POSITION;
+            if (empPosition.toLowerCase() === "faculty") {
+              Radio_CheckOne.value = "1";
+            } else if (empPosition.toLowerCase() === "staff") {
+              Radio_CheckOne.value = "2";
+            } else if (empPosition.toLowerCase() === "student employee") {
+              Radio_CheckOne.value = "3";
+            } else if (empPosition.toLowerCase() === "volunteer") {
+              Radio_CheckOne.value = "4";
+            }
+          },
+          error: function(err) {
+           // console.error("Error fetching financial data", err);
+          }
+        });
+      }
+    },
+    error: function(error) {
+      //console.error("Error fetching logged in user ID", error);
+    }
+  });
+}
+
+        }
+	}
+}
+/**
+ * @function authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init2
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init2 = function (scope) {
     with(this) {
         with(scope) {
             if (StageIndicator.value === null) {
@@ -230,67 +280,76 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
     CampusInformation.visible = true;
     CampusInformation.enabled = true;
   
-    DriverCertification.visible = true;
-    DriverCertification.enabled = true;
+  	DriverCertification.visible = true;
+  	DriverCertification.enabled = true;
     
     panel_DriverCertification.visible = true;
     panel_supervisor.visible = false; 
     panelAuthorization.visible = false; 
+  
 }
 
-if (StageIndicator.value === "ToInitiator") {
-    PersonalInformation.visible = true;
+
+if (StageIndicator.value === "ToInitiator"){
+
+      PersonalInformation.visible = true;
     PersonalInformation.enabled = true;
   
     CampusInformation.visible = true;
     CampusInformation.enabled = true;
   
-    DriverCertification.visible = true;
-    DriverCertification.enabled = true;
+  	DriverCertification.visible = true;
+  	DriverCertification.enabled = true;
     
     panel_DriverCertification.visible = true;
+  //  panel_supervisor.visible = false; 
+  //  panelAuthorization.visible = false; 
   
-    if (supervisor_signChk.value == "1") {
-        panel_supervisor.visible = true;
-        panel_supervisor.enabled = false; 
+   if (supervisor_signChk.value == "1") {
+     panel_supervisor.visible = true;
+     panel_supervisor.enabled = false; 
     } else {
-        panel_supervisor.visible = false;
+     panel_supervisor.visible = false;
     } 
-
-    if (checkbox_authorize.value == "1") {
-        panelAuthorization.visible = true;
-        panelAuthorization.enabled = false; 
+  if (checkbox_authorize.value == "1") {
+     panelAuthorization.visible = true;
+     panelAuthorization.enabled = false; 
     } else {
-        panelAuthorization.visible = false;
+     panelAuthorization.visible = false;
     }   
 }
 
-if (StageIndicator.value === "ToSupervisor") {
+
+if(StageIndicator.value === "ToSupervisor") {
+
     PersonalInformation.visible = true;
     PersonalInformation.enabled = false;
   
     CampusInformation.visible = true;
     CampusInformation.enabled = false;
   
-    DriverCertification.visible = true;
-    DriverCertification.enabled = false;
+  	DriverCertification.visible = true;
+  	DriverCertification.enabled = false;
     
+   // panel_DriverCertification.visible = true;
+  //  panel_DriverCertification.enabled = false;
     panel_supervisor.visible = true; 
-
-    if (driver_signChk.value == "1") {
-        panel_DriverCertification.visible = true;
-        panel_DriverCertification.enabled = false; 
+   // panelAuthorization.visible = false; 
+   if (driver_signChk.value == "1") {
+     panel_DriverCertification.visible = true;
+     panel_DriverCertification.enabled = false; 
     } else {
-        panel_DriverCertification.visible = false;
+     panel_DriverCertification.visible = false;
     }   
-
     if (checkbox_authorize.value == "1") {
-        panelAuthorization.visible = true;
-        panelAuthorization.enabled = false; 
+     panelAuthorization.visible = true;
+     panelAuthorization.enabled = false; 
     } else {
-        panelAuthorization.visible = false;
+     panelAuthorization.visible = false;
     }   
+
 }
+
 
 if (StageIndicator.value === "ToRisk") {
     PersonalInformation.visible = true;
@@ -338,68 +397,6 @@ if (StageIndicator.value === "ToRisk") {
 	}
 }
 /**
- * @function authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init2
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init2 = function (scope) {
-    with(this) {
-        with(scope) {
-            
-if (StageIndicator.value === null) {
-  $.ajax({
-    type: 'GET',
-    url: "/bin/getLoggedUserId",
-    dataType: 'json',
-    success: function(myresponse) {
-      var userValue = myresponse.userId;
-      workflow_initiator.value = userValue;
-
-      var cwidValue = CWID.value;
-      if (cwidValue !== null) {
-        $.ajax({          
-          /*type: 'GET',
-          url: "/bin/getFinancialARFData",
-          data: {
-            cwid: cwidValue,
-            action: "FS_EMP_DATA"
-          },*/
-		  url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getFinancialARFData",
-				action: "FS_EMP_DATA"
-			},
-		
-          dataType: 'json',
-          success: function(myresponse) {
-            var empPosition = myresponse[0].POSITION;
-            if (empPosition.toLowerCase() === "faculty") {
-              Radio_CheckOne.value = "1";
-            } else if (empPosition.toLowerCase() === "staff") {
-              Radio_CheckOne.value = "2";
-            } else if (empPosition.toLowerCase() === "student employee") {
-              Radio_CheckOne.value = "3";
-            } else if (empPosition.toLowerCase() === "volunteer") {
-              Radio_CheckOne.value = "4";
-            }
-          },
-          error: function(err) {
-           // console.error("Error fetching financial data", err);
-          }
-        });
-      }
-    },
-    error: function(error) {
-      //console.error("Error fetching logged in user ID", error);
-    }
-  });
-}
-
-        }
-	}
-}
-/**
  * @function authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_CaseId_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -422,14 +419,8 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
             this.enabled = false;
 if (StageIndicator.value === null) {
     $.ajax({
-        /*type: 'GET',
-        url: "/bin/getCaseID",*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
-	
+        type: 'GET',
+        url: "/bin/getCaseID",
         dataType: 'json',
         success: function(myresponse) {
             CaseId.value = myresponse.CASEID;
@@ -490,18 +481,12 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
   if (cwidValue !== null) {
   
     $.ajax({
-      /*type: 'GET',
+      type: 'GET',
       url: "/bin/getFinancialARFData",
       data: {
         cwid: cwidValue,
         action: "FS_EMP_DATA"
-      },*/
-	  url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getFinancialARFData",
-			action: "FS_EMP_DATA"
-		},
+      },
       dataType: 'json',
       success: function(myresponse) {
       
@@ -715,10 +700,14 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
 authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_supervisor_signChk_valueCommit1 = function (scope) {
     with(this) {
         with(scope) {
-            /*if (StageIndicator.value === "ToSupervisor") {
+            
+
+/*if (StageIndicator.value === "ToSupervisor") {
 
   if (PersonalVehicleCB.value === null && UniversityVehicleCB.value === null && CartCB.value === null && ForkCB.value === null && ScissorCB.value === null && VanCB.value === null && AerialCB.value === null && BoomTruckCB.value === null && ExcavatorsCB.value === null && SkidCB.value === null && LoadCB.value === null && TractorCB.value === null && ElectricCB.value === null && BackhoesCB.value === null) {
+  
     showErrorModal("Alert!", "Please select any additional specialized driving training that is required.");
+    
 } 
 }*/
 
@@ -730,7 +719,6 @@ if (PersonalVehicleCB.value === null && UniversityVehicleCB.value === null && Ca
     SupervisorSignature.value = "";
     SupervisorSignDate.value = "";
 }
-
         }
 	}
 }
@@ -767,6 +755,20 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
     with(this) {
         with(scope) {
             this.enabled = false;
+        }
+	}
+}
+/**
+ * @function authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_PersonalVehicleCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_PersonalVehicleCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value === "ToRisk") {
+this.enabled = true;
+}
         }
 	}
 }
@@ -1040,19 +1042,11 @@ if (this.value == 1) {
 
         // Second AJAX call to get job title/description
         $.ajax({
-          /*type: 'GET',
+          type: 'GET',
           url: "/bin/getEvaluationFormDataCHRSID",
           data: {
             action: "EMP_DETAILS"
-          },*/
-		  
-		  url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getEvaluationFormDataCHRSID",
-				action: "EMP_DETAILS"
-			},
-	
+          },
           dataType: 'json',
           success: function(myresopnse) {
 
@@ -1213,30 +1207,21 @@ var cwid1 = EmplId.value;
 var dept1 = DeptId.value;
 var union = unionCD.value;
 $.ajax({
-    /*type: 'GET',
+    type: 'GET',
     url: "/bin/getEvaluationFormDataCHRSID",
     data: {
         action: "SPE_MANAGER_DETAILS",
         cwid: cwid1,
         deptID: dept1,
         union_cd: union
-    },*/
-	url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getEvaluationFormDataCHRSID",
-		 action: "SPE_MANAGER_DETAILS",
-        cwid: cwid1,
-        deptID: dept1,
-        union_cd: union
-	},
+    },
     dataType: 'json',
     success: function(myresopnse) {
  
          if (myresopnse.length >= 1) {
            	for (var i = 0; i < myresopnse.length; i++) {
-		// SupervisorEmail.value = myresopnse[i].MANAGER_EMAIL_ID;
-              SupervisorEmail.value = "csufaemform@gmail.com";
+		 SupervisorEmail.value = myresopnse[i].MANAGER_EMAIL_ID;
+             
          } 
          }
 
@@ -1394,7 +1379,7 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
         with(scope) {
             
 aftiaDescCWID.value = InitiatorName.value + " " + CWID.value;
-EmailSubject.value = "Test - Authorization To Drive a Vehicle on University Business - " +  DriverFirstName.value + " " + DriverLastName.value + " " + CWID.value;
+EmailSubject.value = "Authorization To Drive a Vehicle on University Business - " +  DriverFirstName.value + " " + DriverLastName.value + " " + CWID.value;
 
 guideBridge.submit();
         }

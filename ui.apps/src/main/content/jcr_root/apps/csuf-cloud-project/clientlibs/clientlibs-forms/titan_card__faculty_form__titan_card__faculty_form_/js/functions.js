@@ -134,8 +134,7 @@ function getStudentDetails(userValue) {
                 State.value = response[0].STATE;
                 ZipCode.value = response[0].POSTAL;
                 PhoneNumber.value = response[0].WORK_PHONE;
-              //  Email.value = response[0].EMAILID;
-              Email.value = "yjayaram@fullerton.edu";
+                Email.value = response[0].EMAILID;
                 
                 //TitanCardNumber.value = response[0].Patron_Id;
                 var currentFundsInAccount = response[0].Balance; 
@@ -1054,10 +1053,10 @@ titan_card__faculty_form__titan_card__faculty_form_.generated_submit160767352698
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = FirstName.value+" "+LastName.value+" "+Cwid.value;
-  EmailSubject.value = "Test - TitanCard Closed Account Request Form - "+Cwid.value;
+  EmailSubject.value = "TitanCard Closed Account Request Form - "+Cwid.value;
 }
-var email = "yjayaram@fullerton.edu";
- Email.value = email;
+/*var email = "yjayaram@fullerton.edu";
+ Email.value = email;*/
   if((ReasonWithdrawingCB.value === null) && (ReasonGraduatingCB.value === null) && (ReasonLeavingEmploymentCB.value === null) && (ReasonOtherCB.value === null)){
   showErrorModal("Alert!", "Please select reason for closing account");
    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].ParentPanel[0].ReimburseCloseTitanTenderPanel[0].ReasonWithdrawingCB[0]");

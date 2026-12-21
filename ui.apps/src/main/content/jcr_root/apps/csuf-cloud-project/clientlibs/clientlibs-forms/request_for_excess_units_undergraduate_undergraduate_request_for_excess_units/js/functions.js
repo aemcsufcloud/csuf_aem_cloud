@@ -448,7 +448,7 @@ request_for_excess_units_undergraduate_undergraduate_request_for_excess_units.ge
           }
 		}
 });*/
- /*  showErrorModal("Alert!","The submission deadline has passed!");
+/*  showErrorModal("Alert!","The submission deadline has passed!");
   submit1600234699256.visible = false;
    var elements = document.getElementsByClassName('guideTopNavIcon');
     for (var i = 0; i < elements.length; i++) {
@@ -572,8 +572,7 @@ function getStudentDetails() {
                             CWID.value = response[0].EMPLID;
                             studentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                            // street.value = response[0].PREF_EMAIL;
-                            //hidden_student_email.value = response[0].PREF_EMAIL;
-                              hidden_student_email.value = "yjayaram@fullerton.edu";
+                            hidden_student_email.value = response[0].PREF_EMAIL;
                             telephone.value = response[0].CELL_PHONE;
                             //debugger;
                             var streetAdd1 = "";
@@ -667,8 +666,7 @@ function getStudentDetails() {
                                         CWID.value = response[n].EMPLID;
                                         studentName.value = response[n].FIRST_NAME + " " + response[n].LAST_NAME;
                                         //street.value = response[n].PREF_EMAIL;
-                                       // hidden_student_email.value = response[n].PREF_EMAIL;
-                                           hidden_student_email.value = "yjayaram@fullerton.edu";
+                                        hidden_student_email.value = response[n].PREF_EMAIL;
                                         telephone.value = response[n].CELL_PHONE;
                                         var streetAdd1 = "";
                                         var streetAdd2 = "";
@@ -741,8 +739,7 @@ function getChairData(deptId){
                 success: function(response) {
                    hidden_chair_userID.value = response[0].CHAIR_USERID;
                             hidden_chair_name.value = response[0].CHAIR_NAME;
-                            //hidden_chair_email.value = response[0].CHAIR_EMAIL;
-                    hidden_chair_email.value = "yjayaram@fullerton.edu";
+                            hidden_chair_email.value = response[0].CHAIR_EMAIL;
                 }
    });
  
@@ -1190,13 +1187,13 @@ request_for_excess_units_undergraduate_undergraduate_request_for_excess_units.ge
     with(this) {
         with(scope) {
             if (this.value == "Spring") {
-   document.getElementById("springfall").innerHTML = "SPRING 2025" ;
+   document.getElementById("springfall").innerHTML = "SPRING 2026" ;
    document.getElementById("springfall").style.fontWeight = "bold" ;
 }else if(this.value == "Fall"){
-  document.getElementById("springfall").innerHTML = "Fall 2025" ;
+  document.getElementById("springfall").innerHTML = "Fall 2026" ;
    document.getElementById("springfall").style.fontWeight = "bold" ;
 }else{
-   document.getElementById("springfall").innerHTML = "Winter 2026" ;
+   document.getElementById("springfall").innerHTML = "Summer 2026" ;
    document.getElementById("springfall").style.fontWeight = "bold" ;
 }
 
@@ -1253,15 +1250,15 @@ summerValidation();
 function submitAction(){
 	
 	aftiaDescCWID.value = studentName.value + " "+ CWID.value;
-	EmailSubject.value = "Test - Request of Excess Unit (Undergraduate) - " + CWID.value;
+	EmailSubject.value = "Request of Excess Unit (Undergraduate) - " + CWID.value;
   
-
+/*
 	
   	var testEmail = "yjayaram@fullerton.edu";
 	
   	hidden_student_email.value = testEmail;
 	hidden_advisor_email.value = testEmail;
-	hidden_chair_email.value = testEmail;
+	hidden_chair_email.value = testEmail;*/
 
 	guideBridge.submit();
 }

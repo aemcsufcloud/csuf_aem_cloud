@@ -22,8 +22,7 @@ dq_appeal_form_dq_appeal_form.generated_guideRootPanel_init0 = function (scope) 
                 var userId = myresponse.userId;
                 //userId = "kiahkbui"; // multiplr
                 //userId = "karlasaavedra"; // undeclared
-                userId = "autobrian"; // general
-               // userId = "alexfern";
+               // userId = "autobrian"; // general
                 workflow_initiator.value = userId;
                 $.ajax({
                     type: 'GET',
@@ -45,9 +44,8 @@ dq_appeal_form_dq_appeal_form.generated_guideRootPanel_init0 = function (scope) 
                                 lastName.value = myresponse[0].STUDENT_LNAME;
                                 StudentName.value = myresponse[0].STUDENT_FNAME + " " + myresponse[0].STUDENT_LNAME;
                                 cwid.value = myresponse[0].STUDENT_ID;
-                                //email.value = myresponse[0].STUDENT_EMAIL;
-                              //  email.value = "chaitanya.sai@thoughtfocus.com";
-                              email.value = "poornavivekraj.nagarajan@thoughtfocus.com";
+                                email.value = myresponse[0].STUDENT_EMAIL;
+                                //email.value = "yjayaram@fullerton.edu";
                                 major.value = myresponse[0].PROGRAMS;
                                 deptId.value = myresponse[0].DEPTID;
                                 college.value = myresponse[0].FUL_COLLEGE;
@@ -122,9 +120,8 @@ dq_appeal_form_dq_appeal_form.generated_guideRootPanel_init0 = function (scope) 
                                             lastName.value = myresponse[n].STUDENT_LNAME;
                                             StudentName.value = myresponse[n].STUDENT_FNAME + " " + myresponse[n].STUDENT_LNAME;
                                             cwid.value = myresponse[n].STUDENT_ID;
-                                            //email.value = myresponse[n].STUDENT_EMAIL;                                            
-                                           // email.value = "chaitanya.sai@thoughtfocus.com";
-                                           email.value = "poornavivekraj.nagarajan@thoughtfocus.com";
+                                            email.value = myresponse[n].STUDENT_EMAIL;                                            
+                                            //email.value = "yjayaram@fullerton.edu";
                                             major.value = myresponse[n].PROGRAMS;
 
                                             deptId.value = myresponse[n].DEPTID;
@@ -165,9 +162,8 @@ function getAssociateDean(college, major) {
     if (major.toLowerCase().includes("undeclared")) {
         DeanName.value = "Merri Casem";
         DeanUserID.value = "mcasem";
-        //DeanEmailID.value = "mcasem@FULLERTON.EDU";
-       // DeanEmailID.value = "chaitanya.sai@thoughtfocus.com";
-       DeanEmailID.value = "poornavivekraj.nagarajan@thoughtfocus.com";
+        DeanEmailID.value = "mcasem@FULLERTON.EDU";
+        //DeanEmailID.value = "yjayaram@fullerton.edu";
     } else {
         $.ajax({
             type: 'GET',
@@ -181,15 +177,13 @@ function getAssociateDean(college, major) {
                 if (myresponse.length >= 1) {
                     DeanName.value = myresponse[0].EMPNAME;
                     DeanUserID.value = myresponse[0].EMP_USERID;
-                    //DeanEmailID.value = myresponse[0].EMP_EMAIL;
-                   // DeanEmailID.value = "chaitanya.sai@thoughtfocus.com";
-                   DeanEmailID.value = "poornavivekraj.nagarajan@thoughtfocus.com";
+                    DeanEmailID.value = myresponse[0].EMP_EMAIL;
+                    //DeanEmailID.value = "yjayaram@fullerton.edu";
                 } else {
                     DeanName.value = "Admin";
                     DeanUserID.value = "admin";
-                    // DeanEmailID.value = "csuf@fullerton.edu";
-                    //DeanEmailID.value = "chaitanya.sai@thoughtfocus.com";
-                   DeanEmailID.value = "shreyas.manjunatha@thoughtfocus.com";
+                    DeanEmailID.value = "csuf@fullerton.edu";
+                    //DeanEmailID.value = "yjayaram@fullerton.edu";
                 }
 
             }
@@ -298,7 +292,8 @@ dq_appeal_form_dq_appeal_form.generated_guideRootPanel_init2 = function (scope) 
     with(this) {
         with(scope) {
             if(StageIndicator.value === null){
-  showErrorModal("Alert!","The submission deadline has passed!");
+  //showErrorModal("Alert!","The submission deadline has passed!");
+  showErrorModal("Alert!","The DQ Appeal Form will be open for a 24-hour window, starting January 6, 2027, at 8:00 AM PST and closing on January 7, 2027, at 8:00 AM PST.");
   submit1575264176703.visible = false;
   var elements = document.getElementsByClassName('guideTopNavIcon');
     for (var i = 0; i < elements.length; i++) {
@@ -653,8 +648,7 @@ if (StageIndicator.value === "ToPetitionAnalyst") {
                     //appResult.push("Select Optional Reviewer");
                     for (var i = 0; i < fundApproverResult.length; i++) {
                         var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
-                       // var uid = fundApproverResult[i].EMAILID;
-                         var uid ="shreyas.manjunatha@thoughtfocus.com";
+                        var uid = fundApproverResult[i].EMAILID;
                         var idItem = i + 1;
                         appResult.push(item + " - " + uid);
                     }
@@ -735,8 +729,7 @@ function getEmployeeDetails(approverEmplId) {
                     if (myresopnse.length !== 0) {
                         DeanUserID.value = myresopnse[0].EMP_USERID;
                        // DeanEmailID.value = myresopnse[0].EMAILID;
-                       // DeanEmailID.value = "chaitanya.sai@thoughtfocus.com";  
-                       DeanEmailID.value = "shreyas.manjunatha@thoughtfocus.com";  
+                        DeanEmailID.value = "chaitanya.sai@thoughtfocus.com";    
                         AssociateDeanFlag.value = "True";
                     } else {
                         DeanName.value = "";
@@ -1035,14 +1028,12 @@ dq_appeal_form_dq_appeal_form.generated_submit1575264176703_click0 = function (s
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = StudentName.value+" "+cwid.value;
-  EmailSubject.value = "Test - DQ Appeal Form - "+cwid.value;
+  EmailSubject.value = "DQ Appeal Form - "+cwid.value;
   
 } 
 
-//email.value = "chaitanya.sai@thoughtfocus.com";
-//  DeanEmailID.value = "chaitanya.sai@thoughtfocus.com"; 
-email.value = "poornavivekraj.nagarajan@thoughtfocus.com";
-  DeanEmailID.value = "poornavivekraj.nagarajan@thoughtfocus.com"; 
+//email.value = "yjayaram@fullerton.edu";
+  //DeanEmailID.value = "yjayaram@fullerton.edu";   
 guideBridge.submit();
 
 

@@ -90,7 +90,7 @@ function generateAsExcel(data) {
         });
         const link = document.createElement("a");
         link.href = window.URL.createObjectURL(blob);
-        link.download = "test.xls";
+        link.download = "AT_Report_"+type.value+".xls";
         link.click();
     } catch (err) {
         console.log("Error:", err);

@@ -15,12 +15,12 @@ if (StageIndicator.value === null) {
         success: function(response) {
             // gifModal.style.display = "block";
 
-          //  var userValue = response.userId;
+            var userValue = response.userId;
             //var userValue = 'mariana2'; // two Aid Year
             //var userValue = 'majesticallexi'; // one Aid Year
             // var userValue = 'mchoi88';			 	// no Aid Year
             // var userValue = 'lesliep5372';
-            var userValue = 'ashleymscott86';
+            //var userValue = 'ashleymscott86';
             // var userValue = 'veronica.maciel';
             workflow_initiator.value = userValue;
             getStudentDetails(userValue);
@@ -53,8 +53,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-             //   StudentEmailId.value = response[0].PREF_EMAIL;
-                StudentEmailId.value ="shreyas.manjunatha@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentFullName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 EOPStatusCheck(studentCWID);
                 // getStudentAidYearDetails(studentCWID);
@@ -110,8 +109,8 @@ function getStudentAidYearDetails(studentCWID) {
                     // aidYearPopup();
                     singleAidYear();
                 } else {
-                   // showErrorModal("Alert !", "No matching records found for the Aid Year");
-                   singleAidYear();
+                    //showErrorModal("Alert !", "No matching records found for the Aid Year");
+                    singleAidYear();
                 }
             } else {
                 //showErrorModal("Alert !", "No matching records found");
@@ -176,7 +175,7 @@ function singleAidYear() {
         formCodeVal = "F0CHAF";
         getCDAFinancialAidYear(aidYearValue);
         checkforDuplicateSubmissions(formCodeVal);
-    }/* else if (typeOfAidYear == '1') {
+    } /*else if (typeOfAidYear == '1') {
         financialAidYearVal = "2022-2023";
         AidYear.value = "2023";
         financialAidYear.value = financialAidYearVal;
@@ -384,32 +383,15 @@ chafee_student_success_plan_chafee_student_success_plan.generated_Date_1_init0 =
         with(scope) {
             this.enabled = false;
 if (StageIndicator.value === null) {
-    var dateString = new Date().toLocaleString("en-US", {
+ /*   var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-    }).replace(/[^ -~]/g, '');
+    }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = d;
-}
-        }
-	}
-}
-/**
- * @function chafee_student_success_plan_chafee_student_success_plan.generated_Date_1_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-chafee_student_success_plan_chafee_student_success_plan.generated_Date_1_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger; 
-if(StageIndicator.value === null){
-	  this.enabled = false;
-
-  Date_1.value = getDateforAdaptiveForm();
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -462,8 +444,7 @@ chafee_student_success_plan_chafee_student_success_plan.generated_textbox1667452
                     //appResult.push("Select Optional Reviewer");
                     for (var i = 0; i < fundApproverResult.length; i++) {
                         var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
-                     //   var uid = fundApproverResult[i].EMAILID;
-                       var uid = "shreyas.manjunatha@thoughtfocus.com";
+                        var uid = fundApproverResult[i].EMAILID;
                         var idItem = i + 1;
                         appResult.push(item + " - " + uid);
                     }
@@ -541,8 +522,7 @@ function getEmployeeDetails(approverEmplId) {
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         AcademicAdvisorUserId.value = myresopnse[0].EMP_USERID;
-                       // AcademicAdvisorEmailId.value = myresopnse[0].EMAILID;
-                        AcademicAdvisorEmailId.value = "shreyas.manjunatha@thoughtfocus.com";    
+                        AcademicAdvisorEmailId.value = myresopnse[0].EMAILID; 
                     } else {
                         AcademicAdvisorName.value = "";
                         AcademicAdvisorUserId.value = "";
@@ -931,11 +911,11 @@ chafee_student_success_plan_chafee_student_success_plan.generated_submit15752641
         with(scope) {
             if (StageIndicator.value === null) {
     aftiaDescCWID.value = StudentFullName.value + " " + cwid.value;
-    EmailSubject.value = "Test - Chafee Student Success Plan - " + cwid.value;
+    EmailSubject.value = "Chafee Student Success Plan - " + cwid.value;
 }
 
-StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-AcademicAdvisorEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+//StudentEmailId.value = "yjayaram@fullerton.edu";
+//AcademicAdvisorEmailId.value = "yjayaram@fullerton.edu";
 guideBridge.submit();
         }
 	}

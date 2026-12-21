@@ -752,10 +752,10 @@ hourly_intermittent_timesheet_2020_hourly_intermittent_timesheet_2020.generated_
             if (this.value !== null) {
   monthSelected = MonthSelected.value;
   var resultArray = [];
-  if(YearSelected.value == "2025"){
+  if(YearSelected.value == "2026"){
   resultArray = getSelectedMonthDates(monthSelected,YearSelected.value);  
   }
-  if(YearSelected.value == "2024"){
+  if(YearSelected.value == "2025"){
   resultArray = getSelectedMonthDatesForLastYear(monthSelected,YearSelected.value);  
   }
   
@@ -897,10 +897,10 @@ hourly_intermittent_timesheet_2020_hourly_intermittent_timesheet_2020.generated_
 if (this.value !== null && MonthSelected.value !== null) {
   monthSelected = MonthSelected.value;
   var resultArray = [];
-  if(YearSelected.value == "2025"){
+  if(YearSelected.value == "2026"){
   resultArray = getSelectedMonthDates(monthSelected,YearSelected.value);  
   }
-  if(YearSelected.value == "2024"){
+  if(YearSelected.value == "2025"){
   resultArray = getSelectedMonthDatesForLastYear(monthSelected,YearSelected.value);  
   }
   debugger;

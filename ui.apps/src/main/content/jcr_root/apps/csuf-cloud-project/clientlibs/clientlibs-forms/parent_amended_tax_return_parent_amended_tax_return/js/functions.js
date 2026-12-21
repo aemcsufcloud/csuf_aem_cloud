@@ -60,8 +60,7 @@ function getStudentDetails(userValue) {
             //    PrintStudentCWID.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].student_ID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].student_ID;
 
@@ -160,8 +159,8 @@ function singleAidYear() {
         aidYear.value = "2021";
         financialAidYear.value = financialAidYearVal;
         aidYearValue = financialAidYear.value;
-        formCode.value = "F0TXAP";
-        formCodeVal = "F0TXAP";
+        formCode.value = "F1TXAP";
+        formCodeVal = "F1TXAP";
         //financialAidYearVal1.value = "1997";
         getFAFSAFinancialAidYear(aidYearValue);
         checkforDuplicateSubmissions(formCodeVal);
@@ -405,9 +404,7 @@ function getStudentDetails(userValue) {
                 //    PrintStudentCWID.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].student_ID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-               HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].student_ID;
 
@@ -699,7 +696,7 @@ parent_amended_tax_return_parent_amended_tax_return.generated_Date_1_init0 = fun
             debugger;
 if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -707,8 +704,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1340,8 +1337,6 @@ if(StageIndicator.value === null){
   EmailSubject.value = "Parent Amended Tax Return - "+cwid.value;
 }
 documentNameForAdobeSign.value = "Parent Amended Tax Return - "+formCode.value;
-//HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
 guideBridge.submit();
 }
         }

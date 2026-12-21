@@ -16,7 +16,6 @@ if (StageIndicator.value === null) {
             // gifModal.style.display = "block";
 
             var userValue = response.userId;
-            //var userValue = 'veronica.maciel'; // two Aid Year
           //  var userValue = 'mariana2'; // two Aid Year
           // var userValue = 'majesticallexi'; // one Aid Year
            // var userValue = 'mchoi88';			 	// no Aid Year
@@ -60,8 +59,8 @@ function getStudentDetails(userValue) {
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
                 SCwid.value = studentCWID;
-                //StudentEmail.value = response[0].PREF_EMAIL;
-                StudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                StudentEmail.value = response[0].PREF_EMAIL;
+                //StudentEmail.value = "yjayaram@fullerton.edu";
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 Name.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 Address.value=response[0].ADDRESS1;
@@ -124,8 +123,7 @@ function getStudentAidYearDetails(studentCWID) {
                 }else if (identifyAidYearFlag == "OneAidYear" && (typeOfAidYear != "0" || typeOfAidYear != "1")) {
                     singleAidYear();
                 } else if (identifyAidYearFlag == "TwoAidYear" && (typeOfAidYear != "0" || typeOfAidYear != "1")) {
-                  singleAidYear();  
-                 // aidYearPopup();
+                    aidYearPopup();
                 } else {
                     showErrorModal("Alert !", "No matching records found for the Aid Year");
                 }
@@ -362,8 +360,8 @@ $.ajax({
           EOPName.value=response[0].COORDINATOR_FIRSTNAME + " " + response[0].COORDINATOR_LASTNAME + "-" + response[0].COORDINATOR_EMAILID;  
           EOPCounselorName.value=response[0].COORDINATOR_FIRSTNAME+ " " + response[0].COORDINATOR_LASTNAME;  
           EOPUserID.value=response[0].COORDINATOR_USERID;
-         // EOPEmail.value=response[0].COORDINATOR_EMAILID;
-          EOPEmail.value="thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+          EOPEmail.value=response[0].COORDINATOR_EMAILID;
+          //EOPEmail.value="yjayaram@fullerton.edu";
           EOPEmpID.value=response[0].EMPLID;
           EopPanel.visible=true;
           EopPanel.enabled=false;
@@ -474,8 +472,9 @@ if (StageIndicator.value === null) {
            // var userValue = 'mchoi88';			 	// no Aid Year
             workflow_initiator.value = userValue;
 
-            getStudentDetails(userValue);
-
+            //getStudentDetails(userValue);
+            showErrorModal("Alert!","This form is no longer available!");
+            
             /*var boldTextCHK = document.querySelectorAll(".boldText label"); // To make the checkbox labels bold
 		for(var a=0; a<boldTextCHK.length; a++){
 			boldTextCHK[a].style.fontWeight = 'bold';
@@ -512,9 +511,7 @@ function getStudentDetails(userValue) {
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
                 SCwid.value = studentCWID;
-                //StudentEmail.value = response[0].PREF_EMAIL;
-                //StudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-                StudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                StudentEmail.value = response[0].PREF_EMAIL;
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 Name.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 Address.value=response[0].ADDRESS1;
@@ -641,7 +638,7 @@ function singleAidYear() {
   var financialAidYearVal="";
    var formCodeVal="";
   
-  //var financialAidvalues = getAidYearValuesOnSingleAidYear();
+ // var financialAidvalues = getAidYearValuesOnSingleAidYear();
   var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated();
   
   	//if(typeOfAidYear == '0'&& flag == "TwoAidYear"){
@@ -803,9 +800,7 @@ $.ajax({
           EOPName.value=response[0].COORDINATOR_FIRSTNAME + " " + response[0].COORDINATOR_LASTNAME + "-" + response[0].COORDINATOR_EMAILID;  
           EOPCounselorName.value=response[0].COORDINATOR_FIRSTNAME+ " " + response[0].COORDINATOR_LASTNAME;  
           EOPUserID.value=response[0].COORDINATOR_USERID;
-          //EOPEmail.value=response[0].COORDINATOR_EMAILID;
-          //EOPEmail.value="thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-            EOPEmail.value="shreyas.manjunatha@thoughtfocus.com";
+          EOPEmail.value=response[0].COORDINATOR_EMAILID;
           EOPEmpID.value=response[0].EMPLID;
           EopPanel.visible=true;
           EopPanel.enabled=false;
@@ -818,6 +813,29 @@ $.ajax({
       
     });
  }
+
+
+        }
+	}
+}
+/**
+ * @function sap_apperal_sap_appeal.generated_guideRootPanel_init3
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+sap_apperal_sap_appeal.generated_guideRootPanel_init3 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value === null){
+  showErrorModal("Alert!","The form is no longer available!");
+   var elements = document.getElementsByClassName('guideTopNavIcon');
+    for (var i = 0; i < elements.length; i++) {
+        elements[i].style.display = "none";
+    }
+  submit1575264176703.visible = false;
+  this.enabled = false; 
+//  getData();
+}
         }
 	}
 }
@@ -896,7 +914,7 @@ sap_apperal_sap_appeal.generated_Date_1_init0 = function (scope) {
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -904,8 +922,8 @@ sap_apperal_sap_appeal.generated_Date_1_init0 = function (scope) {
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1095,9 +1113,8 @@ function getEmployeeDetails(EMPLID) {
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         EOPUserID.value = myresopnse[0].EMP_USERID;
-                        //EOPEmail.value = myresopnse[0].EMAILID;
-                       // EOPEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-                       EOPEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                        EOPEmail.value = myresopnse[0].EMAILID;
+                        //EOPEmail.value = "yjayaram@fullerton.edu";
                     } else {
                         EOPEmail.value = "";
                         EOPUserID.value = "";
@@ -1183,7 +1200,7 @@ sap_apperal_sap_appeal.generated_supportDoc2_valueCommit0 = function (scope) {
 	var format = /[&{}#!@$%^=;\[\]]/;
 
 	if(format.test(supportDoc2.fileAttachment.value) === true){
-		var doc2NewName = supportDoc2.fileAttachment.value.replace(/#|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g,'-');
+		var doc2NewName = ((filePath.replace(/[.](?=.*[.])/g, "_")).replace(/\s+/g, '_')).replace(/`|’|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g,'_');
 		supportDoc2.fileAttachment.value = doc2NewName;
 
 	}
@@ -1218,7 +1235,7 @@ sap_apperal_sap_appeal.generated_supportDoc3_valueCommit0 = function (scope) {
 	var format = /[&{}#!@$%^=;\[\]]/;
 
 	if(format.test(supportDoc3.fileAttachment.value) === true){
-		var doc2NewName = supportDoc3.fileAttachment.value.replace(/#|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g,'-');
+		var doc2NewName = ((filePath.replace(/[.](?=.*[.])/g, "_")).replace(/\s+/g, '_')).replace(/`|’|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g,'_');
 		supportDoc3.fileAttachment.value = doc2NewName;
 
 	}
@@ -1481,8 +1498,7 @@ $.ajax({
        EOPUserID.value = myresopnse[0].EMP_USERID;
       // EOPEmail.value = myresopnse[0].EMAILID;
      // EOPEmail.value = "anupama.dhar@thoughtfocus.com";
-      // EOPEmail.value = "yjayaram@fullerton.edu ";  
-         EOPEmail.value = "shreyas.manjunatha@thoughtfocus.com ";  
+       EOPEmail.value = "yjayaram@fullerton.edu ";  
       }else{
   EOPEmail.value = "";
   EOPUserID.value = "";
@@ -1594,10 +1610,7 @@ sap_apperal_sap_appeal.generated_submit1575264176703_click0 = function (scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = StudentName.value+" "+cwid.value;
   EmailSubject.value = "Satisfactory Academic Progress Appeal - "+cwid.value;
-  //StudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  //EOPEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  StudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-  EOPEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+  //StudentEmail.value = "yjayaram@fullerton.edu";
 }
 guideBridge.submit();
 

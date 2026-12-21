@@ -330,7 +330,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-                //StudentEmailId.value = response[0].PREF_EMAIL;
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentFullName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -627,7 +627,7 @@ student_personal_data_verification_student_personal_data_verification.generated_
              this.enabled = false;
 if(StageIndicator.value === null){
 	 
-      var dateString = new Date().toLocaleString("en-US", {
+    /*  var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -635,8 +635,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1006,13 +1006,10 @@ student_personal_data_verification_student_personal_data_verification.generated_
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = StudentFullName.value+" "+cwid.value;
-  EmailSubject.value = "Test - Student Personal Data Verification - "+cwid.value; 
+  EmailSubject.value = "Student Personal Data Verification - "+cwid.value; 
   //documentNameForAdobeSign.value = " Student Personal Data Verification  - "+formCode.value;
 
 }
-//StudentEmailId.value = "anupama.dhar@thoughtfocus.com";
-StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com"; 
- //StudentEmailId.value = "yjayaram@fullerton.edu";
                
 guideBridge.submit();
 

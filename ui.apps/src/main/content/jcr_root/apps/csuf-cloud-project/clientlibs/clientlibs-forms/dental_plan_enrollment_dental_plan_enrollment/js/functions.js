@@ -89,19 +89,14 @@ dental_plan_enrollment_dental_plan_enrollment.generated_socialSecNo_valueCommit0
 
     $.ajax({
 
-			/*type: 'GET',
+       type: 'GET',
 
-           url: "/bin/dentalPlanSSNLookUp",
+            url: "/bin/dentalPlanSSNLookUp",
+
+
           data:  {
                  ssn: EmpSSN
-          },*/
-		  
-		  url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "dentalPlanSSNLookUp",
-				ssn: EmpSSN
-			},
+          },
 
           dataType: 'JSON',
 
@@ -341,53 +336,6 @@ dental_plan_enrollment_dental_plan_enrollment.generated_socialSecNo_valueCommit1
 else{
   alert("F");
 }
-        }
-	}
-}
-/**
- * @function dental_plan_enrollment_dental_plan_enrollment.generated_workflow_initiator_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-dental_plan_enrollment_dental_plan_enrollment.generated_workflow_initiator_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            $.ajax({
-
-    type: 'GET',
-
-    url: "/bin/getLoggedUserId",
-    dataType: 'json',
-    success: function(myresopnse) {
-      //  gifModal.style.display = "block";
-        
-      workflow_initiator.value = myresopnse.userId;
-    }
-});
-        }
-	}
-}
-/**
- * @function dental_plan_enrollment_dental_plan_enrollment.generated_aftiaDescCWID_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-dental_plan_enrollment_dental_plan_enrollment.generated_aftiaDescCWID_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.visible = false;
-        }
-	}
-}
-/**
- * @function dental_plan_enrollment_dental_plan_enrollment.generated_customTitle_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-dental_plan_enrollment_dental_plan_enrollment.generated_customTitle_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.visible = false;
         }
 	}
 }
@@ -682,7 +630,7 @@ dental_plan_enrollment_dental_plan_enrollment.generated_empSignedDate_init0 = fu
             this.enabled = false;
 var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -913,7 +861,7 @@ dental_plan_enrollment_dental_plan_enrollment.generated_dateRecievedInEmpOffice_
         with(scope) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -1189,21 +1137,6 @@ dental_plan_enrollment_dental_plan_enrollment.generated_reset1565145260630_click
 	}
 }
 /**
- * @function dental_plan_enrollment_dental_plan_enrollment.generated_saveguidedraft1565145269371_click0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-dental_plan_enrollment_dental_plan_enrollment.generated_saveguidedraft1565145269371_click0 = function (scope) {
-    with(this) {
-        with(scope) {
-            aftiaDescCWID.value = fname.value + " " + lname.value;
-handleDraftSave(this);
-
-
-        }
-	}
-}
-/**
  * @function dental_plan_enrollment_dental_plan_enrollment.generated_submit1565145280471_click0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1211,7 +1144,8 @@ handleDraftSave(this);
 dental_plan_enrollment_dental_plan_enrollment.generated_submit1565145280471_click0 = function (scope) {
     with(this) {
         with(scope) {
-            var planName = nameOfDentalPlan.value;
+            debugger;
+var planName = nameOfDentalPlan.value;
 if(socialSecNo.value === null && fname.value === null && lname.value === null ){
   		 showErrorModal("Alert!","The following fields are required: First Name, Last Name, Social Security Number");     
 }
@@ -1285,7 +1219,7 @@ else if ((typeOfAction2.value == 2 || typeOfAction3.value == 3)&&(nameOfDentalPl
       
   
 }else{
-  aftiaDescCWID.value = fname.value + " " + lname.value;
+  
 	guideBridge.submit();
 } 
 

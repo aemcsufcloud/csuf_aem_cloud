@@ -60,8 +60,7 @@ function getStudentDetails(userValue) {
             //    PrintStudentCWID.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].student_ID;
-               // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 
                 HiddenStudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].student_ID;
@@ -159,11 +158,11 @@ function singleAidYear() {
        checkforDuplicateSubmissions(formCodeVal);
     } else {
         financialAidYearVal = "2021-2022";
-        aidYear.value = "2021";
+        aidYear.value = "F0TXAS";
         financialAidYear.value = financialAidYearVal;
         aidYearValue = financialAidYear.value;
-        formCode.value = "F0TXAS";
-        formCodeVal = "F0TXAS";
+        formCode.value = "F1TXAS";
+        formCodeVal = "F1TXAS";
         //financialAidYearVal1.value = "1997";
         getFAFSAFinancialAidYear(aidYearValue);
        checkforDuplicateSubmissions(formCodeVal);
@@ -346,15 +345,16 @@ if(StageIndicator.value=="ToFinancialAid"){
 student_amended_tax_return_student_amended_tax_return.generated_guideRootPanel_init2 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null) {
+            debugger;
+if (StageIndicator.value === null) {
     $.ajax({
         type: 'GET',
         url: "/bin/getLoggedUserId",
         dataType: 'json',
         success: function(response) {
             // gifModal.style.display = "block";
-            //var userValue = response.userId;
-             var userValue = 'oneilj'; // two Aid Year
+            var userValue = response.userId;
+            // var userValue = 'mariana2'; // two Aid Year
             // var userValue = 'majesticallexi'; // one Aid Year
             // var userValue = 'mchoi88';			 	// no Aid Year
             workflow_initiator.value = userValue;
@@ -388,9 +388,7 @@ function getStudentDetails(userValue) {
                 //PrintStudentCWID.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
                 //studentIDNumber.value = response[0].student_ID;
-               // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-               HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].student_ID;
             } else {
@@ -551,6 +549,7 @@ if (StageIndicator.value !== null) {
 }
 
 function getFAFSAFinancialAidYear(financialAidYear) {
+  debugger;
     var financialAidYearVal = financialAidYear;
     //var financialAidYearVal1 = "";
     //var taxFilingYear = getFinancialAidTaxYear(financialAidYearVal);
@@ -608,6 +607,7 @@ function checkforDuplicateSubmissions(formCodeVal,financialAidYearVal) {
         });
     }
 }
+
         }
 	}
 }
@@ -679,7 +679,7 @@ student_amended_tax_return_student_amended_tax_return.generated_Date_1_init0 = f
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -687,8 +687,8 @@ student_amended_tax_return_student_amended_tax_return.generated_Date_1_init0 = f
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        this.value = date;
+        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1261,8 +1261,7 @@ function submitAction(){
 if(StageIndicator.value === null){
   aftiaDescCWID.value = HiddenStudentName.value+" "+cwid.value;
   EmailSubject.value = "Student Amended Tax Return - "+cwid.value;
- // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+ // HiddenStudentEmail.value = "yjayaram@fullerton.edu";
 }
  
 guideBridge.submit();

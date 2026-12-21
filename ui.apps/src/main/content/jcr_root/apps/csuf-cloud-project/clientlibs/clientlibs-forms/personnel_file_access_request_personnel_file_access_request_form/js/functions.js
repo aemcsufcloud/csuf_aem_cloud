@@ -504,8 +504,7 @@ $.ajax({
   			gifModal.style.display = "none";
 		}else{
 		  
-		 //Email.value = userValue.concat("@exchange.fullerton.edu");
-           Email.value = "shreyas.manjunatha@thoughtfocus.com";
+		 Email.value = userValue.concat("@exchange.fullerton.edu");
 		// Email.value = "yjayaram@fullerton.edu";
          
 		   $.ajax({
@@ -786,8 +785,8 @@ if(StageIndicator.value === null){
 								Campus_Phone.value = myresponse[0].work_phone;
 								Dept_ID.value = myresponse[0].deptid;
 								Department.value = myresponse[0].deptname;
-                              // Email.value = myresponse[0].EMP_EMAIL;
-                               Email.value = "shreyas.manjunatha@thoughtfocus.com";
+                                getEmail(CHRSID);
+                               //Email.value = myresponse[0].EMP_EMAIL;
                             // Email.value = "yjayaram@fullerton.edu";
 							  
 								  gifModal.style.display = "none";
@@ -866,8 +865,8 @@ if(StageIndicator.value === null){
 								Campus_Phone.value = myresponse[n].work_phone;
 								Dept_ID.value = myresponse[n].deptid;
 								Department.value = myresponse[n].deptname; 
+                                getEmail(CHRSID);
                                // Email.value = myresponse[n].EMP_EMAIL;
-                                        Email.value ="shreyas.manjunatha@thoughtfocus.com";
                                // Email.value = "yjayaram@fullerton.edu";
                                       
 									  rButtonStatus = true;
@@ -935,6 +934,23 @@ if(StageIndicator.value === null){
 				});
 			
 }
+}
+
+function getEmail(CHRSID) {
+    $.ajax({
+        type: 'GET',
+        url: "/bin/chrsIDUpdateServlet",
+        data: {
+            action: "EMP_DETAILS_CSU_CHRS_ID",
+            chrsId: CHRSID
+        },
+        dataType: 'json',
+        success: function(myresponse) {
+            if (myresponse.length >= 1) {
+                Email.value = myresponse[0].EMAILID;
+            }
+        }
+    });
 }
         }
 	}
@@ -1175,15 +1191,15 @@ personnel_file_access_request_personnel_file_access_request_form.generated_Date_
         with(scope) {
             this.enabled = false; 
 
-var dateString = new Date().toLocaleString("en-US", {
+/*var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);
-            this.value = dateInitiated;
+            var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+            this.value = getDateforAdaptiveForm();
         }
 	}
 }
@@ -1484,15 +1500,15 @@ if(this.value == 1){
       
     EmployeeSignature.enabled = false;
     if (EmployeeDate.value === null) {
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
       }).replace(/[^ -~]/g, ' ');
       var dateObject = new Date(dateString);
       var curyear = dateObject.getFullYear();
       var curyearMonth = dateObject.getMonth() + 1;
       var curyearDay = dateObject.getDate();
-      var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-      EmployeeDate.value = d;
+      var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+      EmployeeDate.value = getDateforAdaptiveForm();
       EmployeeSignature.enabled = false;
     } else {
       EmployeeDate.enabled = false;
@@ -1560,15 +1576,15 @@ personnel_file_access_request_personnel_file_access_request_form.generated_HRDID
       //debugger;
     HRSignature.enabled = false;
     if (HRDIDate.value === null) {
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
       }).replace(/[^ -~]/g, ' ');
       var dateObject = new Date(dateString);
       var curyear = dateObject.getFullYear();
       var curyearMonth = dateObject.getMonth() + 1;
       var curyearDay = dateObject.getDate();
-      var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-      HRDIDate.value = d;
+      var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+      HRDIDate.value = getDateforAdaptiveForm();
       HRSignature.enabled = false;
     } else {
       HRDIDate.enabled = false;
@@ -1801,12 +1817,14 @@ personnel_file_access_request_personnel_file_access_request_form.generated_submi
     with(this) {
         with(scope) {
             aftiaDescCWID.value = (First_Name.value + " " + Last_Name.value + " " + Empl_ID.value);
-EmailSubject.value = "Test - Request for Personnel File Access - Staff/Management - " + chrsId.value;
+EmailSubject.value = "Request for Personnel File Access - Staff/Management - " + chrsId.value;
 
+/*
 //Email.value = "hrcc@fullerton.edu";
-//Email.value = "yjayaram@fullerton.edu";
-Email.value = "shreyas.manjunatha@thoughtfocus.com";
-
+Email.value = "yjayaram@fullerton.edu";
+//Email.value = "ajeet.chhonkar@thoughtfocus.com";
+//Email.value = "ram.singh@thoughtfocus.com";
+*/
 
 if(ViewPersonnelFile.value === null && ObtainCopies.value === null && AuthorizeUnionRep.value === null && Other.value === null){
   

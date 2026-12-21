@@ -417,9 +417,7 @@ function getStudentDetails(userValue) {
                 cwid.value = response[0].EMPLID;
                 //studentIDNumber.value = response[0].student_ID;
                 studentCWID.value = response[0].EMPLID;
-                //HiddenStudentEmail.value = response[0].student_Email;
-               // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
 
             } else {
@@ -668,7 +666,7 @@ parent_immigration_citizenship_verification_parent_immigration_citizenship_verif
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+      /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -676,8 +674,8 @@ parent_immigration_citizenship_verification_parent_immigration_citizenship_verif
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-  Date_1.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+  Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1760,14 +1758,8 @@ if (parentEmail.value === null) {
 
 function submitAction() {
     aftiaDescCWID.value = firstName.value + " " + lastName.value + " " + cwid.value;
-    EmailSubject.value = "Test - Parent Immigration/Citizenship Verification - (" + cwid.value + ")";
+    EmailSubject.value = "Parent Immigration/Citizenship Verification - (" + cwid.value + ")";
 
-    // var testEmail = "yjayaram@fullerton.edu";
-    //var testEmail = "anupama.dhar@thoughtfocus.com";
-    // var testEmail = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-   var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-
-    HiddenStudentEmail.value = testEmail;
   
   documentNameForAdobeSign.value = "Parent Immigration/Citizenship Verification - " + formCode.value;
 

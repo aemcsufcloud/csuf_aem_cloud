@@ -6,7 +6,7 @@
 designation_as_university_cash_collection_point_designation_as_university_cash_collection_point.generated_guideRootPanel_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 
 if (StageIndicator.value === null) {
 
@@ -24,7 +24,7 @@ if (StageIndicator.value === null) {
    
 }
 
-debugger;
+
 if (StageIndicator.value === "ToInitiator"){
 
     GeneralInformationPanel.visible = true;
@@ -68,7 +68,7 @@ if (StageIndicator.value === "ToInitiator"){
     }    
 }
 
-debugger;
+
 if(StageIndicator.value === "ToResponsibleManager") {
 
     GeneralInformationPanel.visible = true;
@@ -113,7 +113,7 @@ if(StageIndicator.value === "ToResponsibleManager") {
    
 }
 
-debugger;
+
 
   if (StageIndicator.value == "ToCashHandlingPersonnelOne") {
 
@@ -158,7 +158,7 @@ debugger;
     }    
 }
 
-debugger;
+
 
   if (StageIndicator.value == "ToCashHandlingPersonnelTwo") {
 
@@ -203,7 +203,7 @@ debugger;
       ControllerPanel.visible = false;
     }    
 }
-debugger;
+
 
   if (StageIndicator.value == "ToDirectorSFS") {
 
@@ -250,7 +250,7 @@ debugger;
  
 }
 
-debugger;
+
 
   if (StageIndicator.value == "ToController") {
 
@@ -262,7 +262,7 @@ debugger;
       ControllerPanel.visible = true;
       ControllerPanel.enabled = true;
 
-  debugger;
+
      if (InitiatorCB.value == "1") {
      InitiatorPanel.visible = true;
      InitiatorPanel.enabled = false; 
@@ -376,8 +376,7 @@ if ((StageIndicator.value === null)){
 designation_as_university_cash_collection_point_designation_as_university_cash_collection_point.generated_guideRootPanel_init2 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
-if ((StageIndicator.value === null)){
+            if ((StageIndicator.value === null)){
 	var gifModal = document.getElementById('gifModal');
 	gifModal.style.display = "block";
 
@@ -410,9 +409,8 @@ if ((StageIndicator.value === null)){
                             DeptId.value = myresopnse[0].DEPTID;
                             Department.value = myresopnse[0].DEPTNAME;
                             Division.value = myresopnse[0].DIVSION;                           
-							//RequestorEmail.value = myresopnse[0].EMAILID;
-                        //    InitiatorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-                            InitiatorEmail.value = "yjayaram@fullerton.edu";
+							InitiatorEmail.value = myresopnse[0].EMAILID;
+                          //InitiatorEmail.value = "yjayaram@fullerton.edu";
 							InitiatorUserId.value = myresopnse[0].EMP_USERID;
 							InitiatorName.value = myresopnse[0].FIRST_NAME + " " + myresopnse[0].LAST_NAME;
 
@@ -487,9 +485,8 @@ if ((StageIndicator.value === null)){
                             DeptId.value = myresopnse[n].DEPTID;
                             Department.value = myresopnse[n].DEPTNAME;
                             Division.value = myresopnse[n].DIVSION;                           
-							//RequestorEmail.value = myresopnse[n].EMAILID;
-                           // InitiatorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-                            InitiatorEmail.value = "yjayaram@fullerton.edu";
+							InitiatorEmail.value = myresopnse[n].EMAILID;
+                          //InitiatorEmail.value = "yjayaram@fullerton.edu";
 							InitiatorUserId.value = myresopnse[n].EMP_USERID;
 							InitiatorName.value = myresopnse[n].FIRST_NAME + " " + myresopnse[n].LAST_NAME;
                				//gifModal.style.display = "none";
@@ -628,92 +625,10 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
 designation_as_university_cash_collection_point_designation_as_university_cash_collection_point.generated_Cwid_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
-
-    if (this.value !== null && CwidInitiator.value !== this.value) {
-      debugger;
-       // var gifModal = document.getElementById('gifModal');
-       // gifModal.style.display = "block";
-
-        $.ajax({
-            type: 'GET',
-            url: "/bin/getLoggedUserId",
-            dataType: 'json',
-            success: function(myresponse) {
-                if (myresponse.Status == "Success") {
-                  debugger;
-                    var userValue = myresponse.userId;
-
-                    var cwid = Cwid.value;
-
-                    $.ajax({
-                        type: 'GET',
-
-                        url: "/bin/getSubstituteFacultyData",
-                        data: {
-                            action: "SUB_FACULTY_CWID_LOOKUP",
-                            cwid: cwid
-                        },
-
-                        dataType: 'json',
-                        success: function(myresopnse) {
-
-                            var modal = document.getElementById('myModal');
-                            var span = document.getElementsByClassName("close")[0];
-                            debugger;
-                            if (myresopnse.length === 1 && myresopnse[0].EMPLID !== undefined) {
- debugger;
-                                InitiatorFirstName.value = myresopnse[0].FIRST_NAME;
-                                InitiatorLastName.value = myresopnse[0].LAST_NAME;                             
-                                DeptId.value = myresopnse[0].DEPTID;
-                                Department.value = myresopnse[0].DEPTNAME;                              
-                                Division.value = myresopnse[0].DIVSION;
-                              //  InitiatorEmail.value = "yjayaram@fullerton.edu";
-                                InitiatorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-                              
-                               /* getCashHandingData(Division.value);
-                                CashHandlingOne.value = "";
-                                getCashHandingTwoData(Division.value);
-                                CashHandlingTwo.value = "";
-								RMNameDD.value = "";
-								RMLastName.value = "";*/
-
-                              //  InitiatorFlag.value = true;
-
-                                InitiatorPanel.visible = true;
-
-                                gifModal.style.display = "none";
-                                modal.style.display = "none";
-
-                            } 
- 
-
-                        }
-
-                    });
-                }
-            },
-            error: function(error) {
-                alert("error block=" + error);
-                loadingText.visible = false;
-            }
-        });
-    }
-        }
-	}
-}
-/**
- * @function designation_as_university_cash_collection_point_designation_as_university_cash_collection_point.generated_Cwid_valueCommit1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-designation_as_university_cash_collection_point_designation_as_university_cash_collection_point.generated_Cwid_valueCommit1 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger;
+            
 if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator")) {
     if (this.value !== null && CwidInitiator.value !== this.value) {
-      debugger;
+     
         var gifModal = document.getElementById('gifModal');
         gifModal.style.display = "block";
 
@@ -723,7 +638,7 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.Status == "Success") {
-                  debugger;
+               
                     var userValue = myresponse.userId;
 
                     var cwid = Cwid.value;
@@ -750,8 +665,8 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
                                 DeptId.value = myresopnse[0].DEPTID;
                                 Department.value = myresopnse[0].DEPTNAME;                              
                                 Division.value = myresopnse[0].DIVSION;
-                                InitiatorEmail.value = "yjayaram@fullerton.edu";
-                               // InitiatorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                              //InitiatorEmail.value = "yjayaram@fullerton.edu";
+                                InitiatorEmail.value = myresopnse[0].EMAILID;
 
                                 InitiatorPanel.visible = true;
 
@@ -823,8 +738,8 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
                                 DeptId.value = myresopnse[n].DEPTID;
                                 Department.value = myresopnse[n].DEPTNAME;                              
                                 Division.value = myresopnse[n].DIVSION;
-                               InitiatorEmail.value = "yjayaram@fullerton.edu";
-                              //  InitiatorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                              //InitiatorEmail.value = "yjayaram@fullerton.edu";
+                                InitiatorEmail.value = myresopnse[n].EMAILID;
 
                                 InitiatorPanel.visible = true;
 
@@ -1132,12 +1047,10 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
     with(this) {
         with(scope) {
             
-debugger;
-
     var lastNameResult = [];
 if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator")) {
    if (this.value !== null) {
-      debugger;
+    
         $.ajax({
             type: 'GET',
             url: "/bin/DesignationServlet",
@@ -1148,16 +1061,15 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
             },
             dataType: 'json',
             success: function(managerResult) {
-              debugger;
+             
                 if (managerResult.length !== 0) {
-  debugger;
+  
                     for (var i = 0; i < managerResult.length; i++) {
                         var item = managerResult[i].FIRST_NAME + " " + managerResult[i].LAST_NAME;  
                         ResponsibleManagerName.value = managerResult[i].FIRST_NAME + " " + managerResult[i].LAST_NAME;
                         ResponsibleManagerFirstName = managerResult[i].FIRST_NAME;
                         ResponsibleManagerLastName = managerResult[i].LAST_NAME;
-                        //ResponsibleManagerEmail.value = managerResult[i].EMAILID; 
-                      //  ResponsibleManagerEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                     //   ResponsibleManagerEmail.value = managerResult[i].EMAILID; 
                       // ResponsibleManagerEmail.value = "yjayaram@fullerton.edu";
                        // var uid = managerResult[i].USERID;
                         var uid = managerResult[i].EMAILID;
@@ -1167,7 +1079,7 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
                     }
                     RMNameDD.value = "";
                     RMNameDD.items = lastNameResult;
-  debugger;
+
                 } else {
                     showErrorModal("Alert!", "No matching names found");
                     RMNameDD.items = [];
@@ -1208,29 +1120,25 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
 designation_as_university_cash_collection_point_designation_as_university_cash_collection_point.generated_RMNameDD_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            ////part2
-
-
-debugger;
-
+            
     var managerName = this.value;
     var managerEmplId;
   var managerEmailId;
   var managerUserId;
   
-debugger;
+
 if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator")) {
   if (managerName !== "") {  
-    debugger;
+ 
  	 managerUserName = managerName.substr(0, managerName.indexOf(' - '));
         ResponsibleManagerName.value = managerUserName;
         ManagerName.value = managerUserName;
      managerEmailId = managerName.substr(managerName.indexOf(' - ')+2, managerName.length-1);
      managerUserId =  managerEmailId.substr(1, managerEmailId.indexOf('@')-1);
      ResponsibleManagerUserId.value = managerUserId;
-   RMEmail.value = "yjayaram@fullerton.edu";
+ //   RMEmail.value = "shreyas.manjunatha@thoughtfocus.com";
    // RMEmail.value = "yjayaram@fullerton.edu";
-    ResponsibleManagerEmail.value = "yjayaram@fullerton.edu";
+     ResponsibleManagerEmail.value = managerEmailId; 
   }
 
 }
@@ -1274,12 +1182,10 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
     with(this) {
         with(scope) {
             
-debugger;
-
     var lastNameResultOne = [];
 if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator")) {
    if (this.value !== null) {
-      debugger;
+      
         $.ajax({
             type: 'GET',
             url: "/bin/DesignationServlet",
@@ -1290,16 +1196,15 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
             },
             dataType: 'json',
             success: function(managerResultOne) {
-              debugger;
+            
                 if (managerResultOne.length !== 0) {
-  debugger;
+
                     for (var i = 0; i < managerResultOne.length; i++) {
                         var item1 = managerResultOne[i].FIRST_NAME + " " + managerResultOne[i].LAST_NAME;  
                         CashHandlingPersonnelOneName.value = managerResultOne[i].FIRST_NAME + " " + managerResultOne[i].LAST_NAME;
                        CashHandlingPersonnelOneFirstName = managerResultOne[i].FIRST_NAME;
                        CashHandlingPersonnelOneLastName = managerResultOne[i].LAST_NAME;
-                        //CashHandlingPersonnelOneEmail.value = managerResultOne[i].EMAILID; 
-                      //  CashHandlingPersonnelOneEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                      // CashHandlingPersonnelOneEmail.value = managerResultOne[i].EMAILID; 
                       //CashHandlingPersonnelOneEmail.value = "yjayaram@fullerton.edu";
                        // var uid = managerResultOne[i].USERID;
                         var uid1 = managerResultOne[i].EMAILID;
@@ -1309,7 +1214,7 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
                     }
                     CashOneDD.value = "";
                     CashOneDD.items = lastNameResultOne;
-  debugger;
+
                 } else {
                     showErrorModal("Alert!", "No matching names found");
                     CashOneDD.items = [];
@@ -1356,27 +1261,23 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
 designation_as_university_cash_collection_point_designation_as_university_cash_collection_point.generated_CashOneDD_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            ////part2
-
-
-debugger;
-
+            
     var managerNameOne = this.value;
     var managerEmplIdOne;
   var managerEmailIdOne;
   var managerUserIdOne;
-  debugger;
+ 
 if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator")) {
   if (managerNameOne !== "") {    
-    debugger;
+    
  	 managerUserNameOne = managerNameOne.substr(0, managerNameOne.indexOf(' - '));
         CashHandlingPersonnelOneName.value = managerUserNameOne;
      managerEmailIdOne = managerNameOne.substr(managerNameOne.indexOf(' - ')+2, managerNameOne.length-1);
      managerUserIdOne =  managerEmailIdOne.substr(1, managerEmailIdOne.indexOf('@')-1);
      CashHandlingPersonnelOneUserId.value = managerUserIdOne;
-    CashOneEmail.value = "yjayaram@fullerton.edu";
+  //  CashOneEmail.value = "shreyas.manjunatha@thoughtfocus.com";
    // CashOneEmail.value = "yjayaram@fullerton.edu";
-     CashHandlingPersonnelOneEmail.value = "yjayaram@fullerton.edu";
+     CashHandlingPersonnelOneEmail.value = managerEmailIdOne; 
   }
 }
         }
@@ -1419,12 +1320,12 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
     with(this) {
         with(scope) {
             
-debugger;
+
 
     var lastNameResultTwo = [];
 if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator")) {
    if (this.value !== null) {
-      debugger;
+   
         $.ajax({
             type: 'GET',
             url: "/bin/DesignationServlet",
@@ -1435,16 +1336,15 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
             },
             dataType: 'json',
             success: function(managerResultTwo) {
-              debugger;
+            
                 if (managerResultTwo.length !== 0) {
-  debugger;
+  
                     for (var i = 0; i < managerResultTwo.length; i++) {
                         var item2 = managerResultTwo[i].FIRST_NAME + " " + managerResultTwo[i].LAST_NAME;  
                         CashHandlingPersonnelTwoName.value = managerResultTwo[i].FIRST_NAME + " " + managerResultTwo[i].LAST_NAME;
                         CashHandlingPersonnelTwoFirstName = managerResultTwo[i].FIRST_NAME;
                         CashHandlingPersonnelTwoLastName =  managerResultTwo[i].LAST_NAME;
-                        //CashHandlingPersonnelTwoEmail.value = managerResultTwo[i].EMAILID; 
-                   //    CashHandlingPersonnelTwoEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                       // CashHandlingPersonnelTwoEmail.value = managerResultTwo[i].EMAILID; 
                      // CashHandlingPersonnelTwoEmail.value = "yjayaram@fullerton.edu";
                         //var uid = managerResultTwo[i].USERID;
                         var uid2 = managerResultTwo[i].EMAILID;
@@ -1454,7 +1354,7 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
                     }
                     CashTwoDD.value = "";
                     CashTwoDD.items = lastNameResultTwo;
-  debugger;
+ 
                 } else {
                     showErrorModal("Alert!", "No matching names found");
                     CashTwoDD.items = [];
@@ -1495,27 +1395,23 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
 designation_as_university_cash_collection_point_designation_as_university_cash_collection_point.generated_CashTwoDD_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            ////part2
-
-
-debugger;
-
+            
     var managerNameTwo = this.value;
     var managerEmplIdTwo;
   var managerEmailIdTwo;
   var managerUserIdTwo;
-  debugger;
+
 if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator")) {
   if (managerNameTwo !== "") {    
-    debugger;
+   
  	 managerUserNameTwo = managerNameTwo.substr(0, managerNameTwo.indexOf(' - '));
         CashHandlingPersonnelTwoName.value = managerUserNameTwo;
      managerEmailIdTwo = managerNameTwo.substr(managerNameTwo.indexOf(' - ')+2, managerNameTwo.length-1);
      managerUserIdTwo =  managerEmailIdTwo.substr(1, managerEmailIdTwo.indexOf('@')-1);
      CashHandlingPersonnelTwoUserId.value = managerUserIdTwo;
-    CashTwoEmail.value = "yjayaram@fullerton.edum";
+   // CashTwoEmail.value = "shreyas.manjunatha@thoughtfocus.com";
     // CashTwoEmail.value = "yjayaram@fullerton.edu";
-      CashHandlingPersonnelTwoEmail.value = "yjayaram@fullerton.edu";
+     CashHandlingPersonnelTwoEmail.value = managerEmailIdTwo; 
   }
 }
         }
@@ -2208,9 +2104,9 @@ handleDraftSave(this);
 designation_as_university_cash_collection_point_designation_as_university_cash_collection_point.generated_submit1600234699256_click0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 aftiaDescCWID.value = InitiatorName.value + " " + CwidInitiator.value;
-  EmailSubject.value = "Test - Designation As University Cash Collection Point - " + InitiatorName.value +  "-" + CwidInitiator.value;
+  EmailSubject.value = "Designation As University Cash Collection Point - " + InitiatorName.value +  "-" + CwidInitiator.value;
   guideBridge.submit();
 
 

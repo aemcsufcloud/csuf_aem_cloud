@@ -32,22 +32,14 @@ award_adjustment_appeal_award_adjustment_appeal.generated_guideRootPanel_init0 =
 
 function getStudentDetails(userValue) {
     $.ajax({
-       /* type: 'GET',
+        type: 'GET',
        // url: "/bin/getStudentPeronalInformationWithUserID",
        url: "/bin/getCitizenShipData",
 
         data: {
             action:"CV_USER_DETAILS",
             userID: userValue
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action:"CV_USER_DETAILS",
-            userID: userValue
-		},
+        },
 
         dataType: 'json',
         success: function(response) {
@@ -82,20 +74,12 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(CWID) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
             action: 'STUDENT_DETAILS',
             cwid: CWID
-        },*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTaxFilingStatementDetails",
-			action: 'STUDENT_DETAILS',
-            cwid: CWID
-		},
-	
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length > 0) {
@@ -359,7 +343,7 @@ var formCodeColumnName = "FORM_CODE";
 var faDecision = "1";
 if (StageIndicator.value === null) {
 	$.ajax({
-		/*type: 'GET',
+		type: 'GET',
 		url: "/bin/getCitizenShipData",
 		data: {
 			action: 'CV_DUPLICATE_CHECK_DETAILS',
@@ -369,21 +353,7 @@ if (StageIndicator.value === null) {
           formCodeColumnName:formCodeColumnName,
           formCode: formCodeVal,
           faDecision: faDecision
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action: 'CV_DUPLICATE_CHECK_DETAILS',
-			cwid: cwid.value,
-          faDecisionColumnName:financialAidDecisionColumnName,
-          tableName: tableName,
-          formCodeColumnName:formCodeColumnName,
-          formCode: formCodeVal,
-          faDecision: faDecision
-		},
-	
+        },
 		dataType: 'json',
 		success: function(myresponse) {
           if(myresponse.length >=1){
@@ -468,22 +438,14 @@ award_adjustment_appeal_award_adjustment_appeal.generated_guideRootPanel_init2 =
 
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         // url: "/bin/getStudentPeronalInformationWithUserID",
         url: "/bin/getCitizenShipData",
 
         data: {
             action: "CV_USER_DETAILS",
             userID: userValue
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action: "CV_USER_DETAILS",
-            userID: userValue
-		},
+        },
 
         dataType: 'json',
         success: function(response) {
@@ -517,20 +479,12 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(CWID) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
             action: 'STUDENT_DETAILS',
             cwid: CWID
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTaxFilingStatementDetails",
-			action: 'STUDENT_DETAILS',
-            cwid: CWID
-		},
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length > 0) {
@@ -770,7 +724,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
     var faDecision = "1";
     if (StageIndicator.value === null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
@@ -782,21 +736,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
                 faDecision: faDecision,
                 financialAidYear: financialAidYearVal,
                 financialAidYearColumn: financialAidYearColumnName
-            },*/
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getCitizenShipData",
-				action: 'CV_UPDATED_DUPLICATE_CHECK',
-                cwid: cwid.value,
-                faDecisionColumnName: financialAidDecisionColumnName,
-                tableName: tableName,
-                formCodeColumnName: formCodeColumnName,
-                formCode: formCodeVal,
-                faDecision: faDecision,
-                financialAidYear: financialAidYearVal,
-                financialAidYearColumn: financialAidYearColumnName
-			},
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
@@ -845,21 +785,8 @@ award_adjustment_appeal_award_adjustment_appeal.generated_caseId_init0 = functio
             if(StageIndicator.value === null){
 $.ajax({
 
-/*type: 'GET',
-url:"/bin/getCaseID",*/
-
-url: window.location.origin + "/bin/fullertonProxy",
-	/*type: 'GET',
-	data: {
-		path: "getCaseID"		
-	},*/
-	
-	url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getCaseID"
-	},
-	
+type: 'GET',
+url:"/bin/getCaseID",
 dataType: 'json',
 
 success: function(myresponse){
@@ -917,7 +844,7 @@ award_adjustment_appeal_award_adjustment_appeal.generated_Date_1_init0 = functio
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -925,8 +852,8 @@ award_adjustment_appeal_award_adjustment_appeal.generated_Date_1_init0 = functio
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        this.value = date;
+        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1797,9 +1724,9 @@ function submitAction(){
   EmailSubject.value = "Award Adjustment Appeal - " + cwid.value;
   
 
-  var testEmail = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+  //var testEmail = "yjayaram@fullerton.edu";
   
-  HiddenStudentEmail.value = testEmail;
+  //HiddenStudentEmail.value = testEmail;
   guideBridge.submit();
 }
         }

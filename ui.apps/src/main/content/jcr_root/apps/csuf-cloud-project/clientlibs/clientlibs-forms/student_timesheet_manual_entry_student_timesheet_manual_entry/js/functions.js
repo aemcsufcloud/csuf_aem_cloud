@@ -989,6 +989,7 @@ var dayVal = "";
 var fiscalVal = FiscalYear.value;
 var arr = fiscalVal.split("-");
 var monthVal = Month.value;
+debugger;  
 if (monthVal === "1" || monthVal === "2" || monthVal === "3" || monthVal === "4" || monthVal === "5" || monthVal === "6") {
     Year.value = arr[1];
 } else if (monthVal === "7" || monthVal === "8" || monthVal === "9" || monthVal === "10" || monthVal === "11" || monthVal === "12") {
@@ -2452,7 +2453,14 @@ if (monthVal === "1" || monthVal === "2" || monthVal === "3" || monthVal === "4"
                 }
                
             }
+          if(Month.value == "8" && Year.value == "2026"){
+  FriHrsMins1.enabled = true;
+  MonHrsMins6.enabled = true;
+            document.getElementById('guideContainer-rootPanel-form_panel-timesheet-table_1548123188-Row1-headerItem1621263509955___label').style.color = "black"; 
+            document.getElementById('guideContainer-rootPanel-form_panel-timesheet-table_1548123188-Row1621263641964-tableItem1621263641968___label').style.color = "black";
+}
         }
+      
 
     });
 }
@@ -2500,6 +2508,8 @@ TueHrsMins6.value = "";
 MonHrsMins6.value = "";
 SunHrsMins6.value = "";
 }
+
+
         }
 	}
 }
@@ -4152,7 +4162,8 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_Total1_v
 var totVal = parseFloat(totValCal);
 
 if(totVal > SessionLimitWeek1.value){
-  ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek1.value+" hours per week when school is in session";
+  //ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek1.value+" hours per week when school is in session";
+  ExcessHoursErrorMessage.value = "";
 } else{
   ExcessHoursErrorMessage.value = "";
 }
@@ -4172,7 +4183,8 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_Total2_v
 var totVal = parseFloat(totValCal);
 
 if(totVal > SessionLimitWeek2.value){
-  ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek2.value+" hours per week when school is in session";
+  //ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek2.value+" hours per week when school is in session";
+   ExcessHoursErrorMessage.value = "";
 } else{
   ExcessHoursErrorMessage.value = "";
 }
@@ -4192,7 +4204,8 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_Total3_v
 var totVal = parseFloat(totValCal);
 
 if(totVal > SessionLimitWeek3.value){
-  ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek3.value+" hours per week when school is in session";
+  //ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek3.value+" hours per week when school is in session";
+  ExcessHoursErrorMessage.value = "";
 } else{
   ExcessHoursErrorMessage.value = "";
 }
@@ -4212,7 +4225,8 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_Total4_v
 var totVal = parseFloat(totValCal);
 
 if(totVal > SessionLimitWeek4.value){
-  ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek4.value+" hours per week when school is in session";
+  //ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek4.value+" hours per week when school is in session";
+  ExcessHoursErrorMessage.value = "";
 } else{
   ExcessHoursErrorMessage.value = "";
 }
@@ -4232,7 +4246,8 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_Total5_v
 var totVal = parseFloat(totValCal);
 
 if(totVal > SessionLimitWeek5.value){
-  ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek5.value+" hours per week when school is in session";
+  //ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek5.value+" hours per week when school is in session";
+  ExcessHoursErrorMessage.value = "";
 } else{
   ExcessHoursErrorMessage.value = "";
 }
@@ -4252,7 +4267,8 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_Total6_v
 var totVal = parseFloat(totValCal);
 
 if(totVal > SessionLimitWeek6.value){
-  ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek6.value+" hours per week when school is in session";
+  //ExcessHoursErrorMessage.value = "Students may work up to, but no more than "+ SessionLimitWeek6.value+" hours per week when school is in session";
+  ExcessHoursErrorMessage.value = "";
 } else{
   ExcessHoursErrorMessage.value = "";
 }
@@ -4327,8 +4343,8 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_StudentC
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
-            var curyearMonth = dateObject.getMonth() + 1;
-            var curyearDay = dateObject.getDate();
+            var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+            var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
             var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
             StudentSignDate.value = d;
 
@@ -4384,8 +4400,8 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_Timekeep
           
             var curyear = dateObject.getFullYear();
           
-            var curyearMonth = dateObject.getMonth() + 1;
-            var curyearDay = dateObject.getDate();
+            var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+            var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
             var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
             TimekeeperDate.value = d;
 
@@ -4469,8 +4485,8 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_SupCB_va
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
-            var curyearMonth = dateObject.getMonth() + 1;
-            var curyearDay = dateObject.getDate();
+            var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+            var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
             var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
             SupSignDate.value = d;
 
@@ -4522,8 +4538,8 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_PayrollC
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
-            var curyearMonth = dateObject.getMonth() + 1;
-            var curyearDay = dateObject.getDate();
+            var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+            var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
             var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
             PayrollSignDate.value = d;
 
@@ -4713,9 +4729,9 @@ if(ClassTaken.value === "1151" || ClassTaken.value === "1871" || ClassTaken.valu
 }	
 
 
-TimeKeeperEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
-ManagerEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
-StudentEmailId.value = "poornavivekraj.nagarajan@thoughtfocus.com";
+/*TimeKeeperEmail.value = "yjayaram@fullerton.edu";
+ManagerEmail.value = "yjayaram@fullerton.edu";
+StudentEmailId.value = "yjayaram@fullerton.edu";*/
 
 
 
@@ -4724,9 +4740,12 @@ if(errorFlag === "0"){
   if(EmployeeId.value !== null && FirstName.value !== null && LastName.value !== null){
     aftiaDescCWID.value = EmployeeId.value +" "+FirstName.value+" " +LastName.value;
   }
-  if(ExcessHoursErrorMessage.value !== null){
+  if(ExcessHoursErrorMessage.value !== null && Month.value != "7"){
     showErrorModal("Alert!",ExcessHoursErrorMessage.value);
   }
+/*  if(ExcessHoursErrorMessage.value !== null && Month.value != "6" && Month.value != "7" && Month.value != "8" && ClassTaken.value != "1874"){
+    showErrorModal("Alert!",ExcessHoursErrorMessage.value);
+  }*/
   else{
   if(EmployeeId.value !== null && Unit.value !== null && CmsDept.value !== null && ManagerUserId.value === null){
   showErrorModal("Alert!", "Failed to submit the form. Please verify that all the information entered is valid.");

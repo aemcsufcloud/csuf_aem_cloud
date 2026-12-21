@@ -80,90 +80,93 @@ grade_change_form_grade_change1.generated_guideRootPanel_init1 = function (scope
         with(scope) {
             //alert("StageIndicator value from Rool Panel=" + StageIndicator.value);
 
-$.ajax({
+    $.ajax({
 
-    type: 'GET',
+        type: 'GET', 
 
-    url: "/bin/getLoggedUserId",
-    dataType: 'json',
-    success: function(myresopnse) {
-        var userValue = myresopnse.userId;
-        //var userValue="linhknguyen";
-        //alert("userValue="+userValue);
-        logUser.value = userValue;
-        workflow_initiator.value = userValue;
+        url:"/bin/getLoggedUserId",
+        dataType: 'json',
+        success: function(myresopnse){
+            var userValue=myresopnse.userId;
+            //var userValue="linhknguyen";
+            //alert("userValue="+userValue);
+            logUser.value = userValue;
+          	workflow_initiator.value = userValue;
 
-        if (userValue === "mcalarco") {
-            var popupResult = confirm(
-                "Click OK to launch for Self.\nClick Cancel to launch for John Davis."
-            );
-            if (popupResult) {
-                startExistingFlow(userValue);
-            } else {
-                startExistingFlow("johndavis");
-            }
-        } else {
-            startExistingFlow(userValue);
-        }
+          	if(StageIndicator.value === null){ 
+					  
+					 var gifModal = document.getElementById('gifModal');
+					 if(logUser.value !== "admin"){
+							gifModal.style.display = "block";
+					 }else{
+							gifModal.style.display = "none";
+					 }
 
-        function startExistingFlow(userValue) {
-            if (StageIndicator.value === null) {
+					 var term = Term.value;
+					  
+					$.ajax({
 
-                var gifModal = document.getElementById('gifModal');
-                if (logUser.value !== "admin") {
-                    gifModal.style.display = "block";
-                } else {
-                    gifModal.style.display = "none";
-                }
+					  type: 'GET',
 
-                var term = Term.value;
+					  url: "/bin/getGCLoggedinUserIDNew",
 
-                $.ajax({
-                    type: 'GET',
-                    url: "/bin/getGCLoggedinUserIDNew",
-                    data: {
-                        instUserID: userValue,
-                        termDesc: term
-                    },
-                    dataType: 'json',
-                    success: function(mySecondResponse) {
 
-                        $.ajax({
-                            type: 'GET',
-                            url: "/bin/getCWIDfromUserID",
-                            data: {
-                                instUserID: userValue
-                            },
-                            dataType: 'json',
-                            success: function(myresponse) {
+					  data: {
+							instUserID: userValue,
+							termDesc: term
+					  },
 
-                                if (myresponse.length >= 1) {
-                                    InstructorCWID.value = myresponse[0].instCwid;
-                                }
+					  dataType: 'json',
 
-                                if (mySecondResponse.length >= 1) {
-                                    InstructorCWID.value = mySecondResponse[0].instCwid;
-                                    InstructorName.value = mySecondResponse[0].instr_name;
-                                    //caseID.value = myresponse[0].CASEID;
-                                    InitiatorBox.value = InstructorCWID.value;
-                                    var InstCwid = InstructorCWID.value;
+					  success: function(mySecondResponse){
+						  
+								$.ajax({
 
-                                    $.ajax({
-                                        type: 'GET',
-                                        url: "/bin/getGCTermServletNew",
-                                        data: {
-                                            termDesc: term,
-                                            instCwid: InstCwid
-                                        },
-                                        dataType: 'json',
-                                        success: function(myresponse) {
+										  type: 'GET',
 
-                                            if (myresponse.length >= 1) {
-                                                CourseLevel.value = myresponse[0].course_level;
-                                                DeptCode.value = myresponse[0].department_code;
-                                                HiddenInstructorUserID.value = myresponse[0].inst_userId;
+										  url: "/bin/getCWIDfromUserID",
 
-                                                /*	  var courseName_NumberSelect = document.querySelector(".CourseName_NumberSelect select");
+										  data: {
+												instUserID: userValue
+										  },
+
+										  dataType: 'json',
+
+										  success: function(myresponse){
+
+												if(myresponse.length >= 1){
+													InstructorCWID.value = myresponse[0].instCwid;
+												}
+
+												if(mySecondResponse.length >= 1){
+												  InstructorCWID.value = mySecondResponse[0].instCwid;
+												  InstructorName.value = mySecondResponse[0].instr_name;
+												  //caseID.value = myresponse[0].CASEID;
+													
+												   InitiatorBox.value = InstructorCWID.value;
+											   
+													  var InstCwid = InstructorCWID.value;
+
+													  $.ajax({
+
+														  type: 'GET', 
+
+														  url:"/bin/getGCTermServletNew",
+
+														  data: {
+															  termDesc: term,
+															  instCwid: InstCwid
+														  },
+														  dataType: 'json',
+														  success: function(myresponse){
+															
+															if(myresponse.length >= 1){
+
+															  CourseLevel.value = myresponse[0].course_level;  
+															  DeptCode.value = myresponse[0].department_code;
+															  HiddenInstructorUserID.value = myresponse[0].inst_userId;
+
+														/*	  var courseName_NumberSelect = document.querySelector(".CourseName_NumberSelect select");
 																  for(var i=0; i < myresponse.length; i++){
 																		  var opt3 = document.createElement("option");
 																		  opt3.value = myresponse[i].clsCrs;
@@ -171,35 +174,38 @@ $.ajax({
 																		  courseName_NumberSelect.appendChild(opt3);
 																  } 
                                                               */
-                                                Class_CourseName.items = "";
-                                                Class_CourseName.value = "";
-                                                var courseArray = [];
-                                                for (var i = 0; i < myresponse.length; i++) {
-                                                    courseArray.push(myresponse[i].clsCrs);
-                                                }
-                                                Class_CourseName.items = courseArray;
+                                                              Class_CourseName.items = "";
+                                                              Class_CourseName.value = "";
+                                                              var courseArray = [];
+                                                              for(var i=0; i < myresponse.length; i++){
+																		  courseArray.push(myresponse[i].clsCrs);
+																  } 
+                                                              Class_CourseName.items = courseArray;
+														
+															}
+															gifModal.style.display = "none";
 
-                                            }
-                                            gifModal.style.display = "none";
-                                        },
-                                        error: function(error) {
-                                            showErrorModal("Alert !", "No Matching Records Found");
-                                            gifModal.style.display = "none";
-                                        }
-                                    });
-                                } else {
-                                    showErrorModal("Alert !", "No Matching Records Found");
-                                    gifModal.style.display = "none";
-                                }
-                            },
+														  },
+														error: function(error){                          
+															showErrorModal("Alert !", "No Matching Records Found"); 
+															gifModal.style.display = "none";
+														  }
+													  });
 
-                        });
-                    }
-                });
-            }
-        }
-    },
-});
+												}else {
+													showErrorModal("Alert !", "No Matching Records Found"); 
+													gifModal.style.display = "none";
+												}       
+											  },					
+
+								});
+							}
+					  });
+				 }
+			  
+			},
+    });
+
         }
 	}
 }
@@ -1840,6 +1846,95 @@ $.ajax({
 	}
 }
 /**
+ * @function grade_change_form_grade_change1.generated_generateDOR_click0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+grade_change_form_grade_change1.generated_generateDOR_click0 = function (scope) {
+    with(this) {
+        with(scope) {
+            
+if(Term.value !== null && Class_CourseName.value !== null && SectionNumber.value !== null && InstructorName.value !== null){
+  getPdf();
+} else{
+  showErrorModal("Alert !", "Please fill all the details");
+}
+
+
+function getPdf() {
+    console.log("in view pdf");
+    window.guideBridge.getDataXML({
+        success: function(result) {
+            var jsonData = new FormData();
+            jsonData.append('data', result.data.replace(/&amp;/g, 'and'));
+            jsonData.append('formPath', '/content/forms/af/grade-change-form/grade-change1');
+            var fileName = Term.value + "_" + CourseName.value + "_" + ClassNumber.value + "_" + SectionNumber.value + "_" + InstructorName.value + "_Grade_Change_Form_" + Date.now();
+                fileName = fileName.replace(/[^a-zA-Z0-9._-]/g, "_");
+            jsonData.append('fileName', fileName);          
+            console.log("jsonData: " + jsonData);
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/bin/getDoR', true);
+            xhr.responseType = 'blob';	
+            xhr.send(jsonData);	
+            xhr.onload  = function () {
+                if (this.status === 200) {
+                    var filename = "";
+                    var disposition = xhr.getResponseHeader('Content-Disposition');
+                    if (disposition && disposition.indexOf('attachment') !== -1) {
+                        var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                        var matches = filenameRegex.exec(disposition);
+                        if (matches !== null && matches[1]) filename = matches[1].replace(/['"]/g, '');
+                    }
+                    var type = xhr.getResponseHeader('Content-Type');
+
+                    var blob;
+                    if (typeof File === 'function') {
+                        try {
+                            blob = new File([this.response], filename, { type: type });
+                        } catch (e) { /* Edge */ }
+                    }
+                    if (typeof blob === 'undefined') {
+                        blob = new Blob([this.response], { type: type });
+                    }
+
+                    if (typeof window.navigator.msSaveBlob !== 'undefined') {
+                        // IE workaround for "HTML7007: One or more blob URLs were revoked by closing the blob for which they were created. These URLs will no longer resolve as the data backing the URL has been freed."
+                        window.navigator.msSaveBlob(blob, filename);
+                    } else {
+                        var URL = window.URL || window.webkitURL;
+                        var downloadUrl = URL.createObjectURL(blob);
+
+                        if (filename) {
+                            // use HTML5 a[download] attribute to specify filename
+                            var a = document.createElement("a");
+                            // safari doesn't support this yet
+                            if (typeof a.download === 'undefined') {
+                                window.location = downloadUrl;
+                            } else {
+                                a.href = downloadUrl;
+                                a.download = filename;
+                                document.body.appendChild(a);								
+                                a.click();
+                            }
+                        } else {
+                            window.location = downloadUrl;
+                        }
+                        setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 100); // cleanup
+                    }
+                }
+            };	      
+        },
+        error: function(guideResultObject) {
+            console.log("got error");
+        },
+        guideState: null,
+        boundData: true
+    });
+}
+        }
+	}
+}
+/**
  * @function grade_change_form_grade_change1.generated_submit1585112187344_click0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1850,12 +1945,12 @@ grade_change_form_grade_change1.generated_submit1585112187344_click0 = function 
             AftiaDescription.value = InstructorName.value +" " + InstructorCWID.value;
 aftiaDescCWID.value = InstructorName.value +" " + InstructorCWID.value;
 
-
+/*
 HiddenInstructorEmail.value = "yjayaram@fullerton.edu";
 HiddenChairEmail.value = "yjayaram@fullerton.edu";
 HiddenInstructorEmail.value = "yjayaram@fullerton.edu";
 HiddenDeanEmail.value = "yjayaram@fullerton.edu";
-
+*/
 
 firstNameListForInboxReport.value = null;
 lastNameListForInboxReport.value = null;

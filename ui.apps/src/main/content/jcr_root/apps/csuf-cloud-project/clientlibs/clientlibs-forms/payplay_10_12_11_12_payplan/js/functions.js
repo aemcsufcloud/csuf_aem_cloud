@@ -6,8 +6,7 @@
 payplay_10_12_11_12_payplan.generated_guideRootPanel_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
-//var userID = 'rpurohit';
+            //var userID = 'rpurohit';
 if(StageIndicator.value === null){
   
   	  var gifModal = document.getElementById('gifModal');
@@ -26,21 +25,12 @@ if(StageIndicator.value === null){
       workflow_initiator.value = userID;
 
 			$.ajax({
-					/*type: 'GET',
-					url: "/bin/chrsIDUpdateServlet",
-					data: {
-                        action: "PAY_PLAN_1012_1112_LOOKUP",
-						userId: userID
-					},*/
-					
-					url: window.location.origin + "/bin/fullertonProxy",
 					type: 'GET',
+					url: "/bin/payPlanUserLookUpServlet",
+				  
 					data: {
-						path: "chrsIDUpdateServlet",
-						action: "PAY_PLAN_1012_1112_LOOKUP",
-						userId: userID
+						userID: userID
 					},
-									
 					dataType: 'json',
 				
 					success: function(myresponse) {
@@ -52,7 +42,6 @@ if(StageIndicator.value === null){
 						 if(myresponse.length === 1){
 
 							    empl_ID.value = myresponse[0].EMPLID;
-                                CHRSID.value = myresponse[0].CSU_CHRS_ID;
 							    last_Name.value = myresponse[0].LAST_NAME;              
 							    first_Name.value = myresponse[0].FIRST_NAME;
 							    empl_RCD.value = myresponse[0].EMPL_RCD;
@@ -65,32 +54,20 @@ if(StageIndicator.value === null){
 							    departmentName.value = myresponse[0].DEPTNAME;
 							    departmentID.value = myresponse[0].DEPTID;
 							    timebase.value = myresponse[0].STD_HOURS;
-							   // empEmailId.value = myresponse[0].EMP_EMAIL_ID; 
-                                empEmailId.value = "soumya.ravindra@thoughtfocus.com";
-                           //  empEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+							    empEmailId.value = myresponse[0].EMP_EMAIL_ID;
 							    
 								var employeeId = empl_ID.value;
                                 var dept_id = departmentID.value;
                                 var union_cd = cbid.value;
                               
                                 $.ajax({
-                                    /*type: 'GET',
+                                    type: 'GET',
                                     url: "/bin/getManagerDetails",
                                     data: {
                                         deptid: dept_id,
                                         cwid: employeeId,
                                         union_cd: union_cd
-                                    },*/
-									
-									url: window.location.origin + "/bin/fullertonProxy",
-									type: 'GET',
-									data: {
-										path: "getManagerDetails",
-										deptid: dept_id,
-                                        cwid: employeeId,
-                                        union_cd: union_cd
-									},
-										
+                                    },
                                     dataType: 'json',
                                     success: function(myresponse) {
 
@@ -100,8 +77,7 @@ if(StageIndicator.value === null){
                                         if (myresponse.length === 1) {
                                              managerUserId.value = myresponse[0].MANAGER_EMP_USERID;
                                             //managerEmailId.value = myresponse[0].MANAGER_EMAIL_ID;
-                                            managerEmailId.value = "soumya.ravindra@thoughtfocus.com";
-                                       //    managerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                                            managerEmailId.value = "ajeet.chhonkar@thoughtfocus.com";
                                             managerName.value = myresponse[0].MANAGER_NAME;
                                         }
 
@@ -189,8 +165,7 @@ if(StageIndicator.value === null){
 									rButtonStatus = false;
 								} else {
 								  
-								   		hiddenEmpID.value = myresponse[n].EMPLID;
-                                        hidden_chrsId.value = myresponse[n].CSU_CHRS_ID;
+										hiddenEmpID.value = myresponse[n].EMPLID;
 										hiddenLastName.value = myresponse[n].LAST_NAME;
 										hiddenFirstName.value = myresponse[n].FIRST_NAME;
 										hiddenEmplRCD.value = myresponse[n].EMPL_RCD;
@@ -203,9 +178,7 @@ if(StageIndicator.value === null){
 										hiddenDepartmentName.value = myresponse[n].DEPTNAME;
 										hiddenDepartmentID.value = myresponse[n].DEPTID;
 										hiddenTimeBase.value = myresponse[n].STD_HOURS; 
-										//empEmailId.value = myresponse[n].EMP_EMAIL_ID;  
-										empEmailId.value = "soumya.ravindra@thoughtfocus.com";
-                                //  empEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+										empEmailId.value = myresponse[n].EMP_EMAIL_ID;
 										
 									  rButtonStatus = true;
 									  break;
@@ -219,7 +192,6 @@ if(StageIndicator.value === null){
 							else {               
 						
 									  empl_ID.value = hiddenEmpID.value;
-                                      CHRSID.value = hidden_chrsId.value;
 									  last_Name.value = hiddenLastName.value;
 									  first_Name.value = hiddenFirstName.value;
 									  empl_RCD.value = hiddenEmplRCD.value;
@@ -239,23 +211,13 @@ if(StageIndicator.value === null){
 							  
                              
 									$.ajax({
-										/*type: 'GET',
+										type: 'GET',
 										url: "/bin/getManagerDetails",
 										data: {
 												deptid: deptIdVal,
 												cwid: empIdVal,
 												union_cd: cbidVal
-										},*/
-										
-										url: window.location.origin + "/bin/fullertonProxy",
-										type: 'GET',
-										data: {
-											path: "getManagerDetails",
-											deptid: deptIdVal,
-											cwid: empIdVal,
-											union_cd: cbidVal
 										},
-	
 										dataType: 'json',
 										success: function(myresponse) {
 
@@ -265,8 +227,7 @@ if(StageIndicator.value === null){
 											if (myresponse.length === 1) {
 												managerUserId.value = myresponse[0].MANAGER_EMP_USERID;
 												//managerEmailId.value = myresponse[0].MANAGER_EMAIL_ID;
-												managerEmailId.value = "soumya.ravindra@thoughtfocus.com";
-                                             // managerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+												managerEmailId.value = "ajeet.chhonkar@thoughtfocus.com";
 												managerName.value = myresponse[0].MANAGER_NAME;
 											}
 
@@ -380,6 +341,297 @@ if(StageIndicator.value === "ToHR"){
 	}
 }
 /**
+ * @function payplay_10_12_11_12_payplan.generated_guideRootPanel_init2
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+payplay_10_12_11_12_payplan.generated_guideRootPanel_init2 = function (scope) {
+    with(this) {
+        with(scope) {
+            
+//var userID = 'rpurohit';
+if(StageIndicator.value === null){
+  
+  	  var gifModal = document.getElementById('gifModal');
+      gifModal.style.display = "block";
+  
+      $.ajax({
+
+      type: 'GET', 
+
+      url:"/bin/getLoggedUserId",
+      dataType: 'json',
+      success: function(myresopnse){
+      var userID = myresopnse.userId;
+      //var userID = 'rpurohit';
+      LogUser.value = userID; 
+      workflow_initiator.value = userID;
+
+			$.ajax({
+					type: 'GET',
+					url: "/bin/chrsIDUpdateServlet",
+				  
+					data: {
+                        action: "PAY_PLAN_1012_1112_LOOKUP",
+						userId: userID
+						
+					},
+					dataType: 'json',
+				
+					success: function(myresponse) {
+						
+						var modal = document.getElementById('myModal');
+						var span = document.getElementsByClassName("close")[0];
+						var gifModal = document.getElementById('gifModal'); 
+					  
+						 if(myresponse.length === 1){
+
+							    empl_ID.value = myresponse[0].EMPLID;
+                                CHRSID.value = myresponse[0].CSU_CHRS_ID;
+							    last_Name.value = myresponse[0].LAST_NAME;              
+							    first_Name.value = myresponse[0].FIRST_NAME;
+							    empl_RCD.value = myresponse[0].EMPL_RCD;
+							    extension.value = myresponse[0].Extension;
+							    scoPositionNumber.value = myresponse[0].SCOPosNum;
+							    cbid.value = myresponse[0].UNION_CD;
+							    classification.value = myresponse[0].DESCR;
+							    grade.value = myresponse[0].GRADE; 
+							    cmsPositionNumber.value = myresponse[0].POSITION_NBR;
+							    departmentName.value = myresponse[0].DEPTNAME;
+							    departmentID.value = myresponse[0].DEPTID;
+							    timebase.value = myresponse[0].STD_HOURS;
+							    empEmailId.value = myresponse[0].EMP_EMAIL_ID; 
+                                //empEmailId.value = "yjayaram@fullerton.edu";
+							    
+								var employeeId = empl_ID.value;
+                                var dept_id = departmentID.value;
+                                var union_cd = cbid.value;
+                              
+                                $.ajax({
+                                    type: 'GET',
+                                    url: "/bin/getManagerDetails",
+                                    data: {
+                                        deptid: dept_id,
+                                        cwid: employeeId,
+                                        union_cd: union_cd
+                                    },
+                                    dataType: 'json',
+                                    success: function(myresponse) {
+
+                                        var modal = document.getElementById('myModal');
+                                        var span = document.getElementsByClassName("close")[0];
+
+                                        if (myresponse.length === 1) {
+                                             managerUserId.value = myresponse[0].MANAGER_EMP_USERID;
+                                            managerEmailId.value = myresponse[0].MANAGER_EMAIL_ID;
+                                            //managerEmailId.value = "yjayaram@fullerton.edu";
+                                            managerName.value = myresponse[0].MANAGER_NAME;
+                                        }
+
+                                    }
+                                });
+						   gifModal.style.display = "none";
+						   modal.style.display = "none";   
+						   
+						 }  
+					  
+						else if (myresponse.length > 1) {
+						gifModal.style.display = "none";
+						modal.style.display = "block";
+				 
+						    hiddenEmplRCD.value = myresponse[0].EMPL_RCD;
+						    hiddenExtension.value = myresponse[0].Extension;
+						    hiddenScoPosNumber.value = myresponse[0].SCOPosNum;
+						    hiddenCBID.value = myresponse[0].UNION_CD;
+						    hiddenClassification.value = myresponse[0].DESCR;
+						    hiddenGrade.value = myresponse[0].GRADE; 
+						    hiddenPosition.value = myresponse[0].POSITION_NBR;               
+						    hiddenDepartmentID.value = myresponse[0].DEPTID;
+						    hiddenTimeBase.value = myresponse[0].STD_HOURS;   
+
+							var col = [];
+							col.push("FIRST_NAME");
+							col.push("LAST_NAME");
+							col.push("Extension");
+							col.push("DEPTNAME"); 
+							col.push("DEPTID");  
+
+							var table = document.createElement("table");
+							table.id = "tb";
+							var tr = table.insertRow(-1);
+							var headings = ["", "First_Name", "Last_Name", "Extension", "Department_Name","Department_ID"];
+							for (var j = 0; j < headings.length; j++) {
+								var th = document.createElement("th");
+								th.innerHTML = headings[j];
+								tr.appendChild(th);
+							}
+							 for (var k = 0; k < myresponse.length; k++) {
+							tr = table.insertRow(-1);
+							
+							var button = document.createElement("input");
+							button.type = "radio";
+							button.setAttribute("class", "rb");
+							button.id = "rbtn";
+							button.name = "group";
+							button.value = "";
+
+							button.onclick = function(event) {
+							   
+								hiddenLastName.value = event.currentTarget.parentNode.parentElement.childNodes[1].innerText;               
+								hiddenFirstName.value = event.currentTarget.parentNode.parentElement.childNodes[2].innerText;   
+								hiddenExtension.value = event.currentTarget.parentNode.parentElement.childNodes[3].innerText;
+								hiddenDepartmentName.value = event.currentTarget.parentNode.parentElement.childNodes[4].innerText;   
+                              	hiddenDepartmentID.value = event.currentTarget.parentNode.parentElement.childNodes[5].innerText; 
+
+							};
+								 var tabCell1 = tr.insertCell(-1);
+								tabCell1.appendChild(button);
+								for (var l = 0; l < col.length; l++) {
+								  var tabCell = tr.insertCell(-1);
+								  tabCell.innerHTML = myresponse[k][col[l]];
+							 }
+							}
+
+							var divContainer = document.getElementById("showData");
+							divContainer.innerHTML = "";
+							divContainer.appendChild(table);        
+
+							var footerModal = document.getElementById("modal_footer");
+							var okButton = document.createElement("input");
+							okButton.type = "button";
+							okButton.setAttribute("class", "okBtn");
+						
+							okButton.value = "OK";
+					
+							okButton.onclick = function(event) {            
+							var n;
+							var rButtonStatus;       
+							var rButtons = document.getElementsByClassName("rb");
+							for (n = 0; n < rButtons.length; n++) {
+								if (rButtons[n].checked === false) {
+									rButtonStatus = false;
+								} else {
+								  
+								   		hiddenEmpID.value = myresponse[n].EMPLID;
+                                        hidden_chrsId.value = myresponse[n].CSU_CHRS_ID;
+										hiddenLastName.value = myresponse[n].LAST_NAME;
+										hiddenFirstName.value = myresponse[n].FIRST_NAME;
+										hiddenEmplRCD.value = myresponse[n].EMPL_RCD;
+										hiddenExtension.value = myresponse[n].Extension;
+										hiddenScoPosNumber.value = myresponse[n].SCOPosNum;
+										hiddenCBID.value = myresponse[n].UNION_CD;
+										hiddenClassification.value = myresponse[n].DESCR;
+										hiddenGrade.value = myresponse[n].GRADE;  
+										hiddenPosition.value = myresponse[n].POSITION_NBR;
+										hiddenDepartmentName.value = myresponse[n].DEPTNAME;
+										hiddenDepartmentID.value = myresponse[n].DEPTID;
+										hiddenTimeBase.value = myresponse[n].STD_HOURS; 
+										empEmailId.value = myresponse[n].EMP_EMAIL_ID;  
+										//empEmailId.value = "yjayaram@fullerton.edu";
+										
+									  rButtonStatus = true;
+									  break;
+								}
+							}
+							if (rButtonStatus === false) {
+								alert("Please select the department");
+								modal.style.display = "block";
+							} 
+						   
+							else {               
+						
+									  empl_ID.value = hiddenEmpID.value;
+                                      CHRSID.value = hidden_chrsId.value;
+									  last_Name.value = hiddenLastName.value;
+									  first_Name.value = hiddenFirstName.value;
+									  empl_RCD.value = hiddenEmplRCD.value;
+									  extension.value = hiddenExtension.value;
+									  scoPositionNumber.value = hiddenScoPosNumber.value;
+									  cbid.value = hiddenCBID.value;
+									  classification.value = hiddenClassification.value;
+									  grade.value =hiddenGrade.value; 
+									  cmsPositionNumber.value = hiddenPosition.value;
+									  departmentName.value = hiddenDepartmentName.value;
+									  departmentID.value = hiddenDepartmentID.value;
+									  timebase.value = hiddenTimeBase.value;                 
+									  var employeeId = empl_ID.value;
+									  var dept_id = departmentID.value;
+									  var union_cd = cbid.value;
+							  
+							  
+                             
+									$.ajax({
+										type: 'GET',
+										url: "/bin/getManagerDetails",
+										data: {
+												deptid: deptIdVal,
+												cwid: empIdVal,
+												union_cd: cbidVal
+										},
+										dataType: 'json',
+										success: function(myresponse) {
+
+											var modal = document.getElementById('myModal');
+											var span = document.getElementsByClassName("close")[0];
+
+											if (myresponse.length === 1) {
+												managerUserId.value = myresponse[0].MANAGER_EMP_USERID;
+												managerEmailId.value = myresponse[0].MANAGER_EMAIL_ID;
+												//managerEmailId.value = "yjayaram@fullerton.edu";
+												managerName.value = myresponse[0].MANAGER_NAME;
+											}
+
+										}
+									});
+									modal.style.display = "none";
+							}
+						};
+
+							footerModal.appendChild(okButton);
+						  
+						} else {
+							//alert("Invalid user ID");
+							showErrorModal("Alert !", "No matching records found");
+                          	gifModal.style.display = "none";
+						}
+						span.onclick = function() {
+						var n;
+						var rButtonStatus;
+						//var rButtonStatusFalse;
+						var rButtons = document.getElementsByClassName("rb");
+						for (n = 0; n < rButtons.length; n++) {
+							if (rButtons[n].checked === false) {
+								rButtonStatus = false;
+							} else {
+								rButtonStatus = true;
+								break;
+							}
+						}
+						if (rButtonStatus === false) {
+							alert("Please select the department");
+							modal.style.display = "block";
+						} else {
+
+							alert("Please select the department");
+							modal.style.display = "block";
+						}
+
+					};
+					// When the user clicks anywhere outside of the modal, close it
+					window.onclick = function(event) {
+						if (event.target == modal) {
+							modal.style.display = "none";
+						}
+					  };
+					 }
+				}); 
+	}
+});
+}
+        }
+	}
+}
+/**
  * @function payplay_10_12_11_12_payplan.generated_CHRSID_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -387,8 +639,7 @@ if(StageIndicator.value === "ToHR"){
 payplay_10_12_11_12_payplan.generated_CHRSID_init0 = function (scope) {
     with(this) {
         with(scope) {
-            	
-if (StageIndicator.value === null && this.value === null) {
+            if (StageIndicator.value === null && this.value === null) {
   this.mandatory=true;
 }
         }
@@ -402,9 +653,7 @@ if (StageIndicator.value === null && this.value === null) {
 payplay_10_12_11_12_payplan.generated_CHRSID_init1 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value !== null) {
-  this.enabled = false;
-}
+            this.enabled = false;
         }
 	}
 }
@@ -661,15 +910,15 @@ payplay_10_12_11_12_payplan.generated_EmployeeSignatureCHK_valueCommit0 = functi
 	employeeSignature.value = first_Name.value + " " + last_Name.value;
     
         if (empDate.value === null) {
-            var dateString = new Date().toLocaleString("en-US", {
+            /*var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-            empDate.value = d;
+            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+            empDate.value = getDateforAdaptiveForm();;
             employeeSignature.enabled = false;
         } else {
             empDate.enabled = false;
@@ -717,7 +966,7 @@ payplay_10_12_11_12_payplan.generated_ManagerCB_valueCommit0 = function (scope) 
             if(StageIndicator.value == "ToManager"){
 if (this.value == 1) {
     
-        var dateString = new Date().toLocaleString("en-US", {
+       /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -725,8 +974,8 @@ if (this.value == 1) {
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        managerSignDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        managerSignDate.value = getDateforAdaptiveForm();
 
         managerSignDate.enabled = false;
          $.ajax({
@@ -790,7 +1039,7 @@ payplay_10_12_11_12_payplan.generated_AdminCB_valueCommit0 = function (scope) {
             if(StageIndicator.value == "ToAdmin"){
 if (this.value == 1) {
     
-        var dateString = new Date().toLocaleString("en-US", {
+       /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -798,8 +1047,8 @@ if (this.value == 1) {
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        adminSignDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+        adminSignDate.value = getDateforAdaptiveForm();
 
         adminSignDate.enabled = false;
          $.ajax({
@@ -863,7 +1112,7 @@ payplay_10_12_11_12_payplan.generated_VPCB_valueCommit0 = function (scope) {
             //if(StageIndicator.value == "ToHR"){
 if (this.value == 1) {
     
-        var dateString = new Date().toLocaleString("en-US", {
+       /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -871,8 +1120,8 @@ if (this.value == 1) {
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        vpSignDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+        vpSignDate.value = getDateforAdaptiveForm();
 
         vpSignDate.enabled = false;
          $.ajax({
@@ -997,15 +1246,15 @@ payplay_10_12_11_12_payplan.generated_hrCB_valueCommit0 = function (scope) {
 	hrSignature.enabled = false;
 
         if (hrSignDate.value === null) {
-            var dateString = new Date().toLocaleString("en-US", {
+           /* var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-            hrSignDate.value = d;
+            var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+            hrSignDate.value = getDateforAdaptiveForm();
             hrSignature.enabled = false;
         } else {
             hrSignDate.enabled = false;
@@ -1325,38 +1574,16 @@ payplay_10_12_11_12_payplan.generated_dateInitiated_init0 = function (scope) {
     with(this) {
         with(scope) {
             this.enabled = false; 
-debugger;
-var dateString = new Date().toLocaleString("en-US", {
+
+/*var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);
-            this.value = dateInitiated;
-        }
-	}
-}
-/**
- * @function payplay_10_12_11_12_payplan.generated_dateInitiated_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-payplay_10_12_11_12_payplan.generated_dateInitiated_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.enabled = false;
- 
-var dateString = new Date().toLocaleString("en-US", {
-                timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, ' ');
-            var dateObject = new Date(dateString);
-            var curyear = dateObject.getFullYear();
-            var curyearMonth = dateObject.getMonth() + 1;
-            var curyearDay = dateObject.getDate();
-            var dateInitiatedt = (curyear + "-" + curyearMonth + "-" + curyearDay);
-            dateInitiated.value = dateInitiatedt;
+            var dateInitiated = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+            this.value = getDateforAdaptiveForm();
         }
 	}
 }
@@ -1525,21 +1752,15 @@ else{
    
   }
   
-  emailSubject.value = "Test - Request for 10/12 11/12 Pay Plan - " + CHRSID.value;
+  emailSubject.value = "Request for 10/12 11/12 Pay Plan - " + CHRSID.value;
   //alert(emailSubject.value);
   
   /*
   var testEmail = "yjayaram@fullerton.edu";
-  var testEmail = "pushpa.kawadi@sparient.com";
+  //var testEmail = "pushpa.kawadi@thoughtfocus.com";
   empEmailId.value = testEmail;
   managerEmailId.value = testEmail;
   */
-  
-  var testEmail = "pushpa.kawadi@sparient.com";
-  
-  empEmailId.value = testEmail;
-  managerEmailId.value = testEmail;
-  
  
   guideBridge.submit();  
 }

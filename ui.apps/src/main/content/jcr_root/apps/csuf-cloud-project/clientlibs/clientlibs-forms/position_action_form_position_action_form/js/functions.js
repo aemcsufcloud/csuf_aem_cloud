@@ -107,8 +107,7 @@ if (StageIndicator.value === null && AppropriateRequestorUserId.value === null) 
                         AppropriateRequestorLastName.value = lastName;
                         AppropriateRequestorName.value = firstName + " " + lastName;
                         AppropriateRequestorCWID.value = myresponse[0].EMPLID;
-                        //AppropriateRequestorEmailId.value = myresponse[0].EMAILID;
-                        AppropriateRequestorEmailId.value = "chaitanya.sai@thoughtfocus.com";
+                        AppropriateRequestorEmailId.value = myresponse[0].EMAILID;
                         Division.value = myresponse[0].DIVISION_NAME;
                         CollegeAndDepartment.value = myresponse[0].FUL_COLLEGE_NAME + "/" + myresponse[0].DEPTNAME;
                         DepartmentName.value = myresponse[0].DEPTNAME;
@@ -184,8 +183,7 @@ gifModal.style.display = "none";
                                     AppropriateRequestorLastName.value = lastName;
                                     AppropriateRequestorName.value = firstName + " " + lastName;
                                     AppropriateRequestorCWID.value = myresponse[0].EMPLID;
-                                    //AppropriateRequestorEmailId.value = myresponse[n].EMAILID;
-                                    AppropriateRequestorEmailId.value = "chaitanya.sai@thoughtfocus.com";
+                                    AppropriateRequestorEmailId.value = myresponse[n].EMAILID;
                                     Division.value = myresponse[n].DIVISION_NAME;
                                     CollegeAndDepartment.value = myresponse[n].FUL_COLLEGE_NAME + "/" + myresponse[n].DEPTNAME;
                                     DepartmentName.value = myresponse[n].DEPTNAME;
@@ -227,57 +225,50 @@ gifModal.style.display = "none";
 
 function getAppropriateApproverDetails(divisionId) {
     if (divisionId == "10131") {
-        AppropriateApproverName.value = "Tara Garcia";
-        AppropriateApproverUserId.value = "tgarcia";
-        //AppropriateApproverEmailId.value = "tgarcia@fullerton.edu";
-        AppropriateApproverEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateApproverName.value = "Arlene Gutierrez";
+        AppropriateApproverUserId.value = "argutierrez";
+        AppropriateApproverEmailId.value = "argutierrez@fullerton.edu";
         AppropriateReviewerName.value = "Melissa Pacheco"; 
         AppropriateReviewerUserId.value = "mepacheco"; 
-        //AppropriateReviewerEmailId.value = "mepacheco@fullerton.edu";
-        AppropriateReviewerEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateReviewerEmailId.value = "mepacheco@FULLERTON.EDU";
     } else if (divisionId == "10239") {
         AppropriateApproverName.value = "Juanita Arreola";
         AppropriateApproverUserId.value = "jvarreola";
-        //AppropriateApproverEmailId.value = "jvarreola@fullerton.edu";
-        AppropriateApproverEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateApproverEmailId.value = "jvarreola@fullerton.edu";
     } else if (divisionId == "10238") {
         AppropriateApproverName.value = "Rebecca Conran-Dunham";
         AppropriateApproverUserId.value = "rconran-dunham";
-        //AppropriateApproverEmailId.value = "rconran-dunham@FULLERTON.EDU";
-        AppropriateApproverEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateApproverEmailId.value = "rconran-dunham@FULLERTON.EDU";
     } else if (divisionId == "10236") {
-        AppropriateApproverName.value = "Rob Scialdone";
-        AppropriateApproverUserId.value = "rscialdone";
-        //AppropriateApproverEmailId.value = "rscialdone@fullerton.edu";
-        AppropriateApproverEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateApproverName.value = "Bonnie Li Victorino";
+        AppropriateApproverUserId.value = "blivictorino";
+        AppropriateApproverEmailId.value = "blivictorino@fullerton.edu";
         AppropriateReviewerName.value = "Erika Ochoa"; 
         AppropriateReviewerUserId.value = "erochoa"; 
-        //AppropriateReviewerEmailId.value = "erochoa@fullerton.edu";
-        AppropriateReviewerEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateReviewerEmailId.value = "erochoa@fullerton.edu";
     } else if (divisionId == "10141") {
-        AppropriateApproverName.value = "Matthew Badal";
-        AppropriateApproverUserId.value = "mabadal";
-        //AppropriateApproverEmailId.value = "mabadal@fullerton.edu";
-        AppropriateApproverEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateApproverName.value = "Jacqueline Kuenz";
+        AppropriateApproverUserId.value = "jkuenz";
+        AppropriateApproverEmailId.value = "jkuenz@FULLERTON.EDU";
         AppropriateReviewerName.value = "Denise Chow"; 
         AppropriateReviewerUserId.value = "dchow"; 
-        //AppropriateReviewerEmailId.value = "dchow@fullerton.edu";
-        AppropriateReviewerEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateReviewerEmailId.value = "dchow@fullerton.edu";
     } else if (divisionId == "10189"){
-        AppropriateApproverName.value = "Linh Tran";
-        AppropriateApproverUserId.value = "litran";
-        //AppropriateApproverEmailId.value = "litran@FULLERTON.EDU";
-        AppropriateApproverEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateApproverName.value = "Regina Pao";
+        AppropriateApproverUserId.value = "repao";
+        AppropriateApproverEmailId.value = "repao@FULLERTON.EDU";
+    } else if (divisionId == "10457"){
+        AppropriateApproverName.value = "Regina Pao";
+        AppropriateApproverUserId.value = "repao";
+        AppropriateApproverEmailId.value = "repao@FULLERTON.EDU";
     } else if (divisionId == "10480"){
         AppropriateApproverName.value = "Chalea Forgues";
         AppropriateApproverUserId.value = "ceforgues";
-        //AppropriateApproverEmailId.value = "ceforgues@fullerton.edu";
-        AppropriateApproverEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateApproverEmailId.value = "ceforgues@FULLERTON.EDU";
     } else {
         AppropriateApproverName.value = "Admin";
         AppropriateApproverUserId.value = "admin";
-        //AppropriateApproverEmailId.value = "csuf@fullerton.edu";
-        AppropriateApproverEmailId.value = "chaitanya.sai@thoughtfocus.com";
+        AppropriateApproverEmailId.value = "csuf@fullerton.edu";
     }
 }
         }
@@ -3099,7 +3090,7 @@ function getPdf() {
             jsonData.append('data', result.data.replace(/&amp;/g, 'and'));
             jsonData.append('formPath', '/content/forms/af/position-action-form/position-action-form');
             //jsonData.append('fileName', FirstName.value + "_" + LastName.value + "(" + EmplId.value + ")" + "_" + Date.now());
-            jsonData.append('fileName', "Position Action Form");
+            jsonData.append('fileName', "Position Action Form - "+AppropriateRequestorName.value);
             console.log("jsonData: " + jsonData);
             var xhr = new XMLHttpRequest();
             xhr.open('POST', '/bin/getDoR', true);
@@ -3195,19 +3186,19 @@ position_action_form_position_action_form.generated_submit1575264176703_click0 =
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = AppropriateRequestorName.value+" "+AppropriateRequestorCWID.value;
-  EmailSubject.value = "Test - Position Action Form - "+caseId.value;
-  FinalEmailSubject.value = "Test - Position Action Form - Completed ("+caseId.value+", "+DepartmentId.value+")"; 
-  PositionManagementEmailSubject.value = "Test - Position Action Form - Position Management Review ("+caseId.value+")"; 
-  AppropriateApproverEmailSubject.value = "Test - Position Action Form - Division MPP Review ("+caseId.value+")";
-  AppropriateRequestorEmailSubject.value = "Test - Position Action Form - Requestor Review ("+caseId.value+")";
-  AppropriateReviewerEmailSubject.value = "Test - Position Action Form - Division Reviewer Review ("+caseId.value+")";
-  CompensationServicesEmailSubject.value = "Test - Position Action Form - Compensation Services Review ("+caseId.value+")";
+  EmailSubject.value = "Position Action Form - "+caseId.value;
+  FinalEmailSubject.value = "Position Action Form - Completed ("+caseId.value+", "+DepartmentId.value+")"; 
+  PositionManagementEmailSubject.value = "Position Action Form - Position Management Review ("+caseId.value+")"; 
+  AppropriateApproverEmailSubject.value = "Position Action Form - Division MPP Review ("+caseId.value+")";
+  AppropriateRequestorEmailSubject.value = "Position Action Form - Requestor Review ("+caseId.value+")";
+  AppropriateReviewerEmailSubject.value = "Position Action Form - Division Reviewer Review ("+caseId.value+")";
+  CompensationServicesEmailSubject.value = "Position Action Form - Compensation Services Review ("+caseId.value+")";
 
 }
 
-AppropriateRequestorEmailId.value = "chaitanya.sai@thoughtfocus.com";
-AppropriateReviewerEmailId.value = "chaitanya.sai@thoughtfocus.com";
-AppropriateApproverEmailId.value = "chaitanya.sai@thoughtfocus.com";
+//AppropriateRequestorEmailId.value = "yjayaram@fullerton.edu";
+//AppropriateReviewerEmailId.value = "yjayaram@fullerton.edu";
+//AppropriateApproverEmailId.value = "yjayaram@fullerton.edu";
 
 
 var flag = "1";
@@ -3243,7 +3234,7 @@ if(RequestType.value !== null && flag == "0" && TOneJobCodeNew.value !== null){
 
 
 var initiator = workflow_initiator.value;
-var appropriateApprovers = ["tgarcia","jvarreola","rconran-dunham","rscialdone","mabadal","litran","ceforgues"]; 
+var appropriateApprovers = ["argutierrez","jvarreola","rconran-dunham","blivictorino","jkuenz","repao","ceforgues"]; 
 var appropriateReviewers = ["mepacheco","erochoa","dchow"];
 var academicAffairsReviewers = ["rcrew","aadamson","tzanias","blivictorino"];
 var arr = JSON.parse(SupervisorMppConsolidatedArray.value); 
@@ -3263,7 +3254,7 @@ if(RequestType.value == "Update Position Number" || RequestType.value == "Inacti
   }else{
     MPPorStaffFlag.value = "staff";
   }
-/*  MPPorStaffFlag.value = "";
+  /*MPPorStaffFlag.value = "";
   for(var i=0; i<arr.length; i++){
     if(arr[i].POSITION_NBR == positionNumber){
       MPPorStaffFlag.value = "mpp";
@@ -3272,8 +3263,7 @@ if(RequestType.value == "Update Position Number" || RequestType.value == "Inacti
   }
   if(MPPorStaffFlag.value === null){
      MPPorStaffFlag.value = "staff";
-  }
-  */
+  }*/
 }else if(RequestType.value == "Create a New Position Number") {
 	if(TOneJobCodeNew.value !== null){
 		if(TOneJobCodeNew.value == "3318" || TOneJobCodeNew.value == "3312" || TOneJobCodeNew.value == "3306" || TOneJobCodeNew.value == "3300"){

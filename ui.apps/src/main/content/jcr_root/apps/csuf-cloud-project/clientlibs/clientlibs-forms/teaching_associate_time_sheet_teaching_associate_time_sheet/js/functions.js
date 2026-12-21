@@ -7,13 +7,13 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_guideRootP
     with(this) {
         with(scope) {
             debugger;
-if (StageIndicator.value === null) {
-    OptionalReviewerSignaturePanel.visible = false;
-    FacultySignPanel.visible = false;
-    DeptChairSignPanel.visible = false;
-    PayrollSignaturePanel.visible = false;
+if(StageIndicator.value === null){
+  FacultySignPanel.visible = false;
+  DeptChairSignPanel.visible = false;  
+  OptionalReviewerSignaturePanel.visible = false; // added on 08112023
+  PayrollSignaturePanel.visible = false; // added on 08112023
 }
-
+// added line 9-38 on 08112023
 if (StageIndicator.value == "ToOptionalReviewer") {
     BasicDetails.enabled = false;
     Timesheet.enabled = false;
@@ -36,12 +36,14 @@ if (StageIndicator.value == "ToOptionalReviewer") {
         FacultySignPanel.visible = false;
     }
 }
-
-if (StageIndicator.value == "ToFaculty") {
-    BasicDetails.enabled = false;
-    Timesheet.enabled = false;
-    DeptCooPanel.enabled = false;
-    if (PayrollCB.value == "1") {
+// added line 38-54  on 08112023
+if(StageIndicator.value == "ToFaculty"){
+  BasicDetails.enabled = false;
+  Timesheet.enabled = false;
+  //DeptCooPanel.visible = true;  //commented on 08112023
+  DeptCooPanel.enabled = false;
+  //DeptChairSignPanel.visible = false;    //commented on 08112023
+   if (PayrollCB.value == "1") {
         PayrollSignaturePanel.enabled = false;
     } else {
         PayrollSignaturePanel.visible = false;
@@ -60,11 +62,16 @@ if (StageIndicator.value == "ToFaculty") {
     }
 }
 
-if (StageIndicator.value == "ToChair") {
-    BasicDetails.enabled = false;
-    Timesheet.enabled = false;
-    DeptCooPanel.enabled = false;
-    if (PayrollCB.value == "1") {
+// added line 66-82 on 08112023
+if(StageIndicator.value == "ToChair"){
+  BasicDetails.enabled =false;
+  Timesheet.enabled = false;  
+ // FacultySignPanel.visible = true; //commented on 08112023
+  //FacultySignPanel.enabled = false; //commented on 08112023
+ // DeptCooPanel.visible = true;
+  DeptCooPanel.enabled = false;
+  //DeptChairSignPanel.visible = true; //commented on 08112023
+   if (PayrollCB.value == "1") {
         PayrollSignaturePanel.enabled = false;
     } else {
         PayrollSignaturePanel.visible = false;
@@ -83,6 +90,7 @@ if (StageIndicator.value == "ToChair") {
     }
 }
 
+// added 86-135 on 08112023
 if (StageIndicator.value == "ToPayroll") {
     BasicDetails.enabled = false;
     Timesheet.enabled = false;
@@ -180,8 +188,7 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_guideRootP
                             LastName.value = myresopnse[0].LAST_NAME;
                             DeptId.value = myresopnse[0].DEPTID;
                             EmpUnionCD.value = myresopnse[0].UNION_CD;
-                          //  EmpEmail.value = myresopnse[0].EMAILID;
-                            EmpEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                            EmpEmail.value = myresopnse[0].EMAILID;
                             EmpUserId.value = userValue;
                             EmpName.value = FirstName.value + " " + LastName.value;
                             gifModal.style.display = "none";
@@ -254,8 +261,7 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_guideRootP
                                           LastName.value = myresopnse[n].LAST_NAME;
                                           DeptId.value = myresopnse[n].DEPTID;
                                           EmpUnionCD.value = myresopnse[n].UNION_CD;
-                                      //  EmpEmail.value = myresopnse[n].EMAILID;
-                                        EmpEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                                        EmpEmail.value = myresopnse[n].EMAILID;
                                         EmpUserId.value = userValue;
                                         EmpName.value = FirstName.value + " " + LastName.value;
                                    
@@ -350,8 +356,7 @@ success: function(myresopnse) {
 var userValue = myresopnse[0].EMP_NAME;
 RequestorName.value = userValue;
 DeptCooUserId.value = myresopnse[0].EMPUSERID;
-//DeptCooEmail.value = myresopnse[0].EMAILID;
-  DeptCooEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+DeptCooEmail.value = myresopnse[0].EMAILID;
 DeptCooName.value = userValue;
 },
 error: function(error) {
@@ -379,9 +384,7 @@ dataType: 'json',
 success: function(myresopnse) {
 var userValue = myresopnse[0].EMP_NAME;
 DeptCooUserId.value = myresopnse[0].EMPUSERID;
-//DeptCooEmail.value = myresopnse[0].EMAILID;
-//DeptCooEmail.value = "yjayaram@fullerton.edu";
-  DeptCooEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+DeptCooEmail.value = myresopnse[0].EMAILID;
 DeptCooName.value = userValue;
 },
 error: function(error) {
@@ -437,7 +440,7 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_ChrsId_val
             if (StageIndicator.value === null) {
     var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
-    debugger;
+   
 
     $.ajax({
         type: 'GET',
@@ -470,9 +473,8 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_ChrsId_val
                             FirstName.value = myresponse[0].FIRST_NAME;
                             LastName.value = myresponse[0].LAST_NAME;
                             DeptId.value = myresponse[0].DEPTID;
-                            //EmpEmail.value = myresponse[0].EMAILID;
-                           // EmpEmail.value ="yjayaram@fullerton.edu";
-                            EmpEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                            EmpEmail.value = myresponse[0].EMAILID;
+                            
                             EmpUserId.value = myresponse[0].EMP_USERID;
                            Department.value = myresponse[0].DEPTNAME;
                             EmpName.value = FirstName.value + " " + LastName.value;
@@ -542,15 +544,14 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_ChrsId_val
                                     if (rButtons[n].checked === false) {
                                         rButtonStatus = false;
                                     } else {
-                                        //EmplId.value = myresponse[n].EMPLID;
+                                        EmplId.value = myresponse[n].EMPLID;
                                         // ReportingNumber.value = myresponse[n].CSU_UNIT;
                                         //  CMSPosNo.value = myresponse[n].POSITION_NBR;
                                         FirstName.value = myresponse[n].FIRST_NAME;
                                         LastName.value = myresponse[n].LAST_NAME;
                                         DeptId.value = myresponse[n].DEPTID;
-                                        //EmpEmail.value = myresponse[n].EMAILID;
-                                       // EmpEmail.value = "yjayaram@fullerton.edu";
-                                        EmpEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                        EmpEmail.value = myresponse[n].EMAILID;
+                                       
                                         EmpUserId.value = myresponse[n].EMP_USERID;
                                         EmpName.value = FirstName.value + " " + LastName.value;
                                         EmpUnionCD.value = myresponse[n].UNION_CD;
@@ -651,7 +652,7 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_ChrsId_val
 teaching_associate_time_sheet_teaching_associate_time_sheet.generated_EmplId_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled=false;
+            this.enabled = false;
         }
 	}
 }
@@ -797,8 +798,8 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_EmplId_val
                             // document.getElementById('cBtn').parentNode.removeChild(document.getElementById('cBtn'));
 
                         } else {
-                            FirstName.enabled = true;
-                            LastName.enabled = true;
+                            FirstName.enabled = true; // added on 08112023
+                            LastName.enabled = true; // added on 08112023
                             //alert("No matching records found");
                             var modalError = document.getElementById("errorPopup");
                             var para = document.getElementById("para");
@@ -1003,11 +1004,11 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_OptionalRe
 	}
 }
 /**
- * @function teaching_associate_time_sheet_teaching_associate_time_sheet.generated_textbox1691439023623_valueCommit0
+ * @function teaching_associate_time_sheet_teaching_associate_time_sheet.generated_textbox1691731947257_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
  */
-teaching_associate_time_sheet_teaching_associate_time_sheet.generated_textbox1691439023623_valueCommit0 = function (scope) {
+teaching_associate_time_sheet_teaching_associate_time_sheet.generated_textbox1691731947257_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
             if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
@@ -1027,8 +1028,7 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_textbox169
                     for (var i = 0; i < fundApproverResult.length; i++) {
                         var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
                         //var uid = fundApproverResult[i].USERID;
-                     //   var uid = fundApproverResult[i].EMAILID;
-                        var uid = "shreyas.manjunatha@thoughtfocus.com";
+                        var uid = fundApproverResult[i].EMAILID;
                         var idItem = i + 1;
                         //var jbcode = item.text;
                         appResult.push(item + " - " + uid);
@@ -1106,11 +1106,7 @@ function getEmployeeDetails(approverEmplId ) {
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         OptionalReviewerUserId.value = myresopnse[0].EMP_USERID;
-                        //OptionalReviewerEmailId.value = myresopnse[0].EMAILID;
-                        // AcademicDepartmentReviewerEmailId.value = "yjayaram@fullerton.edu";    
-                        //OptionalReviewerEmailId.value = "julnunez@FULLERTON.EDU";
-                       // OptionalReviewerEmailId.value = "yjayaram@fullerton.edu";
-                       OptionalReviewerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                        OptionalReviewerEmailId.value = myresopnse[0].EMAILID;
                     } else {
                         OptionalReviewerName.value = "";
                         OptionalReviewerUserId.value = "";
@@ -1612,9 +1608,7 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_DeptId_val
                                     if (chairInfoResult.length !== 0) {                                       
                                         
                                         ChairUserId.value  = chairInfoResult[0].CHAIR_USERID;
-										//ChairEmail.value  = chairInfoResult[0].CHAIR_EMAIL;
-										//ChairEmail.value  = "yjayaram@fullerton.edu";
-                                      ChairEmail.value  = "shreyas.manjunatha@thoughtfocus.com";
+										ChairEmail.value  = chairInfoResult[0].CHAIR_EMAIL;
                                         ChairName.value =  chairInfoResult[0].CHAIR_NAME;
                                         
                                     }
@@ -1780,27 +1774,15 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_submit1600
  aftiaDescCWID.value = FirstName.value + " " + LastName.value + " "+EmplId.value ;
 }
 if(DeptUnitNum.value !== null){
-EmailSubject.value = "TEST - Substitute TA Timesheet - "+LastName.value+", "+FirstName.value+" - "+DeptUnitNum.value;
+EmailSubject.value = "Substitute TA Timesheet - "+LastName.value+", "+FirstName.value+" - "+DeptUnitNum.value;
 }else{
-  EmailSubject.value = "TEST - Substitute TA Timesheet - "+LastName.value+", "+FirstName.value;
+  EmailSubject.value = "Substitute TA Timesheet - "+LastName.value+", "+FirstName.value;
 }
 
 
-/*EmpEmail.value = "julnunez@FULLERTON.EDU";
-ChairEmail.value = "julnunez@FULLERTON.EDU";
-DeptCooEmail.value = "julnunez@FULLERTON.EDU";
-OptionalReviewerEmailId.value = "julnunez@FULLERTON.EDU";*/
-
-EmpEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-ChairEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-DeptCooEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-OptionalReviewerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-
-/*EmpEmail.value = "yjayaram@fullerton.edu";
-ChairEmail.value = "yjayaram@fullerton.edu";
-DeptCooEmail.value = "yjayaram@fullerton.edu";
-OptionalReviewerEmailId.value = "yjayaram@fullerton.edu";*/
-
+/*EmpEmail.value="nvadlakunta@FULLERTON.EDU";
+ChairEmail.value="nvadlakunta@FULLERTON.EDU";
+DeptCooEmail.value="nvadlakunta@FULLERTON.EDU";*/
 
 var flag = 0;
 if(flag === 0 ){

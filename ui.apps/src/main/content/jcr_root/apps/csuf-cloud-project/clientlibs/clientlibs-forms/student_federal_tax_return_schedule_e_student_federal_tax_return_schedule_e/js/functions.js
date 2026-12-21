@@ -366,8 +366,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
-                //StudentEmailId.value = response[0].student_Email;
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;               
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 firstName.enabled = false;
                 lastName.enabled = false;
@@ -659,7 +658,7 @@ student_federal_tax_return_schedule_e_student_federal_tax_return_schedule_e.gene
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+    /*  var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -667,8 +666,8 @@ student_federal_tax_return_schedule_e_student_federal_tax_return_schedule_e.gene
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1031,9 +1030,7 @@ submitAction();
 function submitAction(){
 if(StageIndicator.value === null){
   aftiaDescCWID.value = HiddenStudentName.value+" "+cwid.value;
-  EmailSubject.value = "Test - Student Federal Tax Return Schedule E - (" + cwid.value + ")";
-  //HiddenStudentEmail.value = "anupama.dhar@thoughtfocus.com";
-  HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+  EmailSubject.value = "Student Federal Tax Return Schedule E - (" + cwid.value + ")";
 }
 guideBridge.submit();
 }

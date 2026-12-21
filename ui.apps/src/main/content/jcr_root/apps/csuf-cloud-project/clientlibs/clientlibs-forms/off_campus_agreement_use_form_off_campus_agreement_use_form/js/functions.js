@@ -52,8 +52,8 @@ off_campus_agreement_use_form_off_campus_agreement_use_form.generated_guideRootP
                  Address.value = response[0].ADDRESS1;
                  State.value = response[0].STATE;
                  ZipCode.value = response[0].POSTAL;
-                 InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
-                 // InitiatorEmail.value = response[0].EMAILID;
+                // InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
+                 InitiatorEmail.value = response[0].EMAILID;
                  DeptID.value = response[0].DEPTID;
                  Division.value = response[0].DIVSION;
                  DepartmentName.value = response[0].DEPTNAME;
@@ -138,8 +138,8 @@ off_campus_agreement_use_form_off_campus_agreement_use_form.generated_guideRootP
                              State.value = response[n].STATE;
                              ZipCode.value = response[n].POSTAL;
                              // BorrowerName.value = FirstName.value + " " + LastName.value;
-                             InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
-                             // InitiatorEmail.value = response[n].EMAILID;
+                             //InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
+                             InitiatorEmail.value = response[n].EMAILID;
                              DeptID.value = response[n].DEPTID;
                              Division.value = response[n].DIVSION;
                              DepartmentName.value = response[n].DEPTNAME;
@@ -617,7 +617,6 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
                     ZipCode.value = "";
                     // BorrowerName.value = FirstName.value + " " + LastName.value;
                     InitiatorEmail.value = "";
-                    // InitiatorEmail.value = "";
                     DeptID.value = "";
                     DepartmentName.value = "";
                     SchoolDivision.value = "";
@@ -868,8 +867,8 @@ off_campus_agreement_use_form_off_campus_agreement_use_form.generated_AdminNameD
 
             AdminName.value = chairDetailsListObj["EMP_NAME"];
             DeptAdminUserID.value = chairDetailsListObj["EMP_USERID"];
-            //DeptAdminEmail.value = chairDetailsListObj["EMAILID"];                        
-            DeptAdminEmail.value = "soumya.ravindra@thoughtfocus.com";
+            DeptAdminEmail.value = chairDetailsListObj["EMAILID"];                        
+            //DeptAdminEmail.value = "soumya.ravindra@thoughtfocus.com";
  
           
         }
@@ -1968,15 +1967,15 @@ if(Date_1.value > ReturnDate.value){
 function submitAction() {
 if(StageIndicator.value === null){
   aftiaDescCWID.value = FirstName.value + " " + LastName.value  + " " + CWID.value;
-  EmailSubject.value = "Test - Off Campus Agreement Use Form - (" + CWID.value + ")";
+  EmailSubject.value = "Off Campus Agreement Use Form - (" + CWID.value + ")";
 
 /*  InitiatorEmail.value = "yjayaram@fullerton.edu";
   DeptAdminEmail.value = "yjayaram@fullerton.edu";
-  RequestorEmail.value = "yjayaram@fullerton.edu"; */
+  RequestorEmail.value = "yjayaram@fullerton.edu"; 
   
   InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
   DeptAdminEmail.value = "soumya.ravindra@thoughtfocus.com";
-  RequestorEmail.value = "soumya.ravindra@thoughtfocus.com";
+  RequestorEmail.value = "soumya.ravindra@thoughtfocus.com";*/
 
   guideBridge.submit();
 }

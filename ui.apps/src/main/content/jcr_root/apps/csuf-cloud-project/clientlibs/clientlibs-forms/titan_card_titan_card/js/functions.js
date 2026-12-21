@@ -100,8 +100,6 @@ titan_card_titan_card.generated_guideRootPanel_init1 = function (scope) {
         success: function(response) {
             var userValue = response.userId;
            // userValue = "veronica.maciel";
-          //  userValue = "nancykataria";
-          userValue = "edgararmenta";
             workflow_initiator.value = userValue;
             getStudentDetails(userValue);
         },
@@ -127,7 +125,7 @@ function getStudentDetails(userValue) {
                 var lastName = response[0].LAST_NAME;
                 LastName.value = lastName;
                 FirstName.value = firstName;
-                PreferredLastName.value = response[0].PREFERRED_LNAME; 
+                PreferredLastName.value = response[0].PREFERRED_LNAME;
                 PreferredFirstName.value = response[0].PREFERRED_FNAME;
                // CRRequestedByName.value = firstName + " " + lastName;
                 Cwid.value = studentCWID;
@@ -136,16 +134,14 @@ function getStudentDetails(userValue) {
                 State.value = response[0].STATE;
                 ZipCode.value = response[0].POSTAL;
                 PhoneNumber.value = response[0].CELL_PHONE;
-             //   Email.value = response[0].PREF_EMAIL;
-               // Email.value = "yjayaram@fullerton.edu";
-              Email.value = "shreyas.manjunatha@thoughtfocus.com";
+                Email.value = response[0].PREF_EMAIL;
+                
                 //TitanCardNumber.value = response[0].Patron_Id;
                 var currentFundsInAccount = response[0].Balance; 
                 if(currentFundsInAccount !== null){
                   currentFundsInAccount = currentFundsInAccount/100.00;
                   CurrentFundsOnAccount.value = currentFundsInAccount;
                 }
-
                 
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -853,8 +849,6 @@ titan_card_titan_card.generated_ASCStaffTwoSignatureCB_valueCommit0 = function (
                 var userValue = myresponse.userName;
                 CRApprovedBy2.value = userValue;
                 CRApprovedByDate2.value = myresponse.SERVER_DATE;
-                    
-
             },
             error: function(error) {
                 alert("error block=" + error);
@@ -964,7 +958,7 @@ titan_card_titan_card.generated_InitiatedDate_init0 = function (scope) {
             this.enabled = false;
 if(StageIndicator.value === null){
 	  
-      var dateString = new Date().toLocaleString("en-US", {
+    /*  var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -972,8 +966,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
  
 }
 
@@ -1073,21 +1067,19 @@ titan_card_titan_card.generated_submit1607673526985_click0 = function (scope) {
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = FirstName.value+" "+LastName.value+" "+Cwid.value;
-  EmailSubject.value = "Test - TitanCard Closed Account Request Form - "+Cwid.value;
+  EmailSubject.value = "TitanCard Closed Account Request Form - "+Cwid.value;
 }
-//var email = "yjayaram@fullerton.edu";
-var email = "chaitanya.sai@thoughtfocus.com";
-Email.value = email;
+/*var email = "yjayaram@fullerton.edu";
+Email.value = email;*/
   if((ReasonWithdrawingCB.value === null) && (ReasonGraduatingCB.value === null) && (ReasonLeavingEmploymentCB.value === null) && (ReasonOtherCB.value === null)){
   showErrorModal("Alert!", "Please select reason for closing account");
    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].ParentPanel[0].ReimburseCloseTitanTenderPanel[0].ReasonWithdrawingCB[0]");
 } else if(CurrentFundsOnAccount.value === null){
   showErrorModal("Alert!", "Please fill current funds on account field");
   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].ParentPanel[0].ReimburseCloseTitanTenderPanel[0].CurrentFundsOnAccount[0]");
-} //else if((FinalCheckTotal.value === null) || (FinalCheckTotal.value <= 0)){
- // showErrorModal("Alert!", "Accounts closed will be charged $5 or 6% of the account balance, whichever is greater. Our records show that you have $5 or less on your TitanCard. Therefore, we won’t be able to process your request due to not having enough funds on your TitanCard. We recommend using the funds at the different locations on campus that accept TitanTender. For more information on where the TitanCard can be used, please visit our website at https://www.fullerton.edu/it/titancard/");
-//}
- else{
+} else if((FinalCheckTotal.value === null) || (FinalCheckTotal.value <= 0)){
+  showErrorModal("Alert!", "Accounts closed will be charged $5 or 6% of the account balance, whichever is greater. Our records show that you have $5 or less on your TitanCard. Therefore, we won’t be able to process your request due to not having enough funds on your TitanCard. We recommend using the funds at the different locations on campus that accept TitanTender. For more information on where the TitanCard can be used, please visit our website at https://www.fullerton.edu/it/titancard/");
+} else{
   guideBridge.submit();
 }
   

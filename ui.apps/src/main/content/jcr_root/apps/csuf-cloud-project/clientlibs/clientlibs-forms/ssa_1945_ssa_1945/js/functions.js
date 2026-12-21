@@ -130,7 +130,7 @@ ssa_1945_ssa_1945.generated_checkbox1600430640390_valueCommit0 = function (scope
         var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
@@ -341,22 +341,6 @@ function getPdf() {
         boundData: true
     });
 }
-        }
-	}
-}
-/**
- * @function ssa_1945_ssa_1945.generated_saveguidedraft1600257145240_click0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-ssa_1945_ssa_1945.generated_saveguidedraft1600257145240_click0 = function (scope) {
-    with(this) {
-        with(scope) {
-            aftiaDescCWID.value = (FirstName.value + " " + LastName.value + " " + SSN.value);
-
-handleDraftSave(this);
-
-
         }
 	}
 }

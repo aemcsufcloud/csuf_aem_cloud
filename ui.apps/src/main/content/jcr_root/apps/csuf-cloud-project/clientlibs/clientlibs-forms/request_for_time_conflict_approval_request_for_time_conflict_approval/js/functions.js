@@ -28,7 +28,7 @@ request_for_time_conflict_approval_request_for_time_conflict_approval.generated_
 		}
 
 });*/
- /* showErrorModal("Alert!","The submission deadline has passed!");
+/*  showErrorModal("Alert!","The submission deadline has passed!");
   submit1600234699256.visible = false;
   var elements = document.getElementsByClassName('guideTopNavIcon');
     for (var i = 0; i < elements.length; i++) {
@@ -41,9 +41,9 @@ function getData(){
 if (StageIndicator.value === null) {
      var tableName = "";
   
-  TermName.value = "Spring 2026";
+  TermName.value = "Fall 2026";
   
-  if(TermName.value=="Summer 2025"){
+  if(TermName.value=="Summer 2026"){
     tableName = "AR_SESSION_COURSE_WITHDRAWAL";
   }else{
     tableName = "AR_COURSE_WITHDRAWAL";
@@ -63,7 +63,7 @@ if (StageIndicator.value === null) {
           /*if(userValue == "eliuj02"){
             userValue = "Eliuj02";
           }*/
-            userValue = "Emily3514";
+           // userValue = "mark.ghoubrial";
             $.ajax({
                 type: 'GET',
                 url: "/bin/requestforTimeConflictApprovalServlet",
@@ -85,8 +85,8 @@ if (StageIndicator.value === null) {
                         StudentFirstName.value = response[0].FNAME;
                         StudentLastName.value = response[0].LNAME;
                         StudentPhoneNumber.value = response[0].STUDENT_PHONE;
-                        //StudentEmailAddress.value = response[0].STUDENT_EMAIL;
-                        StudentEmailAddress.value = "yjayaram@fullerton.edu";
+                        StudentEmailAddress.value = response[0].STUDENT_EMAIL;
+                        //StudentEmailAddress.value = "yjayaram@fullerton.edu";
                         StudentUserId.value = userValue;
                         workflow_initiator.value = userValue;
                         StudentName.value = response[0].FNAME + " " + response[0].LNAME;
@@ -253,8 +253,7 @@ if (StageIndicator.value === null) {
                     RequestedCourseInstructorEmailName.value = instructorFirstName + " " + instructorLastName;
                     RequestedCourseInstructorName.value = courseParsedArray[a].INSTR_NAME;
                     RequestedCourseInstructorUserId.value = courseParsedArray[a].INSTR_USERID;
-                  //  RequestedCourseInstructorEmailId.value = courseParsedArray[a].INSTR_EMAIL;
-                    RequestedCourseInstructorEmailId.value = "yjayaram@fullerton.edu";
+                    RequestedCourseInstructorEmailId.value = courseParsedArray[a].INSTR_EMAIL;
                     if (courseParsedArray[a].START_TIME == "NA" && courseParsedArray[a].END_TIME == "NA" && courseParsedArray[a].COURSE_DAYS == "NA") {
                         RequestedCourseDaysAndTimes.value = "NA";
                     } else {
@@ -360,8 +359,7 @@ request_for_time_conflict_approval_request_for_time_conflict_approval.generated_
             TimeConflictNumberofUnits.value = timeConflictCourseParsedArray[a].UNT_TAKEN;
             TimeConflictInstructorName.value = timeConflictCourseParsedArray[a].INSTR_NAME;
             TimeConflictCourseInstructorUserId.value = timeConflictCourseParsedArray[a].INSTR_USERID;
-           // TimeConflictCourseInstructorEmailId.value = timeConflictCourseParsedArray[a].INSTR_EMAIL;
-            TimeConflictCourseInstructorEmailId.value = "yjayaram@fullerton.edu";
+            TimeConflictCourseInstructorEmailId.value = timeConflictCourseParsedArray[a].INSTR_EMAIL;
             TimeConflictDaysandTimes.enabled = false;
             TimeConflictScheduleNumber.enabled = false;
             TimeConflictNumberofUnits.enabled = false;
@@ -375,7 +373,7 @@ request_for_time_conflict_approval_request_for_time_conflict_approval.generated_
             action: "TC_ENROLLED_COURSE_DAYS_TIMES",
             courseName: timeConflictCourseName,
             classNumber: TimeConflictScheduleNumber.value,
-            term: "2263"
+            term: "2267"
         },
         dataType: 'json',
         success: function(myresponse) {
@@ -478,7 +476,7 @@ request_for_time_conflict_approval_request_for_time_conflict_approval.generated_
             url: "/bin/requestforTimeConflictApprovalServlet",
             data: {
                 action: "TC_COURSE_LIST",
-                term: 2263,
+                term: 2267,
                 courseName: course,
             },
             dataType: 'json',
@@ -874,12 +872,12 @@ request_for_time_conflict_approval_request_for_time_conflict_approval.generated_
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = StudentName.value+" "+Cwid.value;
-  EmailSubject.value = "Test - "+StudentName.value+" - Request For Time Conflict Approval - "+Cwid.value;
+  EmailSubject.value = StudentName.value+" - Request For Time Conflict Approval - "+Cwid.value;
 }
 
-TimeConflictCourseInstructorEmailId.value = "yjayaram@fullerton.edu";
-RequestedCourseInstructorEmailId.value = "yjayaram@fullerton.edu";
- StudentEmailAddress.value = "yjayaram@fullerton.edu";
+/*TimeConflictCourseInstructorEmailId.value = "nvadlakunta@fullerton.edu";
+RequestedCourseInstructorEmailId.value = "nvadlakunta@fullerton.edu";
+ StudentEmailAddress.value = "nvadlakunta@fullerton.edu";*/
 guideBridge.submit();
 
 

@@ -244,8 +244,8 @@ $.ajax({
             RequestorName.value = userValue;
             RequestorUserID.value = myresopnse[0].EMPUSERID;
             logUser.value = myresopnse[0].EMPUSERID;
-           // RequestorEmail.value = myresopnse[0].EMAILID;
-            RequestorEmail.value = "yjayaram@fullerton.edu";
+            RequestorEmail.value = myresopnse[0].EMAILID;
+           // RequestorEmail.value = "yjayaram@fullerton.edu";
             InitiatorUserName.value = userValue;
           },
           error: function(error) {
@@ -558,6 +558,9 @@ if (StageIndicator.value === "ToFSBusinessAnalystFinal") {
     InitiatorPanel.visible = true;
     InitiatorPanel.enabled = false;
     SecurityAdminPanel.visible =  false;
+  EmployeeInformationPanel.visible = true;
+   EmployeeInformationPanel.enabled = false;
+  DelegationRolesApproversPanel.enabled = false;
     if (EmployeeCB.value == 1) {
         EmpSignPanel.visible = true;
         EmpSignPanel.enabled = false;
@@ -592,6 +595,15 @@ if (StageIndicator.value === "ToFSBusinessAnalystFinal") {
     } else {
         FinServicePanel.visible = false;
     }
+}
+
+if(StageIndicator.value !== null && StageIndicator.value != "ToFSBusinessAnalystFinal"){
+  if(FSBusinessAnalystCB.value == "1"){
+    FSBusinessAnalystSignaturePanel.visible = true;
+    FSBusinessAnalystSignaturePanel.enabled = false;
+  } else{
+    FSBusinessAnalystSignaturePanel.visible = false;
+  }
 }
         }
 	}
@@ -722,6 +734,17 @@ Comments.value = Comments.value+"\n"+"Budget Officer's Comments :"+BudgetOfficeC
      if(BudgetOfficeComments.value === null && (Comments.value).lastIndexOf("Budget Officer's Comments :") == -1){
 //if((Comments.value).lastIndexOf(SecurityAdminComments.value) == -1){
 Comments.value = Comments.value+"\n"+"Budget Officer's Comments :";
+}
+}
+  
+  if(StageIndicator.value == "ToFSBusinessAnalystFinal" && FSBusinessAnalystCB.value == 1){
+if(FSBusinessAnalystComments.value !== null && (Comments.value).lastIndexOf(FSBusinessAnalystComments.value) == -1){
+//if((Comments.value).lastIndexOf(SecurityAdminComments.value) == -1){
+Comments.value = Comments.value+"\n"+"FS Business Analyst's Comments :"+FSBusinessAnalystComments.value;
+}
+     if(FSBusinessAnalystComments.value === null && (Comments.value).lastIndexOf("FS Business Analyst's Comments :") == -1){
+//if((Comments.value).lastIndexOf(SecurityAdminComments.value) == -1){
+Comments.value = Comments.value+"\n"+"FS Business Analyst's Comments :";
 }
 }
 });
@@ -4158,8 +4181,8 @@ if (StageIndicator.value === null) {
                             var span = document.getElementsByClassName("close")[0];
 
                             if (myresponse.length === 1) {
-                               // CampusEmail.value = myresponse[0].EMAIL;
-                               CampusEmail.value = "jcroom@FULLERTON.EDU";
+                                CampusEmail.value = myresponse[0].EMAIL;
+                              // CampusEmail.value = "csufaemform@gmail.com";
                               	FirstName.value = myresponse[0].FIRST_NAME;
                                 LastName.value = myresponse[0].LAST_NAME;
                                 EmployeeFullName.value = FirstName.value+" "+LastName.value;
@@ -4171,11 +4194,11 @@ if (StageIndicator.value === null) {
                                 CampusExt.value = myresponse[0].PHONE;
                               	//CampusLocation.value = myresponse[0].BUILDING;
                               //	AppropAdmin.value = myresponse[0].MANAGER; commented on 08242023
-                              //	EmployeeEmail.value = myresponse[0].EMAIL;
-                              EmployeeEmail.value ="yjayaram@fullerton.edu";
+                              	EmployeeEmail.value = myresponse[0].EMAIL;
+                             // EmployeeEmail.value ="yjayaram@fullerton.edu";
                               //	ManagerName.value = AppropAdmin.value;   commented on 08242023
-                               // ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
-                               ManagerEmail.value = "yjayaram@fullerton.edu";
+                                ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
+                              // ManagerEmail.value = "yjayaram@fullerton.edu";
                              
                             /* var myArr = (myresponse[0].MANAGER).split("|");
                               AppropAdmin.value = myArr[0];
@@ -4268,8 +4291,8 @@ if (StageIndicator.value === null) {
                                         if (rButtons[n].checked === false) {
                                             rButtonStatus = false;
                                         } else {
-                                         // CampusEmail.value = myresponse[n].EMAIL;
-                                          CampusEmail.value = "jcroom@FULLERTON.EDU";
+                                          CampusEmail.value = myresponse[n].EMAIL;
+                                         // CampusEmail.value = "jcroom@FULLERTON.EDU";
                                           FirstName.value = myresponse[n].FIRST_NAME;
                                           LastName.value = myresponse[n].LAST_NAME;
                                           EmployeeFullName.value = FirstName.value+" "+LastName.value;
@@ -4279,8 +4302,8 @@ if (StageIndicator.value === null) {
                                           DivisionID.value = myresponse[n].FUL_DIVISION;
                                           Title.value = myresponse[n].DESCR;
                                           CampusExt.value = myresponse[n].PHONE;
-                                        //  EmployeeEmail.value = myresponse[n].EMAIL;
-                                           EmployeeEmail.value ="yjayaram@fullerton.edu";
+                                          EmployeeEmail.value = myresponse[n].EMAIL;
+                                          // EmployeeEmail.value ="yjayaram@fullerton.edu";
                                           //CampusLocation.value = myresponse[n].BUILDING;
                                           /*AppropAdmin.value = myresponse[n].MANAGER;
                                           var myArr = (myresponse[n].MANAGER).split("|");
@@ -4303,8 +4326,8 @@ if (StageIndicator.value === null) {
                                           var empType = myresponse[n].EMP_TYPE;
                                           EmployeeUserID.value = myresponse[n].USERID;
                                                                                     
-                             			//  ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
-                                           ManagerEmail.value = "yjayaram@fullerton.edu";
+                             			 ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
+                                       //    ManagerEmail.value = "yjayaram@fullerton.edu";
                                           
                                         /*  if(empType == "Permanent"){
                                             EmploymentType.value = "1";
@@ -4664,8 +4687,8 @@ dataType: 'json',
 
 success: function(myresponse){
   debugger;
- //FiscalManagerEmail.value = myresponse[0].BUDGET_CONTACT_EMAIL_ID;
-   FiscalManagerEmail.value = "yjayaram@fullerton.edu";
+ FiscalManagerEmail.value = myresponse[0].BUDGET_CONTACT_EMAIL_ID;
+ //  FiscalManagerEmail.value = "yjayaram@fullerton.edu";
  FiscalManagerUserID.value = (myresponse[0].BUDGET_CONTACT).split("|")[1];
  FiscalManagerName.value = (myresponse[0].BUDGET_CONTACT).split("|")[0];
 }
@@ -6229,6 +6252,7 @@ finance_doa_access_request_form_finance_doa_access_request_form.generated_Budget
             if(BudgetTransferBaselineAdd.value == "1"){
 DivisionDD.enabled = true;
   }else {
+    DivisionDD.value = "";
 DivisionDD.enabled = false;
   }
         }
@@ -6246,6 +6270,7 @@ finance_doa_access_request_form_finance_doa_access_request_form.generated_Budget
 DivisionDD.enabled = true;
   }else {
 DivisionDD.enabled = false;
+    DivisionDD.value = "";
   }
         }
 	}
@@ -8135,6 +8160,24 @@ if (this.value == 1) {
 	}
 }
 /**
+ * @function finance_doa_access_request_form_finance_doa_access_request_form.generated_TravelExpAdd_valueCommit2
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+finance_doa_access_request_form_finance_doa_access_request_form.generated_TravelExpAdd_valueCommit2 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
+    if (TravelExpAdd.value == "1") {
+        TravelReqSelect.mandatory = true;
+    } else {
+        TravelReqSelect.mandatory = false;
+    }
+}
+        }
+	}
+}
+/**
  * @function finance_doa_access_request_form_finance_doa_access_request_form.generated_TravelExpRemove_valueCommit00
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -8797,6 +8840,24 @@ finance_doa_access_request_form_finance_doa_access_request_form.generated_Travel
         MaxAuthAmt.mandatory = true;
     } else {
         MaxAuthAmt.mandatory = false;
+    }
+}
+        }
+	}
+}
+/**
+ * @function finance_doa_access_request_form_finance_doa_access_request_form.generated_TravelReqAdd_valueCommit4
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+finance_doa_access_request_form_finance_doa_access_request_form.generated_TravelReqAdd_valueCommit4 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
+    if (TravelReqAdd.value == "1") {
+        TravelExpSelect.mandatory = true;
+    } else {
+        TravelExpSelect.mandatory = false;
     }
 }
         }
@@ -10757,288 +10818,120 @@ if(AccountActionRequest.value == 3){
 finance_doa_access_request_form_finance_doa_access_request_form.generated_submit1600234699256_click2 = function (scope) {
     with(this) {
         with(scope) {
-            EmployeeEmail.value="jcroom@FULLERTON.EDU";
+            /*EmployeeEmail.value="jcroom@FULLERTON.EDU";
 ManagerEmail.value="jcroom@FULLERTON.EDU";
 CampusEmail.value = "jcroom@FULLERTON.EDU";
 RequestorEmail.value = "jcroom@FULLERTON.EDU";
-FiscalManagerEmail.value= "jcroom@FULLERTON.EDU";
+FiscalManagerEmail.value= "jcroom@FULLERTON.EDU";*/
 
-/*EmployeeEmail.value="csufaemform@gmail.com";
-ManagerEmail.value="csufaemform@gmail.com";
+/*EmployeeEmail.value = "csufaemform@gmail.com";
+ManagerEmail.value = "csufaemform@gmail.com";
 CampusEmail.value = "csufaemform@gmail.com";
 RequestorEmail.value = "csufaemform@gmail.com";
-FiscalManagerEmail.value= "csufaemform@gmail.com";*/
+FiscalManagerEmail.value = "csufaemform@gmail.com";*/
 
-
-
-if(InitiatorComments.value !== null){
-Comments.value = "Initiator's Comments : "+ InitiatorComments.value;
-}else{
-Comments.value = "Initiator's Comments : ";
+if (InitiatorComments.value !== null) {
+    Comments.value = "Initiator's Comments : " + InitiatorComments.value;
+} else {
+    Comments.value = "Initiator's Comments : ";
 }
 
-if(StageIndicator.value === null || StageIndicator.value=="ToManager" || StageIndicator.value == "ToSecurityAdminFromManager"){
-if(AccountActionRequest.value == 3){
-  DelegationRolesApproversPanel.mandatory = false;
-}else{
-   DelegationRolesApproversPanel.mandatory = true;
+if (StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToSecurityAdminFromManager") {
+    if (AccountActionRequest.value == 3) {
+        DelegationRolesApproversPanel.mandatory = false;
+    } else {
+        DelegationRolesApproversPanel.mandatory = true;
+    }
 }
-}
+
 var valFlag = true;
 
-var managerUserIDVal = ManagerUserID.value; 
+var managerUserIDVal = ManagerUserID.value;
 //var managerEmailIDVal = ManagerEmail.value;
 var managerNameVal = ManagerName.value;
 
-if(managerUserIDVal !== null && managerNameVal !== null && managerUserIDVal !== "" && managerNameVal !== ""){
-  if(managerUserIDVal.toLowerCase().includes("admin") && managerNameVal.toLowerCase().includes("admin")){
-    valFlag = false; 
+if (managerUserIDVal !== null && managerNameVal !== null && managerUserIDVal !== "" && managerNameVal !== "") {
+    if (managerUserIDVal.toLowerCase().includes("admin") && managerNameVal.toLowerCase().includes("admin")) {
+        valFlag = false;
+        showErrorModal("Alert!", "Supervisor's information not found. Please contact help desk.");
+    }
+} else {
+    valFlag = false;
     showErrorModal("Alert!", "Supervisor's information not found. Please contact help desk.");
-  } 
-} else{
-  valFlag = false; 
-    showErrorModal("Alert!", "Supervisor's information not found. Please contact help desk.");
 }
 
-if((DOAEffDate.value !== null) && (DOATempEndDate.value !== null)){
-  if(DOAEffDate.value>DOATempEndDate.value){
-    showErrorModal("Alert!", "Invalid date range between delegation roles effective date & end date");
-    valFlag = false; 
-  }
+if ((DOAEffDate.value !== null) && (DOATempEndDate.value !== null)) {
+    if (DOAEffDate.value > DOATempEndDate.value) {
+        showErrorModal("Alert!", "Invalid date range between delegation roles effective date & end date");
+        valFlag = false;
+    }
 }
 
-if((EmploymentType.value !== null) && (TempEndDate.value !== null) && (doaPermanent.value !== null) && (DOATempEndDate.value !== null) && (EmploymentType.value == "2") && (doaPermanent.value == "2")){
-  if(DOATempEndDate.value>TempEndDate.value){
-    showErrorModal("Alert!", "Delegation roles end date can't be greater than Employee position end date");
-    valFlag = false; 
-  }
+if ((EmploymentType.value !== null) && (TempEndDate.value !== null) && (doaPermanent.value !== null) && (DOATempEndDate.value !== null) && (EmploymentType.value == "2") && (doaPermanent.value == "2")) {
+    if (DOATempEndDate.value > TempEndDate.value) {
+        showErrorModal("Alert!", "Delegation roles end date can't be greater than Employee position end date");
+        valFlag = false;
+    }
 }
 
-if((BudgetTransferAdd.value !== null || BudgetTransferRemove.value !==null) && (BudgetTransferDepts.value===null && BudgetTransferOtherDepts === null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Department");
+if ((BudgetTransferAdd.value !== null || BudgetTransferRemove.value !== null) && (BudgetTransferDepts.value === null && BudgetTransferOtherDepts === null) && valFlag === true) {
+    showErrorModal("Alert!", "Please select the Department");
     valFlag = false;
-   }
+}
 
-if((BudgetTransferBaselineAdd.value !== null || BudgetTransferBaselineRemove.value !==null) && (DivisionDD.value===null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Division");
+if ((BudgetTransferBaselineAdd.value !== null || BudgetTransferBaselineRemove.value !== null) && (DivisionDD.value === null) && valFlag === true) {
+    showErrorModal("Alert!", "Please select the Division");
     valFlag = false;
-   }
+}
 
-if((ExpTransferAdd.value !== null || ExpTransferRemove.value !==null) && (ExpTransferDepts.value===null && ExpTransferDepts === null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Department");
+if ((ExpTransferAdd.value !== null || ExpTransferRemove.value !== null) && (ExpTransferDepts.value === null && ExpTransferDepts === null) && valFlag === true) {
+    showErrorModal("Alert!", "Please select the Department");
     valFlag = false;
-   }
+}
 
 /*if((APAdd.value !== null || APRemove.value !==null) && (APDepts.value===null && APOtherDepts.value === null) && valFlag === true){
    showErrorModal("Alert!", "Please select the Department");
    valFlag = false;
    }*/
 
-if((TravelReqAdd.value !== null || TravelReqRemove.value !==null) && (TravelReqDept.value===null && TravelReqOtherDept.value === null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Department");
-   valFlag = false;
-   }
-
-if((TravelExpAdd.value !== null || TravelExpRemove.value !==null) && (TravelDepts.value===null && TravelOtherDepts.value === null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Department");
-   valFlag = false;
-}
-
-
-if(CWID.value !== null){
- aftiaDescCWID.value = FirstName.value + " "+ LastName.value + " "+ CWID.value +", Form ID : "+ CaseID.value;
- EmailSubject.value = "Test - DOA Finance Access Request Form ["+ CaseID.value+"] for Your Review and Approval";
-   FinalEmailSubject.value = "Test - Congratulations, Access Granted to DOA System";
-  ISORejectSubject.value = "Test - DOA Finance Access Request Form ["+ CaseID.value+"] Rejected by Information Security Officer";
-  RejectEmailSubject.value = "Test - DOA Finance Access Request Form ["+ CaseID.value+"] Rejected by Manager";
-}
-
-var budOffice = "";
-var FSOffice = "";
-
-
-if(BudgetTransferAdd.value !== null || BudgetTransferRemove.value !== null){
-  budOffice = "1";
-}
-
-if(BudgetTransferBaselineAdd.value !== null || BudgetTransferBaselineRemove.value !== null){
-  budOffice = "1";
-}
-
-if(TravelExpAdd.value !== null || TravelExpRemove.value !== null || TravelReqAdd.value !== null || TravelReqRemove.value !== null){
-  FSOffice = "1";
-}
-
-if(budOffice == "1"){
-   DOARoles.value = "1";
-   FSRoles.value = "";
-}  
- if(FSOffice == "1"){ 
-  DOARoles.value = "";
-  FSRoles.value ="1";
-} if (FSOffice == "1" && budOffice == "1"){
-  FSRoles.value ="1";
-  DOARoles.value = "1";
-}
-
-/*if(BudgetTransferAdd.value === null && BudgetTransferRemove.value === null && BudgetTransferBaselineAdd.value === null && BudgetTransferBaselineRemove.value === null && TravelExpAdd.value === null && TravelExpRemove.value === null && TravelReqAdd.value === null && TravelReqRemove.value === null && valFlag===true && TravelCommentsOnly.value != "1" && 
-  P2P_Add.value === null && P2P_Remove.value === null){*/
-  
-if(BudgetTransferAdd.value === null && BudgetTransferRemove.value === null && BudgetTransferBaselineAdd.value === null && BudgetTransferBaselineRemove.value === null && ExpTransferAdd.value === null && ExpTransferRemove.value === null && TravelExpAdd.value === null && TravelExpRemove.value === null && TravelReqAdd.value === null && TravelReqRemove.value === null && valFlag===true && P2P_Add.value === null && P2P_Remove.value === null){
-  if(AccountActionRequest.value==3){
-    DelegationRolesApproversPanel.mandatory=false;
-  }
-  else{
- 
- showErrorModal("Alert!","Please check Delegation Roles/Approvers");
-  valFlag=false;
-  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].DelegationRolesApproversPanel[0]");
-}
-}
-if(valFlag===true){
-guideBridge.submit();
-}
-
-
-
-
-
-if(InitiatorComments.value !== null){
-Comments.value = "Initiator's Comments : "+ InitiatorComments.value;
-}else{
-Comments.value = "Initiator's Comments : ";
-}
-
-if(StageIndicator.value === null || StageIndicator.value=="ToManager" || StageIndicator.value == "ToSecurityAdminFromManager"){
-if(AccountActionRequest.value == 3){
-  DelegationRolesApproversPanel.mandatory = false;
-}else{
-   DelegationRolesApproversPanel.mandatory = true;
-}
-}
-var valFlag = true;
-
-var managerUserIDVal = ManagerUserID.value; 
-//var managerEmailIDVal = ManagerEmail.value;
-var managerNameVal = ManagerName.value;
-
-if(managerUserIDVal !== null && managerNameVal !== null && managerUserIDVal !== "" && managerNameVal !== ""){
-  if(managerUserIDVal.toLowerCase().includes("admin") && managerNameVal.toLowerCase().includes("admin")){
-    valFlag = false; 
-    showErrorModal("Alert!", "Supervisor's information not found. Please contact help desk.");
-  } 
-} else{
-  valFlag = false; 
-    showErrorModal("Alert!", "Supervisor's information not found. Please contact help desk.");
-}
-
-if((DOAEffDate.value !== null) && (DOATempEndDate.value !== null)){
-  if(DOAEffDate.value>DOATempEndDate.value){
-    showErrorModal("Alert!", "Invalid date range between delegation roles effective date & end date");
-    valFlag = false; 
-  }
-}
-
-if((EmploymentType.value !== null) && (TempEndDate.value !== null) && (doaPermanent.value !== null) && (DOATempEndDate.value !== null) && (EmploymentType.value == "2") && (doaPermanent.value == "2")){
-  if(DOATempEndDate.value>TempEndDate.value){
-    showErrorModal("Alert!", "Delegation roles end date can't be greater than Employee position end date");
-    valFlag = false; 
-  }
-}
-
-if((BudgetTransferAdd.value !== null || BudgetTransferRemove.value !==null) && (BudgetTransferDepts.value===null && BudgetTransferOtherDepts === null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Department");
+if ((TravelReqAdd.value !== null || TravelReqRemove.value !== null) && (TravelReqDept.value === null && TravelReqOtherDept.value === null) && valFlag === true) {
+    showErrorModal("Alert!", "Please select the Department");
     valFlag = false;
-   }
+}
 
-if((BudgetTransferBaselineAdd.value !== null || BudgetTransferBaselineRemove.value !==null) && (DivisionDD.value===null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Division");
+if ((TravelExpAdd.value !== null || TravelExpRemove.value !== null) && (TravelDepts.value === null && TravelOtherDepts.value === null) && valFlag === true) {
+    showErrorModal("Alert!", "Please select the Department");
     valFlag = false;
-   }
-
-if((ExpTransferAdd.value !== null || ExpTransferRemove.value !==null) && (ExpTransferDepts.value===null && ExpTransferDepts === null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Department");
-    valFlag = false;
-   }
-
-/*if((APAdd.value !== null || APRemove.value !==null) && (APDepts.value===null && APOtherDepts.value === null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Department");
-   valFlag = false;
-   }*/
-
-if((TravelReqAdd.value !== null || TravelReqRemove.value !==null) && (TravelReqDept.value===null && TravelReqOtherDept.value === null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Department");
-   valFlag = false;
-   }
-
-if((TravelExpAdd.value !== null || TravelExpRemove.value !==null) && (TravelDepts.value===null && TravelOtherDepts.value === null) && valFlag === true){
-   showErrorModal("Alert!", "Please select the Department");
-   valFlag = false;
 }
 
-
-if(CWID.value !== null){
- aftiaDescCWID.value = FirstName.value + " "+ LastName.value + " "+ CWID.value +", Form ID : "+ CaseID.value;
- EmailSubject.value = "Test - DOA Finance Access Request Form ["+ CaseID.value+"] for Your Review and Approval";
-   FinalEmailSubject.value = "Test - Congratulations, Access Granted to DOA System";
-  ISORejectSubject.value = "Test - DOA Finance Access Request Form ["+ CaseID.value+"] Rejected by Information Security Officer";
-  RejectEmailSubject.value = "Test - DOA Finance Access Request Form ["+ CaseID.value+"] Rejected by Manager";
-}
-/*
-var budOffice = "";
-var FSOffice = "";
-
-
-if(BudgetTransferAdd.value !== null || BudgetTransferRemove.value !== null){
-  budOffice = "1";
+if (CWID.value !== null) {
+    aftiaDescCWID.value = FirstName.value + " " + LastName.value + " " + CWID.value + ", Form ID : " + CaseID.value;
+    EmailSubject.value = "DOA Finance Access Request Form [" + CaseID.value + "] for Your Review and Approval";
+    FinalEmailSubject.value = "Congratulations, Access Granted to DOA System";
+    ISORejectSubject.value = "DOA Finance Access Request Form [" + CaseID.value + "] Rejected by Information Security Officer";
+    RejectEmailSubject.value = "DOA Finance Access Request Form [" + CaseID.value + "] Rejected by Manager";
 }
 
-if(BudgetTransferBaselineAdd.value !== null || BudgetTransferBaselineRemove.value !== null){
-  budOffice = "1";
-}
-
-if(TravelExpAdd.value !== null || TravelExpRemove.value !== null || TravelReqAdd.value !== null || TravelReqRemove.value !== null){
-  FSOffice = "1";
-}
-
-if(budOffice == "1"){
-   DOARoles.value = "1";
-   FSRoles.value = "";
-}  
- if(FSOffice == "1"){ 
-  DOARoles.value = "";
-  FSRoles.value ="1";
-} if (FSOffice == "1" && budOffice == "1"){
-  FSRoles.value ="1";
-  DOARoles.value = "1";
-}*/
-
-FSRoles.value ="0";
+FSRoles.value = "0";
 DOARoles.value = "0";
 
-if(BudgetTransferAdd.value == "1" || BudgetTransferRemove.value == "1" || BudgetTransferBaselineAdd.value == "1" || BudgetTransferBaselineRemove.value == "1" || ExpTransferAdd.value == "1" || ExpTransferRemove.value == "1"){
-  DOARoles.value = "1";
+if (BudgetTransferAdd.value == "1" || BudgetTransferRemove.value == "1" || BudgetTransferBaselineAdd.value == "1" || BudgetTransferBaselineRemove.value == "1" || ExpTransferAdd.value == "1" || ExpTransferRemove.value == "1") {
+    DOARoles.value = "1";
 }
 
-/*if(BudgetTransferAdd.value === null && BudgetTransferRemove.value === null && BudgetTransferBaselineAdd.value === null && BudgetTransferBaselineRemove.value === null && TravelExpAdd.value === null && TravelExpRemove.value === null && TravelReqAdd.value === null && TravelReqRemove.value === null && valFlag===true && TravelCommentsOnly.value != "1" && 
-  P2P_Add.value === null && P2P_Remove.value === null){*/
-  
-if(BudgetTransferAdd.value === null && BudgetTransferRemove.value === null && BudgetTransferBaselineAdd.value === null && BudgetTransferBaselineRemove.value === null && ExpTransferAdd.value === null && ExpTransferRemove.value === null && TravelExpAdd.value === null && TravelExpRemove.value === null && TravelReqAdd.value === null && TravelReqRemove.value === null && valFlag===true && P2P_Add.value === null && P2P_Remove.value === null){
-  if(AccountActionRequest.value==3){
-    DelegationRolesApproversPanel.mandatory=false;
-  }
-  else{
- 
- showErrorModal("Alert!","Please check Delegation Roles/Approvers");
-  valFlag=false;
-  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].DelegationRolesApproversPanel[0]");
-}
-}
-if(valFlag===true){
-guideBridge.submit();
-}
+if (BudgetTransferAdd.value === null && BudgetTransferRemove.value === null && BudgetTransferBaselineAdd.value === null && BudgetTransferBaselineRemove.value === null && ExpTransferAdd.value === null && ExpTransferRemove.value === null && TravelExpAdd.value === null && TravelExpRemove.value === null && TravelReqAdd.value === null && TravelReqRemove.value === null && valFlag === true && P2P_Add.value === null && P2P_Remove.value === null) {
+    if (AccountActionRequest.value == 3) {
+        DelegationRolesApproversPanel.mandatory = false;
+    } else {
 
-
+        showErrorModal("Alert!", "Please check Delegation Roles/Approvers");
+        valFlag = false;
+        guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].DelegationRolesApproversPanel[0]");
+    }
+}
+if (valFlag === true) {
+    guideBridge.submit();
+}
         }
 	}
 }

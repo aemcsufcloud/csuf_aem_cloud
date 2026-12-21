@@ -24,8 +24,8 @@ if (StageIndicator.value === null) {
               	//empUserId = 'dacoats';
               	LogUser.value = empUserId;
               	workflow_initiator.value = response[0].USERID;
-             //   /*HiddenAdvisorName.value = response[0].FIRSTNAME + " " + response[0].LASTNAME;
-            //    HiddenAdvisorEmail.value = response[0].EMAILID; */
+                /*HiddenAdvisorName.value = response[0].FIRSTNAME + " " + response[0].LASTNAME;
+                HiddenAdvisorEmail.value = response[0].EMAILID; */
               
               	getAdvisorDetails(empUserId);
             }            
@@ -39,31 +39,19 @@ if (StageIndicator.value === null) {
 function getAdvisorDetails(empUserId){
   	 $.ajax({
 
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getDeclarationDetails",
        	data: {
           	action: 'ADVISOR_DETAILS', 
           	empUserID: empUserId, 
           	deptID: 10073
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getDeclarationDetails",
-			action: 'ADVISOR_DETAILS', 
-          	empUserID: empUserId, 
-          	deptID: 10073
-		},
-		
-		
+        },
         dataType: 'json',
         success: function(response) {
           	
           	if(response.length > 0){              	
                 HiddenAdvisorName.value = response[0].EMP_NAME;
-               // HiddenAdvisorEmail.value = response[0].EMAILID;
-               HiddenAdvisorEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                HiddenAdvisorEmail.value = response[0].EMAILID;
             } 
           	else{
               	showErrorModal("Alert !", "The usage of this form is limited to the Dean CBE department only");
@@ -131,21 +119,78 @@ declaration_form_cbe_declaration_form.generated_guideRootPanel_init2 = function 
 if(StageIndicator.value === null){
     $.ajax({
 
-      /*type: 'GET',
-      url:"/bin/getCaseID",*/
-	  
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
-			
+      type: 'GET',
+      url:"/bin/getCaseID",
       dataType: 'json',
       
       success: function(myresponse){               
         	caseId.value = myresponse.CASEID;
       	},
 	}); 	
+}
+        }
+	}
+}
+/**
+ * @function declaration_form_cbe_declaration_form.generated_guideRootPanel_init3
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+declaration_form_cbe_declaration_form.generated_guideRootPanel_init3 = function (scope) {
+    with(this) {
+        with(scope) {
+            var gifModal = document.getElementById('gifModal');
+if (StageIndicator.value === null) {
+    gifModal.style.display = "none";
+
+    var empUserId;
+
+    $.ajax({
+
+        type: 'GET',
+        url: "/bin/getAllLoggedInUserDetailsLookup",
+        dataType: 'json',
+        success: function(response) {
+
+            if (response.length > 0) {
+                empUserId = response[0].USERID;
+                //empUserId = 'dacoats';
+                LogUser.value = empUserId;
+                workflow_initiator.value = response[0].USERID;
+                /*HiddenAdvisorName.value = response[0].FIRSTNAME + " " + response[0].LASTNAME;
+                HiddenAdvisorEmail.value = response[0].EMAILID; */
+                checkIfUserBelongsToGroup(empUserId, response[0].FIRSTNAME + " " + response[0].LASTNAME, response[0].EMAILID);
+
+            }
+        },
+        error: function(error) {
+            alert("error block=" + error);
+        }
+    });
+}
+
+function checkIfUserBelongsToGroup(userValue, name, email) {
+    $.ajax({
+        type: 'GET',
+        url: "/bin/checkTheUserIsAnAuthorizableMember",
+        data: {
+            userId: userValue,
+            groupId: "CBE-Form-Initiators"
+        },
+        dataType: 'json',
+        success: function(response) {
+            if (response.Result === true) {
+                HiddenAdvisorName.value = name;
+                HiddenAdvisorEmail.value = email;
+            } else {
+                showErrorModal("Alert!", "The usage of this form is limited to the Dean CBE department only");
+                cwid.enabled = false;
+            }
+        },
+        error: function() {
+            showErrorModal("Alert!", "Something went wrong. Please retry after sometime");
+        }
+    });
 }
         }
 	}
@@ -217,26 +262,20 @@ declaration_form_cbe_declaration_form.generated_cwid_valueCommit0 = function (sc
 
         $.ajax({
 
-            /*type: 'GET',
+            type: 'GET',
+
             url: "/bin/getDeclarationDetails",
+
             data: {
                 action: 'STUDENT_DETAILS',
                 cwid: cwidVal
                 //acadPlan: acadPlanVal
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getDeclarationDetails",
-				action: 'STUDENT_DETAILS',
-                cwid: cwidVal
-			},
+            },
 
             dataType: 'json',
 
             success: function(myresponse) {
-                if (myresponse.length >= 1) {              	
+                if (myresponse.length >= 1) {           
                     FName.value = myresponse[0].STUDENT_FNAME;
                     LName.value = myresponse[0].STUDENT_LNAME;                
                     AdmitTerm.value = myresponse[0].ADMIT_TERM_DESCR;
@@ -256,6 +295,8 @@ declaration_form_cbe_declaration_form.generated_cwid_valueCommit0 = function (sc
                     } */
 
                     getAllMajorList();
+                  
+                    
 
                     gifModal.style.display = "none";
                 } else {
@@ -298,17 +339,11 @@ function getAllMajorList () {
 
     $.ajax({
 
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getAllMajors",
         data: {
             //AcadProg: 'UGD'         		 
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getAllMajors"
-		},
+        },
 
         dataType: 'json',
 
@@ -331,22 +366,14 @@ function getCourseDetails(userId){
                        
                         $.ajax({
 
-                            /*type: 'GET',
+                            type: 'GET',
 
                             url: "/bin/getDeclarationDetails",
 
                             data: {
                                 action: "COURSE_DETAILS",
                                 userId: userId
-                            },*/
-							
-							url: window.location.origin + "/bin/fullertonProxy",
-							type: 'GET',
-							data: {
-								path: "getDeclarationDetails",
-								action: "COURSE_DETAILS",
-                                userId: userId
-							},
+                            },
 
                             dataType: 'json',
 
@@ -413,6 +440,7 @@ declaration_form_cbe_declaration_form.generated_cwid_valueCommit1 = function (sc
     with(this) {
         with(scope) {
             if (AdvisorSignaturePanel.visible === true && ARSCPanel.visible === false && RecordsOfficeUseOnlyPanel.visible === false) {
+  debugger;
     var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
     if (this.value !== null) {
@@ -420,20 +448,13 @@ declaration_form_cbe_declaration_form.generated_cwid_valueCommit1 = function (sc
         //var acadPlanVal = "'42PBUSUND','42PINBUND','42PECNUND'";
         var userIDVal;
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getDeclarationDetails",
             data: {
                 action: 'STUDENT_DETAILS',
                 cwid: cwidVal
                 //acadPlan: acadPlanVal
-            },*/
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getDeclarationDetails",
-				action: 'STUDENT_DETAILS',
-                cwid: cwidVal
-			},
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
@@ -540,6 +561,12 @@ declaration_form_cbe_declaration_form.generated_cwid_valueCommit1 = function (sc
                         CurrentMajor.value = myresponse[0].PROGRAMS;
                         CurrentMajorAcadPlan.value = myresponse[0].ACAD_PLAN;
                         AdmitTerm.value = myresponse[0].ADMIT_TERM_DESCR;
+                        if(cwidVal == "805503521" && myresponse.length > 1 && myresponse[1].ADMIT_TERM_DESCR == "Spring 2027" ){
+                           currentMajor.value = myresponse[1].PROGRAMS;
+                        CurrentMajor.value = myresponse[1].PROGRAMS;
+                        CurrentMajorAcadPlan.value = myresponse[1].ACAD_PLAN;
+                        AdmitTerm.value = myresponse[1].ADMIT_TERM_DESCR;
+                        }
                     }
                     FName.value = myresponse[0].STUDENT_FNAME;
                     LName.value = myresponse[0].STUDENT_LNAME;
@@ -547,8 +574,7 @@ declaration_form_cbe_declaration_form.generated_cwid_valueCommit1 = function (sc
                  //   currentMajor.value = myresponse[0].PROGRAMS; // Commented on 07142023
                  //   CurrentMajor.value = myresponse[0].PROGRAMS; // Commented on 07142023
                  //   CurrentMajorAcadPlan.value = myresponse[0].ACAD_PLAN; // Commented on 07142023
-                 //   HiddentStudentEmailID.value = myresponse[0].STUDENT_EMAIL;
-                   HiddentStudentEmailID.value ="shreyas.manjunatha@thoughtfocus.com";
+                    HiddentStudentEmailID.value = myresponse[0].STUDENT_EMAIL;
                     getCourseDetails(myresponse[0].STUDENT_USERID);
                     /*if (myresponse[0].ACAD_PLAN == "42PBUSUND") {
                         formerMajorRB.value = 1;
@@ -599,18 +625,11 @@ declaration_form_cbe_declaration_form.generated_cwid_valueCommit1 = function (sc
 function getAllMajorList() {
     var allMajorArray = [];
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getAllMajors",
-		
         data: {
             //AcadProg: 'UGD'         		 
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getAllMajors"
-		},
+        },
         dataType: 'json',
         success: function(myresponse) {
             if (myresponse.length >= 1) {
@@ -628,20 +647,12 @@ function getCourseDetails(userId) {
     var gifModal = document.getElementById('gifModal');
     // userId ="jennaslee";
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getDeclarationDetails",
         data: {
             action: "COURSE_DETAILS",
             userId: userId
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getDeclarationDetails",
-				action: "COURSE_DETAILS",
-				userId: userId
-			},
+        },
         dataType: 'json',
         success: function(myresponse) {
 
@@ -649,7 +660,7 @@ function getCourseDetails(userId) {
                 LookupResult.value = JSON.stringify(myresponse);
               var array = [];
                 for(m=0; m<myresponse.length; m++){
-                  if(myresponse[m].TERM_DESCR == "Spring 2024"){
+                  if(myresponse[m].TERM_DESCR == "Fall 2026"){
                     array.push(myresponse[m]);
                   }
                 }debugger;
@@ -810,18 +821,11 @@ declaration_form_cbe_declaration_form.generated_NewMajor_valueCommit0 = function
 
         $.ajax({
 
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getAllMajorsCode",
             data: {
                 TrnscrDescr: program
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getAllMajorsCode",
-				TrnscrDescr: program
-			},
+            },
 
             dataType: 'json',
             success: function(myresponse) {
@@ -1283,19 +1287,6 @@ declaration_form_cbe_declaration_form.generated_ARSCSignDate_init0 = function (s
 	}
 }
 /**
- * @function declaration_form_cbe_declaration_form.generated_HiddenPanel_valueCommit0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-declaration_form_cbe_declaration_form.generated_HiddenPanel_valueCommit0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.visible=false;
-
-        }
-	}
-}
-/**
  * @function declaration_form_cbe_declaration_form.generated_GeneratePDFButton_click0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1425,9 +1416,9 @@ declaration_form_cbe_declaration_form.generated_submit1589890835750_click0 = fun
     aftiaDescCWID.value = FName.value + " "+ LName.value + " "+ cwid.value;
   	EmailSubject.value = "Declaration form - " + FName.value + " "+ LName.value +"(" + cwid.value + ")";
   
- 	 var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-  
+ 	
    /*var testEmail = "yjayaram@fullerton.edu";
+  
   	HiddenAdvisorEmail.value = testEmail;
   	HiddentStudentEmailID.value = testEmail;*/
   

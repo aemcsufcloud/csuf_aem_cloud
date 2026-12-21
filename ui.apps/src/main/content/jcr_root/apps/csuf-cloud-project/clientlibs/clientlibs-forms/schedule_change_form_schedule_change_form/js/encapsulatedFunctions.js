@@ -128,34 +128,6 @@ schedule_change_form_schedule_change_form.generated_textbox_11159140841778143275
 	}
 }
 /**
- * @function schedule_change_form_schedule_change_form.generated_ES_TConsolidatedEnrollmentCap_calc0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- * @returns {number}
- */
-schedule_change_form_schedule_change_form.generated_ES_TConsolidatedEnrollmentCap_calc0 = function (scope) {
-    with(this) {
-        with(scope) {
-            var code = "debugger;\nvar total = 0;\n\nfor (var i = 0; i < EditSectionCombinedRow.instanceManager.instanceCount; i++) {\n\n    var val = EditSectionCombinedRow.instanceManager.instances[i].ES_TEnrollmentCap.value;\n\n    if (val !== null && val !== \"\") {\n        total += parseFloat(val) || 0;\n    }\n}\n\nthis.value = total;";
-            return eval(code);
-        }
-	}
-}
-/**
- * @function schedule_change_form_schedule_change_form.generated_ES_TConsolidatedWaitlistCap_calc0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- * @returns {number}
- */
-schedule_change_form_schedule_change_form.generated_ES_TConsolidatedWaitlistCap_calc0 = function (scope) {
-    with(this) {
-        with(scope) {
-            var code = "debugger;\nvar total = 0;\n\nfor (var i = 0; i < EditSectionCombinedRow.instanceManager.instanceCount; i++) {\n\n    var val = EditSectionCombinedRow.instanceManager.instances[i].ES_TWaitlistCap.value;\n\n    if (val !== null && val !== \"\") {\n        total += parseFloat(val) || 0;\n    }\n}\n\nthis.value = total;";
-            return eval(code);
-        }
-	}
-}
-/**
  * @function schedule_change_form_schedule_change_form.generated_FullTerm_calc0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.

@@ -55,8 +55,7 @@ function getStudentDetails(userValue) {
                 StudentCwid.value = response[0].EMPLID;
              //  StudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //  studentIDNumber.value = response[0].student_ID;
-                // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
               StudentCwid.value =response[0].EMPLID;
 
@@ -395,8 +394,7 @@ function getStudentDetails(userValue) {
                 StudentCwid.value = response[0].EMPLID;
              //  StudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //  studentIDNumber.value = response[0].student_ID;
-                // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "soumya.ravindra@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
               StudentCwid.value =response[0].EMPLID;
 
@@ -618,6 +616,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
         });
     }
 }
+
         }
 	}
 }
@@ -688,15 +687,15 @@ housing_update_form_housing_update_form.generated_Date_1_init0 = function (scope
         with(scope) {
             if (StageIndicator.value === null) {
     this.enabled = false;
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-    }).replace(/[^ -~]/g, '');
+    }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var date = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = date;
+    var date = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1238,10 +1237,9 @@ housing_update_form_housing_update_form.generated_submit1608529416101_click0 = f
 function submitAction() {
     if (StageIndicator.value === null) {
         aftiaDescCWID.value = firstName.value + " " + lastName.value + " " + cwid.value;
-        EmailSubject.value = "Test - Housing Update Form - " + cwid.value;
-      //  var testEmail = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-        var testEmail = "soumya.ravindra@thoughtfocus.com";
-        HiddenStudentEmail.value = testEmail;
+        EmailSubject.value = "Housing Update Form - " + cwid.value;
+      //  var testEmail = "yjayaram@fullerton.edu";
+      //  HiddenStudentEmail.value = testEmail;
     }
     documentNameForAdobeSign.value = "Housing Update Form " + formCode.value;
 

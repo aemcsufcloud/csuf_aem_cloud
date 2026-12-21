@@ -56,8 +56,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 firstName.enabled = false;
                 lastName.enabled = false;
@@ -372,8 +371,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 firstName.enabled = false;
                 lastName.enabled = false;
@@ -400,7 +398,6 @@ function getStudentAidYearDetails(studentCWID) {
         dataType: 'json',
         success: function(response) {
             if (response.length > 0) {
-              debugger;
                 var aidYears = [];
                 var aidYearsObj = {};
                 var identifyAidYearFlag;
@@ -669,7 +666,7 @@ parent_nonfiler_certification_parent_nonfiler_certification_request.generated_Da
             debugger;
 if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+      /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -677,8 +674,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1009,18 +1006,24 @@ parent_nonfiler_certification_parent_nonfiler_certification_request.generated_Wo
 parent_nonfiler_certification_parent_nonfiler_certification_request.generated_generateDOR_click0 = function (scope) {
     with(this) {
         with(scope) {
-            getPdf();
+            debugger;
+if (aidYear.value !== null) {
+    getPdf();
+}else{
+  alert("Please fill all the required fields");
+      showErrorModal("Alert!", "Please Select Aid Year");
+   }
 
 function getPdf() {
-    //console.log("in view pdf");
+    console.log("in view pdf");
+   debugger;
     window.guideBridge.getDataXML({
         success: function(result) {
-          debugger;
+           console.log("in view pdf="+result.data);
             var jsonData = new FormData();
-            jsonData.append('data', result.data.replace(/&amp;/g, ' and'));
+            jsonData.append('data', result.data.replace(/&amp;/g, 'and'));
             jsonData.append('formPath', '/content/forms/af/parent-nonfiler-certification/parent-nonfiler-certification-request');
-            //jsonData.append('fileName', "(" + hidden_cwid.value + ")" + "_" + Date.now());    
-            jsonData.append('fileName', "(" + Date.now() + ")");      
+            jsonData.append('fileName', HiddenStudentName.value);          
             console.log("jsonData: " + jsonData);
             var xhr = new XMLHttpRequest();
             xhr.open('POST', '/bin/getDoR', true);
@@ -1081,7 +1084,6 @@ function getPdf() {
         boundData: true
     });
 }
-
         }
 	}
 }
@@ -1093,39 +1095,40 @@ function getPdf() {
 parent_nonfiler_certification_parent_nonfiler_certification_request.generated_submit1575264176703_click0 = function (scope) {
     with(this) {
         with(scope) {
-            if (parentEmail.value === null) {
-    showErrorModal("Alert !", "Please enter the parent email");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].StudentInformation[0].parentEmail[0]");
-} else if (parentEmail.value != confirmParentEmail.value) {
-    showErrorModal("Alert !", "Parent email does not match");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].StudentInformation[0].confirmParentEmail[0]");
-} else if (checkbox1662033777453.value === null) {
-    showErrorModal("Alert !", "Please read the instructions carefully and check the checkbox below");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].Instructions[0]");
-} else if (CompleteForm_Check.value === null && Item_Check.value === null && Submit_Check.value === null) {
-    showErrorModal("Alert !", "Please select at least one option from the given categories");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].NonfilerCertificationTab[0]");
-} else {
-    submitAction();
+            if(parentEmail.value === null){
+  	showErrorModal("Alert !", "Please enter the parent email");
+  	guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].StudentInformation[0].parentEmail[0]");
+    }else if(parentEmail.value != confirmParentEmail.value){
+        showErrorModal("Alert !", "Parent email does not match");
+        guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].StudentInformation[0].confirmParentEmail[0]");
+    } else if(checkbox1662033777453.value === null){
+        showErrorModal("Alert !", "Please read the instructions carefully and check the checkbox below");
+        guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].Instructions[0]");
+    } else if(CompleteForm_Check.value === null && Item_Check.value === null && Submit_Check.value === null){
+        showErrorModal("Alert !", "Please select at least one option from the given categories");
+        guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].NonfilerCertificationTab[0]");
+    } else {	
+		submitAction();		
+	}
+
+function submitAction(){
+if(StageIndicator.value === null){
+  aftiaDescCWID.value = HiddenStudentName.value+" "+cwid.value;
+  EmailSubject.value = "Parent Nonfiler Certification - " + cwid.value;
+ // HiddenStudentEmail.value = "yjayaram@fullerton.edu";
 }
-
-function submitAction() {
-    if (StageIndicator.value === null) {
-        aftiaDescCWID.value = HiddenStudentName.value + " " + cwid.value;
-        EmailSubject.value = "Parent Nonfiler Certification - " + cwid.value;
-        HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-    }
-    if (aidYear.value == "2020") {
-        documentNameForAdobeSign.value = "Parent Nonfiler Certification - F0IRSP";
-    } else if (aidYear.value == "2021") {
-        documentNameForAdobeSign.value = "Parent Nonfiler Certification - F1IRSP";
-    }
-
-    if (aidYear.value != "2019" && aidYear.value != "2020") {
+   if(aidYear.value == "2020"){
+    	documentNameForAdobeSign.value = "Parent Nonfiler Certification - F0IRSP";
+  }
+  else if(aidYear.value == "2021"){
+    	documentNameForAdobeSign.value = "Parent Nonfiler Certification - F1IRSP";
+  }
+  
+  if (aidYear.value != "2019" && aidYear.value != "2020") {
         documentNameForAdobeSign.value = "Parent Nonfiler Certification - " + formCode.value;
     }
   
-    guideBridge.submit();
+guideBridge.submit();
 }
         }
 	}

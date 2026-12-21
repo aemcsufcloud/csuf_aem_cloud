@@ -56,8 +56,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-               // StudentEmailId.value = response[0].PREF_EMAIL;
-                StudentEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 StudentPhone.value = response[0].CELL_PHONE;
                 firstName.enabled = false;
@@ -339,8 +338,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-                //StudentEmailId.value = response[0].PREF_EMAIL;
-                StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 StudentPhone.value = response[0].CELL_PHONE;
                 firstName.enabled = false;
@@ -548,19 +546,7 @@ function checkforDuplicateSubmissions(formCodeVal,financialAidYearVal) {
         });
     }
 }
-        }
-	}
-}
-/**
- * @function high_school_ca_resident_verif_cal_grant_transfer_entitlement_verification.generated_guideRootPanel_init3
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-high_school_ca_resident_verif_cal_grant_transfer_entitlement_verification.generated_guideRootPanel_init3 = function (scope) {
-    with(this) {
-        with(scope) {
-            var wId = localStorage.getItem("workItemId");
-  	console.log("=workItemID=== " + wId);
+
         }
 	}
 }
@@ -631,15 +617,15 @@ high_school_ca_resident_verif_cal_grant_transfer_entitlement_verification.genera
         with(scope) {
             this.enabled = false;
 if (StageIndicator.value === null) {
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -741,7 +727,7 @@ high_school_ca_resident_verif_cal_grant_transfer_entitlement_verification.genera
     var format = /[&{}#!@$%^=;\[\]]/;
 
     if (format.test(supportDoc3.fileAttachment.value) === true) {
-        var doc2NewName = supportDoc3.fileAttachment.value.replace(/#|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g, '-');
+        var doc2NewName = ((filePath.replace(/[.](?=.*[.])/g, "_")).replace(/\s+/g, '_')).replace(/`|’|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g, '_');
         supportDoc3.fileAttachment.value = doc2NewName;
     }
 
@@ -1013,7 +999,7 @@ high_school_ca_resident_verif_cal_grant_transfer_entitlement_verification.genera
     aftiaDescCWID.value = StudentName.value + " " + cwid.value;
     EmailSubject.value = "Cal Grant Transfer Entitlement Verification - " + cwid.value;
 }
-StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+//StudentEmailId.value = "yjayaram@fullerton.edu";
 guideBridge.submit();
         }
 	}

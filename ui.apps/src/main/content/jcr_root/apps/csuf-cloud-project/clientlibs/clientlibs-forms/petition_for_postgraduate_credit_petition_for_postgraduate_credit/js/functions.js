@@ -76,9 +76,8 @@ if (StageIndicator.value === null) {
                                 Name.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
                                 StudentID.value = myresponse[0].EMPLID;
                                 cwid.value = myresponse[0].EMPLID;
-                                //Email.value = myresponse[0].PREF_EMAIL;
-                               // StudentEmail.value = "yjayaram@fullerton.edu";
-                               StudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                StudentEmail.value = myresponse[0].PREF_EMAIL;
+                                //StudentEmail.value = "yjayaram@fullerton.edu";
                                 if (myresponse[0].CELL_PHONE === undefined || myresponse[0].CELL_PHONE === null) {
                                     Telephone.value = myresponse[0].HOME_PHONE;
                                 } else {
@@ -161,9 +160,8 @@ if (StageIndicator.value === null) {
                                             Name.value = myresponse[n].FIRST_NAME + " " + myresponse[n].LAST_NAME;
                                             StudentID.value = myresponse[n].EMPLID;
                                             cwid.value = myresponse[n].EMPLID;
-                                            //EmailAddress.value = myresponse[n].PREF_EMAIL;                                            
-                                          //  StudentEmail.value = "yjayaram@fullerton.edu";
-                                          StudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                            StudentEmail.value = myresponse[n].PREF_EMAIL;                                            
+                                            //StudentEmail.value = "yjayaram@fullerton.edu";
                                             if (myresponse[n].CELL_PHONE === undefined || myresponse[n].CELL_PHONE === null) {
                                                 Telephone.value = myresponse[n].HOME_PHONE;
                                             } else {
@@ -322,15 +320,15 @@ petition_for_postgraduate_credit_petition_for_postgraduate_credit.generated_Date
     with(this) {
         with(scope) {
             if (StageIndicator.value === null) {
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, '');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    Date_1.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -785,9 +783,7 @@ petition_for_postgraduate_credit_petition_for_postgraduate_credit.generated_subm
         with(scope) {
             if (StageIndicator.value === null) {
     aftiaDescCWID.value = firstName.value + " " + lastName.value + " " + StudentID.value;
-    EmailSubject.value = "Test-Petition for Postgraduate Credit (" + StudentID.value + ")";
-   // StudentEmail.value="mdominguez@FULLERTON.EDU";
-  StudentEmail.value="shreyas.manjunatha@thoughtfocus.com";
+    EmailSubject.value = "Petition for Postgraduate Credit (" + StudentID.value + ")";
 }
 guideBridge.submit();
 

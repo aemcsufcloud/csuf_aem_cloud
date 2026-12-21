@@ -40,21 +40,15 @@ appeals_form_appeals.generated_guideRootPanel_init1 = function (scope) {
         success: function(myresopnse) {
             gifModal.style.display = "block";
             var userValue = myresopnse.userId;
-            var userID = "angellr2007";
+            var userID = userValue;
             workflow_initiator.value = userValue;
             StudentUserId.value = userValue;
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url: "/bin/getAppealData",
                 data: {
                     student_userid: userID,
-                },*/
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getAppealData",
-					 student_userid: userID
-				},
+                },
                 dataType: 'json',
 
                 success: function(myresopnse) {
@@ -85,26 +79,17 @@ function getData(resultSet) {
         if (resultSet[0].PROG_ACTION == "DENY" || resultSet[0].PROG_ACTION == "WAPP" || resultSet[0].PROG_ACTION == "WADM") {
             // /*
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url: "/bin/appealsServlet",
                 data: {
                     cwid: resultSet[0].CWID,
                     term: (resultSet[0].ADMIT_TERM_DESCR).trim(),
                     action: "APPEALS_SUBMISSION_DATA"
-                },*/
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "appealsServlet",
-					cwid: resultSet[0].CWID,
-                    term: (resultSet[0].ADMIT_TERM_DESCR).trim(),
-                    action: "APPEALS_SUBMISSION_DATA"
-				},
+                },
                 dataType: 'json',
 
                 success: function(result) {
-                  //var duplicateVal = duplicateSubmissionandDeadlineExemption(resultSet[0].CWID);
-                  var duplicateVal = "true";
+                  var duplicateVal = duplicateSubmissionandDeadlineExemption(resultSet[0].CWID);
                     if (result.length === 0 || duplicateVal  == "true") {
                         // */
                         var cwid = resultSet[0].CWID;
@@ -121,7 +106,7 @@ function getData(resultSet) {
                             var difference_In_Days = diff / (1000 * 3600 * 24);*/
                             // if ((resultSet[0].DIFF_DAYS) <= 31) {
                       /*      if ((res == "false" && resultSet[0].DIFF_DAYS <= 31) || (res == "true" && new Date(Today_Dt.value) < new Date(deadline_dt_1.value)) || (resVal == "true" && resultSet[0].DIFF_DAYS <= 33) || specResVal == "true") {*/
-                            if(resultSet[0].DIFF_DAYS <= 50000 || specResVal == "true" || duplicateVal  == "true"){
+                            if(resultSet[0].DIFF_DAYS <= 20 || specResVal == "true" || duplicateVal  == "true"){
                                 CSUStudentEmail.value = resultSet[0].STUDENT_EMAIL.trim();
                                 ApplicantFirstName.value = resultSet[0].STUDENT_FIRSTNAME.trim();
                                 ApplicantLastName.value = resultSet[0].STUDENT_LASTNAME.trim();
@@ -156,8 +141,8 @@ function getData(resultSet) {
                                 TelNumber.value = resultSet[0].STUDENT_CELL_PHONE.trim();
                                 ApplicantName.value = resultSet[0].STUDENT_NAME.trim();
                                 CWID.value = resultSet[0].CWID;
-                                CSUStudentEmail.value = "csufaemform@gmail.com";
-                                PersonalStudentEmail.value = "csufaemform@gmail.com";
+                                //CSUStudentEmail.value = "yjayaram@fullerton.edu";
+                                //PersonalStudentEmail.value = "yjayaram@fullerton.edu";
                             } else {
                                 showErrorModal("Alert!", "Thank for your interest in Cal State Fullerton, however more than 20 business days have lapsed since your email notification, and you are no longer eligible to submit an appeal.");
                             }
@@ -247,23 +232,13 @@ function getMultipleTermData(resultData) {
                 if (resultData[n].ACAD_CAREER == "UGRD") {
                     if (resultData[n].PROG_ACTION == "DENY" || resultData[n].PROG_ACTION == "WAPP" || resultData[n].PROG_ACTION == "WADM") {
                         $.ajax({
-                            /*type: 'GET',
+                            type: 'GET',
                             url: "/bin/appealsServlet",
                             data: {
                                 cwid: resultData[n].CWID,
                                 term: (resultData[n].ADMIT_TERM_DESCR).trim(),
                                 action: "APPEALS_SUBMISSION_DATA"
-                            },*/
-							
-							url: window.location.origin + "/bin/fullertonProxy",
-							type: 'GET',
-							data: {
-								path: "appealsServlet",
-								cwid: resultData[n].CWID,
-                                term: (resultData[n].ADMIT_TERM_DESCR).trim(),
-                                action: "APPEALS_SUBMISSION_DATA"
-							},
-	
+                            },
                             dataType: 'json',
 
                             success: function(result) {
@@ -296,8 +271,6 @@ function getMultipleTermData(resultData) {
                                             TelNumber.value = resultData[n].STUDENT_CELL_PHONE.trim();
                                             ApplicantName.value = resultData[n].STUDENT_NAME.trim();
                                             CWID.value = resultData[n].CWID;
-                                            CSUStudentEmail.value = "csufaemform@gmail.com";
-                                PersonalStudentEmail.value = "csufaemform@gmail.com";
                                         } else {
                                             showErrorModal("Alert!", "Thank for your interest in Cal State Fullerton, however more than 20 business days have lapsed since your email notification, and you are no longer eligible to submit an appeal.");
                                         }
@@ -356,7 +329,7 @@ function getMultipleTermData(resultData) {
 }*/
 
 function checkStudentsSpecialRequest(cwid) {
-    var studArray = ["863242442", "880364757", "832536742", "871273926", "841081482", "884591629", "846384584", "884876012", "806547535", "829865260", "884876012", "844108555", "875127995", "842152910", "841774862", "819217936", "844117432", "809226954", "844460121", "846482982", "866452006", "871509584", "829879626", "877198374", "820763431", "868809369", "811453133", "873646632", "848491130", "815601224", "821280765", "811400019", "883765091", "827660614", "878457506", "849670823", "865996649", "871417994", "814508990", "890020209", "885059329", "889062428", "814508990", "890020209", "889062428", "871528600", "884760521", "810763813", "865924641", "869477174", "869477174", "871133104", "871323531", "828364430", "864067236", "823723978", "884688987", "811501527", "885057497", "833610595", "884688987", "868962226", "877035501", "806225686", "860113513", "821239860", "830645719", "848174041", "886313907", "814917449", "861952802", "886894682", "842008120", "812590404", "817292527", "842290256", "812396489", "843388125", "884898545", "866269400", "807105010", "884745621", "832588123", "828735464", "821714342", "806987525", "808256028", "845557198", "845039601", "834606188", "842999922", "874279755", "815854468", "846562544", "826268120", "849542980", "809819386", "861793735", "845044866", "884625385", "864501796", "816902100", "827458548", "807254123", "881447213", "880121546", "863784260", "845039601", "862532280", "867348393", "837622844", "893423905", "882071921", "863105888", "863775763", "834459554", "820715027", "821138286", "870531597", "839626215", "823023924", "866629975", "880832191", "823023924", "866629975", "880832191", "816723019", "824184014", "883364421", "830738571", "867646358", "842455487", "884802695", "818203754", "869010611", "884862780", "844667956", "811619725", "848268140", "814476511", "845880996", "875198871", "883643421", "822996948", "817003023", "837429059", "819270091", "835478199", "886759307", "821875184", "813601093", "843696238", "838134468", "836670216", "873260863", "864711056", "880370689"];
+    var studArray = ["863242442", "880364757", "832536742", "871273926", "841081482", "884591629", "846384584", "884876012", "806547535", "829865260", "884876012", "844108555", "875127995", "842152910", "841774862", "819217936", "844117432", "809226954", "844460121", "846482982", "866452006", "871509584", "829879626", "877198374", "820763431", "868809369", "811453133", "873646632", "848491130", "815601224", "821280765", "811400019", "883765091", "827660614", "878457506", "849670823", "865996649", "871417994", "814508990", "890020209", "885059329", "889062428", "814508990", "890020209", "889062428", "871528600", "884760521", "810763813", "865924641", "869477174", "869477174", "871133104", "871323531", "828364430", "864067236", "823723978", "884688987", "811501527", "885057497", "833610595", "884688987", "868962226", "877035501", "806225686", "860113513", "821239860", "830645719", "848174041", "886313907", "814917449", "861952802", "886894682", "842008120", "812590404", "817292527", "842290256", "812396489", "843388125", "884898545", "866269400", "807105010", "884745621", "832588123", "828735464", "821714342", "806987525", "808256028", "845557198", "845039601", "834606188", "842999922", "874279755", "815854468", "846562544", "826268120", "849542980", "809819386", "861793735", "845044866", "884625385", "864501796", "816902100", "827458548", "807254123", "881447213", "880121546", "863784260", "845039601", "862532280", "867348393", "837622844", "893423905", "882071921", "863105888", "863775763", "834459554", "820715027", "821138286", "870531597", "839626215", "823023924", "866629975", "880832191", "823023924", "866629975", "880832191", "816723019", "824184014", "883364421", "830738571", "867646358", "842455487", "884802695", "818203754", "869010611", "884862780", "844667956", "811619725", "848268140", "814476511", "845880996", "875198871", "883643421", "822996948", "817003023", "837429059", "819270091", "835478199", "886759307", "821875184", "813601093", "843696238", "838134468", "836670216", "873260863", "864711056", "880370689", "832077523", "849608146", "842427452", "839217205", "817509409", "841999840", "825054505", "837833805", "820964138", "886759307", "868145962", "863433868", "834831406", "808355564", "869494096", "864013677", "883632523", "848924916", "881295901", "885322818", "816407936", "886431527", "817976806", "878520535", "843196502", "886233573", "883876310", "815434212", "816672554", "886233576", "896258423"];
     var result = "";
     if (studArray.includes(cwid)) {
         result = "true";
@@ -367,7 +340,7 @@ function checkStudentsSpecialRequest(cwid) {
 }
 
 function duplicateSubmissionandDeadlineExemption(cwid){
-  var studArray = ["886313907", "832047054", "811619725"];
+  var studArray = ["886313907", "832047054", "811619725", "886759307"];
   var result = "";
     if (studArray.includes(cwid)) {
         result = "true";
@@ -391,14 +364,8 @@ appeals_form_appeals.generated_CaseId_init0 = function (scope) {
 if(StageIndicator.value === null){
     $.ajax({
 
-      /*type: 'GET', 
-      url:"/bin/getCaseID",*/
-	  
-	  url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
+      type: 'GET', 
+      url:"/bin/getCaseID",
       dataType: 'json',
 
       success: function(myresponse){            
@@ -2159,7 +2126,7 @@ if(ApplicantName.value !== null && CWID.value !== null){
  // aftiaDescCWID.value = ApplicantName.value +" " + CWID.value;
   aftiaDescCWID.value = ApplicantName.value +" " + CWID.value+" "+studentType;
   EmailRef.value = ApplicantName.value +" - " + CWID.value;
-  EmailSubject.value = "Test - Appeals "+ApplicantName.value +" - " + CWID.value;
+  EmailSubject.value = "Appeals "+ApplicantName.value +" - " + CWID.value;
 }
 if(ReconsiderationReqCB.value === null && OtherAdmissionReasonCB.value === null && AppealReason5.value === null && AppealReason6.value === null && AppealReason7.value === null && AppealReason8.value === null){
   showErrorModal("Alert!","Please provide your reason(s) for appeal");
@@ -2176,8 +2143,8 @@ else
 /*CSUStudentEmail.value = "cageorge@FULLERTON.EDU";
 PersonalStudentEmail.value = "cageorge@FULLERTON.EDU";*/
 
-CSUStudentEmail.value = "csufaemform@gmail.com";
-PersonalStudentEmail.value = "csufaemform@gmail.com";
+/*CSUStudentEmail.value = "yjayaram@fullerton.edu";
+PersonalStudentEmail.value = "yjayaram@fullerton.edu";*/
   var validRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9-]+\.([a-zA-Z0-9-]+)*$/;
   var input = PersonalStudentEmail.value;  
     

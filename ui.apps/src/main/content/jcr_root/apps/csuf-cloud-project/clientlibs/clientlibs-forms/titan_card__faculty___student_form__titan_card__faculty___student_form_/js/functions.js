@@ -128,8 +128,7 @@ if (StageIndicator.value == "ToASCStaffThree") {
 titan_card__faculty___student_form__titan_card__faculty___student_form_.generated_guideRootPanel_init1 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
-var typeFlag = "";
+            var typeFlag = "";
 if (StageIndicator.value === null) {
     $.ajax({
         type: 'GET',
@@ -137,7 +136,7 @@ if (StageIndicator.value === null) {
         dataType: 'json',
         success: function(response) {
             var userValue = response.userId;
-            userValue = "nvadlakunta";
+           //userValue = "nvadlakunta";
             workflow_initiator.value = userValue;
            checkIfUserBelongsToGroup(userValue);
         },
@@ -150,59 +149,40 @@ if (StageIndicator.value === null) {
 function checkIfUserBelongsToGroup(userValue){
    $.ajax({
       type: 'GET',
-                /*url: "/bin/checkTheUserIsAnAuthorizableMember",
+                url: "/bin/checkTheUserIsAnAuthorizableMember",
                 data: {
                     userId: userValue,
                     groupId: "Titan-Card-Staff-Reviewers"
                 },
-                dataType: 'json',*/
-				
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "checkTheUserIsAnAuthorizableMember",
-					userId: userValue,
-                    groupId: "Titan-Card-Staff-Reviewers"
-				},
-				dataType: 'json',
-					
+                dataType: 'json',
                 success: function(response) {
                   var status = response.Result;
                   if (status === true) {
                      getInitiatorDetails(userValue);
                     } else {
-                      //submit1607673526985.enabled = false;
+                      submit1607673526985.enabled = false;
                       showErrorModal("Alert!", "Only Titan Card Staff can launch the form");
                     }
                 }
    });
 }
-debugger;
+
 function getInitiatorDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
             action: "STAFF_DETAILS",
             userID: userValue
-        },*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTitanCardData",
-			action: "STAFF_DETAILS",
-            userID: userValue
-		},
-					
+        },
         dataType: 'json',
         success: function(response) {
-          debugger;
             if (response.length >= 1) {
                var firstName = response[0].FIRST_NAME;
                 var lastName = response[0].LAST_NAME; 
               InitiatorName.value = firstName+" "+lastName; 
               InitiatorUserId.value = userValue;
-             // InitiatorEmailId.value = response[0].EMAILID;
+              InitiatorEmailId.value = response[0].EMAILID;
             } else {
                 showErrorModal("Alert!", "No matching records found");
             }
@@ -229,14 +209,8 @@ titan_card__faculty___student_form__titan_card__faculty___student_form_.generate
             this.enabled = false;
 if (StageIndicator.value === null) {
     $.ajax({
-        /*type: 'GET',
-        url: "/bin/getCaseID",*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
+        type: 'GET',
+        url: "/bin/getCaseID",
         dataType: 'json',
         success: function(myresponse) {
             caseId.value = myresponse.CASEID;
@@ -273,20 +247,12 @@ if (StageIndicator.value === null) {
 function getStudentDetails(cwidVal) {
   var result = "";
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
             action: "STUDENT_DETAILS_CWID_LOOKUP",
             cwid: cwidVal
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTitanCardData",
-			action: "STUDENT_DETAILS_CWID_LOOKUP",
-            cwid: cwidVal
-		},
+        },
         dataType: 'json',
         success: function(response) {
             debugger;
@@ -320,22 +286,12 @@ function getStudentDetails(cwidVal) {
 function getFacultyDetails(cwidVal) {
   var result = "";
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
             action: "STAFF_DETAILS_CWID_LOOKUP",
             cwid: cwidVal
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTitanCardData",
-			action: "STAFF_DETAILS_CWID_LOOKUP",
-            cwid: cwidVal
-		},
-        dataType: 'json',
-		
+        },
         dataType: 'json',
         success: function(response) {
             debugger;
@@ -386,19 +342,12 @@ if (StageIndicator.value === null) {
   
 
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
             action: "STAFF_DETAILS_CWID_LOOKUP",
             cwid: cwidVal
-        },*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTitanCardData",
-			action: "STAFF_DETAILS_CWID_LOOKUP",
-            cwid: cwidVal
-		},
+        },
         dataType: 'json',
         success: function(response) {
             debugger;
@@ -431,21 +380,12 @@ if (StageIndicator.value === null) {
 
  if(facultyCheck == "NoFacultyData" || facultyCheck === ""){
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
             action: "STUDENT_DETAILS_CWID_LOOKUP",
             cwid: cwidVal
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTitanCardData",
-			action: "STUDENT_DETAILS_CWID_LOOKUP",
-            cwid: cwidVal
-		},
-		
+        },
         dataType: 'json',
         success: function(response) {
             debugger;
@@ -491,8 +431,7 @@ if (StageIndicator.value === null) {
 titan_card__faculty___student_form__titan_card__faculty___student_form_.generated_Cwid_valueCommit2 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
-if (StageIndicator.value === null) {
+            if (StageIndicator.value === null) {
     var cwidVal = this.value;
   if(cwidVal === null){
                     LastName.value = "";
@@ -504,33 +443,27 @@ if (StageIndicator.value === null) {
                     ZipCode.value = "";
                     PhoneNumber.value = "";
                     Email.value = "";
+                    PreferredLastName.value = "";
+                    PreferredFirstName.value = "";
   }
     if (cwidVal !== null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getTitanCardData",
             data: {
                 action: "STAFF_DETAILS_CWID_LOOKUP",
                 cwid: cwidVal
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getTitanCardData",
-				action: "STUDENT_DETAILS_CWID_LOOKUP",
-				cwid: cwidVal
-			},
-		
+            },
             dataType: 'json',
             success: function(response) {
-                debugger;
                 if (response.length >= 1) {
                     var cWID = response[0].EMPLID;
                     var firstName = response[0].FIRST_NAME;
                     var lastName = response[0].LAST_NAME;
                     LastName.value = lastName;
                     FirstName.value = firstName;
+                    PreferredLastName.value = response[0].STF_PREFERRED_LNAME;
+                    PreferredFirstName.value = response[0].STF_PREFERRED_FNAME;
                     Cwid.value = cWID;
                    // Street.value = response[0].ADDRESS1;
                    // City.value = response[0].CITY;
@@ -546,30 +479,22 @@ if (StageIndicator.value === null) {
                 }
                 } else {
                     $.ajax({
-                        /*type: 'GET',
+                        type: 'GET',
                         url: "/bin/getTitanCardData",
                         data: {
                             action: "STUDENT_DETAILS_CWID_LOOKUP",
                             cwid: cwidVal
-                        },*/
-						
-						url: window.location.origin + "/bin/fullertonProxy",
-						type: 'GET',
-						data: {
-							path: "getTitanCardData",
-							action: "STUDENT_DETAILS_CWID_LOOKUP",
-                            cwid: cwidVal
-						},
-			
+                        },
                         dataType: 'json',
                         success: function(response) {
-                            debugger;
                             if (response.length >= 1) {
                                 var studentCWID = response[0].EMPLID;
                                 var firstName = response[0].FIRST_NAME;
                                 var lastName = response[0].LAST_NAME;
                                 LastName.value = lastName;
                                 FirstName.value = firstName;
+                                PreferredLastName.value = response[0].PREFERRED_LNAME;
+                                PreferredFirstName.value = response[0].PREFERRED_FNAME;
                                 Cwid.value = studentCWID;
                               //  Street.value = response[0].ADDRESS1;
                               //  City.value = response[0].CITY;
@@ -585,13 +510,15 @@ if (StageIndicator.value === null) {
                                }
                             } else {
                                 LastName.value = "";
-								FirstName.value = "";
-								Street.value = "";
-								City.value = "";
-								State.value = "";
-								ZipCode.value = "";
-								PhoneNumber.value = "";
-								Email.value = "";
+                    FirstName.value = "";
+                    Street.value = "";
+                    City.value = "";
+                    State.value = "";
+                    ZipCode.value = "";
+                    PhoneNumber.value = "";
+                    Email.value = "";
+                    PreferredLastName.value = "";
+                    PreferredFirstName.value = "";
                                 showErrorModal("Alert!", "No matching records found");
                             }
                         },
@@ -729,9 +656,7 @@ titan_card__faculty___student_form__titan_card__faculty___student_form_.generate
 titan_card__faculty___student_form__titan_card__faculty___student_form_.generated_CurrentFundsOnAccount_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            
-debugger;
-var currentFund = this.value;
+            var currentFund = this.value;
 var calculatedValue = currentFund*0.06;
 var finalCheckTotalVal;
 if(calculatedValue>5){
@@ -1218,6 +1143,7 @@ titan_card__faculty___student_form__titan_card__faculty___student_form_.generate
                 var userValue = myresponse.userName;
                 CRApprovedBy.value = userValue;
                 CRApprovedByDate.value = myresponse.SERVER_DATE;
+                CRASCAuditedBy.value = userValue;
             },
             error: function(error) {
                 alert("error block=" + error);
@@ -1228,6 +1154,7 @@ titan_card__faculty___student_form__titan_card__faculty___student_form_.generate
     } else {
         CRApprovedBy.value = "";
         CRApprovedByDate.value = "";
+        CRASCAuditedBy.value = "";
     }
 }
         }
@@ -1275,7 +1202,6 @@ titan_card__faculty___student_form__titan_card__faculty___student_form_.generate
                 var userValue = myresponse.userName;
                 CRApprovedBy2.value = userValue;
                 CRApprovedByDate2.value = myresponse.SERVER_DATE;
-                CRASCAuditedBy.value = userValue;
             },
             error: function(error) {
                 alert("error block=" + error);
@@ -1286,7 +1212,6 @@ titan_card__faculty___student_form__titan_card__faculty___student_form_.generate
     } else {
         CRApprovedBy2.value = "";
         CRApprovedByDate2.value = "";
-        CRASCAuditedBy.value = "";
     }
 }
         }
@@ -1386,7 +1311,7 @@ titan_card__faculty___student_form__titan_card__faculty___student_form_.generate
             this.enabled = false;
 if(StageIndicator.value === null){
 	  
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -1394,8 +1319,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1552,19 +1477,15 @@ function getPdf() {
  * @param {scope} scope in which code inside function will be executed.
  */
 titan_card__faculty___student_form__titan_card__faculty___student_form_.generated_submit1607673526985_click0 = function (scope) {
-    alert("here");
     with(this) {
-            alert("here1");
-
         with(scope) {
             if(StageIndicator.value === null){
   aftiaDescCWID.value = FirstName.value+" "+LastName.value+" "+Cwid.value;
-  EmailSubject.value = "Adobe Sign Test - TitanCard Closed Account Request Form - "+Cwid.value;
-  documentNameForAdobeSign.value = "Adobe Sign Test - TitanCard Closed Account Request Form - "+Cwid.value;
+  EmailSubject.value = "TitanCard Closed Account Request Form - "+Cwid.value;
+  documentNameForAdobeSign.value = "TitanCard Closed Account Request Form - "+Cwid.value;
 }
-var email = "yjayaram@fullerton.edu";
-//var email = "shreyas.manjunatha@thoughtfocus.com";
-InitiatorEmailId.value = email;
+/*var email = "yjayaram@fullerton.edu";
+InitiatorEmailId.value = email;*/
 
 if(Email.value != ConfirmEmail.value){
      showErrorModal("Alert!", "Emails does not match");
@@ -1572,11 +1493,9 @@ if(Email.value != ConfirmEmail.value){
 }else if(CurrentFundsOnAccount.value === null){
   showErrorModal("Alert!", "Please fill current funds on account field");
   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].ParentPanel[0].ReimburseCloseTitanTenderPanel[0].CurrentFundsOnAccount[0]");
-}
-   //else if((FinalCheckTotal.value === null) || (FinalCheckTotal.value <= 0)){
- // showErrorModal("Alert!", "Accounts closed will be charged $5 or 6% of the account balance, whichever is greater. Our records show that you have $5 or less on your TitanCard. Therefore, we won’t be able to process your request due to not having enough funds on your TitanCard. We recommend using the funds at the different locations on campus that accept TitanTender. For more information on where the TitanCard can be used, please visit our website at https://www.fullerton.edu/it/titancard/");
-//} 
-else{
+} else if((FinalCheckTotal.value === null) || (FinalCheckTotal.value <= 0)){
+  showErrorModal("Alert!", "Accounts closed will be charged $5 or 6% of the account balance, whichever is greater. Our records show that you have $5 or less on your TitanCard. Therefore, we won’t be able to process your request due to not having enough funds on your TitanCard. We recommend using the funds at the different locations on campus that accept TitanTender. For more information on where the TitanCard can be used, please visit our website at https://www.fullerton.edu/it/titancard/");
+} else{
   guideBridge.submit();
 }
 

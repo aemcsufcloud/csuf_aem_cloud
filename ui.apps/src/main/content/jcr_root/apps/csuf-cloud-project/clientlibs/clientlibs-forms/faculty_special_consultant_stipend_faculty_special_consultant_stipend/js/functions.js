@@ -19,7 +19,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       if (myresponse.Status == "Success") {
         var userValue = myresponse.userId;
         // userValue = "jmccoy";
-       //userValue = "kcase";
+        // userValue = "kcase";
         workflow_initiator.value = userValue;
         logUser.value = userValue;
         $.ajax({
@@ -203,9 +203,7 @@ function getAuthApproverData(deptId, agencyUnit, fieldVal) {
     success: function (result) {
       if (result.length === 1) {
         ManagerName.value = result[0].NAME;
-        //ManagerEmail.value = result[0].EMAILID;
-      //  ManagerEmail.value = "yjayaram@fullerton.edu";
-         ManagerEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+        ManagerEmail.value = result[0].EMAILID;
         ManagerUserId.value = result[0].USERID;
       }
     }
@@ -1009,7 +1007,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
     with(this) {
         with(scope) {
             debugger;
-if (StageIndicator.value === null) {
+if (StageIndicator.value === null || StageIndicator.value === "ToRequestor") {
     $.ajax({
         type: 'GET',
         url: "/bin/getEvaluationFormData",
@@ -1025,13 +1023,9 @@ if (StageIndicator.value === null) {
 				FirstName.value = myresopnse[0].FIRST_NAME;
                 LastName.value = myresopnse[0].LAST_NAME;
                 EmplUserID.value = myresopnse[0].EMP_USERID;
-                //EmailID.value = myresopnse[0].EMAILID;
-             //  EmailID.value = "yjayaram@fullerton.edu"; 
-               EmailID.value = "shreyas.manjunatha@thoughtfocus.com"; 
+                EmailID.value = myresopnse[0].EMAILID; 
                 InitiatorUserId.value = myresopnse[0].EMP_USERID;
-                //InitiatorEmail.value = myresopnse[0].EMAILID;   
-              //  InitiatorEmail.value = "yjayaram@fullerton.edu";
-                InitiatorEmail.value = "shreyas.manjunatha@thoughtfocus.com"; 
+                InitiatorEmail.value = myresopnse[0].EMAILID;   
                 
             }
            
@@ -1086,7 +1080,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
     with(this) {
         with(scope) {
             debugger;
-if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
+if (StageIndicator.value === null || StageIndicator.value === "ToRequestor") {
 
   var depID = DepartmentId.value;
   var depName = "";
@@ -1116,6 +1110,21 @@ if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
 
   });
 }
+        }
+	}
+}
+/**
+ * @function faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_Agency_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_Agency_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor"){
+    this.mandatory=true;
+}
+
         }
 	}
 }
@@ -1151,7 +1160,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_Unit_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if(StageIndicator.value === null || StageIndicator.value=="ToRequestor"){
+            if(StageIndicator.value === null  || StageIndicator.value === "ToRequestor"){
   getAuthApproverData(DepartmentId.value,Unit.value,Field_Value_2.value);
 }
 
@@ -1172,9 +1181,7 @@ function getAuthApproverData(deptId,agencyUnit,fieldVal){
             success: function(result) {
                 if (result.length === 1) {                  
                     ManagerName.value = result[0].NAME;
-                   // ManagerEmail.value = result[0].EMAILID;
-                  //  ManagerEmail.value = "yjayaram@fullerton.edu";
-                    ManagerEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                    ManagerEmail.value = result[0].EMAILID;
                     ManagerUserId.value = result[0].USERID;
                 }                 
             }
@@ -1192,7 +1199,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
     with(this) {
         with(scope) {
             debugger;
-if (StageIndicator.value === null) {
+if (StageIndicator.value === null || StageIndicator.value === "ToRequestor") {
     var deptId = DepartmentId.value;
    var agencyUnit = Unit.value;
    var fieldVal = Field_Value_2.value;
@@ -1354,7 +1361,21 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_LastName1_init0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor") {
+            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor"){
+    this.mandatory=true;
+}
+        }
+	}
+}
+/**
+ * @function faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_Class1_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_Class1_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor"){
     this.mandatory=true;
 }
         }
@@ -1368,7 +1389,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_Day1_init0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor")  {
+            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor"){
     this.mandatory=true;
 }
         }
@@ -1382,7 +1403,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_DailyRate1_init0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor")  {
+            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor"){
     this.mandatory=true;
 }
         }
@@ -1408,7 +1429,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_GrossAmount1_init1 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor") {
+            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor"){
     this.mandatory=true;
 }
         }
@@ -1422,7 +1443,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_CMSPosNum1_init0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor")  {
+            if (StageIndicator.value === null || StageIndicator.value === "ToRequestor"){
     this.mandatory=true;
 }
         }
@@ -1437,7 +1458,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
     with(this) {
         with(scope) {
             
-if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
+if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
   var cwid = this.value;
   var duplicateID = "";
 
@@ -1633,7 +1654,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_EmpId4_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
+            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
   var cwid = this.value;
   var duplicateID = "";
 
@@ -1939,7 +1960,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_EmpId7_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
+            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
   var cwid = this.value;
   var duplicateID = "";
 
@@ -2245,7 +2266,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_EmpId10_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
+            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
   var cwid = this.value;
   var duplicateID = "";
 
@@ -2449,7 +2470,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_EmpId12_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
+            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
   var cwid = this.value;
   var duplicateID = "";
 
@@ -2755,7 +2776,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_EmpId15_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
+            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
   var cwid = this.value;
   var duplicateID = "";
 
@@ -2857,7 +2878,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_EmpId16_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
+            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
   var cwid = this.value;
   var duplicateID = "";
 
@@ -2988,11 +3009,11 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 	}
 }
 /**
- * @function faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_textbox1690806213025_valueCommit0
+ * @function faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_EnterLastNameText_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
  */
-faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_textbox1690806213025_valueCommit0 = function (scope) {
+faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_EnterLastNameText_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
             if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
@@ -3012,9 +3033,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
                     for (var i = 0; i < fundApproverResult.length; i++) {
                         var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
                         //var uid = fundApproverResult[i].USERID;
-                       // var uid = fundApproverResult[i].EMAILID;
-                       var uid = "shreyas.manjunatha@thoughtfocus.com";
-                     //  var uid = "yjayaram@fullerton.edu";
+                        var uid = fundApproverResult[i].EMAILID;
                         var idItem = i + 1;
                         //var jbcode = item.text;
                         appResult.push(item + " - " + uid);
@@ -3095,9 +3114,7 @@ function getEmployeeDetails(approverEmplId) {
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         OptionalReviewerUserId.value = myresopnse[0].EMP_USERID;
-                        //OptionalReviewerEmailId.value = myresopnse[0].EMAILID;
-                      //  OptionalReviewerEmailId.value = "yjayaram@fullerton.edu";  
-                        OptionalReviewerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";  
+                        OptionalReviewerEmailId.value = myresopnse[0].EMAILID; 
                         OptionalReviewerFlag.value = "true";
                     } else {
                         OptionalReviewerName.value = "";
@@ -3110,95 +3127,6 @@ function getEmployeeDetails(approverEmplId) {
         }
     }
 }
-        }
-	}
-}
-/**
- * @function faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_OptionalReviewerCB_valueCommit0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_OptionalReviewerCB_valueCommit0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (StageIndicator.value === "ToOptional") {
-    if (this.value == 1) {
-
-        var dateString = new Date().toLocaleString("en-US", {
-
-            timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, ' ');
-        var dateObject = new Date(dateString);
-        var curyear = dateObject.getFullYear();
-        var curyearMonth = dateObject.getMonth() + 1;
-        var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        OptionalReviewerSignatureDate.value = d;
-
-        OptionalReviewerSignatureDate.enabled = false;
-        $.ajax({
-
-            type: 'GET',
-
-            url: "/bin/getLoggedUserDetails",
-            dataType: 'json',
-            success: function(myresopnse) {
-                var userValue = myresopnse.userName;
-                OptionalReviewerSignature.value = userValue;
-            },
-            error: function(error) {
-                alert("error block=" + error);
-            }
-        });
-        OptionalReviewerSignatureDate.enabled = false;
-
-
-    } else {
-        OptionalReviewerSignature.value = "";
-        OptionalReviewerSignatureDate.value = "";
-
-    }
-}
-        }
-	}
-}
-/**
- * @function faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_OptionalReviewerSignature_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_OptionalReviewerSignature_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.enabled = false;
-        }
-	}
-}
-/**
- * @function faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_OptionalReviewerSignature_valueCommit0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_OptionalReviewerSignature_valueCommit0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if(PayRollDate.value === null) {
-PayRollDate.value = (new Date().toISOString().slice(0,10));
-PayRollExt.value="7777";
-}
-        }
-	}
-}
-/**
- * @function faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_OptionalReviewerSignatureDate_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_OptionalReviewerSignatureDate_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.enabled = false;
-
         }
 	}
 }
@@ -3222,11 +3150,11 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_AuthCB_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
-    if (this.value == 1) {
-
+            if(StageIndicator.value === null){
+if (this.value == 1) {
+    
         var dateString = new Date().toLocaleString("en-US", {
-
+		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
@@ -3237,28 +3165,28 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
         AuthDate.value = d;
 
         AuthDate.enabled = false;
-        $.ajax({
+         $.ajax({
 
-            type: 'GET',
+                type: 'GET',
 
-            url: "/bin/getLoggedUserDetails",
-            dataType: 'json',
-            success: function(myresopnse) {
-                var userValue = myresopnse.userName;
-                AuthSign.value = userValue;
-            },
-            error: function(error) {
-                alert("error block=" + error);
-            }
-        });
+                url: "/bin/getLoggedUserDetails",
+                dataType: 'json',
+                success: function(myresopnse) {
+                    var userValue = myresopnse.userName;
+                    AuthSign.value = userValue;
+                },
+                error: function(error) {
+                    alert("error block=" + error);
+                }
+            });
         AuthDate.enabled = false;
-
-
-    } else {
-        AuthSign.value = "";
-        AuthDate.value = "";
-
-    }
+        
+    
+} else {
+    AuthSign.value = "";
+    AuthDate.value = "";
+   
+}
 }
         }
 	}
@@ -3328,7 +3256,71 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
         with(scope) {
             this.visible = false;
 
+/*if(StageIndicator.value === null){
 
+    
+        var dateString = new Date().toLocaleString("en-US", {
+		
+            timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
+        }).replace(/[^ -~]/g, '');
+        var dateObject = new Date(dateString);
+        var curyear = dateObject.getFullYear();
+        var curyearMonth = dateObject.getMonth() + 1;
+        var curyearDay = dateObject.getDate();
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
+        AuthDate.value = d;
+
+       
+}*/
+        }
+	}
+}
+/**
+ * @function faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_OptionalReviewerCB_valueCommit0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_OptionalReviewerCB_valueCommit0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === "ToOptional") {
+    if (this.value == 1) {
+
+      /*  var dateString = new Date().toLocaleString("en-US", {
+
+            timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
+        }).replace(/[^ -~]/g, ' ');
+        var dateObject = new Date(dateString);
+        var curyear = dateObject.getFullYear();
+        var curyearMonth = dateObject.getMonth() + 1;
+        var curyearDay = dateObject.getDate();
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        OptionalReviewerSignatureDate.value = getDateforAdaptiveForm();
+
+        OptionalReviewerSignatureDate.enabled = false;
+        $.ajax({
+
+            type: 'GET',
+
+            url: "/bin/getLoggedUserDetails",
+            dataType: 'json',
+            success: function(myresopnse) {
+                var userValue = myresopnse.userName;
+                OptionalReviewerSignature.value = userValue;
+            },
+            error: function(error) {
+                alert("error block=" + error);
+            }
+        });
+        OptionalReviewerSignatureDate.enabled = false;
+
+
+    } else {
+        OptionalReviewerSignature.value = "";
+        OptionalReviewerSignatureDate.value = "";
+
+    }
+}
         }
 	}
 }
@@ -3343,7 +3335,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
             if (StageIndicator.value == "ToManager") {
   if (this.value == 1) {
 
-    var dateString = new Date().toLocaleString("en-US", {
+  /*  var dateString = new Date().toLocaleString("en-US", {
 
       timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, ' ');
@@ -3351,8 +3343,8 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    ManagerDate.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    ManagerDate.value = getDateforAdaptiveForm();
 
     ManagerDate.enabled = false;
     $.ajax({
@@ -3447,8 +3439,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
         var userValue = myresopnse.userName;
         PayRollSign.value = userValue;
         PayRollDate.value = myresopnse.SERVER_DATE;
-      //  PayRollEmail.value = "yjayaram@fullerton.edu";
-       PayRollEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+        PayRollEmail.value = "payroll@fullerton.edu";
         
       },
       error: function (error) {
@@ -3554,9 +3545,7 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
     success: function (result) {
       if (result.length !== 0) {
         ManagerName.value = result[0].NAME;
-       // ManagerEmail.value = result[0].EMAILID;
-          ManagerEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-         //ManagerEmail.value = "yjayaram@fullerton.edu";
+        ManagerEmail.value = result[0].EMAILID;
         ManagerUserId.value = result[0].USERID;
         
       }
@@ -3730,30 +3719,14 @@ handleDraftSave(this);
 faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_submit_13966870281576568571969_click0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
-var submitFlag = 0;
+            var submitFlag = 0;
 
 if (DepartmentId.value !== null) {
 
   aftiaDescCWID.value = (DepartmentId.value + " " + Month.value + " " + Year.value);
 
 }
-EmailSubject.value = "Test - Faculty Special Consultant Stipend - " + " " + Unit.value;
-
-/*InitiatorEmail.value = "julnunez@FULLERTON.EDU";
-ManagerEmail.value  = "julnunez@FULLERTON.EDU";
-EmailID.value = "julnunez@FULLERTON.EDU";
-OptionalReviewerEmailId.value = "julnunez@FULLERTON.EDU";*/
-
-/*InitiatorEmail.value = "yjayaram@fullerton.edu";
-ManagerEmail.value  = "yjayaram@fullerton.edu";
-EmailID.value = "yjayaram@fullerton.edu";
-OptionalReviewerEmailId.value = "yjayaram@fullerton.edu";*/
-
-InitiatorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-ManagerEmail.value  = "shreyas.manjunatha@thoughtfocus.com";
-EmailID.value = "shreyas.manjunatha@thoughtfocus.com";
-OptionalReviewerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+EmailSubject.value = "Faculty Special Consultant Stipend - " + " " + Unit.value;
 
 if (submitFlag === 0) {
   guideBridge.submit();

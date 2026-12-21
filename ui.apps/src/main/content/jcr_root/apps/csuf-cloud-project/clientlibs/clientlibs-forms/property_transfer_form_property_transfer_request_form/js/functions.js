@@ -267,7 +267,7 @@ if (StageIndicator.value == "ToInitiator") {
 property_transfer_form_property_transfer_request_form.generated_guideRootPanel_init3 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (StageIndicator.value === null) {
     var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
@@ -286,7 +286,7 @@ if (StageIndicator.value === null) {
         }
     });
 }
-debugger;
+
 
 function getEmployeeData(userValue) {
     $.ajax({
@@ -313,12 +313,11 @@ function getEmployeeData(userValue) {
                 CurrentCustodianFullName.value = myresopnse[0].FIRST_NAME + " " + myresopnse[0].LAST_NAME;
                 CurrentCustodianFirstName.value = myresopnse[0].FIRST_NAME;
                 CurrentCustodianLastName.value = myresopnse[0].LAST_NAME;
-                //CurrentCustodianEmailId.value = myresopnse[0].EMAILID; 
-                // CurrentCustodianEmailId.value = "yjayaram@fullerton.edu";
-                CurrentCustodianEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                CurrentCustodianEmailId.value = myresopnse[0].EMAILID; 
+               
                 CurrentCustodianUserId.value = userValue;
-                InitiatorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-                // InitiatorEmail.value = "yjayaram@fullerton.edu";
+                InitiatorEmail.value = myresopnse[0].EMAILID; 
+                
                 InitiatorUserID.value = myresopnse[0].EMP_USERID;
                 InitiatorName.value = CurrentCustodianFirstName.value + " " + CurrentCustodianLastName.value;
 
@@ -389,7 +388,7 @@ function getEmployeeData(userValue) {
                             rButtonStatus = false;
                         } else {
 
-                            // debugger;
+                          
                             cwid_initiator.value = myresopnse[n].EMPLID;
                             TFCurrentCustodian.value = myresopnse[n].FIRST_NAME + " " + myresopnse[n].LAST_NAME + " - " + myresopnse[n].EMPLID;
                             TFDivision.value = myresopnse[n].DIV;
@@ -401,12 +400,10 @@ function getEmployeeData(userValue) {
                             CurrentCustodianFullName.value = myresopnse[n].FIRST_NAME + " " + myresopnse[n].LAST_NAME;
                             CurrentCustodianFirstName.value = myresopnse[n].FIRST_NAME;
                             CurrentCustodianLastName.value = myresopnse[n].LAST_NAME;
-                            //CurrentCustodianEmailId.value = myresopnse[n].EMAILID; 
-                            // CurrentCustodianEmailId.value = "yjayaram@fullerton.edu";
-                            CurrentCustodianEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                            CurrentCustodianEmailId.value = myresopnse[n].EMAILID; 
+                           
                             CurrentCustodianUserId.value = userValue;
-                            InitiatorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-                            // InitiatorEmail.value = "yjayaram@fullerton.edu";
+                            InitiatorEmail.value = myresopnse[n].EMAILID; 
                             InitiatorUserID.value = myresopnse[n].EMP_USERID;
                             InitiatorName.value = CurrentCustodianFirstName.value + " " + CurrentCustodianLastName.value;
 
@@ -500,9 +497,9 @@ function getEmployeeData(userValue) {
 property_transfer_form_property_transfer_request_form.generated_guideRootPanel_init4 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 guideBridge.on("validationComplete", function(event, payload) {
-  debugger;
+
 if (StageIndicator.value === null || StageIndicator.value == "ToInitiator") {
     var rowData = []; 
     
@@ -592,10 +589,10 @@ property_transfer_form_property_transfer_request_form.generated_CWID_init1 = fun
 property_transfer_form_property_transfer_request_form.generated_CWID_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 //if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
 if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === false) || (StageIndicator.value == "ToInitiator" && RefreshFlag.value !== null)) {
-    debugger;
+ 
     if (this.value !== null && cwid_initiator.value !== this.value) {
         var gifModal = document.getElementById('gifModal');
         gifModal.style.display = "block";
@@ -640,9 +637,8 @@ if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === 
                                 CurrentCustodianFullName.value = myresopnse[0].FIRST_NAME + " " + myresopnse[0].LAST_NAME;
                                 CurrentCustodianFirstName.value = myresopnse[0].FIRST_NAME;
                                 CurrentCustodianLastName.value = myresopnse[0].LAST_NAME;
-                                //CurrentCustodianEmailId.value = myresopnse[0].EMAILID; 
-                                // CurrentCustodianEmailId.value = "yjayaram@fullerton.edu";
-                                CurrentCustodianEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                                CurrentCustodianEmailId.value = myresopnse[0].EMAILID; 
+                               
                                 CurrentCustodianUserId.value = userValue;
                                
                                 getAddminData(Division.value);
@@ -720,7 +716,7 @@ if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === 
                                             rButtonStatus = false;
                                         } else {
 
-                                            // debugger;
+                                       
 
                                             TFCurrentCustodian.value = myresopnse[n].FIRST_NAME + " " + myresopnse[n].LAST_NAME + " - " + myresopnse[n].EMPLID;
                                             //TFDivision.value = myresopnse[n].DIVSION;
@@ -732,9 +728,8 @@ if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === 
                                             CurrentCustodianFullName.value = myresopnse[n].FIRST_NAME + " " + myresopnse[n].LAST_NAME;
                                             CurrentCustodianFirstName.value = myresopnse[n].FIRST_NAME;
                                             CurrentCustodianLastName.value = myresopnse[n].LAST_NAME;
-                                            //CurrentCustodianEmailId.value = myresopnse[0].EMAILID; 
-                                            // CurrentCustodianEmailId.value = "yjayaram@fullerton.edu";
-                                            CurrentCustodianEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                                            CurrentCustodianEmailId.value = myresopnse[n].EMAILID; 
+                                            
                                             CurrentCustodianUserId.value = userValue;
                                            
                                             getAddminData(Division.value);
@@ -843,7 +838,7 @@ if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === 
     }
 }
 
-debugger;
+
 
 function getAssetCoData(division, deptId) {
     var gifModal = document.getElementById('gifModal');
@@ -876,7 +871,7 @@ function getAssetCoData(division, deptId) {
 }
 
 
-debugger;
+
 
 function getAssetCoData(division, deptId) {
     var gifModal = document.getElementById('gifModal');
@@ -909,7 +904,7 @@ function getAssetCoData(division, deptId) {
         }
     });
 }
-debugger;
+
 
 function getAddminData(division) {
     var gifModal = document.getElementById('gifModal');
@@ -964,12 +959,12 @@ property_transfer_form_property_transfer_request_form.generated_TFDepartment_ini
 property_transfer_form_property_transfer_request_form.generated_TFDepartment_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+             
 if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
   getAddminData(Division.value);
 }
 
-debugger; 
+
 function getAddminData(division){
 	var gifModal = document.getElementById('gifModal');
 	gifModal.style.display = "block";
@@ -1023,12 +1018,12 @@ property_transfer_form_property_transfer_request_form.generated_DeptID_init0 = f
 property_transfer_form_property_transfer_request_form.generated_DeptID_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
   getAssetCoData(Division.value,DeptID.value);
 }
 
-debugger; 
+
 function getAssetCoData(division,deptId){
 	var gifModal = document.getElementById('gifModal');
 	gifModal.style.display = "block";
@@ -1076,12 +1071,12 @@ function getAssetCoData(division,deptId){
 property_transfer_form_property_transfer_request_form.generated_DeptID_valueCommit1 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+             
 if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
   getAssetCoData(Division.value,DeptID.value);
 }
 
-debugger; 
+
 function getAssetCoData(division,deptId){
 	var gifModal = document.getElementById('gifModal');
 	gifModal.style.display = "block";
@@ -1158,9 +1153,9 @@ property_transfer_form_property_transfer_request_form.generated_TFCurrentCustodi
 property_transfer_form_property_transfer_request_form.generated_CurrentAssetCoordinator_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator") ) {
-  debugger;
+ 
     var currentAssetCoDropDownVal = CurrentAssetCoordinator.value;
     currentAssetCoDropDownVal = currentAssetCoDropDownVal.substr(0, currentAssetCoDropDownVal.indexOf(' - '));
     CurrentAssetCoordinatorFullName.value = currentAssetCoDropDownVal;
@@ -1184,9 +1179,9 @@ if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator") ) {
         if (chairInfo == chairDetailsListObj["ASSET_COORDINATOR_NAME"]) {
             CurrentAssetCoordinatorFullName.value = chairDetailsListObj["ASSET_COORDINATOR_NAME"];
             CurrentAssetCoordinatorSign.value = chairDetailsListObj["ASSET_COORDINATOR_NAME"];
-            CurrentAssetCoordinatorUserId.value = chairDetailsListObj["ASSET_COORDINATOR_USERID"];                   
-            CurrentAssetCoordinatorEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-         // CurrentAssetCoordinatorEmailId.value = "yjayaram@fullerton.edu";
+            CurrentAssetCoordinatorUserId.value = chairDetailsListObj["ASSET_COORDINATOR_USERID"];  
+            CurrentAssetCoordinatorEmailId.value = chairDetailsListObj["ASSET_COORDINATOR_EMAILID"];
+            
         }
     }
 }
@@ -1284,14 +1279,14 @@ $.ajax({
 property_transfer_form_property_transfer_request_form.generated_PropertyTagandSerialNumber_valueCommit1 = function (scope) {
     with(this) {
         with(scope) {
-            //if(StageIndicator.value === null){  old one just commented
-//if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator" && RefreshFlag.value == "true") ) {
+            
+
 if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === false) || (StageIndicator.value == "ToInitiator" && RefreshFlag.value !== null)) {
     //if(StageIndicator.value === null || StageIndicator.value ==="ToInitiator"){
     // if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === false) || (StageIndicator.value == "ToInitiator"))  {
 
     var assetID = this.value;
-    debugger;
+  
 
     $.ajax({
         type: 'GET',
@@ -1342,7 +1337,7 @@ if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === 
                         var assetLocation = "";
                         var otherLocation = "";
                         var serialNo = "";
-                        debugger;
+               
 
                         if (myresponse.length === 1) {
                             // Iterate over the response data 
@@ -1481,7 +1476,7 @@ property_transfer_form_property_transfer_request_form.generated_TTDepartment_val
   if(this.value !== null){
     var val = this.value;
     var deptId = val.substring(0, 5);
-    debugger;
+
     var arr = JSON.parse(NewDepartmentDataArray.value);
     for(var i=0; i<arr.length; i++){
       if(arr[i].DEPTID == deptId){
@@ -1550,9 +1545,8 @@ property_transfer_form_property_transfer_request_form.generated_TTNewCustodian_v
         NewCustodianFullName.value = arr[i].FIRST_NAME+" "+arr[i].LAST_NAME;
         NewCustodianFirstName.value = arr[i].FIRST_NAME;
         NewCustodianLastName.value = arr[i].LAST_NAME;
-        //NewCustodianEmailId.value = arr[i].EMAILID;
-       // NewCustodianEmailId.value = "yjayaram@fullerton.edu";
-         NewCustodianEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+        NewCustodianEmailId.value = arr[i].EMAILID;
+       
         NewCustodianUserId.value = arr[i].EMP_USERID;
       }
     }
@@ -1576,10 +1570,10 @@ property_transfer_form_property_transfer_request_form.generated_TTNewCustodian_v
 property_transfer_form_property_transfer_request_form.generated_RecordKeeperName_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 //if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator" && RefreshFlag.value == "true") ) {
   if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator") ) {
-  debugger;
+ 
     var assetCoDropDownVal = RecordKeeperName.value;
     assetCoDropDownVal = assetCoDropDownVal.substr(0, assetCoDropDownVal.indexOf(' - '));
     DepartmentAssetCoordinatorFullName.value = assetCoDropDownVal;
@@ -1602,9 +1596,9 @@ property_transfer_form_property_transfer_request_form.generated_RecordKeeperName
         chairDetailsListObj = chairInfoArray[chairDetails];
         if (chairInfo == chairDetailsListObj["ASSET_COORDINATOR_NAME"]) {
             DepartmentAssetCoordinatorFullName.value = chairDetailsListObj["ASSET_COORDINATOR_NAME"];
-            DepartmentAssetCoordinatorUserId.value = chairDetailsListObj["ASSET_COORDINATOR_USERID"];                   
-            DepartmentAssetCoordinatorEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-         // DepartmentAssetCoordinatorEmailId.value = "yjayaram@fullerton.edu";
+            DepartmentAssetCoordinatorUserId.value = chairDetailsListObj["ASSET_COORDINATOR_USERID"];  
+             DepartmentAssetCoordinatorEmailId.value = chairDetailsListObj["ASSET_COORDINATOR_EMAILID"];
+            
         }
     }
 }
@@ -1621,10 +1615,10 @@ property_transfer_form_property_transfer_request_form.generated_RecordKeeperName
 property_transfer_form_property_transfer_request_form.generated_ApproverName_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 //if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator" && RefreshFlag.value == "true") ) {
   if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === false) || (StageIndicator.value == "ToInitiator" && RefreshFlag.value !== null)) {
-  debugger;
+
     var ChairNameDropDownVal = ApproverName.value;
     ChairNameDropDownVal = ChairNameDropDownVal.substr(0, ChairNameDropDownVal.indexOf(' - '));
     //DeptHeadName.value = ChairNameDropDownVal;
@@ -1658,11 +1652,8 @@ property_transfer_form_property_transfer_request_form.generated_ApproverName_val
           
             DepartmentAdministratorFullName.value = chairDetailsListObj["EMP_NAME"];
             DepartmentAdministratorUserId.value = chairDetailsListObj["EMP_USERID"];
-            //DeptAdminApproverEmail.value = chairDetailsListObj["EMAILID"];                        
-            //DeptAdminApproverEmail.value = "yjayaram@fullerton.edu";
-            DepartmentAdministratorEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-         //  DepartmentAdministratorEmailId.value = "yjayaram@fullerton.edu";
- 
+            DepartmentAdministratorEmailId.value = chairDetailsListObj["EMAILID"];                        
+          
         }
     }
 }
@@ -1748,7 +1739,7 @@ property_transfer_form_property_transfer_request_form.generated_TFDepartmentAsse
 property_transfer_form_property_transfer_request_form.generated_DepartmentAssetCoordinatorSignatureCB_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 	if (this.value == 1) {
 if (StageIndicator.value === "ToDepartmentAssetCoordinator") {
 
@@ -1825,7 +1816,7 @@ property_transfer_form_property_transfer_request_form.generated_DepartmentAssetC
 property_transfer_form_property_transfer_request_form.generated_DepartmentAdministratorSignatureCB_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 	if (this.value == 1) {
 if (StageIndicator.value === "ToDepartmentAdministrator") {
     if (DepartmentAdministratorSignatureDate.value === null) {           
@@ -2057,7 +2048,7 @@ property_transfer_form_property_transfer_request_form.generated__init0 = functio
 property_transfer_form_property_transfer_request_form.generated_deptApproverUpdate_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if(StageIndicator.value == "ToDepartmentAdministrator"){
     if(this.value !== DepartmentAdministratorUserId.value){
   DepartmentAdministratorSignatureCB.value = null;
@@ -2219,7 +2210,7 @@ guideBridge.submit();
 property_transfer_form_property_transfer_request_form.generated_submit1574920582933_click1 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 
 if (StageIndicator.value === null || StageIndicator.value == "ToInitiator") {
     var rowData = []; 
@@ -2256,10 +2247,10 @@ property_transfer_form_property_transfer_request_form.generated_submit1574920582
         with(scope) {
             var flag = 0;
 
-debugger;
+
 if (StageIndicator.value === null) {
     for (i = 1; i < 5; i++) {
-        debugger;
+      
 
         if ((Row1.instanceManager.instances[i].PropertyTagandSerialNumber.value !== null) && (Row1.instanceManager.instances[i].PropertyTagandSerialNumber.value !== " ")) {
             if (/^\s*$/.test(Row1.instanceManager.instances[i].Description.value)) {
@@ -2329,16 +2320,12 @@ if(Date_1.value > ReturnDate.value){
   submitAction();
 }
 }*/
-debugger;
+
 if (flag === 0) {
     if (StageIndicator.value === null) {
         aftiaDescCWID.value = CurrentCustodianFullName.value + " " + CurrentCustodianCWID.value;
-        EmailSubject.value = "Test - Asset Management Property Transfer Request Form - (" + CurrentCustodianCWID.value + ")";
-        CurrentCustodianEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-        NewCustodianEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-        DepartmentAssetCoordinatorEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-        DepartmentAdministratorEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-
+        EmailSubject.value = "Asset Management - Property Transfer Request Form - (" + CurrentCustodianCWID.value + ")";
+       
         guideBridge.submit();
     }
 }

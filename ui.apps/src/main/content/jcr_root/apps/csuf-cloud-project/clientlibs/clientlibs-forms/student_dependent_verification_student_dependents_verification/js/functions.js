@@ -626,8 +626,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 cwid.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
-               // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -1045,32 +1044,15 @@ student_dependent_verification_student_dependents_verification.generated_Date_1_
         with(scope) {
             if (StageIndicator.value === null) {
     this.enabled = false;
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    Date_1.value = d;
-}
-        }
-	}
-}
-/**
- * @function student_dependent_verification_student_dependents_verification.generated_Date_1_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-student_dependent_verification_student_dependents_verification.generated_Date_1_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger; 
-if(StageIndicator.value === null){
-	  this.enabled = false;
-
-  Date_1.value = getDateforAdaptiveForm();
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1651,8 +1633,8 @@ function withRemoveValidation() {
 }
 function submitAction() {
     aftiaDescCWID.value = HiddenStudentName.value + " " + cwid.value;
-    EmailSubject.value = "Test - Student Dependents Verification -" + " " + cwid.value;
-    HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+    EmailSubject.value = "Student Dependents Verification -" + " " + cwid.value;
+    //HiddenStudentEmail.value = "yjayaram@fullerton.edu";
 
     guideBridge.submit();
 }

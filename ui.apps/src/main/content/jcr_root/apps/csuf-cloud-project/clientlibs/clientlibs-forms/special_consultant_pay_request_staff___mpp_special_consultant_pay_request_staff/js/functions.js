@@ -37,10 +37,15 @@ $.ajax({
                 if (myresopnse.length === 1) {
 
                     EmpFname.value = myresopnse[0].FIRST_NAME;
+
                     EmpLname.value = myresopnse[0].LAST_NAME;
+
                     Unit.value = myresopnse[0].CSU_UNIT;
+
                     HRDeptID.value = myresopnse[0].DEPTID;
-                    EmpMname.value = myresopnse[0].MIDDLE_NAME;                  
+
+                    EmpMname.value = myresopnse[0].MIDDLE_NAME;
+                  
                     Dept.value = myresopnse[0].DEPTNAME;
                     College.value = myresopnse[0].FUL_COLLEGE_NAME;
                     OfficeOrRoom.value = myresopnse[0].BUILDING;
@@ -48,12 +53,11 @@ $.ajax({
                     employeeEmail.value = myresopnse[0].EMP_EMAIL_ID;
 					EmpIDInitiator.value = myresopnse[0].EMPLID;
 					EmpID.value = myresopnse[0].EMPLID;
-                  	EmpIDInitiator.value = myresopnse[0].EMPLID;
-                  	CBID.value = myresopnse[0].UNION_CD;
-                   	var cbidVal = CBID.value;
+                  EmpIDInitiator.value = myresopnse[0].EMPLID;
+                  CBID.value = myresopnse[0].UNION_CD;
+                   var cbidVal = CBID.value;
                     var deptIdVal = HRDeptID.value;
                     var empIdVal = EmpID.value;
-                  
                     $.ajax({
 
                         type: 'GET',
@@ -69,7 +73,7 @@ $.ajax({
                         success: function(managerDetails) {
                             ManagerUserId.value = managerDetails[0].MANAGER_EMP_USERID;
                             ManagerEmailId.value = managerDetails[0].MANAGER_EMAIL_ID;
-                            //ManagerEmailId.value = "swathi.thoughtfocus@gmail.com";
+                            ManagerEmailId.value = "swathi.thoughtfocus@gmail.com";
 							ManagerName.value = managerDetails[0].MANAGER_NAME;
                         },
                         error: function(error) {
@@ -86,9 +90,13 @@ $.ajax({
                     var col = [];
 
                     col.push("FIRST_NAME");
+
                     col.push("LAST_NAME");
+
                     col.push("MIDDLE_NAME");
+
                     col.push("BUILDING");
+
                     col.push("CSU_UNIT");
 
                     var table = document.createElement("table");
@@ -142,10 +150,15 @@ $.ajax({
                             } else {
 
                                 EmpFname.value = myresopnse[0].FIRST_NAME;
+
                                 EmpLname.value = myresopnse[n].LAST_NAME;
+
                                 Unit.value = myresopnse[n].CSU_UNIT;
+
                                 HRDeptID.value = myresopnse[n].DEPTID;
-                                EmpMname.value = myresopnse[n].MIDDLE_NAME;                              
+
+                                EmpMname.value = myresopnse[n].MIDDLE_NAME;
+                              
                                 Dept.value = myresopnse[n].DEPTNAME;
                                 College.value = myresopnse[n].FUL_COLLEGE_NAME;
                                 OfficeOrRoom.value = myresopnse[n].BUILDING;
@@ -153,37 +166,35 @@ $.ajax({
                     			employeeEmail.value = myresopnse[n].EMP_EMAIL_ID;
                                 EmpIDInitiator.value = myresopnse[n].EMPLID;
 								EmpID.value = myresopnse[n].EMPLID;
-                               	EmpIDInitiator.value = myresopnse[n].EMPLID;
-                               	CBID.value = myresopnse[n].UNION_CD;
-                              
+                               EmpIDInitiator.value = myresopnse[n].EMPLID;
+                               CBID.value = myresopnse[n].UNION_CD;
                                 var cbidVal = CBID.value;
-                                var deptIdVal = HRDeptID.value;
-                                var empIdVal = EmpID.value;
-                                $.ajax({
+                    var deptIdVal = HRDeptID.value;
+                    var empIdVal = EmpID.value;
+                    $.ajax({
 
-                                    type: 'GET',
+                        type: 'GET',
 
-                                    url: "/bin/getManagerDetails",
-                                    data: {
-                                        deptid: deptIdVal,
-                                        cwid: empIdVal,
-                                        union_cd: cbidVal
+                        url: "/bin/getManagerDetails",
+                        data: {
+                            deptid: deptIdVal,
+                            cwid: empIdVal,
+                            union_cd: cbidVal
 
-                                    },
-                                    dataType: 'json',
-                                    success: function(managerDetails) {
-                                        ManagerUserId.value = managerDetails[0].MANAGER_EMP_USERID;
-                                        ManagerEmailId.value = managerDetails[0].MANAGER_EMAIL_ID;
-                                        //ManagerEmailId.value = "swathi.thoughtfocus@gmail.com";
-                                        ManagerName.value = managerDetails[0].MANAGER_NAME;
-                                    },
-                                    error: function(error) {
-                                        alert("error block=" + error);
-                                    }
-                                });
-                              
+                        },
+                        dataType: 'json',
+                        success: function(managerDetails) {
+                            ManagerUserId.value = managerDetails[0].MANAGER_EMP_USERID;
+                            ManagerEmailId.value = managerDetails[0].MANAGER_EMAIL_ID;
+                            ManagerEmailId.value = "swathi.thoughtfocus@gmail.com";
+							ManagerName.value = managerDetails[0].MANAGER_NAME;
+                        },
+                        error: function(error) {
+                            alert("error block=" + error);
+                        }
+                    });
                                 rButtonStatus = true;
-                              	modal.style.display = "none";
+                              modal.style.display = "none";
                                 break;
                             }
                         }
@@ -608,11 +619,11 @@ special_consultant_pay_request_staff___mpp_special_consultant_pay_request_staff.
 	}
 }
 /**
- * @function special_consultant_pay_request_staff___mpp_special_consultant_pay_request_staff.generated_HiddenPanel_init0
+ * @function special_consultant_pay_request_staff___mpp_special_consultant_pay_request_staff.generated_panel1586757279924_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
  */
-special_consultant_pay_request_staff___mpp_special_consultant_pay_request_staff.generated_HiddenPanel_init0 = function (scope) {
+special_consultant_pay_request_staff___mpp_special_consultant_pay_request_staff.generated_panel1586757279924_init0 = function (scope) {
     with(this) {
         with(scope) {
             this.visible = false;
@@ -695,7 +706,7 @@ if(this.value == 1){
         if (EmpDate.value === null) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -750,7 +761,7 @@ if(this.value == 1){
         if (ManagerSignDate.value === null) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -805,7 +816,7 @@ if(this.value == 1){
         if (PayRollSignDate.value === null) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -963,9 +974,7 @@ handleDraftSave(this);
 special_consultant_pay_request_staff___mpp_special_consultant_pay_request_staff.generated_submit1565475065055_click0 = function (scope) {
     with(this) {
         with(scope) {
-            EmailSubject.value = "Test - Special Consultant Timesheet (2021) - " + EmpID.value;
-
-var submitFlag = 1;
+            var submitFlag = 1;
 if(EmpStatusRB.value === "Other(e.g split Appointment)"){
   if(StatusTB.value === null){
     alert("Please enter a status");
@@ -980,13 +989,8 @@ if(EmpStatusRB.value === "Other(e.g split Appointment)"){
 
 if(submitFlag === 0){
    aftiaDescCWID.value = (EmpFname.value + " " + EmpLname.value + " " + EmpID.value);
-  
-   /* employeeEmail.value = "yjayaram@fullerton.edu";
-   ManagerEmailId.value = "yjayaram@fullerton.edu"; */
-  
-   employeeEmail.value = "ajeet.chhonkar@thoughtfocus.com";
-   ManagerEmailId.value = "ajeet.chhonkar@thoughtfocus.com";
-  
+  employeeEmail.value = "yjayaram@fullerton.edu";
+   ManagerEmailId.value = "yjayaram@fullerton.edu";
   guideBridge.submit();
 }
 

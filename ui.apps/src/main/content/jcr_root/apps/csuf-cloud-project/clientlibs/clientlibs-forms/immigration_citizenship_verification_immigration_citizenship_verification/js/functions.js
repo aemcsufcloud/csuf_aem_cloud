@@ -104,8 +104,7 @@ function getStudentDetails(userValue) {
                 cwid.value = response[0].EMPLID;
                 //studentIDNumber.value = response[0].student_ID;
               	studentCWID.value = response[0].EMPLID;
-              //  HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
 
             } else {
@@ -390,7 +389,7 @@ if (StageIndicator.value === null) {
 immigration_citizenship_verification_immigration_citizenship_verification.generated_guideRootPanel_init2 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (StageIndicator.value === null) {
     /*var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "none";*/
@@ -463,8 +462,7 @@ function getStudentDetails(userValue) {
                 cwid.value = response[0].EMPLID;
                 //studentIDNumber.value = response[0].student_ID;
                 studentCWID.value = response[0].EMPLID;
-                // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;                
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
 
             } else {
@@ -533,9 +531,9 @@ function getStudentAidYearDetails(studentCWID) {
                     singleAidYear(typeOfAidYear, identifyAidYearFlag);
                 }
             } else {
-               // showErrorModal("Alert !", "No matching records found");
                 var typeOfAidYearVal = getUrlParameters('aidYear');
                 var identifyAidYearFlagVal="";
+               // showErrorModal("Alert !", "No matching records found");
                 singleAidYear(typeOfAidYearVal, identifyAidYearFlagVal);
             }
         }
@@ -545,10 +543,10 @@ function getStudentAidYearDetails(studentCWID) {
 
 
 function singleAidYear(typeOfAidYear, identifyAidYearFlag) {
-debugger;
+
     var financialAidYearVal = "";
     var formCodeVal = "";
-   // var financialAidvalues = getAidYearValuesOnSingleAidYear();
+    //var financialAidvalues = getAidYearValuesOnSingleAidYear();
     var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated();
 
     /*  if (typeOfAidYear == '0' && identifyAidYearFlag == "OneAidYear") {
@@ -698,7 +696,6 @@ if (StageIndicator.value !== null) {
 
 function getFAFSAFinancialAidYear(aidYearValue) {
   
-  debugger;
 
     var financialAidYearVal = financialAidYear.value;
     var formCodeTextValue = formCode.value;
@@ -717,7 +714,7 @@ function getFAFSAFinancialAidYear(aidYearValue) {
 }
 
 function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
-debugger;
+
     var tableName = "AEM_IMMIGRATION_VERIFICATION";
     var financialAidDecisionColumnName = "FIN_AID_DECISION";
     var financialAidYearColumnName = "FINANCIAL_AID_YEAR";
@@ -740,7 +737,7 @@ debugger;
             },
             dataType: 'json',
             success: function(myresponse) {
-debugger;
+
                 if (myresponse.length >= 1) {
                     showErrorModal("Alert!", "Duplicate submissions are not allowed");
                     submit1608529416101.enabled = false;
@@ -787,7 +784,7 @@ immigration_citizenship_verification_immigration_citizenship_verification.genera
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -795,8 +792,8 @@ immigration_citizenship_verification_immigration_citizenship_verification.genera
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-  Date_1.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+  Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1877,11 +1874,11 @@ else{
 
 function submitAction(){
   aftiaDescCWID.value = firstName.value+ " " + lastName.value + " " + cwid.value;
-  EmailSubject.value = "Test - Immigration/Citizenship Verification - (" + cwid.value+")";
+  EmailSubject.value = "Immigration/Citizenship Verification - (" + cwid.value+")";
   
-  var testEmail = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+ // var testEmail = "yjayaram@fullerton.edu";
   
-  HiddenStudentEmail.value = testEmail;  
+//  HiddenStudentEmail.value = testEmail;  
 
   guideBridge.submit();
 }

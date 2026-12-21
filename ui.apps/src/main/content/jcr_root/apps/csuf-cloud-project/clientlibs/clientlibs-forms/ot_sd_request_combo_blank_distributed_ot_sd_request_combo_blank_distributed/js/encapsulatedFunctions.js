@@ -24,7 +24,7 @@ ot_sd_request_combo_blank_distributed_ot_sd_request_combo_blank_distributed.gene
 ot_sd_request_combo_blank_distributed_ot_sd_request_combo_blank_distributed.generated_ComboCode1_calc0 = function (scope) {
     with(this) {
         with(scope) {
-            var code = "var depValue = Dept1.value;\nvar fundValue = Fund1.value;\nvar clsValue = ClassCombo1.value;\nvar progVal = Program1.value;\nvar accVal = Account1.value;\n\nif(depValue === null || fundValue === null || accVal === null){\n  this.value=\"\";\n}else{\n var ccValue = depValue.toString().concat(\"-*-\").concat(fundValue.toString()).concat(\"-*-\").concat(clsValue.toString()).concat(\"-*-\").concat(progVal.toString()).concat(\"-*-\").concat(accVal.toString());\n   alert(\"else ==\"+ccValue);\n  ComboCode1.value=ccValue;\n}";
+            var code = "var depValue = Dept1.value;\nvar fundValue = Fund1.value;\nvar clsValue = ClassCombo1.value;\nvar progVal = Program1.value;\nvar accVal = Account1.value;\n\nif(depValue === null || fundValue === null || accVal === null){\n  this.value=\"\";\n}else{\n var ccValue = depValue.toString().concat(\"-*-\").concat(fundValue.toString()).concat(\"-*-\").concat(clsValue.toString()).concat(\"-*-\").concat(progVal.toString()).concat(\"-*-\").concat(accVal.toString());\n  this.value=ccValue;\n}";
             return eval(code);
         }
 	}
@@ -201,12 +201,12 @@ ot_sd_request_combo_blank_distributed_ot_sd_request_combo_blank_distributed.gene
  * @function ot_sd_request_combo_blank_distributed_ot_sd_request_combo_blank_distributed.generated_TotalAmount_calc0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
- * @returns {number}
+ * @returns {string}
  */
 ot_sd_request_combo_blank_distributed_ot_sd_request_combo_blank_distributed.generated_TotalAmount_calc0 = function (scope) {
     with(this) {
         with(scope) {
-            var code = "//Value: Sum (HDTHS) - (Int (Sum (HDTHS) / 100) * 100)\n\ndebugger;\n\nvar hdt1 =Payroll1.value;\n\nvar hdt2= Payroll2.value;\n\nvar hdt3= Payroll3.value;\n\nvar hdt4= Payroll4.value;\n\nvar hdt5= Payroll5.value;\n\nvar hdt6= Payroll6.value;\n\nvar hdt7= Payroll7.value;\n\nvar ht = hdt1 +hdt2+hdt3+hdt4+hdt5+hdt6+hdt7;\n\nthis.value = ht;\n\n//alert(ht);\n\n//var hdtTotal = parseInt(hdt1)+parseInt(hdt2);\n\n/*var tot = parseInt((ht / 100) *100);\n\nvar y = 100;\n\nvar hdtFinal  = (hdtTotal/100)* 100;\n\nvar result = hdtTotal - hdtFinal;\n\nthis.value = result;*/\n\n";
+            var code = "//Value: Sum (HDTHS) - (Int (Sum (HDTHS) / 100) * 100)\n\n\n\nvar hdt1 =Payroll1.value;\n\nvar hdt2= Payroll2.value;\n\nvar hdt3= Payroll3.value;\n\nvar hdt4= Payroll4.value;\n\nvar hdt5= Payroll5.value;\n\nvar hdt6= Payroll6.value;\n\nvar hdt7= Payroll7.value;\n\nvar ht = hdt1 +hdt2+hdt3+hdt4+hdt5+hdt6+hdt7;\n\nthis.value = ht;\n\n//alert(ht);\n\n//var hdtTotal = parseInt(hdt1)+parseInt(hdt2);\n\n/*var tot = parseInt((ht / 100) *100);\n\nvar y = 100;\n\nvar hdtFinal  = (hdtTotal/100)* 100;\n\nvar result = hdtTotal - hdtFinal;\n\nthis.value = result;*/\n\n";
             return eval(code);
         }
 	}

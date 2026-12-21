@@ -2836,9 +2836,9 @@ function getEmpEmail(cwid,userId){
                                 division.value = response[0].DIVSION;
                                 divisionName.value = response[0].DIVISION_NAME;
                                 EmpUserID.value = response[0].EMPUSERID;
-							//	EmpEmailID.value = response[0].EMAILID; 
+								EmpEmailID.value = response[0].EMAILID; 
                              //   EmpEmailID.value = "jaharmon@FULLERTON.EDU";
-                                EmpEmailID.value = "csufaemform@gmail.com";
+                             //   EmpEmailID.value = "csufaemform@gmail.com";
                                 var firstName = StaffFirstName.value;
                                 var lastName = StaffLastName.value;
                                 var resultName = firstName.concat(" ");
@@ -2920,9 +2920,9 @@ function getEmpEmail(cwid,userId){
                                 division.value = response[n].DIVSION;
                                 divisionName.value = response[n].DIVISION_NAME;
                                 EmpUserID.value = response[n].EMPUSERID;
-								//EmpEmailID.value = response[n].EMAILID;  
+								EmpEmailID.value = response[n].EMAILID;  
                               //  EmpEmailID.value = "jaharmon@FULLERTON.EDU";
-                                          EmpEmailID.value = "csufaemform@gmail.com";
+                                       //   EmpEmailID.value = "csufaemform@gmail.com";
                                 var firstName = StaffFirstName.value;
                                 var lastName = StaffLastName.value;
                                 var resultName = firstName.concat(" ");
@@ -3072,8 +3072,8 @@ logUser.value = userValue;
                                 divisionName.value = myresponse[0].DIVISION_NAME;
                                 EmpUserID.value = myresponse[0].EMPUSERID;
                             
-								//EmpEmailID.value = myresponse[0].EMAILID;
-								EmpEmailID.value = "csufaemform@gmail.com";
+								EmpEmailID.value = myresponse[0].EMAILID;
+							//	EmpEmailID.value = "csufaemform@gmail.com";
 							//	EmpEmailID.value = "jaharmon@FULLERTON.EDU";
                                 var firstName = StaffFirstName.value;
                                 var lastName = StaffLastName.value;
@@ -3237,8 +3237,8 @@ logUser.value = userValue;
                                             EmpRCD.value = myresponse[n].EMPL_RCD;
                                             division.value = myresponse[n].DIVSION;
                                             divisionName.value = myresponse[n].DIVISION_NAME;
-											//EmpEmailID.value = myresponse[n].EMAILID; 
-										EmpEmailID.value = "csufaemform@gmail.com";
+											EmpEmailID.value = myresponse[n].EMAILID; 
+										//EmpEmailID.value = "csufaemform@gmail.com";
                                        //  EmpEmailID.value = "jaharmon@FULLERTON.EDU";
                                           EmpName.value = myresponse[n].FIRST_NAME+" "+myresponse[n].LAST_NAME;
                                             rButtonStatus = true;
@@ -4034,12 +4034,12 @@ staff_performance_evaluation_unit_8_staff_performance_evaluation_unit_8___public
 
                 if (myresponse.length === 1) {
                     ManagerUserID.value = myresponse[0].MANAGER_EMP_USERID;
-                   // ManagerEmailID.value = myresponse[0].MANAGER_EMAIL_ID;
-                   // AdminEmailID.value = myresponse[0].ADMIN_EMAIL_ID;  
+                    ManagerEmailID.value = myresponse[0].MANAGER_EMAIL_ID;
+                    AdminEmailID.value = myresponse[0].ADMIN_EMAIL_ID;  
                   //  ManagerEmailID.value = "jaharmon@FULLERTON.EDU";
                   //  AdminEmailID.value = "jaharmon@FULLERTON.EDU";
-                   ManagerEmailID.value = "csufaemform@gmail.com";
-                    AdminEmailID.value = "csufaemform@gmail.com";
+                 //  ManagerEmailID.value = "csufaemform@gmail.com";
+                 //   AdminEmailID.value = "csufaemform@gmail.com";
                     AdminUserID.value = myresponse[0].ADMIN_EMP_USERID;
                     
                     AdministratorsFullName.value = myresponse[0].ADMIN_EMP_NAME;
@@ -4292,8 +4292,8 @@ success: function(myresopnse){
    HrCoordId.value =myresopnse[0].USERID;
    HrCoordFname.value =myresopnse[0].FIRSTNAME;
    HrCoordLname.value =myresopnse[0].LASTNAME;
- //  HrCoordEmailId.value =myresopnse[0].EMAIL;
-  HrCoordEmailId.value = "csufaemform@gmail.com";
+   HrCoordEmailId.value =myresopnse[0].EMAIL;
+ // HrCoordEmailId.value = "csufaemform@gmail.com";
   
   HrCooFullName.value = (HrCoordFname.value).concat(" "+HrCoordLname.value);
   
@@ -8811,10 +8811,10 @@ if(flag=== 0){
 if (flag === 0) {
   //Comment below 4 lines for UAT and prod
       
-EmpEmailID.value = "csufaemform@gmail.com";
+/*EmpEmailID.value = "csufaemform@gmail.com";
     ManagerEmailID.value = "csufaemform@gmail.com";
     AdminEmailID.value = "csufaemform@gmail.com";
-    HrCoordEmailId.value = "csufaemform@gmail.com"; 
+    HrCoordEmailId.value = "csufaemform@gmail.com"; */
   
  	/*EmpEmailID.value = "jaharmon@FULLERTON.EDU";
     ManagerEmailID.value = "jaharmon@FULLERTON.EDU";
@@ -8839,7 +8839,7 @@ EmpEmailID.value = "csufaemform@gmail.com";
         sheet[0].data = result.data.replace(/&amp;/g, 'and');
         sheet[0].formPath = "/content/forms/af/staff-performance-evaluation-unit-8/staff-performance-evaluation-unit-8---public-safety";
         sheet[0].submissionId = SubmissionId.value;
-        sheet[0].evalName = " Test - Staff Performance Evaluation Unit 8 - Public Safety";
+        sheet[0].evalName = "Staff Performance Evaluation Unit 8 - Public Safety";
         sheet[0].evalType = EvaluationType.value;
 
         var data = JSON.stringify(sheet);

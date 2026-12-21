@@ -324,7 +324,8 @@ if(StageIndicator.value === null && formSavedStatus.value != "1"){
 personnel_action_notice_personnel_action_notice___original.generated_EmplID_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            	
+this.enabled = false;
         }
 	}
 }
@@ -1274,7 +1275,7 @@ EmailSubject.value = "Personnel Action Notice Request - " + EmplID.value;*/
 
 aftiaDescCWID.value = (FirstName.value + " " + LastName.value + " " + ChrsID.value);
 
-EmailSubject.value = "Test - Personnel Action Notice Request - " + ChrsID.value;
+EmailSubject.value = "Personnel Action Notice Request - " + ChrsID.value;
 
 guideBridge.submit();
 

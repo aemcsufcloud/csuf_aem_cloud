@@ -80,8 +80,8 @@ function getStudentDetails(userValue) {
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
                 HiddenStudentUserID.value = response[0].USERID;                
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
+                
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -192,8 +192,8 @@ function singleAidYear() {
     var financialAidYearVal = "";
     var formCodeVal = ""; 
   
-   //var financialAidvalues = getAidYearValuesOnSingleAidYear();
-   var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated(); 
+   //var financialAidvalues = getAidYearValuesOnSingleAidYear(); 
+   var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated();
   
     if (typeOfAidYear == '0') {
         financialAidYearVal = financialAidvalues.FinAidYearZero;
@@ -863,9 +863,8 @@ parent_projected_year_income_appeal_parent_projected_year_income_appeal.generate
 
 function submitAction() {
     aftiaDescCWID.value = firstName.value + " " + lastName.value + " " + cwid.value;
-    EmailSubject.value = "Test - Parent Income Appeal - (" + cwid.value + ")";
+    EmailSubject.value = "Parent Income Appeal - (" + cwid.value + ")";
     documentNameForAdobeSign.value = "Parent Income Appeal - " + formCode.value;
-    HiddenStudentEmail.value = "anupama.dhar@thoughtfocus.com";
     guideBridge.submit();
 }
         }

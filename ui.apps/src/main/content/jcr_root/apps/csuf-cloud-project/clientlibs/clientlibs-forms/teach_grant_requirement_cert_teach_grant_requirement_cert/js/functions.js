@@ -80,8 +80,8 @@ function getStudentDetails(userValue) {
                 //    PrintStudentCWID.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].EMPLID;
-                // HiddenStudentEmail.value = response[0].PREF_EMAIL;;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                 HiddenStudentEmail.value = response[0].PREF_EMAIL;
+               // HiddenStudentEmail.value = "yjayaram@fullerton.edu";
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 CWID_Certification.value = response[0].EMPLID;
                 //StudentCWID.value = response[0].EMPLID;
@@ -175,7 +175,8 @@ function singleAidYear() {
         aidYearValue = financialAidYear.value;
         formCode.value = "F0TCHG";
         formCodeVal = "F0TCHG";
-        getFinancialAidYear(aidYearValue);
+        //financialAidYearVal1.value = "1997";
+        getCDAFinancialAidYear(aidYearValue);
         checkforDuplicateSubmissions(formCodeVal, financialAidYearVal);
     }
     if (StageIndicator.value !== null) {
@@ -342,9 +343,7 @@ function getStudentDetails(userValue) {
                 //    PrintStudentCWID.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].EMPLID;
-                // HiddenStudentEmail.value = response[0].PREF_EMAIL;;
-              //  HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-               HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 CWID_Certification.value = response[0].EMPLID;
                 //StudentCWID.value = response[0].EMPLID;
@@ -416,9 +415,9 @@ function singleAidYear() {
     var financialAidYearVal = "";
     var formCodeVal = "";
   
-     //var financialAidvalues = getAidYearValuesOnSingleAidYear();
-     var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated();
-debugger;
+    //var financialAidvalues = getAidYearValuesOnSingleAidYear();
+    var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated();
+
     if (typeOfAidYear == '0') {
         financialAidYearVal =  financialAidvalues.FinAidYearZero;
         aidYear.value = financialAidvalues.AidYearZero-1;
@@ -506,7 +505,7 @@ if (StageIndicator.value !== null) {
     }
 
 function getFinancialAidYear(financialAidYear) {
-  debugger;
+ 
     var financialAidYearVal = financialAidYear;
     var taxFilingYear = getFinancialAidTaxYear(financialAidYearVal);
 
@@ -556,6 +555,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
         });
     }
 }
+
 
         }
 	}
@@ -627,15 +627,15 @@ teach_grant_requirement_cert_teach_grant_requirement_cert.generated_Date_1_init0
         with(scope) {
             if (StageIndicator.value === null) {
     this.enabled = false;
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-    }).replace(/[^ -~]/g, '');
+    }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var date = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = date;
+    var date = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1212,11 +1212,9 @@ else {
 }
 
 function submitAction() {
-    aftiaDescCWID.value = firstName.value + lastName.value + " " + cwid.value;
-    EmailSubject.value = "Test - TEACH Grant Requirement Cert - " + cwid.value;
-   // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  //HiddenStudentEmail.value = "soumya.ravindra@thoughtfocus.com";
-   HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+    aftiaDescCWID.value = firstName.value +" "+lastName.value+ " " + cwid.value;
+    EmailSubject.value = "TEACH Grant Requirement Cert - " + cwid.value;
+   // HiddenStudentEmail.value = "yjayaram@fullerton.edu";
     guideBridge.submit();
 }
         }

@@ -283,9 +283,9 @@ function getFacultyDetails(userValue) {
                     PhoneNumber.value = response[0].WORK_PHONE;
               		ContactName.value = response[0].EMERGENCY_CONTACT_NAME;
               		ContactNumber.value = response[0].EMERGENCY_PHONE;               
-                 //   VolunteerEmail.value = "csufaemform@gmail.com";
-               		VolunteerEmail.value = "mepacheco@FULLERTON.EDU";
-                 //   VolunteerEmail.value = response[0].EMAILID;
+                  // VolunteerEmail.value = "csufaemform@gmail.com";
+               		//VolunteerEmail.value = "mepacheco@FULLERTON.EDU";
+                    VolunteerEmail.value = response[0].EMAILID;
               
               
              VolunteerFullName.value = firstName.value+" "+lastName.value; 
@@ -376,9 +376,9 @@ function getStudentDetails(userValue) {
                     PhoneNumber.value = response[0].HOME_PHONE;
               		ContactName.value = response[0].EMERGENCY_CONTACT_NAME;
               		ContactNumber.value = response[0].EMERGENCY_PHONE;                 
-                  // VolunteerEmail.value = "csufaemform@gmail.com";
-              VolunteerEmail.value = "mepacheco@FULLERTON.EDU";
-                  //   VolunteerEmail.value = response[0].PREF_EMAIL;
+                //   VolunteerEmail.value = "csufaemform@gmail.com";
+             // VolunteerEmail.value = "mepacheco@FULLERTON.EDU";
+                     VolunteerEmail.value = response[0].PREF_EMAIL;
               
               
              VolunteerFullName.value = firstName.value+" "+lastName.value; 
@@ -454,6 +454,24 @@ volunteer_form_volunteer_form.generated_firstName_init0 = function (scope) {
     with(this) {
         with(scope) {
             this.enabled = false;
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_middleName_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_middleName_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null || StageIndicator.value == "ToInitiator") {
+  this.mandatory = true;
+}
+else{
+   this.mandatory = false;
+}
+
         }
 	}
 }
@@ -542,6 +560,23 @@ volunteer_form_volunteer_form.generated_ContactName_init0 = function (scope) {
 	}
 }
 /**
+ * @function volunteer_form_volunteer_form.generated_CSUFstudent_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_CSUFstudent_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null || StageIndicator.value === "ToInitiator") {
+  this.mandatory = true;
+}
+else{
+  this.mandatory = false;
+}
+        }
+	}
+}
+/**
  * @function volunteer_form_volunteer_form.generated_CSUFstudent_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -575,8 +610,13 @@ if(this.value == "0"){
 volunteer_form_volunteer_form.generated_textdraw_18677962761782834496361_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFstudent.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
         }
 	}
 }
@@ -588,8 +628,30 @@ this.visible = false;
 volunteer_form_volunteer_form.generated_AcademicCredit_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFstudent.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_CSUFEmployee_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_CSUFEmployee_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null || StageIndicator.value === "ToInitiator") {
+  this.mandatory = true;
+}
+else{
+  this.mandatory = false;
+}
         }
 	}
 }
@@ -638,8 +700,13 @@ if(this.value == "0"){
 volunteer_form_volunteer_form.generated_textdraw_2969402881782836731117_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFEmployee.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
         }
 	}
 }
@@ -651,8 +718,13 @@ this.visible = false;
 volunteer_form_volunteer_form.generated_WorkSupervisorName_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFEmployee.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
         }
 	}
 }
@@ -664,8 +736,13 @@ this.visible = false;
 volunteer_form_volunteer_form.generated_WorkSupervisorExt_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(CSUFEmployee.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
         }
 	}
 }
@@ -677,7 +754,13 @@ this.visible = false;
 volunteer_form_volunteer_form.generated_textdraw_12553088181782837394455_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.visible = false;
+            if(CSUFEmployee.value == "0"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
+this.visible = false;
+}
         }
 	}
 }
@@ -1177,19 +1260,13 @@ if(this.value == "1"){
 volunteer_form_volunteer_form.generated_ReqSupervisorsName_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
-        }
-	}
+            if(YesCB4.value == "1"){   
+this.enabled = true;
+this.visible = true;
 }
-/**
- * @function volunteer_form_volunteer_form.generated_ReqSupervisorsName_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-volunteer_form_volunteer_form.generated_ReqSupervisorsName_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.visible = false;
+else{
+this.visible = false;
+}
         }
 	}
 }
@@ -1201,8 +1278,13 @@ volunteer_form_volunteer_form.generated_ReqSupervisorsName_init1 = function (sco
 volunteer_form_volunteer_form.generated_ReqSupervisorsExt_init0 = function (scope) {
     with(this) {
         with(scope) {
-            this.enabled = false;
+            if(YesCB4.value == "1"){   
+this.enabled = true;
+this.visible = true;
+}
+else{
 this.visible = false;
+}
         }
 	}
 }
@@ -1311,12 +1393,12 @@ if (StageIndicator.value === null)   {
      approverEmailId = approverName.substr(approverName.indexOf(' - ')+2, approverName.length-1);
      approverUserId =  approverEmailId.substr(1, approverEmailId.indexOf('@')-1);
      SupervisorSearchUserId.value = approverUserId;
-    SupervisorEmail.value = "mepacheco@fullerton.edu";
+   // SupervisorEmail.value = "mepacheco@fullerton.edu";
   // SupervisorEmail.value = "csufaemform@gmail.com";
-   //  SupervisorEmail.value = approverEmailId;
-// SupervisorSearchEmailId.value = "csufaemform@gmail.com";
-   SupervisorSearchEmailId.value = "mepacheco@fullerton.edu";
- //  SupervisorSearchEmailId.value = approverEmailId;
+     SupervisorEmail.value = approverEmailId;
+ //SupervisorSearchEmailId.value = "csufaemform@gmail.com";
+  // SupervisorSearchEmailId.value = "mepacheco@fullerton.edu";
+   SupervisorSearchEmailId.value = approverEmailId;
     if(this.value !== null){
       $.ajax({
         	type: 'GET',
@@ -1451,6 +1533,96 @@ EndDate.value = dateObj.toISOString().split('T')[0];
 	}
 }
 /**
+ * @function volunteer_form_volunteer_form.generated_LabRoom_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_LabRoom_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_LabPhone_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_LabPhone_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_VolunteerService_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_VolunteerService_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_VolunteerRole_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_VolunteerRole_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_VolunteerDuty_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_VolunteerDuty_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
  * @function volunteer_form_volunteer_form.generated_SupervisorNoCB2_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1459,7 +1631,6 @@ volunteer_form_volunteer_form.generated_SupervisorNoCB2_valueCommit0 = function 
     with(this) {
         with(scope) {
             if(this.value == "2"){
- // SupervisorNoCB2.value = null;
   textdraw_131515801694686162446.visible = true;
 }
 else{
@@ -1477,6 +1648,24 @@ volunteer_form_volunteer_form.generated_textdraw_131515801694686162446_init0 = f
     with(this) {
         with(scope) {
             this.visible = false;
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_VolunteerTravel_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_VolunteerTravel_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
         }
 	}
 }
@@ -1853,18 +2042,6 @@ if ((SupervisorNoCB.value == "2") && (AutoSUVCB.value === null && VanPCB.value =
 	}
 }
 /**
- * @function volunteer_form_volunteer_form.generated_textdraw_1_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-volunteer_form_volunteer_form.generated_textdraw_1_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.visible = false;
-        }
-	}
-}
-/**
  * @function volunteer_form_volunteer_form.generated_OCB_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1894,6 +2071,18 @@ else{
   Occupants.visible = false;
   Occupants.value = null;
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_textdraw_1_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_textdraw_1_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.visible = false;
         }
 	}
 }
@@ -1934,24 +2123,6 @@ volunteer_form_volunteer_form.generated_RoadNoCB_init0 = function (scope) {
 	}
 }
 /**
- * @function volunteer_form_volunteer_form.generated_RoadNoCB_valueCommit0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-volunteer_form_volunteer_form.generated_RoadNoCB_valueCommit0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if(this.value == "2"){
- // SupervisorNoCB2.value = null;
-  textdraw_131515801694686162446.visible = true;
-}
-else{
-  textdraw_131515801694686162446.visible = false;
-}
-        }
-	}
-}
-/**
  * @function volunteer_form_volunteer_form.generated_textdraw_15224519331694685_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1960,6 +2131,109 @@ volunteer_form_volunteer_form.generated_textdraw_15224519331694685_init0 = funct
     with(this) {
         with(scope) {
             this.visible = false;
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_VolunteerEquipment_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_VolunteerEquipment_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToSupervisor") {
+   this.mandatory = true ;
+}
+else{
+  this.mandatory = false ;
+}
+
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_VolunteerEquipment_valueCommit0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_VolunteerEquipment_valueCommit0 = function (scope) {
+    with(this) {
+        with(scope) {
+            debugger;
+
+if (this.value == "0") {
+  AutoclavesCB.enabled = true;
+  BloodCB.enabled = true;
+  CentrifugeCB.enabled = true; 
+  ChemicalsCB.enabled = true;
+  CompressedCB.enabled = true;
+  CryoCB.enabled = true;
+   DCMCB.enabled = true;
+   FormalCB.enabled = true;
+  LasersCB.enabled = true;
+  PaintsCB.enabled = true;
+  PowerCB.enabled = true;
+  RadiationCB.enabled = true;
+  SawsCB.enabled = true;
+  SharpsCB.enabled = true;
+  WorkCB.enabled = true;
+  SupervisorOtherCB.enabled = true;
+  SupervisorOtherTF.enabled = true;
+  NoneOfTheAbove.enabled = true;
+
+}
+else{ 
+  AutoclavesCB.enabled = false;
+  AutoclavesCB.value = null;
+  BloodCB.enabled = false;
+  BloodCB.value = null;
+  CentrifugeCB.enabled = false;
+  CentrifugeCB.value = null;
+  ChemicalsCB.enabled = false;
+  ChemicalsCB.value = null;
+  CompressedCB.enabled = false;
+  CompressedCB.value = null;
+  CryoCB.enabled = false;
+  CryoCB.value = null;
+  DCMCB.enabled = false;
+  DCMCB.value = null;
+  FormalCB.enabled = false;
+  FormalCB.value = null;
+  LasersCB.enabled = false;  
+  LasersCB.value = null; 
+  PaintsCB.enabled = false; 
+  PaintsCB.value = null;
+  PowerCB.enabled = false; 
+  PowerCB.value = null;
+  RadiationCB.enabled = false;
+  RadiationCB.value = null;  
+  SawsCB.enabled = false; 
+  SawsCB.value = null;
+  SharpsCB.enabled = false; 
+  SharpsCB.value = null;
+  WorkCB.enabled = false; 
+  WorkCB.value = null;
+  SupervisorOtherCB.enabled = false; 
+  SupervisorOtherCB.value = null;
+  SupervisorOtherTF.enabled = false; 
+  SupervisorOtherTF.value = null;
+  NoneOfTheAbove.enabled = false; 
+  NoneOfTheAbove.value = null;
+
+}
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_AutoclavesCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_AutoclavesCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -1986,13 +2260,25 @@ volunteer_form_volunteer_form.generated_AutoclavesCB_valueCommit1 = function (sc
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+  //showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_BloodCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_BloodCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2019,13 +2305,25 @@ volunteer_form_volunteer_form.generated_BloodCB_valueCommit1 = function (scope) 
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_CentrifugeCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_CentrifugeCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2052,13 +2350,25 @@ volunteer_form_volunteer_form.generated_CentrifugeCB_valueCommit1 = function (sc
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ //showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_ChemicalsCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_ChemicalsCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2085,13 +2395,25 @@ volunteer_form_volunteer_form.generated_ChemicalsCB_valueCommit1 = function (sco
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_CompressedCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_CompressedCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2118,13 +2440,25 @@ volunteer_form_volunteer_form.generated_CompressedCB_valueCommit1 = function (sc
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_CryoCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_CryoCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2151,13 +2485,25 @@ volunteer_form_volunteer_form.generated_CryoCB_valueCommit1 = function (scope) {
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_DCMCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_DCMCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2184,13 +2530,25 @@ volunteer_form_volunteer_form.generated_DCMCB_valueCommit1 = function (scope) {
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+//  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+//    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_FormalCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_FormalCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2217,13 +2575,25 @@ volunteer_form_volunteer_form.generated_FormalCB_valueCommit1 = function (scope)
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_LasersCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_LasersCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2250,13 +2620,25 @@ volunteer_form_volunteer_form.generated_LasersCB_valueCommit1 = function (scope)
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+//  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+   // guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_PaintsCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_PaintsCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2283,13 +2665,25 @@ volunteer_form_volunteer_form.generated_PaintsCB_valueCommit1 = function (scope)
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+  //showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_PowerCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_PowerCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2316,13 +2710,25 @@ volunteer_form_volunteer_form.generated_PowerCB_valueCommit1 = function (scope) 
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_RadiationCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_RadiationCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2349,13 +2755,25 @@ volunteer_form_volunteer_form.generated_RadiationCB_valueCommit1 = function (sco
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_SawsCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_SawsCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2382,13 +2800,25 @@ volunteer_form_volunteer_form.generated_SawsCB_valueCommit1 = function (scope) {
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+//    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_SharpsCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_SharpsCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2415,13 +2845,25 @@ volunteer_form_volunteer_form.generated_SharpsCB_valueCommit1 = function (scope)
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_WorkCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_WorkCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2448,13 +2890,25 @@ volunteer_form_volunteer_form.generated_WorkCB_valueCommit1 = function (scope) {
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null  ){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+//  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+ //   guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
     SupervisorDate.value = "";
 }
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_SupervisorOtherCB_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_SupervisorOtherCB_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
         }
 	}
 }
@@ -2491,8 +2945,8 @@ volunteer_form_volunteer_form.generated_SupervisorOtherCB_valueCommit1 = functio
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null && CryoCB.value === null && DCMCB.value === null && PaintsCB.value === null && PowerCB.value === null && SawsCB.value === null && WorkCB.vale === null){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
@@ -2507,6 +2961,18 @@ volunteer_form_volunteer_form.generated_SupervisorOtherCB_valueCommit1 = functio
  * @param {scope} scope in which code inside function will be executed.
  */
 volunteer_form_volunteer_form.generated_SupervisorOtherTF_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.enabled = false;
+        }
+	}
+}
+/**
+ * @function volunteer_form_volunteer_form.generated_NoneOfTheAbove_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+volunteer_form_volunteer_form.generated_NoneOfTheAbove_init0 = function (scope) {
     with(this) {
         with(scope) {
             this.enabled = false;
@@ -2547,8 +3013,8 @@ volunteer_form_volunteer_form.generated_NoneOfTheAbove_valueCommit1 = function (
     with(this) {
         with(scope) {
             if(NoneOfTheAbove.value === null && RadiationCB.value === null && LasersCB.value === null && ChemicalsCB.value === null && BloodCB.value === null && SharpsCB.value === null && AutoclavesCB.value === null && CentrifugeCB.value === null && CompressedCB.value === null && FormalCB.value === null && SupervisorOtherCB.value === null && CryoCB.value === null && DCMCB.value === null && PaintsCB.value === null && PowerCB.value === null && SawsCB.value === null && WorkCB.vale === null){
-  showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
-    guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
+ // showErrorModal("Alert !", "Please Select one of the Checkbox to indicate whether the volunteer will work with any of the following");
+  //  guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].supervisorPanel[0].supervisorSecondPanel[0].textdraw_15859246841694674449660[0]");
     SupervisorCB.value = null;
     SupervisorPrintName.value = "";
     SupervisorSignature.value = "";
@@ -3419,9 +3885,9 @@ if (StageIndicator.value === "ToDepartmentCoordinator")   {
      approverEmailId = approverName.substr(approverName.indexOf(' - ')+2, approverName.length-1);
      approverUserId =  approverEmailId.substr(1, approverEmailId.indexOf('@')-1);
      ChairSearchUserId.value = approverUserId;
-   // ChairSearchEmailId.value = approverEmailId;
-   ChairSearchEmailId.value = "mepacheco@fullerton.edu";
-   //  ChairSearchEmailId.value = "csufaemform@gmail.com";
+    ChairSearchEmailId.value = approverEmailId;
+ //  ChairSearchEmailId.value = "mepacheco@fullerton.edu";
+ //   ChairSearchEmailId.value = "csufaemform@gmail.com";
   } 
 }
         }
@@ -3558,9 +4024,9 @@ if (StageIndicator.value === "ToDepartmentCoordinator")   {
      approverEmailId = approverName.substr(approverName.indexOf(' - ')+2, approverName.length-1);
      approverUserId =  approverEmailId.substr(1, approverEmailId.indexOf('@')-1);
      DeanSearchUserId.value = approverUserId;
-  //   DeanSearchEmailId.value = approverEmailId;
-     DeanSearchEmailId.value = "mepacheco@fullerton.edu";
-   //  DeanSearchEmailId.value = "csufaemform@gmail.com";
+     DeanSearchEmailId.value = approverEmailId;
+   //  DeanSearchEmailId.value = "mepacheco@fullerton.edu";
+    // DeanSearchEmailId.value = "csufaemform@gmail.com";
   }
 }
         }
@@ -3769,8 +4235,9 @@ if (StageIndicator.value == "ToSupervisor")   {
      approverEmailId = approverName.substr(approverName.indexOf(' - ')+2, approverName.length-1);
      approverUserId =  approverEmailId.substr(1, approverEmailId.indexOf('@')-1);
      DeptCoSearchUserId.value = approverUserId;
-  //  DeptCoSearchEmailId.value = approverEmailId; 
-   DeptCoSearchEmailId.value = "mepacheco@FULLERTON.EDU";
+    DeptCoSearchEmailId.value = approverEmailId; 
+//   DeptCoSearchEmailId.value = "mepacheco@FULLERTON.EDU";
+  // DeptCoSearchEmailId.value = "csufaemform@gmail.com";
   }
 }
         }
@@ -4236,17 +4703,17 @@ if(StageIndicator.value === null){
 }
   
 
-SupervisorSearchEmailId.value = "mepacheco@FULLERTON.EDU";
+/*SupervisorSearchEmailId.value = "mepacheco@FULLERTON.EDU";
 DeptCoSearchEmailId.value = "mepacheco@FULLERTON.EDU";
 DeanSearchEmailId.value = "mepacheco@FULLERTON.EDU";
 ChairSearchEmailId.value = "mepacheco@FULLERTON.EDU";
-VolunteerEmail.value = "mepacheco@FULLERTON.EDU";
+VolunteerEmail.value = "mepacheco@FULLERTON.EDU";*/
   
-/*SupervisorSearchEmailId.value = "yjayaram@fullerton.edu";
-DeptCoSearchEmailId.value = "yjayaram@fullerton.edu";
-DeanSearchEmailId.value = "yjayaram@fullerton.edu";
-ChairSearchEmailId.value = "yjayaram@fullerton.edu";
-VolunteerEmail.value = "yjayaram@fullerton.edu";*/
+/*SupervisorSearchEmailId.value = "csufaemform@gmail.com";
+DeptCoSearchEmailId.value = "csufaemform@gmail.com";
+DeanSearchEmailId.value = "csufaemform@gmail.com";
+ChairSearchEmailId.value = "csufaemform@gmail.com";
+VolunteerEmail.value = "csufaemform@gmail.com";*/
 
  guideBridge.submit();
 }

@@ -54,8 +54,7 @@ $.ajax({
                     name_of_employee.value = (myresopnse[0].FIRST_NAME).concat(" "+myresopnse[0].LAST_NAME);
                   	name_of_employee1.value = (myresopnse[0].FIRST_NAME).concat(" "+myresopnse[0].LAST_NAME);
 					empUserId.value = myresopnse[0].EMP_USERID;
-                  //  employeeEmail.value = myresopnse[0].EMP_EMAIL_ID;
-                  employeeEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                    employeeEmail.value = myresopnse[0].EMP_EMAIL_ID;
                     gifModal.style.display = "none";
 
                 } else if (myresopnse.length > 1) {
@@ -78,7 +77,7 @@ $.ajax({
                     var table = document.createElement("table");
                     table.id = "tb";
                     var tr = table.insertRow(-1);
-                    var headings = ["", "First_Name", "Last_Name","SSN", "getDeptName", "getJobCode"];
+                    var headings = ["", "First Name", "Last Name","SSN", "Dept Name", "Job Code"];
                     for (var j = 0; j < headings.length; j++) {
                         var th = document.createElement("th");
                         th.innerHTML = headings[j];
@@ -99,13 +98,11 @@ $.ajax({
                         tabCell1.appendChild(button);
                         for (var l = 0; l < col.length; l++) {
                             var tabCell = tr.insertCell(-1);
-                          
-                          if(col[l] == "NATIONAL_ID"){
+                            if(col[l] == "NATIONAL_ID"){
                             tabCell.innerHTML = 'XXX' + '-' + 'XX' + '-' + (myresopnse[k][col[l]]).substr(5, 4);
                           }else{
                              tabCell.innerHTML = myresopnse[k][col[l]];
                           }
-                           
                         }
                     }
 
@@ -138,8 +135,7 @@ $.ajax({
                                 name_of_employee.value = (myresopnse[n].FIRST_NAME).concat(" "+myresopnse[n].LAST_NAME);
            				       	name_of_employee1.value = (myresopnse[n].FIRST_NAME).concat(" "+myresopnse[n].LAST_NAME);
                               empUserId.value = myresopnse[n].EMP_USERID;
-                    //employeeEmail.value = myresopnse[n].EMP_EMAIL_ID;
-                               employeeEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                    employeeEmail.value = myresopnse[n].EMP_EMAIL_ID;
                                 rButtonStatus = true;
                                 modal.style.display = "none";
                                 break;
@@ -253,16 +249,16 @@ domestic_partner_dependent_certification_domestic_partner_domestic_certification
             if(StageIndicator.value === null){
 if (this.value == 1) {
     
-        var dateString = new Date().toLocaleString("en-US", {
+        /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        Date_Initiated.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        Date_Initiated.value = getDateforAdaptiveForm();
 
         Date_Initiated.enabled = false;
          $.ajax({
@@ -374,7 +370,7 @@ domestic_partner_dependent_certification_domestic_partner_domestic_certification
             if(StageIndicator.value === "ToHR"){
 if (this.value == 1) {
     
-        var dateString = new Date().toLocaleString("en-US", {
+        /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -383,7 +379,7 @@ if (this.value == 1) {
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        Date_Approved.value = d;
+        Date_Approved.value = d;*/
 
         Date_Approved.enabled = false;
          $.ajax({
@@ -395,6 +391,7 @@ if (this.value == 1) {
                 success: function(myresopnse) {
                     var userValue = myresopnse.userName;
                     campus_representative.value = userValue;
+                  Date_Approved.value = myresopnse.SERVER_DATE;
                 },
                 error: function(error) {
                     alert("error block=" + error);
@@ -685,13 +682,13 @@ if(certifyCB2.value == "1" && name_of_domestic_partner1.value === null){
 
 
 if(flag === 0){
- // employeeEmail.value = "yjayaram@fullerton.edu";  
-   employeeEmail.value = "shreyas.manjunatha@thoughtfocus.com";  
+  //employeeEmail.value = "yjayaram@fullerton.edu";  
+ 
    aftiaDescCWID.value = (First_Name.value + " " + Last_Name.value);
   if(Last_Name.value !== null){
-    EmailSubject.value = "Test - Domestic Partner Certification - "+Last_Name.value;
+    EmailSubject.value = "Domestic Partner Certification - "+Last_Name.value;
   }else{
-    EmailSubject.value = "Test - Domestic Partner Certification";
+    EmailSubject.value = "Domestic Partner Certification";
   }
 guideBridge.submit();
 }

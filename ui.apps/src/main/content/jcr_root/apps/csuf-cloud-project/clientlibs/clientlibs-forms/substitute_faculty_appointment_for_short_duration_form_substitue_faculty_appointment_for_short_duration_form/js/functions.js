@@ -37,8 +37,7 @@ if (StageIndicator.value === null) {
                       	hidden_cwid.value = userDetailsResponse[0].EMPLID;
                       	hidden_deptID.value = userDetailsResponse[0].DEPTID;
                       	hidden_initiator_userID.value = userDetailsResponse[0].EMPUSERID; 
-                      	//hidden_initiator_email.value = userDetailsResponse[0].EMAILID;
-                       	hidden_initiator_email.value = "shreyas.manjunatha@thoughtfocus.com";
+                      	hidden_initiator_email.value = userDetailsResponse[0].EMAILID;
                         
                         gifModal.style.display = "none";
 
@@ -662,12 +661,11 @@ var gifModal = document.getElementById('gifModal');
            var modal = document.getElementById('myModal');
                 var span = document.getElementsByClassName("close")[0];
             if (userDetailsResponse.length > 0) {
-              	EmployeeEmailBackup.visible = false;
+              	EmployeeEmailBackup.visible = false; // added on 08112023
                 
                 //CMSPosNo.value = userDetailsResponse[0].POSITION_NBR;
               	hidden_faculty_userID.value = userDetailsResponse[0].EMP_USERID;
-             // 	hidden_faculty_email.value = userDetailsResponse[0].EMAILID;
-              hidden_faculty_email.value = "shreyas.manjunatha@thoughtfocus.com";
+              	hidden_faculty_email.value = userDetailsResponse[0].EMAILID;
                 FirstName.value=userDetailsResponse[0].FIRST_NAME;
               LastName.value=userDetailsResponse[0].LAST_NAME;
               EmpName.value = FirstName.value +" "+LastName.value;
@@ -681,7 +679,7 @@ var gifModal = document.getElementById('gifModal');
 
             } 
          else if (userDetailsResponse.length > 1) {
-           EmployeeEmailBackup.visible = false;
+           EmployeeEmailBackup.visible = false;//added on 08112023
                     gifModal.style.display = "none";
                     modal.style.display = "block";
 
@@ -745,8 +743,7 @@ var gifModal = document.getElementById('gifModal');
                                 rButtonStatus = false;
                             } else {
                                 hidden_faculty_userID.value = userDetailsResponse[n].EMP_USERID;
-              //	hidden_faculty_email.value = userDetailsResponse[n].EMAILID;
-                              	hidden_faculty_email.value ="shreyas.manjunatha@thoughtfocus.com";
+              	hidden_faculty_email.value = userDetailsResponse[n].EMAILID;
                 FirstName.value=userDetailsResponse[n].FIRST_NAME;
               LastName.value=userDetailsResponse[n].LAST_NAME;
               EmpName.value = FirstName.value +" "+LastName.value;
@@ -773,7 +770,7 @@ var gifModal = document.getElementById('gifModal');
 
                 }
             else {
-                EmpName.enabled = true;
+               EmpName.enabled = true;
                  EmployeeEmailBackup.value = "";
                 EmployeeEmailBackup.visible = true;
                 EmployeeEmailBackup.mandatory = true;
@@ -836,11 +833,10 @@ function getChairDeanDetails(deptId){
                 if(chairDeanDetails[0].CHAIR_NAME === ""){
                   hidden_chair_name.value = "Administrator";
                 }
-				//hidden_chair_email.value = chairDeanDetails[0].CHAIR_EMAIL;
-				hidden_chair_email.value = "shreyas.manjunatha@thoughtfocus.com";
-				////hidden_dean_userID.value = chairDeanDetails[0].DEAN_USERID;
-				////hidden_dean_name.value = chairDeanDetails[0].DEAN_NAME;
-				////hidden_dean_email.value = chairDeanDetails[0].DEAN_EMAIL;
+				hidden_chair_email.value = chairDeanDetails[0].CHAIR_EMAIL;
+				//hidden_dean_userID.value = chairDeanDetails[0].DEAN_USERID;
+				//hidden_dean_name.value = chairDeanDetails[0].DEAN_NAME;
+				//hidden_dean_email.value = chairDeanDetails[0].DEAN_EMAIL;
 
 				gifModal.style.display = "none";
 
@@ -863,9 +859,8 @@ if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
         dataType: 'json',
         success: function(myresopnse) {
             if (myresopnse.length !== 0) {
-                //hidden_dean_email.value = myresopnse[0].EMP_EMAIL;
-              	//hidden_dean_email.value = "yjayaram@fulleron.edu";
-              hidden_dean_email.value = "shreyas.manjunatha@thoughtfocus.com";
+                hidden_dean_email.value = myresopnse[0].EMP_EMAIL;
+              	hidden_dean_email.value = "yjayaram@fulleron.edu";
                 hidden_dean_name.value = myresopnse[0].EMPNAME;
                 hidden_dean_userID.value = myresopnse[0].EMP_USERID;
               
@@ -1043,8 +1038,8 @@ function getChairDeanDetails(deptId){
                 if(chairDeanDetails[0].CHAIR_NAME === ""){
                   hidden_chair_name.value = "Administrator";
                 }
-				//hidden_chair_email.value = chairDeanDetails[0].CHAIR_EMAIL;
-                hidden_chair_email.value = "shreyas.manjunatha@thoughtfocus.com";
+				hidden_chair_email.value = chairDeanDetails[0].CHAIR_EMAIL;
+                
 			
 
 				gifModal.style.display = "none";
@@ -1067,9 +1062,7 @@ function getDean(college){
         dataType: 'json',
         success: function(myresopnse) {
             if (myresopnse.length !== 0) {
-               // hidden_dean_email.value = myresopnse[0].EMP_EMAIL;
-              	//hidden_dean_email.value = "yjayaram@fulleron.edu";
-              	hidden_dean_email.value = "shreyas.manjunatha@thoughtfocus.com";
+                hidden_dean_email.value = myresopnse[0].EMP_EMAIL;
                 hidden_dean_name.value = myresopnse[0].EMPNAME;
                 hidden_dean_userID.value = myresopnse[0].EMP_USERID;
               
@@ -1121,10 +1114,8 @@ substitute_faculty_appointment_for_short_duration_form_substitue_faculty_appoint
             debugger;
 if(StageIndicator.value === null){
   if(this.value !== null){
-   // hidden_faculty_email.value = this.value;
-       hidden_faculty_email.value = "shreyas.manjunatha@thoughtfocus.com";
-   // var email = this.value;
-     var email =  "shreyas.manjunatha@thoughtfocus.com";
+    hidden_faculty_email.value = this.value;
+    var email = this.value;
     if(email.includes("@")){
       hidden_faculty_userID.value = email.substring(0, email.indexOf("@"));
     }else{
@@ -1206,6 +1197,8 @@ substitute_faculty_appointment_for_short_duration_form_substitue_faculty_appoint
             if(this.value !== null){
   	CSUFEmpNo.value = null;
 }
+
+// added on 08112023 line 6-12
 if(StageIndicator.value === null || StageIndicator.value == "ToDeptCoordinator"){ 
   if(this.value !== null){ 
    CurrCSUFEmp.mandatory = true;  
@@ -1361,8 +1354,7 @@ substitute_faculty_appointment_for_short_duration_form_substitue_faculty_appoint
 substitute_faculty_appointment_for_short_duration_form_substitue_faculty_appointment_for_short_duration_form.generated_OptionalReviewerSelectionPanel_init0 = function (scope) {
     with(this) {
         with(scope) {
-            
-if(StageIndicator.value == "ToDeptCoordinator" || StageIndicator.value === null){
+            if(StageIndicator.value == "ToDeptCoordinator" || StageIndicator.value === null){
    this.visible = true;
 }else{
   if(OptionalReviewerDropDown.value === null){
@@ -1375,11 +1367,11 @@ if(StageIndicator.value == "ToDeptCoordinator" || StageIndicator.value === null)
 	}
 }
 /**
- * @function substitute_faculty_appointment_for_short_duration_form_substitue_faculty_appointment_for_short_duration_form.generated_textbox1690786435633_valueCommit0
+ * @function substitute_faculty_appointment_for_short_duration_form_substitue_faculty_appointment_for_short_duration_form.generated_textbox1691742977695_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
  */
-substitute_faculty_appointment_for_short_duration_form_substitue_faculty_appointment_for_short_duration_form.generated_textbox1690786435633_valueCommit0 = function (scope) {
+substitute_faculty_appointment_for_short_duration_form_substitue_faculty_appointment_for_short_duration_form.generated_textbox1691742977695_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
             if (StageIndicator.value === null  || StageIndicator.value == "ToDeptCoordinator") {
@@ -1398,9 +1390,8 @@ substitute_faculty_appointment_for_short_duration_form_substitue_faculty_appoint
                     //appResult.push("Select Optional Reviewer");
                     for (var i = 0; i < fundApproverResult.length; i++) {
                         var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
-                       // //var uid = fundApproverResult[i].USERID;
-                       // var uid = fundApproverResult[i].EMAILID;
-                        var uid = "shreyas.manjunatha@thoughtfocus.com";
+                        //var uid = fundApproverResult[i].USERID;
+                        var uid = fundApproverResult[i].EMAILID;
                         var idItem = i + 1;
                         //var jbcode = item.text;
                         appResult.push(item + " - " + uid);
@@ -1478,10 +1469,7 @@ function getEmployeeDetails(approverEmplId) {
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         OptionalReviewerUserId.value = myresopnse[0].EMP_USERID;
-                       // OptionalReviewerEmailId.value = myresopnse[0].EMAILID;
-                     // OptionalReviewerEmailId.value = "julnunez@FULLERTON.EDU";
-                       OptionalReviewerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-                        //// AcademicDepartmentReviewerEmailId.value = "yjayaram@fullerton.edu";    
+                        OptionalReviewerEmailId.value = myresopnse[0].EMAILID;
                     } else {
                         OptionalReviewerName.value = "";
                         OptionalReviewerUserId.value = "";
@@ -2132,21 +2120,19 @@ else if(CSUFEmpYes.value === null && CSUFEmpNo.value === null){
 else{
 	aftiaDescCWID.value = EmpName.value + " "+ CWID.value;
 	if(DeptUnitNum.value !== null){
-	EmailSubject.value = "Test Substitute Faculty Appointment for Short Duration - " + EmpName.value+", "+DeptUnitNum.value;
+	EmailSubject.value = "Substitute Faculty Appointment for Short Duration - " + EmpName.value+", "+DeptUnitNum.value;
   }else{
-    EmailSubject.value = "Test Substitute Faculty Appointment for Short Duration - " + EmpName.value;
+    EmailSubject.value = "Substitute Faculty Appointment for Short Duration - " + EmpName.value;
   }
   
-	//var testEmail = "julnunez@FULLERTON.EDU";
-  var testEmail = "shreyas.manjunatha@thoughtfocus.com";
+	/*var testEmail = "nvadlakunta@fullerton.edu";
  
    
   
   	hidden_initiator_email.value = testEmail;
 	hidden_chair_email.value = testEmail;
 	hidden_dean_email.value = testEmail;
-	hidden_faculty_email.value = testEmail;
-    OptionalReviewerEmailId.value = testEmail;
+	hidden_faculty_email.value = testEmail;*/
 	
 	guideBridge.submit();
 }

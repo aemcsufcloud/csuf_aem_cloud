@@ -75,7 +75,6 @@ if(StageIndicator.value === "ToInitiatorRenewal ") {
   ApprovingRenewalSignDate.visible = false;
 
     driverInformationPanel.visible = true;
-   // driverInformationPanel.enabled = false;
   
    ExpiredDate.enabled = true;
    DriverNumber.enabled = false;
@@ -164,12 +163,7 @@ authorization_private_vehicle_external_form_std_261_authorization_privately_owne
 if (StageIndicator.value === null) {
     $.ajax({
         type: 'GET',
-        /*url: "/bin/getCaseID",*/
-		 url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
+        url: "/bin/getCaseID",
         dataType: 'json',
         success: function(myresponse) {
             CaseId.value = myresponse.CASEID;
@@ -290,6 +284,43 @@ if (StageIndicator.value === null) {
 	}
 }
 /**
+ * @function authorization_private_vehicle_external_form_std_261_authorization_privately_owned_vehicles_external_form.generated_SupportingDocument1_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+authorization_private_vehicle_external_form_std_261_authorization_privately_owned_vehicles_external_form.generated_SupportingDocument1_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value === null){
+var filePath = SupportingDocument1.fileAttachment.value;
+//alert("filePath: " + filePath);
+var flag = 0;
+if(flag === 0){
+if(checkSupDocMimeType(filePath) === true){
+  showErrorModal("Älert!","Only PDF, JPEG, PNG, JPG, TIF, TIFF files are allowed");
+  SupportingDocument1.fileAttachment.value = null; 
+  flag = 1;
+}else{
+  flag = 0;
+}
+}
+if(flag === 0){
+var fname = replaceSplCharInFileName(filePath);
+if(fname !== false){
+  SupportingDocument1.fileAttachment.value = fname;
+}
+}
+if(SupportingDocument1.fileAttachment.value !== null){
+	doc1.value = SupportingDocument1.fileAttachment.value;
+}
+else{
+    doc1.value = "";
+}
+}
+        }
+	}
+}
+/**
  * @function authorization_private_vehicle_external_form_std_261_authorization_privately_owned_vehicles_external_form.generated_SupportingDocument2_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -325,6 +356,43 @@ if (StageIndicator.value === null) {
         var doc2NewName = ((filePath.replace(/[.](?=.*[.])/g, "_")).replace(/\s+/g, '_')).replace(/`|’|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g, '_');
         SupportingDocument2.fileAttachment.value = doc2NewName;
     }
+}
+        }
+	}
+}
+/**
+ * @function authorization_private_vehicle_external_form_std_261_authorization_privately_owned_vehicles_external_form.generated_SupportingDocument2_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+authorization_private_vehicle_external_form_std_261_authorization_privately_owned_vehicles_external_form.generated_SupportingDocument2_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value === null){
+var filePath = SupportingDocument2.fileAttachment.value;
+//alert("filePath: " + filePath);
+var flag = 0;
+if(flag === 0){
+if(checkSupDocMimeType(filePath) === true){
+  showErrorModal("Älert!","Only PDF, JPEG, PNG, JPG, TIF, TIFF files are allowed");
+  SupportingDocument2.fileAttachment.value = null; 
+  flag = 1;
+}else{
+  flag = 0;
+}
+}
+if(flag === 0){
+var fname = replaceSplCharInFileName(filePath);
+if(fname !== false){
+  SupportingDocument2.fileAttachment.value = fname;
+}
+}
+if(SupportingDocument2.fileAttachment.value !== null){
+	doc2.value = SupportingDocument2.fileAttachment.value;
+}
+else{
+    doc2.value = "";
+}
 }
         }
 	}
@@ -542,7 +610,6 @@ $.ajax({
     url: "/bin/getLoggedUserId",
     dataType: 'json',
     success: function(myresopnse) {
-      //  gifModal.style.display = "block";
         
       workflow_initiator.value = myresopnse.userId;
     }
@@ -723,7 +790,7 @@ authorization_private_vehicle_external_form_std_261_authorization_privately_owne
             
    aftiaDescCWID.value = InitiatorFirstName.value + " " + InitiatorLastName.value;
    InitiatorName.value = InitiatorFirstName.value + " " + InitiatorLastName.value;
-   EmailSubject.value = "Test - Authorization To Use Privately Owned Vehicles -" + " " + InitiatorName.value;
+   EmailSubject.value = "Authorization To Use Privately Owned Vehicles -" + " " + InitiatorName.value;
 
 guideBridge.submit();
         }

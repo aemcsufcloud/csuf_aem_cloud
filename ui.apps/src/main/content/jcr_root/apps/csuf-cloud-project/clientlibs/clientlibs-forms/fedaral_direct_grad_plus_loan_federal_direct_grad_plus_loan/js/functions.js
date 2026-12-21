@@ -60,8 +60,8 @@ function getStudentDetails(userValue) {
                 StudentCWID.value = response[0].EMPLID;
                
                 //  studentIDNumber.value = response[0].student_ID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
+                
                 HiddenStudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].student_ID;
 
@@ -401,8 +401,7 @@ function getStudentDetails(userValue) {
                 StudentCWID.value = response[0].EMPLID;
 
                 //  studentIDNumber.value = response[0].student_ID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].student_ID;
 
@@ -612,7 +611,7 @@ function getCDAFinancialAidYear(financialAidYear) {
 }
 
 function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
-  debugger;
+ 
     var tableName = "AEM_FEDERAL_DIRECT_GRAD_LOAN";
     var financialAidDecisionColumnName = "FINANCIAL_AID_DECISION";
     var financialAidYearColumnName = "FINANCIAL_AID_YEAR";
@@ -644,314 +643,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
         });
     }
 }
-        }
-	}
-}
-/**
- * @function fedaral_direct_grad_plus_loan_federal_direct_grad_plus_loan.generated_guideRootPanel_init3
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-fedaral_direct_grad_plus_loan_federal_direct_grad_plus_loan.generated_guideRootPanel_init3 = function (scope) {
-    with(this) {
-        with(scope) {
-            var flag;
-if (StageIndicator.value === null) {
-    $.ajax({
-        type: 'GET',
-        url: "/bin/getLoggedUserId",
-        dataType: 'json',
-        success: function(response) {
-            // gifModal.style.display = "block";
 
-            var userValue = response.userId;
-            //var userValue = 'veronica.maciel'; // two Aid Year
-            // var userValue = 'majesticallexi'; // one Aid Year
-            //var userValue = 'mchoi88';			 	// no Aid Year
-            workflow_initiator.value = userValue;
-
-            getStudentDetails(userValue);
-
-            /*var boldTextCHK = document.querySelectorAll(".boldText label"); // To make the checkbox labels bold
-		for(var a=0; a<boldTextCHK.length; a++){
-			boldTextCHK[a].style.fontWeight = 'bold';
-		}*/
-        },
-        error: function(error) {
-            alert("error block=" + error);
-        }
-    });
-}
-
-function getStudentDetails(userValue) {
-    $.ajax({
-        type: 'GET',
-        // url: "/bin/getStudentPeronalInformationWithUserID",
-        url: "/bin/getCitizenShipData",
-
-        data: {
-            action: "CV_USER_DETAILS",
-            userID: userValue
-        },
-
-        dataType: 'json',
-        success: function(response) {
-            if (response.length >= 1) {
-
-                var CWID = response[0].EMPLID;
-                getStudentAidYearDetails(CWID);
-                //var aidYearFlag = getStudentAidYearDetails(studentCWID);
-                cwid.value = response[0].EMPLID;
-                lastName.value = response[0].LAST_NAME;
-                firstName.value = response[0].FIRST_NAME;
-                HiddenStudentUserID.value = response[0].USERID;
-                PrintStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
-                StudentCWID.value = response[0].EMPLID;
-
-                //  studentIDNumber.value = response[0].student_ID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-                HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
-                //StudentCWID.value = response[0].student_ID;
-
-            } else {
-                showErrorModal("Alert!", "No matching records found");
-            }
-        },
-        error: function(error) {
-            alert("error block=" + error);
-        }
-    });
-}
-
-
-function getStudentAidYearDetails(CWID) {
-    $.ajax({
-        type: 'GET',
-        url: "/bin/getTaxFilingStatementDetails",
-        data: {
-            action: 'STUDENT_DETAILS',
-            cwid: CWID
-        },
-        dataType: 'json',
-        success: function(response) {
-            if (response.length > 0) {
-                var aidYears = [];
-                var aidYearsObj = {};
-                var identifyAidYearFlag;
-                for (var a = 0; a < response.length; a++) {
-                    aidYears.push(response[a]);
-                }
-
-                for (var b = 0; b < aidYears.length; b++) {
-                    aidYearsObj = aidYears[b];
-                    for (var key in aidYearsObj) {
-                        if ("AID_YEAR" == key) {
-                            identifyAidYearFlag = "OneAidYear";
-                        } else if ("SECOND_AID_YEAR" == key) {
-                            identifyAidYearFlag = "TwoAidYear";
-                        }
-                    }
-                }
-
-                var typeOfAidYear = "";
-                typeOfAidYear = getUrlParameters('aidYear');
-
-                if (typeOfAidYear == "0") {
-                    singleAidYear();
-                } else if (typeOfAidYear == "1") {
-                    singleAidYear();
-                } else if ((identifyAidYearFlag == "OneAidYear") && (typeOfAidYear != "0" && typeOfAidYear != "1")) {
-                    singleAidYear();
-                } else if ((identifyAidYearFlag == "TwoAidYear") && (typeOfAidYear != "0" && typeOfAidYear != "1")) {
-                    //aidYearPopup();
-                    singleAidYear();
-                } else {
-                    //showErrorModal("Alert !", "No matching records found for the Aid Year");
-                    singleAidYear();
-                }
-            } else {
-                //showErrorModal("Alert !", "No matching records found");
-                singleAidYear();
-            }
-        }
-    });
-}
-
-
-// Validation for aidYear=0 - 2021-2022 or aidYear=1 - 2022-2023
-
-function singleAidYear() {
-    var typeOfAidYear = getUrlParameters('aidYear');
-    var financialAidYearVal = "";
-    var formCodeVal = "";
-
-    //var financialAidvalues = getAidYearValuesOnSingleAidYear();
-    var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated();
-
-    if (typeOfAidYear == '0') {
-        financialAidYearVal = financialAidvalues.FinAidYearZero;
-        aidYear.value = financialAidvalues.AidYearZero - 1;
-        financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYear.value;
-        formCode.value = "F0GPLS";
-        formCodeVal = "F0GPLS";
-        getCDAFinancialAidYear(aidYearValue);
-        checkforDuplicateSubmissions(formCodeVal, financialAidYearVal);
-    } else if (typeOfAidYear == '1') {
-        financialAidYearVal = financialAidvalues.FinAidYearOne;
-        aidYear.value = financialAidvalues.AidYearOne - 1;
-        financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYear.value;
-        formCode.value = "F1GPLS";
-        formCodeVal = "F1GPLS";
-        getCDAFinancialAidYear(aidYearValue);
-        checkforDuplicateSubmissions(formCodeVal, financialAidYearVal);
-    } else {
-        financialAidYearVal = financialAidvalues.FinAidYearGeneral;
-        aidYear.value = financialAidvalues.AidYearGeneral - 1;
-        financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYear.value;
-        formCode.value = financialAidvalues.FormCodeGeneral + "GPLS";
-        formCodeVal = financialAidvalues.FormCodeGeneral + "GPLS";
-        //financialAidYearVal1.value = "1997";
-        getCDAFinancialAidYear(aidYearValue);
-        checkforDuplicateSubmissions(formCodeVal, financialAidYearVal);
-    }
-
-    if (StageIndicator.value !== null) {
-        aidYearValue = financialAidYear.value;
-        getCDAFinancialAidYear(aidYearValue);
-    }
-}
-
-function aidYearPopup() {
-    var modal = document.getElementById("myModal");
-    var span = document.getElementsByClassName("close")[0];
-    var formCodeVal = "";
-
-    var financialAidvalues = getAidYearValuesOnPopup();
-
-    modal.style.display = "block";
-    span.onclick = function() {
-
-        if ((document.getElementById("button1").checked === false) && (document.getElementById("button2").checked === false)) {
-            modal.style.display = "block";
-            showErrorModal("Alert!", "Please select the financial aid year");
-
-        } else {
-            modal.style.display = "none";
-        }
-    };
-
-    document.getElementById("button1").onclick = function() {
-        modal.style.display = "none";
-        var financialAidYearVal = financialAidvalues.FinAidYearOne;
-        aidYear.value = financialAidvalues.AidYearOne - 1;
-        financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYear.value;
-        formCode.value = financialAidvalues.FinAidYearFormCodeOne + "GPLS";
-        formCodeVal = financialAidvalues.FinAidYearFormCodeOne + "GPLS";
-        getCDAFinancialAidYear(aidYearValue);
-        checkforDuplicateSubmissions(formCodeVal, financialAidYearVal);
-
-    };
-
-    document.getElementById("button2").onclick = function() {
-        modal.style.display = "none";
-        var financialAidYearVal = financialAidvalues.FinAidYearTwo;
-        aidYear.value = financialAidvalues.AidYearTwo - 1;
-        financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYear.value;
-        formCode.value = financialAidvalues.FinAidYearFormCodeTwo + "GPLS";
-        formCodeVal = financialAidvalues.FinAidYearFormCodeTwo + "GPLS";
-        getCDAFinancialAidYear(aidYearValue);
-        checkforDuplicateSubmissions(formCodeVal, financialAidYearVal);
-
-    };
-}
-
-
-if (StageIndicator.value !== null) {
-
-    aidYearValue = financialAidYear.value;
-    getCDAFinancialAidYear(aidYearValue);
-}
-
-function getCDAFinancialAidYear(financialAidYear) {
-    var financialAidYearVal = financialAidYear;
-    var taxFilingYear = aidYear.value;
-    //var taxFilingYear1= aidYear.value-1;
-
-    var aidYearVal = aidYear.value;
-    var textChange = getUniqueStatements("FEDERAL_DIRECT_GRAD_PLUS_LOAN", aidYearVal, "");
-
-    var headingTextVal = "<p><b>FEDERAL DIRECT GRAD PLUS LOAN APPLICATION (".concat(financialAidYear).concat(")</b></p>");
-    var formCodeTextVal = "<p><b>" + formCode.value + "</b></p>";
-
-    var declarationTextOneChange = textChange.DeclarationTextOne;
-    var ApplicationDate1Change = textChange.ApplicationDate1;
-    var ApplicationDate2Change = textChange.ApplicationDate2;
-    var ApplicationDate3Change = textChange.ApplicationDate3;
-    var ApplicationDate4Change = textChange.ApplicationDate4;
-
-    var declarationTextOne = "<b><i> Is this your FIRST Grad PLUS Loan application for ".concat(declarationTextOneChange).concat(" Academic Year?</i></b>");
-
-    var ApplicationDate1 = "<li>&nbsp;Fall only loans processing begins late July deadline - ".concat(ApplicationDate1Change).concat("</li>");
-    var ApplicationDate2 = "<li>&nbsp;Academic Year processing begins late July deadline - ".concat(ApplicationDate2Change).concat("</li>");
-    var ApplicationDate3 = "<li>&nbsp;Spring only loans processing begins early January deadline - ".concat(ApplicationDate3Change).concat("</li>");
-    var ApplicationDate4 = "<li>&nbsp;Summer loans processing begins ".concat(ApplicationDate4Change).concat("</li>");
-
-    HeadingYear.value = financialAidYear;
-    LoanReqYear.value = declarationTextOneChange;
-    ApplicationDateYear1.value = ApplicationDate1Change;
-    ApplicationDateYear2.value = ApplicationDate2Change;
-    ApplicationDateYear3.value = ApplicationDate3Change;
-    ApplicationDateYear4.value = ApplicationDate4Change;
-
-    $("#F0GPLSHeadingText").html(headingTextVal);
-    $("#F0GPLSDeclationOne").html(declarationTextOne);
-    $("#F0GPLSApplicationDate1").html(ApplicationDate1);
-    $("#F0GPLSApplicationDate2").html(ApplicationDate2);
-    $("#F0GPLSApplicationDate3").html(ApplicationDate3);
-    $("#F0GPLSApplicationDate4").html(ApplicationDate4);
-    $("#F0GPLSFormCode").html(formCodeTextVal);
-
-}
-
-function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
-  debugger;
-    var tableName = "AEM_FEDERAL_DIRECT_GRAD_LOAN";
-    var financialAidDecisionColumnName = "FINANCIAL_AID_DECISION";
-    var financialAidYearColumnName = "FINANCIAL_AID_YEAR";
-    var formCodeColumnName = "FORM_CODE";
-    var faDecision = "1";
-    if (StageIndicator.value === null) {
-        $.ajax({
-            type: 'GET',
-            url: "/bin/getCitizenShipData",
-            data: {
-                action: 'CV_UPDATED_DUPLICATE_CHECK',
-                cwid: cwid.value,
-                faDecisionColumnName: financialAidDecisionColumnName,
-                tableName: tableName,
-                formCodeColumnName: formCodeColumnName,
-                formCode: formCodeVal,
-                faDecision: faDecision,
-                financialAidYear: financialAidYearVal,
-                financialAidYearColumn: financialAidYearColumnName
-            },
-            dataType: 'json',
-            success: function(myresponse) {
-                if (myresponse.length >= 1) {
-                    showErrorModal("Alert!", "Duplicate submissions are not allowed");
-                    submit1607673526985.enabled = false;
-                }
-
-            },
-        });
-    }
-}
         }
 	}
 }
@@ -1051,7 +743,7 @@ fedaral_direct_grad_plus_loan_federal_direct_grad_plus_loan.generated_Date_1_ini
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+      /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -1059,25 +751,8 @@ fedaral_direct_grad_plus_loan_federal_direct_grad_plus_loan.generated_Date_1_ini
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        this.value = date;
-}
-        }
-	}
-}
-/**
- * @function fedaral_direct_grad_plus_loan_federal_direct_grad_plus_loan.generated_Date_1_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-fedaral_direct_grad_plus_loan_federal_direct_grad_plus_loan.generated_Date_1_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger; 
-if(StageIndicator.value === null){
-	  this.enabled = false;
-
-  Date_1.value = getDateforAdaptiveForm();
+        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1396,13 +1071,14 @@ fedaral_direct_grad_plus_loan_federal_direct_grad_plus_loan.generated_generateDO
 
 function getPdf() {
     console.log("in view pdf");
+
     window.guideBridge.getDataXML({
         success: function(result) {
            console.log("in view pdf="+result.data);
             var jsonData = new FormData();
             jsonData.append('data', result.data.replace(/&amp;/g, 'and'));
-            jsonData.append('formPath', '/content/forms/af/fedaral-direct-grad-plus-loan/federal-direct-grad-plus-loan');
-            jsonData.append('fileName', HiddenStudentName.value);          
+            jsonData.append('formPath', '/content/forms/af/fedaral-direct-grad-plus-loan/fedaral-direct-grad-plus-loan');
+            jsonData.append('fileName', firstName.value+"_"+lastName.value + "(" + cwid.value + ")" + "_" + Date.now());           
             console.log("jsonData: " + jsonData);
             var xhr = new XMLHttpRequest();
             xhr.open('POST', '/bin/getDoR', true);
@@ -1478,7 +1154,6 @@ fedaral_direct_grad_plus_loan_federal_direct_grad_plus_loan.generated_submit1607
 if(cwid.value !== null){
   aftiaDescCWID.value = HiddenStudentName.value +" "+cwid.value;
   EmailSubject.value = "Federal Direct GRAD Plus Loan Application - "+cwid.value;
-  HiddenStudentEmail.value="shreyas.manjunatha@thoughtfocus.com";
 }
 
 guideBridge.submit();

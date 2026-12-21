@@ -568,7 +568,7 @@ timebase_change_request_timebase_change_request.generated_CHRSID_init1 = functio
 timebase_change_request_timebase_change_request.generated_CHRSID_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
+            
 if(StageIndicator.value === null && formSavedStatus.value === null){
 
 	if (UserLookupFlag.value !== this.value) {
@@ -592,7 +592,7 @@ if(StageIndicator.value === null && formSavedStatus.value === null){
 				  
 					var modal = document.getElementById('myModal');
 					var span = document.getElementsByClassName("close")[0];
-				  debugger;
+				  
 					if (myresopnse.length === 1) {
 					  
 						  FirstName.value = myresopnse[0].FIRST_NAME;
@@ -1212,7 +1212,7 @@ timebase_change_request_timebase_change_request.generated_appropriateAdminNameLi
                   	  HiddenAppropriateAdministrator.value = myresponse[0].FIRST_NAME + " " + myresponse[0].LAST_NAME;
                       HiddenAppropriateAdminUserId.value = myresponse[0].USER_ID;
 					  //HiddenDepartmentHeadEmail.value = myresponse[0].USER_ID.concat("@FULLERTON.EDU");    
-                  	  HiddenAppropriateAdminEmail.value = "shreyas.manjunatha@thoughtfocus.com";                 
+                  	  HiddenAppropriateAdminEmail.value = "pushpa.kawadi@thoughtfocus.com";                 
 					  
 					  gifModal.style.display = "none";
                       
@@ -1459,15 +1459,15 @@ timebase_change_request_timebase_change_request.generated_checkSign_copy_1_value
 if(this.value === "1"){
   var userValue;
  if(MPPDate.value === null){
- var dateString = new Date().toLocaleString("en-US", {
+ /*var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-	MPPDate.value = d;
+            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+	MPPDate.value = getDateforAdaptiveForm();
   
    MPPDate.enabled = false;
 }
@@ -1513,15 +1513,15 @@ timebase_change_request_timebase_change_request.generated_checkbox1609840134111_
 if(this.value === "1"){
   var userValue;
  if(AdminDate.value === null){
- var dateString = new Date().toLocaleString("en-US", {
+ /*var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-	AdminDate.value = d;
+            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+	AdminDate.value = getDateforAdaptiveForm();
   
    AdminDate.enabled = false;
 }
@@ -1567,15 +1567,15 @@ timebase_change_request_timebase_change_request.generated_checkbox_7535279671610
 if(this.value === "1"){
   var userValue;
  if(HRDivCooDate.value === null){
- var dateString = new Date().toLocaleString("en-US", {
+ /*var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-	HRDivCooDate.value = d;
+            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+	HRDivCooDate.value = getDateforAdaptiveForm();
   
    HRDivCooDate.enabled = false;
 }
@@ -1621,15 +1621,15 @@ timebase_change_request_timebase_change_request.generated_HRCompCB_valueCommit0 
 if(this.value === "1"){
   var userValue;
  if(HRDate.value === null){
- var dateString = new Date().toLocaleString("en-US", {
+ /*var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-	HRDate.value = d;
+            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+	HRDate.value = getDateforAdaptiveForm();
   
    HRDate.enabled = false;
 }
@@ -1675,15 +1675,15 @@ timebase_change_request_timebase_change_request.generated_PayrollCB_valueCommit0
 if(this.value === "1"){
   var userValue;
  if(PayrollDate.value === null){
- var dateString = new Date().toLocaleString("en-US", {
+ /*var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
             }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
             var curyearDay = dateObject.getDate();
-            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-	PayrollDate.value = d;
+            var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+	PayrollDate.value = getDateforAdaptiveForm();
   
    PayrollDate.enabled = false;
 }
@@ -1756,9 +1756,7 @@ if(StageIndicator.value === null && formSavedStatus.value === null){
         dataType: 'json',
         success: function(managerDetails) {
               ManagerUserID.value = managerDetails[0].MANAGER_EMP_USERID; 
-              //ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
-            // ManagerEmailID.value = "yjayaram@fullerton.edu";
-              ManagerEmailID.value = "shreyas.manjunatha@thoughtfocus.com";
+              ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
           	  managerName.value = managerDetails[0].MANAGE_EMP_NAME;
            	
           /*var magUserId = managerDetails[0].MANAGER_EMP_USERID;
@@ -1767,9 +1765,7 @@ if(StageIndicator.value === null && formSavedStatus.value === null){
           	 AdminUserID.value = managerDetails[0].ADMIN_EMP_USERID; 
               AdminName.value = managerDetails[0].ADMIN_EMP_NAME; 
               AdminEmpID.value = managerDetails[0].ADMIN_EMPLID;   
-          	// AdminEmailID.value = managerDetails[0].ADMIN_EMAIL_ID;  
-          	//AdminEmailID.value = "yjayaram@fullerton.edu";
-          	AdminEmailID.value = "shreyas.manjunatha@thoughtfocus.com";
+          	 AdminEmailID.value = managerDetails[0].ADMIN_EMAIL_ID;
           	 /*var adminUserId = managerDetails[0].ADMIN_EMP_USERID;
           	 var adminEmail =adminUserId.concat("@fullerton.edu");
            	 AdminEmailID.value = adminEmail;*/
@@ -1832,9 +1828,7 @@ success: function(myresopnse){
    HRDivUserID.value =myresopnse[0].USERID;
    HRDivFirstName.value =myresopnse[0].FIRSTNAME;
    HRDivLastName.value =myresopnse[0].LASTNAME;
-  // HRDivEmailAddress.value =myresopnse[0].EMAIL;   
-//  HRDivEmailAddress.value = "yjayaram@fullerton.edu";
-   HRDivEmailAddress.value = "shreyas.manjunatha@thoughtfocus.com";
+   HRDivEmailAddress.value =myresopnse[0].EMAIL;
   
   HRDivFullName.value = (HRDivFirstName.value).concat(" "+HRDivLastName.value);
   
@@ -2001,18 +1995,17 @@ var testEmail = "yjayaram@fullerton.edu";
 
 //var testEmail = "hrcc@fullerton.edu";
 
-
+AdminEmailID.value = testEmail;
+ManagerEmailID.value = testEmail;
+HRDivEmailAddress.value = testEmail;
+*/
 
 /*var magId = ManagerUserID.value;
 var logId = LogUser.value;
 if(magId !== logId){
   Initiator.value = "HRInitiates";
 }*/
-//var testEmail = "yjayaram@fullerton.edu";
-var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-AdminEmailID.value = testEmail;
-ManagerEmailID.value = testEmail;
-HRDivEmailAddress.value = testEmail;
+
 var submitFlag = 0;
 
 if(Prob.value === null && Perm.value === null && MPP.value === null && Temp.value === null){
@@ -2084,7 +2077,7 @@ if(TempDuration.value === "1" && EndDate.value === null){
 
 
 aftiaDescCWID.value = (FirstName.value + " " + LastName.value + " " + EmplID.value);
-EmailSubject.value = "Test - Request for Timebase Change Request - " + CHRSID.value;
+EmailSubject.value = "Request for Timebase Change Request - " + CHRSID.value;
 if(submitFlag  === 0){
   guideBridge.submit();
 }

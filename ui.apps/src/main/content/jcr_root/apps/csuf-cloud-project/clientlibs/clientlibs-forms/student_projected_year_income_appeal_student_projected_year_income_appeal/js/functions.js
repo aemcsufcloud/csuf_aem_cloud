@@ -6,7 +6,7 @@
 student_projected_year_income_appeal_student_projected_year_income_appeal.generated_guideRootPanel_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (StageIndicator.value === null) {
 
     FinancialSignaturePanel.visible = false;
@@ -16,7 +16,7 @@ if (StageIndicator.value === null) {
         ipAddress.value = data.ip;
     });
 }
-debugger;
+
 if (StageIndicator.value == "ToFinancialAid") {
    
     StudentBasicInformation.visible= true;
@@ -99,9 +99,8 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 //StudentCWID.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].student_ID;
-                // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-              //  HiddenStudentEmail.value = "anupama.dhar@thoughtfocus.com";
-               HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
+                
                 //HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;  
                // PrintStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 SignCWID.value = response[0].EMPLID;
@@ -175,9 +174,9 @@ function singleAidYear() {
     var financialAidYearVal = "";
     var formCodeVal = "";
   
-   //var financialAidvalues = getAidYearValuesOnSingleAidYear(); 
-   var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated();
-debugger;
+  // var financialAidvalues = getAidYearValuesOnSingleAidYear();
+   var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated(); 
+
     if (typeOfAidYear == '0') {
         financialAidYearVal = financialAidvalues.FinAidYearZero;
         aidYear.value = financialAidvalues.AidYearZero;
@@ -260,7 +259,7 @@ function aidYearPopup() {
 }
 
 
-debugger;
+
 if (StageIndicator.value !== null) {
 
     aidYearValue = financialAidYear.value;
@@ -269,7 +268,7 @@ if (StageIndicator.value !== null) {
 
 function getFAFSAFinancialAidYear(financialAidYear) {
     var financialAidYearVal = financialAidYear;
-  debugger;
+  
   var taxFilingYear = aidYear.value;
     var headingTextVal = "<p><b>STUDENT INCOME APPEAL ".concat(financialAidYear).concat("</p></b>");
     var formTextVal = "<p><b>"+formCode.value+"</b></p>"; 
@@ -298,12 +297,10 @@ function getFAFSAFinancialAidYear(financialAidYear) {
   
 }
 
-debugger;
 
 function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
     var tableName = "AEM_STU_PROJECT_INCOME_APPEAL";
     var financialAidDecisionColumnName = "FINANCIAL_AID_DECISION";
-    var financialAidYearColumnName = "FINANCIAL_AID_YEAR";
     var formCodeColumnName = "FORM_CODE";
     var faDecision = "1";
     if (StageIndicator.value === null) {
@@ -311,23 +308,20 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
             type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
-                action: 'CV_UPDATED_DUPLICATE_CHECK',
+                action: 'CV_DUPLICATE_CHECK_DETAILS',
                 cwid: cwid.value,
                 faDecisionColumnName: financialAidDecisionColumnName,
                 tableName: tableName,
                 formCodeColumnName: formCodeColumnName,
                 formCode: formCodeVal,
-                faDecision: faDecision,
-                financialAidYear: financialAidYearVal,
-                financialAidYearColumn: financialAidYearColumnName
+                faDecision: faDecision
             },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
                     showErrorModal("Alert!", "Duplicate submissions are not allowed");
-                    submit1608529416101.enabled = false;
+                    Submit.enabled = false;
                 }
-
             },
         });
     }
@@ -415,12 +409,12 @@ student_projected_year_income_appeal_student_projected_year_income_appeal.genera
 student_projected_year_income_appeal_student_projected_year_income_appeal.generated_Date_1_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if(StageIndicator.value === null){
 	//  this.enabled = false;
   Date_1.enabled = false;
   
-      var dateString = new Date().toLocaleString("en-US", {
+    /*  var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -428,8 +422,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        Date_1.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+        Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -919,7 +913,7 @@ student_projected_year_income_appeal_student_projected_year_income_appeal.genera
 student_projected_year_income_appeal_student_projected_year_income_appeal.generated_StudentCB_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (this.value == "1") {
    
 
@@ -1177,7 +1171,7 @@ function getPdf() {
 student_projected_year_income_appeal_student_projected_year_income_appeal.generated_Submit_click0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if (Reason1CB.value === null && Reason1CB2.value === null && Reason1CB3.value === null && Reason1CB4.value === null && Reason1CB5.value === null && Reason1CB6.value === null) {
     showErrorModal("Alert !", "Please select the Reason for Appeal");
     guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].formContainer[0].ReasonforAppeal[0]");
@@ -1192,9 +1186,8 @@ else if (DocumentCB1.value === null && DocumentCB3.value === null && DocumentCB2
 
 function submitAction(){
 aftiaDescCWID.value = firstName.value + " " + lastName.value + " " + cwid.value;
-  EmailSubject.value = "Test - Student Projected Year Income Appeal - " + cwid.value;
- // HiddenStudentEmail.value= "anupama.dhar@thoughtfocus.com";
-   HiddenStudentEmail.value= "shreyas.manjunatha@thoughtfocus.com";
+  EmailSubject.value = "Student Projected Year Income Appeal - " + cwid.value;
+  
   guideBridge.submit();
 }
         }

@@ -12,7 +12,7 @@ sftp_credentials_update_nacha_sftp_credentials_update_form.generated_guideRootPa
         dataType: 'json',
         success: function(myresopnse) {
             var userValue = myresopnse.userId;
-          if(userValue == 'nvadlakunta'){
+          if(userValue == 'nvadlakunta' || userValue == 'elim'){
             getKey();
           } else{
             showErrorModal("Alert!", "This form is for authorized personnel only");
@@ -150,7 +150,7 @@ sftp_credentials_update_nacha_sftp_credentials_update_form.generated_UpdateCrede
     var isValid = guideBridge.validate(errorList);
   console.log(isValid);
 } else if(Password.value != ConfirmPassword.value){
-  showErrorModal("Alert!", "Password and Confirm Password fields are not matching");
+  showErrorModal("Alert!", "The Password and Confirm Password fields do not match");
 } else{
   usercheck();
 }
@@ -161,7 +161,7 @@ $.ajax({
         dataType: 'json',
         success: function(myresopnse) {
             var userValue = myresopnse.userId;
-          if(userValue == 'nvadlakunta'){
+          if(userValue == 'nvadlakunta' || userValue == 'elim'){
             getKey();
           } else{
             showErrorModal("Alert!", "This form is for authorized personnel only");

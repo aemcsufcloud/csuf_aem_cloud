@@ -373,8 +373,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
-              //  HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               HiddenStudentEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 firstName.enabled = false;
                 lastName.enabled = false;
@@ -689,7 +688,7 @@ student_spouse_federal_tax_return_student_spouse_federal_tax_return.generated_Da
             debugger;
 if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+    /*  var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -697,8 +696,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1402,16 +1401,15 @@ function getPdf() {
 student_spouse_federal_tax_return_student_spouse_federal_tax_return.generated_submit1575264176703_click0 = function (scope) {
     with(this) {
         with(scope) {
-            submitAction();
+            
+submitAction();		
 
-function submitAction() {
-  debugger;
-    if (StageIndicator.value === null) {
-        aftiaDescCWID.value = HiddenStudentName.value + " " + cwid.value;
-        EmailSubject.value = "Test - Student Spouse's Federal Tax Return Form - (" + cwid.value + ")";
-        HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-    }
-    if (noIncomeCHK2025.value !== "1" && supportDoc1.value === "" && supportDoc2.value === "" && supportDoc3.value === "") {
+function submitAction(){
+if(StageIndicator.value === null){
+  aftiaDescCWID.value = HiddenStudentName.value+" "+cwid.value;
+  EmailSubject.value = "Student Spouse's Federal Tax Return Form - (" + cwid.value + ")";
+}
+if (noIncomeCHK2025.value !== "1" && supportDoc1.value === "" && supportDoc2.value === "" && supportDoc3.value === "") {
         showErrorModal("Alert!", "Please attach supporting documents");
         guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].SupportingDocuments[0]");
     } else {

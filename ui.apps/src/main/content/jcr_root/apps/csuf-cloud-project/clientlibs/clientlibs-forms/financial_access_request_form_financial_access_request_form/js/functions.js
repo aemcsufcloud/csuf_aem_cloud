@@ -822,9 +822,9 @@ logUser.value = userValue;
     LoggedInUserDeptID.value = myresopnse[0].DEPTID;
     Division.value = myresopnse[0].DIVSION;*/
     InitiatorUserName.value = preByValue;
-   // RequestorEmail.value = myresopnse[0].EMAILID;
+    RequestorEmail.value = myresopnse[0].EMAILID;
     //RequestorEmail.value = "yjayaram@fullerton.edu";
-    RequestorEmail.value = "csufaemform@gmail.com";
+    //RequestorEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
     RequestorUserId.value = myresopnse[0].EMP_USERID;
   },
   error: function(error) {
@@ -990,9 +990,9 @@ if (StageIndicator.value === null) {
                               if(name.lastIndexOf("exchange.")!= -1){
                               name = name.replace("exchange.","");
                               }
-                              // CampusEmail.value = name;
+                               CampusEmail.value = name;
                                //CampusEmail.value = "yjayaram@fullerton.edu";
-                               CampusEmail.value = "csufaemform@gmail.com";
+                               //CampusEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
                               
                               	FirstName.value = myresponse[0].FIRST_NAME;
                                 LastName.value = myresponse[0].LAST_NAME;
@@ -1044,12 +1044,12 @@ if (StageIndicator.value === null) {
                                 } else if(empPosition == "other"){
                                   EmploymentCatagory.value = "5";
                                 }
-                              //  EmployeeEmail.value = myresponse[0].EMAIL;
-                              //  ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
+                                EmployeeEmail.value = myresponse[0].EMAIL;
+                                ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
                                 //EmployeeEmail.value = "yjayaram@fullerton.edu";
                                 //ManagerEmail.value = "yjayaram@fullerton.edu";
-                                EmployeeEmail.value = "csufaemform@gmail.com";
-                                ManagerEmail.value = "csufaemform@gmail.com";
+                                //EmployeeEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
+                                //ManagerEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
                                 gifModal.style.display = "none";
                                 modal.style.display = "none";
 
@@ -1118,9 +1118,9 @@ if (StageIndicator.value === null) {
                                           if(name.lastIndexOf("exchange.")!= -1){
                                           name = name.replace("exchange.","");
                                           }
-                                          //CampusEmail.value = name;
+                                          CampusEmail.value = name;
                                           //CampusEmail.value = "yjayaram@fullerton.edu";
-                                          CampusEmail.value = "csufaemform@gmail.com";
+                                          //CampusEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
                                           
                                           FirstName.value = myresponse[n].FIRST_NAME;
                                           LastName.value = myresponse[n].LAST_NAME;
@@ -1171,10 +1171,10 @@ if (StageIndicator.value === null) {
                                 } else if(empPosition == "other"){
                                   EmploymentCatagory.value = "5";
                                 }
-                                        //  EmployeeEmail.value = myresponse[n].EMAIL;
-                              			//  ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
-                                          EmployeeEmail.value = "csufaemform@gmail.com";
-                                		  ManagerEmail.value = "csufaemform@gmail.com";
+                                          EmployeeEmail.value = myresponse[n].EMAIL;
+                              			  ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
+                                          //EmployeeEmail.value = "yjayaram@fullerton.edu";
+                                		  //ManagerEmail.value = "yjayaram@fullerton.edu";
                                             rButtonStatus = true;
                                             break;
                                         }
@@ -1637,9 +1637,9 @@ dataType: 'json',
 
 success: function(myresponse){
   debugger;
- // BudgetContactEmail.value = myresponse[0].BUDGET_CONTACT_EMAIL_ID;
+  BudgetContactEmail.value = myresponse[0].BUDGET_CONTACT_EMAIL_ID;
   //BudgetContactEmail.value = "yjayaram@fullerton.edu";
-  BudgetContactEmail.value = "csufaemform@gmail.com";
+  //BudgetContactEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
  BudgetContactUserID.value = (myresponse[0].BUDGET_CONTACT).split("|")[1];
  BudgetContactName.value = (myresponse[0].BUDGET_CONTACT).split("|")[0];
 }
@@ -7759,10 +7759,10 @@ financial_access_request_form_financial_access_request_form.generated_submit1600
     with(this) {
         with(scope) {
             
-EmployeeEmail.value="csufaemform@gmail.com";
-ManagerEmail.value="csufaemform@gmail.com";
-RequestorEmail.value = "csufaemform@gmail.com";
-BudgetContactEmail.value = "csufaemform@gmail.com";
+/*EmployeeEmail.value="nvadlakunta@fullerton.edu";
+ManagerEmail.value="nvadlakunta@fullerton.edu";
+RequestorEmail.value = "nvadlakunta@fullerton.edu";
+BudgetContactEmail.value = "nvadlakunta@fullerton.edu";*/
 
 /*EmployeeEmail.value="yjayaram@fullerton.edu";
 ManagerEmail.value="yjayaram@fullerton.edu";
@@ -7801,8 +7801,8 @@ if(DOADept.value !== null){
 if(CWID.value !== null){
  aftiaDescCWID.value = FirstName.value + " "+ LastName.value + " "+ CWID.value;
   EmployeeFullName.value = FirstName.value+" "+LastName.value;
- EmailSubject.value = "Test - Faculty Access Request - " + LastName.value+", "+FirstName.value +", Form ID : "+ CaseId.value;
-  SecurityAdminCompletionEmailSubject.value = "Test - Finance System Access Request - "+LastName.value+", "+FirstName.value+" - "+CaseId.value;
+ EmailSubject.value = "Faculty Access Request - " + LastName.value+", "+FirstName.value +", Form ID : "+ CaseId.value;
+  SecurityAdminCompletionEmailSubject.value = "Finance System Access Request - "+LastName.value+", "+FirstName.value+" - "+CaseId.value;
 }
 
 
@@ -7810,7 +7810,7 @@ BudgetOfficeFlag.value = "0";
 var rowcount1 = FinanceDistRoleTable.instanceManager.instanceCount;
 for (n = 0; n < rowcount1; n++) {
 var roleVal1 = FinanceDistRoleTable.instanceManager.instances[n].Role.value;
-if(roleVal1 == "Budget Management Reports"||roleVal1 == "Position Budgeting & Planning Reports" ||roleVal1 == "Delegation of Authority Reports" ){
+if(roleVal1 == "Budget Management Reports"||roleVal1 == "Position Budgeting & Planning Reports"){
 BudgetOfficeFlag.value = "1";
 break;
 }

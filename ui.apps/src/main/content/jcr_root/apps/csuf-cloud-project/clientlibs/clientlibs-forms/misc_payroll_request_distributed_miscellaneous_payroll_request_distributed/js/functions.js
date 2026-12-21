@@ -714,6 +714,25 @@ if(StageIndicator.value == "ToPayroll"){
 	}
 }
 /**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_guideRootPanel_init3
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_guideRootPanel_init3 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value === null){
+  this.enabled = false;
+  generateDOR.visible = false;
+reset1607926662441.visible = false;
+saveguidedraft1596199610282.visible = false;
+submit_13966870281576568571969.visible = false;
+  showErrorModal("Alert!","This form is no longer available");
+}
+        }
+	}
+}
+/**
  * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_DepartmentId_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -750,7 +769,7 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
                                       //if(StageIndicator.value === null){
 										ManagerEmailId.value  = managerInforesult[0].MANAGER_EMP_EMAIL;
                                         ManagerName.value  = managerInforesult[0].MANAGER_EMP_NAME;
-                                        ManagerEmailId.value = "soumya.ravindra@thoughtfocus.com";
+                                        
                                       
                                     }
 
@@ -781,7 +800,35 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
     with(this) {
         with(scope) {
             if((StageIndicator.value === null) && (this.value !== null)){
-	getAuthApproverData(DepartmentId.value,Ful_Division.value,this.value,Field_Value_2.value);  
+	//getAuthApproverData(DepartmentId.value,Ful_Division.value,this.value,Field_Value_2.value);  
+	getPayrollAuthApproverData(DepartmentId.value,Ful_Division.value,Field_Value_2.value);  
+}
+
+function getPayrollAuthApproverData(deptId,division,fieldVal){
+
+	ManagerUserId.value = "";
+	ManagerName.value = "";
+	ManagerEmailId.value = "";
+	$.ajax({
+		type: 'GET',
+		url: "/bin/getPayrollTimekeeperDetails",
+		data: {
+			deptId: deptId,
+			division : division,
+			fieldVal:fieldVal
+		},
+		dataType: 'json',
+		success: function(result) {
+			if (result.length === 1) {                  
+				ManagerName.value = result[0].NAME;
+				HiddenManagerEmail.value = result[0].EMAILID;
+				ManagerUserId.value = result[0].USERID;
+			} 
+          	else{
+              	showErrorModal("Alert !", "No approving official's records found.");
+            }
+		}
+	});
 }
 
 
@@ -803,8 +850,7 @@ function getAuthApproverData(deptId,division,agencyUnit,fieldVal){
 		success: function(result) {
 			if (result.length === 1) {                  
 				ManagerName.value = result[0].NAME;
-				//HiddenManagerEmail.value = result[0].EMAILID;
-             HiddenManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
+				HiddenManagerEmail.value = result[0].EMAILID;
 				ManagerUserId.value = result[0].USERID;
 			} 
           	else{
@@ -975,6 +1021,258 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
                                     SSN1.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
                                     LastName1.value = myresopnse[n].LAST_NAME;
                                     Class1.value = myresopnse[n].JOBCODE;
+                                    // EmplID.value = this.value;
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec1.value = "";
+                        Initials1.value = "";
+                        SSN1.value = "";
+						SSN1_1.value = "";
+                        LastName1.value = "";
+                        Class1.value = "";
+                        Serial1.value = "";
+                        TRC1.value = "";
+                        Hours1.value = "";
+                        HDTHS1.value = "";
+                        PayrolOFRate1.value = "";
+                        ComboCode1.value = "";
+                        Days1.value = "";
+                        Hours1.enabled = false;
+                        HDTHS1.enabled = false;
+                        PayrolOFRate1.enabled = false;
+                        Days1.enabled = false;
+
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	    }
+
+        /*} 
+  else {
+            EmpId1.value = null;
+            EmpRec1.value = "";
+            Initials1.value = "";
+            SSN1.value = "";
+           SSN1_1.value = "";
+            LastName1.value = "";
+            Class1.value = "";
+            Serial1.value = "";
+            TRC1.value = "";
+            Hours1.value = "";
+            HDTHS1.value = "";
+            PayrolOFRate1.value = "";
+            ComboCode1.value = "";
+            Days1.value = "";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    }else {
+                       
+        EmpRec1.value = "";
+        Initials1.value = "";
+        SSN1.value = "";
+        SSN1_1.value = "";
+        LastName1.value = "";
+        Class1.value = "";
+        Serial1.value = "";
+        TRC1.value = "";
+        Hours1.value = "";
+        HDTHS1.value = "";
+        PayrolOFRate1.value = "";
+        ComboCode1.value = "";
+        Days1.value = "";
+        Hours1.enabled = false;
+        HDTHS1.enabled = false;
+        PayrolOFRate1.enabled = false;
+        Days1.enabled = false;
+
+        gifModal.style.display = "none";
+
+      }
+}
+        }
+	}
+}
+/**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId1_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId1_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+  	var duplicateID = "";
+  	if(SSN1_1.value !== null){
+      	var checkEmpl = SSN1_1.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+      /*  if (EmpId1.value !== null && EmpId1.value !== EmpId2.value && EmpId1.value !== EmpId3.value && EmpId1.value !== EmpId4.value && EmpId1.value !== EmpId5.value && EmpId1.value !== EmpId6.value && EmpId1.value !== EmpId7.value && EmpId1.value !== EmpId8.value && EmpId1.value !== EmpId9.value && EmpId1.value !== EmpId10.value && EmpId1.value !== EmpId11.value && EmpId1.value !== EmpId12.value && EmpId1.value !== EmpId13.value && EmpId1.value !== EmpId14.value && EmpId1.value !== EmpId15.value && EmpId1.value !== EmpId16.value) {*/
+
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    Hours1.enabled = true;
+                    HDTHS1.enabled = true;
+                    Days1.enabled = true;
+                    ComboCode1.enabled = true;
+                    PayrolOFRate1.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec1.value = myresopnse[0].EMPL_RCD;
+                        Initials1.value = myresopnse[0].FIRST_NAME;
+                        SSN1.value = myresopnse[0].LAST4SSN;
+                        
+                        var numbers = SSN1.value;
+                        SSN1_1.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                      
+                        SSN1.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName1.value = myresopnse[0].LAST_NAME;
+                        Class1.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec1.value = myresopnse[n].EMPL_RCD;
+                                    Initials1.value = myresopnse[n].FIRST_NAME;
+                                    SSN1.value = myresopnse[n].LAST4SSN;
+                                   //SSN1_1.value = myresopnse[n].NATIONAL_ID;
+                                    var numbers = SSN1.value;
+                                  SSN1_1.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN1.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName1.value = myresopnse[n].LAST_NAME;
+                                    Class1.value = myresopnse[n].Jobcode;
                                     // EmplID.value = this.value;
                                     rButtonStatus = true;
                                     modal.style.display = "none";
@@ -1405,6 +1703,258 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
 	}
 }
 /**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId2_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId2_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	var duplicateID = "";
+  	if(SSN2_2.value !== null){
+      	var checkEmpl = SSN2_2.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+	
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+       /*if (EmpId2.value !== EmpId1.value && EmpId2.value !== EmpId3.value && EmpId2.value !== EmpId4.value && EmpId2.value !== EmpId5.value && EmpId2.value !== EmpId6.value && EmpId2.value !== EmpId7.value && EmpId2.value !== EmpId8.value && EmpId2.value !== EmpId9.value && EmpId2.value !== EmpId10.value && EmpId2.value !== EmpId11.value && EmpId2.value !== EmpId12.value && EmpId2.value !== EmpId13.value && EmpId2.value !== EmpId14.value && EmpId2.value !== EmpId15.value && EmpId2.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    Hours2.enabled = true;
+                    HDTHS2.enabled = true;
+                    Days2.enabled = true;
+                    ComboCode2.enabled = true;
+                    PayrolOFRate2.enabled = true;
+                    
+                    if (myresopnse.length === 1) {
+
+                        EmpRec2.value = myresopnse[0].EMPL_RCD;
+                        Initials2.value = myresopnse[0].FIRST_NAME;
+                        SSN2.value = myresopnse[0].LAST4SSN;
+                       SSN2_2.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN2.value;
+                       SSN2_2.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN2.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+
+                        LastName2.value = myresopnse[0].LAST_NAME;
+                        Class2.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec2.value = myresopnse[n].EMPL_RCD;
+                                    Initials2.value = myresopnse[n].FIRST_NAME;
+                                    SSN2.value = myresopnse[n].LAST4SSN;
+                                  
+                                    var numbers = SSN2.value;
+                                   SSN2_2.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4);
+                                    SSN2.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName2.value = myresopnse[n].LAST_NAME;
+                                    Class2.value = myresopnse[n].Jobcode;
+                                    // EmplID.value = this.value;
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec2.value = "";
+                        Initials2.value = "";
+                        SSN2.value = "";
+						SSN2_2.value = "";
+                        LastName2.value = "";
+                        Class2.value = "";
+                        Serial2.value = "";
+                        Hours2.value = "";
+                        HDTHS2.value = "";
+                        PayrolOFRate2.value = "";
+                        ComboCode2.value = "";
+                        Days2.value = "";
+                        Hours2.enabled = false;
+                        HDTHS2.enabled = false;
+                        PayrolOFRate2.enabled = false;
+                        Days2.enabled = false;
+
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	   }
+        /*} 
+		else {
+            EmpId2.value = null;
+            EmpRec2.value = "";
+            Initials2.value = "";
+            SSN2.value = "";
+           	SSN2_2.value = "";
+            LastName2.value = "";
+            Class2.value = "";
+            Serial2.value = "";
+            Hours2.value = "";
+            HDTHS2.value = "";
+            PayrolOFRate2.value = "";
+            ComboCode2.value = "";
+            Days2.value = "";
+            Hours2.enabled = false;
+            HDTHS2.enabled = false;
+            PayrolOFRate2.enabled = false;
+            Days2.enabled = false;
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } 
+	else {
+
+      	gifModal.style.display = "none";
+        EmpRec2.value = "";
+        Initials2.value = "";
+        SSN2.value = "";
+      	SSN2_2.value = "";
+        LastName2.value = "";
+        Class2.value = "";
+        Serial2.value = "";
+        Hours2.value = "";
+        HDTHS2.value = "";
+        PayrolOFRate2.value = "";
+        ComboCode2.value = "";
+        Days2.value = "";
+        Hours2.enabled = false;
+        HDTHS2.enabled = false;
+        PayrolOFRate2.enabled = false;
+        Days2.enabled = false;      
+
+    }
+}
+        }
+	}
+}
+/**
  * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId3_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1562,6 +2112,260 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
                                     SSN3.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
                                     LastName3.value = myresopnse[n].LAST_NAME;
                                     Class3.value = myresopnse[n].JOBCODE;
+                                    // EmplID.value = this.value;
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec3.value = "";
+                        Initials3.value = "";
+                        SSN3.value = "";
+                       SSN3_3.value = "";
+                      SSN3_3.value = "";
+                        LastName3.value = "";
+                        Class3.value = "";
+                        Serial3.value = "";
+                        TRC3.value = "";
+                        Hours3.value = "";
+                        HDTHS3.value = "";
+                        PayrolOFRate3.value = "";
+                        ComboCode3.value = "";
+                        Days3.value = "";
+                        Hours3.enabled = false;
+                        HDTHS3.enabled = false;
+                        PayrolOFRate3.enabled = false;
+                        Days3.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+		}
+
+       /* } 
+  else {
+            EmpId3.value = null;
+            EmpRec3.value = "";
+            Initials3.value = "";
+            SSN3.value = "";
+          SSN3_3.value = "";
+            LastName3.value = "";
+            Class3.value = "";
+            Serial3.value = "";
+            TRC3.value = "";
+            Hours3.value = "";
+            HDTHS3.value = "";
+            PayrolOFRate3.value = "";
+            ComboCode3.value = "";
+            Days3.value = "";
+            Hours3.enabled = false;
+            HDTHS3.enabled = false;
+            PayrolOFRate3.enabled = false;
+            Days3.enabled = false;
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+      
+        EmpRec3.value = "";
+        Initials3.value = "";
+        SSN3.value = "";
+      SSN3_3.value = "";
+        LastName3.value = "";
+        Class3.value = "";
+        Serial3.value = "";
+        TRC3.value = "";
+        Hours3.value = "";
+        HDTHS3.value = "";
+        PayrolOFRate3.value = "";
+        ComboCode3.value = "";
+        Days3.value = "";
+        Hours3.enabled = false;
+        HDTHS3.enabled = false;
+        PayrolOFRate3.enabled = false;
+        Days3.enabled = false;
+        gifModal.style.display = "none";
+
+    }
+}
+        }
+	}
+}
+/**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId3_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId3_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN3_3.value !== null){
+      	var checkEmpl = SSN3_3.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+        /*if (EmpId3.value !== EmpId1.value && EmpId3.value !== EmpId2.value && EmpId3.value !== EmpId4.value && EmpId3.value !== EmpId5.value && EmpId3.value !== EmpId6.value && EmpId3.value !== EmpId7.value && EmpId3.value !== EmpId8.value && EmpId3.value !== EmpId9.value && EmpId3.value !== EmpId10.value && EmpId3.value !== EmpId11.value && EmpId3.value !== EmpId12.value && EmpId3.value !== EmpId13.value && EmpId3.value !== EmpId14.value && EmpId3.value !== EmpId15.value && EmpId3.value !== EmpId16.value) {*/
+
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+               url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    Hours3.enabled = true;
+                    HDTHS3.enabled = true;
+                    ComboCode3.enabled = true;
+                    Days3.enabled = true;
+                    PayrolOFRate3.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec3.value = myresopnse[0].EMPL_RCD;
+                        Initials3.value = myresopnse[0].FIRST_NAME;
+                        SSN3.value = myresopnse[0].LAST4SSN;
+                        SSN3_3.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN3.value;
+                       SSN3_3.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN3.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName3.value = myresopnse[0].LAST_NAME;
+                        Class3.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec3.value = myresopnse[n].EMPL_RCD;
+                                    Initials3.value = myresopnse[n].FIRST_NAME;
+                                    SSN3.value = myresopnse[n].LAST4SSN;
+                                    SSN3_3.value = myresopnse[n].LAST4SSN;
+                                    var numbers = SSN3.value;
+                                   SSN3_3.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN3.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName3.value = myresopnse[n].LAST_NAME;
+                                    Class3.value = myresopnse[n].Jobcode;
                                     // EmplID.value = this.value;
                                     rButtonStatus = true;
                                     modal.style.display = "none";
@@ -1891,6 +2695,238 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
 	}
 }
 /**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId4_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId4_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN4_4.value !== null){
+      	var checkEmpl = SSN4_4.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+	
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+       /* if (EmpId4.value !== EmpId1.value && EmpId4.value !== EmpId2.value && EmpId4.value !== EmpId3.value && EmpId4.value !== EmpId5.value && EmpId4.value !== EmpId6.value && EmpId4.value !== EmpId7.value && EmpId4.value !== EmpId8.value && EmpId4.value !== EmpId9.value && EmpId4.value !== EmpId10.value && EmpId4.value !== EmpId11.value && EmpId4.value !== EmpId12.value && EmpId4.value !== EmpId13.value && EmpId4.value !== EmpId14.value && EmpId4.value !== EmpId15.value && EmpId4.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours4.enabled = true;
+                    HDTHS4.enabled = true;
+                    ComboCode4.enabled = true;
+                    Days4.enabled = true;
+                  	PayrolOFRate4.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec4.value = myresopnse[0].EMPL_RCD;
+                        Initials4.value = myresopnse[0].FIRST_NAME;
+                        SSN4.value = myresopnse[0].LAST4SSN;
+                        SSN4_4.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN4.value;
+                       	SSN4_4.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN4.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName4.value = myresopnse[0].LAST_NAME;
+                        Class4.value = myresopnse[0].Jobcode;
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec4.value = myresopnse[n].EMPL_RCD;
+                                    Initials4.value = myresopnse[n].FIRST_NAME;
+                                    SSN4.value = myresopnse[n].LAST4SSN;
+                                    SSN4_4.value = myresopnse[n].LAST4SSN;
+                                    var numbers = SSN4.value;
+                                  SSN4_4.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN4.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName4.value = myresopnse[n].LAST_NAME;
+                                    Class4.value = myresopnse[n].Jobcode;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec4.value = "";
+                        Initials4.value = "";
+                        SSN4.value = "";
+                       	SSN4_4.value = "";
+                        LastName4.value = "";
+                        Class4.value = "";
+                        Serial4.value = "";
+                        TRC4.value = "";
+                        Hours4.value = "";
+                        HDTHS4.value = "";
+                        PayrolOFRate4.value = "";
+                        ComboCode4.value = "";
+                        Days4.value = "";
+                        Hours4.enabled = false;
+                        HDTHS4.enabled = false;
+                        PayrolOFRate4.enabled = false;
+                        Days4.enabled = true;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	   }
+       /* } else {
+            EmpId4.value = null;
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+        EmpRec4.value = "";
+        Initials4.value = "";
+        SSN4.value = "";
+      	SSN4_4.value = "";
+        LastName4.value = "";
+        Class4.value = "";
+        Serial4.value = "";
+        TRC4.value = "";
+        Hours4.value = "";
+        HDTHS4.value = "";
+        PayrolOFRate4.value = "";
+        ComboCode4.value = "";
+        Days4.value = "";
+        Hours4.enabled = false;
+        HDTHS4.enabled = false;
+        PayrolOFRate4.enabled = false;
+        Days4.enabled = false;
+        gifModal.style.display = "none";
+    }
+}
+        }
+	}
+}
+/**
  * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId5_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -2126,6 +3162,241 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
 	}
 }
 /**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId5_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId5_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN5_5.value !== null){
+      	var checkEmpl = SSN5_5.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+  /*  if (EmpId5.value !== EmpId1.value && EmpId5.value !== EmpId2.value && EmpId5.value !== EmpId4.value && EmpId5.value !== EmpId3.value && EmpId5.value !== EmpId6.value && EmpId5.value !== EmpId7.value && EmpId5.value !== EmpId8.value && EmpId5.value !== EmpId9.value && EmpId5.value !== EmpId10.value && EmpId5.value !== EmpId11.value && EmpId5.value !== EmpId12.value && EmpId5.value !== EmpId13.value && EmpId5.value !== EmpId14.value && EmpId5.value !== EmpId15.value && EmpId5.value !== EmpId16.value) {*/
+        var userID = logUser.value;
+      
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours5.enabled = true;
+                    HDTHS5.enabled = true;
+                    ComboCode5.enabled = true;
+                    Days5.enabled = true;
+                  	PayrolOFRate5.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec5.value = myresopnse[0].EMPL_RCD;
+                        Initials5.value = myresopnse[0].FIRST_NAME;
+                        SSN5.value = myresopnse[0].LAST4SSN;
+                       SSN5_5.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN5.value;
+                      SSN5_5.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN5.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName5.value = myresopnse[0].LAST_NAME;
+                        Class5.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec5.value = myresopnse[n].EMPL_RCD;
+                                    Initials5.value = myresopnse[n].FIRST_NAME;
+                                    SSN5.value = myresopnse[n].LAST4SSN;
+                                  	SSN5_5.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN5.value;
+                                  	SSN5_5.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN5.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName5.value = myresopnse[n].LAST_NAME;
+                                    Class5.value = myresopnse[n].Jobcode;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec5.value = "";
+                        Initials5.value = "";
+                        SSN5.value = "";
+                      	SSN5_5.value = "";
+                        LastName5.value = "";
+                        Class5.value = "";
+                        Serial5.value = "";
+                        TRC5.value = "";
+                        Hours5.value = "";
+                        HDTHS5.value = "";
+                        PayrolOFRate5.value = "";
+                        ComboCode5.value = "";
+                        Days5.value = "";
+                        Hours5.enabled = false;
+                        Days5.enabled = false;
+                        HDTHS5.enabled = false;
+                        PayrolOFRate5.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+		}
+       /* } else {
+            EmpId5.value = null;
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+        //showErrorModal("Alert!", "No matching records found");
+      	gifModal.style.display = "none";
+        EmpRec5.value = "";
+        Initials5.value = "";
+        SSN5.value = "";
+      	SSN5_5.value = "";
+        LastName5.value = "";
+        Class5.value = "";
+        Serial5.value = "";
+        TRC5.value = "";
+        Hours5.value = "";
+        HDTHS5.value = "";
+        PayrolOFRate5.value = "";
+        ComboCode5.value = "";
+        Days5.value = "";
+        Hours5.enabled = false;
+        Dyas5.enabled = false;
+        HDTHS5.enabled = false;
+        PayrolOFRate5.enabled = false;
+        
+
+    }
+}
+        }
+	}
+}
+/**
  * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId6_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -2279,6 +3550,255 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
                                     SSN6.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
                                     LastName6.value = myresopnse[n].LAST_NAME;
                                     Class6.value = myresopnse[n].JOBCODE;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec6.value = "";
+                        Initials6.value = "";
+                        SSN6.value = "";
+                          SSN6_6.value = "";
+                        LastName6.value = "";
+                        Class6.value = "";
+                        Serial6.value = "";
+                        TRC6.value = "";
+                        Hours6.value = "";
+                        HDTHS6.value = "";
+                        PayrolOFRate6.value = "";
+                        ComboCode6.value = "";
+                        Days6.value = "";
+                        Hours6.enabled = false;
+                        Days6.enabled = false;
+                        HDTHS6.enabled = false;
+                        PayrolOFRate6.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	   }
+       /* } else {
+          debugger;
+            EmpId6.value = null;
+            EmpRec6.value = "";
+            Initials6.value = "";
+            SSN6.value = "";
+          SSN6_6.value = "";
+            LastName6.value = "";
+            Class6.value = "";
+            Serial6.value = "";
+            TRC6.value = "";
+            Hours6.value = "";
+            HDTHS6.value = "";
+            PayrolOFRate6.value = "";
+            ComboCode6.value = "";
+            Days6.value = "";
+            Hours6.enabled = false;
+            Days6.enabled = false;
+            HDTHS6.enabled = false;
+            PayrolOFRate6.enabled = false;
+           // gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+
+        EmpRec6.value = "";
+        Initials6.value = "";
+        SSN6.value = "";
+		SSN6_6.value = "";
+        LastName6.value = "";
+        Class6.value = "";
+        Serial6.value = "";
+        TRC6.value = "";
+        Hours6.value = "";
+        HDTHS6.value = "";
+        PayrolOFRate6.value = "";
+        ComboCode6.value = "";
+        Days6.value = "";
+        Hours6.enabled = false;
+        Days6.enabled = false;
+        HDTHS6.enabled = false;
+        PayrolOFRate6.enabled = false;
+        //gifModal.style.display = "none";
+
+    }
+}
+        }
+	}
+}
+/**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId6_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId6_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN6_6.value !== null){
+      	var checkEmpl = SSN6_6.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+       /* if (EmpId6.value !== EmpId1.value && EmpId6.value !== EmpId2.value && EmpId6.value !== EmpId3.value && EmpId6.value !== EmpId4.value && EmpId6.value !== EmpId5.value && EmpId6.value !== EmpId7.value && EmpId6.value !== EmpId8.value && EmpId6.value !== EmpId9.value && EmpId6.value !== EmpId10.value && EmpId6.value !== EmpId11.value && EmpId6.value !== EmpId12.value && EmpId6.value !== EmpId13.value && EmpId6.value !== EmpId14.value && EmpId6.value !== EmpId15.value && EmpId6.value !== EmpId16.value) {*/
+			var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours6.enabled = true;
+                    HDTHS6.enabled = true;
+                    ComboCode6.enabled = true;
+                    Days6.enabled = true;
+                  	PayrolOFRate6.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec6.value = myresopnse[0].EMPL_RCD;
+                        Initials6.value = myresopnse[0].FIRST_NAME;
+                        SSN6.value = myresopnse[0].LAST4SSN;
+                      SSN6_6.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN6.value;
+                       SSN6_6.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;                     
+                        SSN6.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName6.value = myresopnse[0].LAST_NAME;
+                        Class6.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+                        col.push("LAST_NAME");
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec6.value = myresopnse[n].EMPL_RCD;
+                                    Initials6.value = myresopnse[n].FIRST_NAME;
+                                    SSN6.value = myresopnse[n].LAST4SSN;
+                                     SSN6_6.value = myresopnse[0].LAST4SSN;
+
+                                    var numbers = SSN6.value;
+                                   SSN6_6.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN6.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName6.value = myresopnse[n].LAST_NAME;
+                                    Class6.value = myresopnse[n].Jobcode;
 
                                     rButtonStatus = true;
                                     modal.style.display = "none";
@@ -2627,6 +4147,258 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
 	}
 }
 /**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId7_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId7_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN7_7.value !== null){
+      	var checkEmpl = SSN7_7.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+       /* if (EmpId7.value !== EmpId1.value && EmpId7.value !== EmpId2.value && EmpId7.value !== EmpId3.value && EmpId7.value !== EmpId4.value && EmpId7.value !== EmpId5.value && EmpId7.value !== EmpId6.value && EmpId7.value !== EmpId8.value && EmpId7.value !== EmpId9.value && EmpId7.value !== EmpId10.value && EmpId7.value !== EmpId11.value && EmpId7.value !== EmpId12.value && EmpId7.value !== EmpId13.value && EmpId7.value !== EmpId14.value && EmpId7.value !== EmpId15.value && EmpId7.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours7.enabled = true;
+                    HDTHS7.enabled = true;
+                    ComboCode7.enabled = true;
+                    Days7.enabled = true;
+                  	PayrolOFRate7.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec7.value = myresopnse[0].EMPL_RCD;
+                        Initials7.value = myresopnse[0].FIRST_NAME;
+                        SSN7.value = myresopnse[0].LAST4SSN;
+                      SSN7_7.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN7.value;
+                       SSN7_7.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN7.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName7.value = myresopnse[0].LAST_NAME;
+                        Class7.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec7.value = myresopnse[n].EMPL_RCD;
+                                    Initials7.value = myresopnse[n].FIRST_NAME;
+                                    SSN7.value = myresopnse[n].LAST4SSN;
+                                  SSN7_7.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN7.value;
+                                   SSN7_7.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN7.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName7.value = myresopnse[n].LAST_NAME;
+                                    Class7.value = myresopnse[n].Jobcode;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec7.value = "";
+                        Initials7.value = "";
+                        SSN7.value = "";
+                      SSN7_7.value = "";
+                        LastName7.value = "";
+                        Class7.value = "";
+                        Serial7.value = "";
+                        TRC7.value = "";
+                        Hours7.value = "";
+                        HDTHS7.value = "";
+                        PayrolOFRate7.value = "";
+                        ComboCode7.value = "";
+                        Days7.value = "";
+                        Days7.enabled = false;
+                        Hours7.enabled = false;
+                        HDTHS7.enabled = false;
+                        PayrolOFRate7.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	   }
+      /*  } else {
+            EmpId7.value = null;
+            EmpRec7.value = "";
+            Initials7.value = "";
+            SSN7.value = "";
+          SSN7_7.value = "";
+            LastName7.value = "";
+            Class7.value = "";
+            Serial7.value = "";
+            TRC7.value = "";
+            Hours7.value = "";
+            HDTHS7.value = "";
+            PayrolOFRate7.value = "";
+            ComboCode7.value = "";
+            Days7.value = "";
+            Days7.enabled = false;
+            Hours7.enabled = false;
+            HDTHS7.enabled = false;
+            PayrolOFRate7.enabled = false;
+           // gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+
+        EmpRec7.value = "";
+        Initials7.value = "";
+        SSN7.value = "";
+      SSN7_7.value = "";
+        LastName7.value = "";
+        Class7.value = "";
+        Serial7.value = "";
+        TRC7.value = "";
+        Hours7.value = "";
+        HDTHS7.value = "";
+        PayrolOFRate7.value = "";
+        ComboCode7.value = "";
+        Days7.value = "";
+        Days7.enabled = false;
+        Hours7.enabled = false;
+        HDTHS7.enabled = false;
+        PayrolOFRate7.enabled = false;
+        //gifModal.style.display = "none";
+
+    }
+}
+        }
+	}
+}
+/**
  * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId8_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -2783,6 +4555,257 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
                                     SSN8.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
                                     LastName8.value = myresopnse[n].LAST_NAME;
                                     Class8.value = myresopnse[n].JOBCODE;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec8.value = "";
+                        Initials8.value = "";
+                        SSN8.value = "";
+                      	SSN8_8.value = "";
+                        LastName8.value = "";
+                        Class8.value = "";
+                        Serial8.value = "";
+                        TRC8.value = "";
+                        Hours8.value = "";
+                        HDTHS8.value = "";
+                        PayrolOFRate8.value = "";
+                        ComboCode8.value = "";
+                        Days8.value = "";
+                        Days8.enabled = false;
+                        Hours8.enabled = false;
+                        HDTHS8.enabled = false;
+                        PayrolOFRate8.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	   }
+      /*  } else {
+            EmpId8.value = null;
+            EmpRec8.value = "";
+            Initials8.value = "";
+            SSN8.value = "";
+          	SSN8_8.value = "";
+            LastName8.value = "";
+            Class8.value = "";
+            Serial8.value = "";
+            TRC8.value = "";
+            Hours8.value = "";
+            HDTHS8.value = "";
+            PayrolOFRate8.value = "";
+            ComboCode8.value = "";
+            Days8.value = "";
+            Days8.enabled = false;
+            Hours8.enabled = false;
+            HDTHS8.enabled = false;
+            PayrolOFRate8.enabled = false;
+           // gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+
+        EmpRec8.value = "";
+        Initials8.value = "";
+        SSN8.value = "";
+      SSN8_8.value = "";
+        LastName8.value = "";
+        Class8.value = "";
+        Serial8.value = "";
+        TRC8.value = "";
+        Hours8.value = "";
+        HDTHS8.value = "";
+        PayrolOFRate8.value = "";
+        ComboCode8.value = "";
+        Days8.value = "";
+        Days8.enabled = false;
+        Hours8.enabled = false;
+        HDTHS8.enabled = false;
+        PayrolOFRate8.enabled = false;
+       // gifModal.style.display = "none";
+
+    }
+}
+        }
+	}
+}
+/**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId8_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId8_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN8_8.value !== null){
+      	var checkEmpl = SSN8_8.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+       /* if (EmpId8.value !== EmpId1.value && EmpId8.value !== EmpId2.value && EmpId8.value !== EmpId3.value && EmpId8.value !== EmpId4.value && EmpId8.value !== EmpId5.value && EmpId8.value !== EmpId6.value && EmpId8.value !== EmpId7.value && EmpId8.value !== EmpId9.value && EmpId8.value !== EmpId10.value && EmpId8.value !== EmpId11.value && EmpId8.value !== EmpId12.value && EmpId8.value !== EmpId13.value && EmpId8.value !== EmpId14.value && EmpId8.value !== EmpId15.value && EmpId8.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours8.enabled = true;
+                    HDTHS8.enabled = true;
+                    ComboCode8.enabled = true;
+                    Days8.enabled = true;
+                  	PayrolOFRate8.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec8.value = myresopnse[0].EMPL_RCD;
+                        Initials8.value = myresopnse[0].FIRST_NAME;
+                        SSN8.value = myresopnse[0].LAST4SSN;
+                      	SSN8_8.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN8.value;
+                       	SSN8_8.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN8.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName8.value = myresopnse[0].LAST_NAME;
+                        Class8.value = myresopnse[0].Jobcode;
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec8.value = myresopnse[n].EMPL_RCD;
+                                    Initials8.value = myresopnse[n].FIRST_NAME;
+                                    SSN8.value = myresopnse[n].LAST4SSN;
+                                  	SSN8_8.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN8.value;
+                                   	SSN8_8.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN8.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName8.value = myresopnse[n].LAST_NAME;
+                                    Class8.value = myresopnse[n].Jobcode;
 
                                     rButtonStatus = true;
                                     modal.style.display = "none";
@@ -3130,6 +5153,258 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
 	}
 }
 /**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId9_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId9_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN9_9.value !== null){
+      	var checkEmpl = SSN9_9.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+  	
+	
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+        /*if (EmpId9.value !== EmpId1.value && EmpId9.value !== EmpId2.value && EmpId9.value !== EmpId3.value && EmpId9.value !== EmpId4.value && EmpId9.value !== EmpId5.value && EmpId9.value !== EmpId6.value && EmpId9.value !== EmpId7.value && EmpId9.value !== EmpId8.value && EmpId9.value !== EmpId10.value && EmpId9.value !== EmpId11.value && EmpId9.value !== EmpId12.value && EmpId9.value !== EmpId13.value && EmpId9.value !== EmpId14.value && EmpId9.value !== EmpId15.value && EmpId9.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours9.enabled = true;
+                    HDTHS9.enabled = true;
+                    ComboCode9.enabled = true;
+                    Days9.enabled = true;
+                  	PayrolOFRate9.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec9.value = myresopnse[0].EMPL_RCD;
+                        Initials9.value = myresopnse[0].FIRST_NAME;
+                        SSN9.value = myresopnse[0].LAST4SSN;
+                      	SSN9_9.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN9.value;
+                       	SSN9_9.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN9.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName9.value = myresopnse[0].LAST_NAME;
+                        Class9.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec9.value = myresopnse[n].EMPL_RCD;
+                                    Initials9.value = myresopnse[n].FIRST_NAME;
+                                    SSN9.value = myresopnse[n].LAST4SSN;
+                                  SSN9_9.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN9.value;
+                                   SSN9_9.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN9.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName9.value = myresopnse[n].LAST_NAME;
+                                    Class9.value = myresopnse[n].Jobcode;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec9.value = "";
+                        Initials9.value = "";
+                        SSN9.value = "";
+                      SSN9_9.value = "";
+                        LastName9.value = "";
+                        Class9.value = "";
+                        Serial9.value = "";
+                        TRC9.value = "";
+                        Hours9.value = "";
+                        HDTHS9.value = "";
+                        PayrolOFRate9.value = "";
+                        ComboCode9.value = "";
+                        Days9.value = "";
+                        Days9.enabled = false;
+                        Hours9.enabled = false;
+                        HDTHS9.enabled = false;
+                        PayrolOFRate9.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+		}
+       /* } else {
+            EmpId9.value = null;
+            EmpRec9.value = "";
+            Initials9.value = "";
+            SSN9.value = "";
+          SSN9_9.value = "";
+            LastName9.value = "";
+            Class9.value = "";
+            Serial9.value = "";
+            TRC9.value = "";
+            Hours9.value = "";
+            HDTHS9.value = "";
+            PayrolOFRate9.value = "";
+            ComboCode9.value = "";
+            Days9.value = "";
+            Days9.enabled = false;
+            Hours9.enabled = false;
+            HDTHS9.enabled = false;
+            PayrolOFRate9.enabled = false;
+            //gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+        EmpRec9.value = "";
+        Initials9.value = "";
+        SSN9.value = "";
+      SSN9_9.value = "";
+        LastName9.value = "";
+        Class9.value = "";
+        Serial9.value = "";
+        TRC9.value = "";
+        Hours9.value = "";
+        HDTHS9.value = "";
+        PayrolOFRate9.value = "";
+        ComboCode9.value = "";
+        Days9.value = "";
+        Days9.enabled = false;
+        Hours9.enabled = false;
+        HDTHS9.enabled = false;
+        PayrolOFRate9.enabled = false;
+        //gifModal.style.display = "none";
+    }
+}
+        }
+	}
+}
+/**
  * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId10_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -3287,6 +5562,258 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
                                     SSN10.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
                                     LastName10.value = myresopnse[n].LAST_NAME;
                                     Class10.value = myresopnse[n].JOBCODE;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec10.value = "";
+                        Initials10.value = "";
+                        SSN10.value = "";
+                      SSN10_10.value = "";
+                        LastName10.value = "";
+                        Class10.value = "";
+                        Serial10.value = "";
+                        TRC10.value = "";
+                        Hours10.value = "";
+                        HDTHS10.value = "";
+                        PayrolOFRate10.value = "";
+                        ComboCode10.value = "";
+                        Days10.value = "";
+                        Days10.enabled = false;
+                        Hours10.enabled = false;
+                        HDTHS10.enabled = false;
+                        PayrolOFRate10.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	   }
+      /*  } else {
+            EmpId10.value = null;
+            EmpRec10.value = "";
+            Initials10.value = "";
+            SSN10.value = "";
+           SSN10_10.value = "";
+            LastName10.value = "";
+            Class10.value = "";
+            Serial10.value = "";
+            TRC10.value = "";
+            Hours10.value = "";
+            HDTHS10.value = "";
+            PayrolOFRate10.value = "";
+            ComboCode10.value = "";
+            Days10.value = "";
+            Days10.enabled = false;
+            Hours10.enabled = false;
+            HDTHS10.enabled = false;
+            PayrolOFRate10.enabled = false;
+           // gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+
+        EmpRec10.value = "";
+        Initials10.value = "";
+        SSN10.value = "";
+       SSN10_10.value = "";
+        LastName10.value = "";
+        Class10.value = "";
+        Serial10.value = "";
+        TRC10.value = "";
+        Hours10.value = "";
+        HDTHS10.value = "";
+        PayrolOFRate10.value = "";
+        ComboCode10.value = "";
+        Days10.value = "";
+        Days10.enabled = false;
+        Hours10.enabled = false;
+        HDTHS10.enabled = false;
+        PayrolOFRate10.enabled = false;
+        //gifModal.style.display = "none";
+
+    }
+}
+        }
+	}
+}
+/**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId10_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId10_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN10_10.value !== null){
+      	var checkEmpl = SSN10_10.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+       /* if (EmpId10.value !== EmpId1.value && EmpId10.value !== EmpId2.value && EmpId10.value !== EmpId3.value && EmpId10.value !== EmpId4.value && EmpId10.value !== EmpId5.value && EmpId10.value !== EmpId6.value && EmpId10.value !== EmpId7.value && EmpId10.value !== EmpId8.value && EmpId10.value !== EmpId9.value && EmpId10.value !== EmpId11.value && EmpId10.value !== EmpId12.value && EmpId10.value !== EmpId13.value && EmpId10.value !== EmpId14.value && EmpId10.value !== EmpId15.value && EmpId10.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours10.enabled = true;
+                    HDTHS10.enabled = true;
+                    ComboCode10.enabled = true;
+                    Days10.enabled = true;
+                  	PayrolOFRate10.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec10.value = myresopnse[0].EMPL_RCD;
+                        Initials10.value = myresopnse[0].FIRST_NAME;
+                        SSN10.value = myresopnse[0].LAST4SSN;
+                      SSN10_10.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN10.value;
+                       SSN10_10.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN10.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName10.value = myresopnse[0].LAST_NAME;
+                        Class10.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec10.value = myresopnse[n].EMPL_RCD;
+                                    Initials10.value = myresopnse[n].FIRST_NAME;
+                                    SSN10.value = myresopnse[n].LAST4SSN;
+                                  SSN10_10.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN10.value;
+                                   SSN10_10.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN10.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName10.value = myresopnse[n].LAST_NAME;
+                                    Class10.value = myresopnse[n].Jobcode;
 
                                     rButtonStatus = true;
                                     modal.style.display = "none";
@@ -3634,6 +6161,258 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
 	}
 }
 /**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId11_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId11_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN11_11.value !== null){
+      	var checkEmpl = SSN11_11.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+        /*if (EmpId11.value !== EmpId1.value && EmpId11.value !== EmpId2.value && EmpId11.value !== EmpId3.value && EmpId11.value !== EmpId4.value && EmpId11.value !== EmpId5.value && EmpId11.value !== EmpId6.value && EmpId11.value !== EmpId7.value && EmpId11.value !== EmpId8.value && EmpId11.value !== EmpId9.value && EmpId11.value !== EmpId10.value && EmpId11.value !== EmpId12.value && EmpId11.value !== EmpId13.value && EmpId11.value !== EmpId14.value && EmpId11.value !== EmpId15.value && EmpId11.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours11.enabled = true;
+                    HDTHS11.enabled = true;
+                    ComboCode11.enabled = true;
+                    Days11.enabled = true;
+                  	PayrolOFRate11.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec11.value = myresopnse[0].EMPL_RCD;
+                        Initials11.value = myresopnse[0].FIRST_NAME;
+                        SSN11.value = myresopnse[0].LAST4SSN;
+                      	SSN11_11.value = myresopnse[0].LAST4SSN;
+                       	var numbers = SSN11.value;
+                       	SSN11_11.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN11.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName11.value = myresopnse[0].LAST_NAME;
+                        Class11.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec11.value = myresopnse[n].EMPL_RCD;
+                                    Initials11.value = myresopnse[n].FIRST_NAME;
+                                    SSN11.value = myresopnse[n].LAST4SSN;
+                                  SSN11_11.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN11.value;
+                                   SSN11_11.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN11.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName11.value = myresopnse[n].LAST_NAME;
+                                    Class11.value = myresopnse[n].Jobcode;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec11.value = "";
+                        Initials11.value = "";
+                        SSN11.value = "";
+                       SSN11_11.value = "";
+                        LastName11.value = "";
+                        Class11.value = "";
+                        Serial11.value = "";
+                        TRC11.value = "";
+                        Hours11.value = "";
+                        HDTHS11.value = "";
+                        PayrolOFRate11.value = "";
+                        ComboCode11.value = "";
+                        Days11.value = "";
+                        Days11.enabled = false;
+                        Hours11.enabled = false;
+                        HDTHS11.enabled = false;
+                        PayrolOFRate11.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+		}
+       /* } else {
+            EmpId11.value = null;
+            EmpRec11.value = "";
+            Initials11.value = "";
+            SSN11.value = "";
+          SSN11_11.value = "";
+            LastName11.value = "";
+            Class11.value = "";
+            Serial11.value = "";
+            TRC11.value = "";
+            Hours11.value = "";
+            HDTHS11.value = "";
+            PayrolOFRate11.value = "";
+            ComboCode11.value = "";
+            Days11.value = "";
+            Days11.enabled = false;
+            Hours11.enabled = false;
+            HDTHS11.enabled = false;
+            PayrolOFRate11.enabled = false;
+            //gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+
+        EmpRec11.value = "";
+        Initials11.value = "";
+        SSN11.value = "";
+      SSN11_11.value = "";
+        LastName11.value = "";
+        Class11.value = "";
+        Serial11.value = "";
+        TRC11.value = "";
+        Hours11.value = "";
+        HDTHS11.value = "";
+        PayrolOFRate11.value = "";
+        ComboCode11.value = "";
+        Days11.value = "";
+        Days11.enabled = false;
+        Hours11.enabled = false;
+        HDTHS11.enabled = false;
+        PayrolOFRate11.enabled = false;
+       // gifModal.style.display = "none";
+
+    }
+}
+        }
+	}
+}
+/**
  * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId12_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -3791,6 +6570,258 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
                                     SSN12.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
                                     LastName12.value = myresopnse[n].LAST_NAME;
                                     Class12.value = myresopnse[n].JOBCODE;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec12.value = "";
+                        Initials12.value = "";
+                        SSN12.value = "";
+                      SSN12_12.value = "";
+                        LastName12.value = "";
+                        Class12.value = "";
+                        Serial12.value = "";
+                        TRC12.value = "";
+                        Hours12.value = "";
+                        HDTHS12.value = "";
+                        PayrolOFRate12.value = "";
+                        ComboCode12.value = "";
+                        Days12.value = "";
+                        Days12.enabled = false;
+                        Hours12.enabled = false;
+                        HDTHS12.enabled = false;
+                        PayrolOFRate12.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	   }
+      /*  } else {
+            EmpId12.value = null;
+            EmpRec12.value = "";
+            Initials12.value = "";
+            SSN12.value = "";
+           SSN12_12.value = "";
+            LastName12.value = "";
+            Class12.value = "";
+            Serial12.value = "";
+            TRC12.value = "";
+            Hours12.value = "";
+            HDTHS12.value = "";
+            PayrolOFRate12.value = "";
+            ComboCode12.value = "";
+            Days12.value = "";
+            Days12.enabled = false;
+            Hours12.enabled = false;
+            HDTHS12.enabled = false;
+            PayrolOFRate12.enabled = false;
+           // gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+
+        EmpRec12.value = "";
+        Initials12.value = "";
+        SSN12.value = "";
+       SSN12_12.value = "";
+        LastName12.value = "";
+        Class12.value = "";
+        Serial12.value = "";
+        TRC12.value = "";
+        Hours12.value = "";
+        HDTHS12.value = "";
+        PayrolOFRate12.value = "";
+        ComboCode12.value = "";
+        Days12.value = "";
+        Days12.enabled = false;
+        Hours12.enabled = false;
+        HDTHS12.enabled = false;
+        PayrolOFRate12.enabled = false;
+       // gifModal.style.display = "none";
+
+    }
+}
+        }
+	}
+}
+/**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId12_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId12_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN12_12.value !== null){
+      	var checkEmpl = SSN12_12.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+       /* if (EmpId12.value !== EmpId1.value && EmpId12.value !== EmpId2.value && EmpId12.value !== EmpId3.value && EmpId12.value !== EmpId4.value && EmpId12.value !== EmpId5.value && EmpId12.value !== EmpId6.value && EmpId12.value !== EmpId7.value && EmpId12.value !== EmpId8.value && EmpId12.value !== EmpId9.value && EmpId12.value !== EmpId10.value && EmpId12.value !== EmpId11.value && EmpId12.value !== EmpId13.value && EmpId12.value !== EmpId14.value && EmpId12.value !== EmpId15.value && EmpId12.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours12.enabled = true;
+                    HDTHS12.enabled = true;
+                    ComboCode12.enabled = true;
+                    Days12.enabled = true;
+                  	PayrolOFRate12.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec12.value = myresopnse[0].EMPL_RCD;
+                        Initials12.value = myresopnse[0].FIRST_NAME;
+                        SSN12.value = myresopnse[0].LAST4SSN;
+                       SSN12_12.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN12.value;
+                       SSN12_12.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN12.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName12.value = myresopnse[0].LAST_NAME;
+                        Class12.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec12.value = myresopnse[n].EMPL_RCD;
+                                    Initials12.value = myresopnse[n].FIRST_NAME;
+                                    SSN12.value = myresopnse[n].LAST4SSN;
+                                  SSN12_12.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN12.value;
+                                   SSN12_12.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN12.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName12.value = myresopnse[n].LAST_NAME;
+                                    Class12.value = myresopnse[n].Jobcode;
 
                                     rButtonStatus = true;
                                     modal.style.display = "none";
@@ -4135,6 +7166,255 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
 	}
 }
 /**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId13_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId13_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	var duplicateID = "";
+  	if(SSN13_13.value !== null){
+      	var checkEmpl = SSN13_13.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+        /*if (EmpId13.value !== EmpId1.value && EmpId13.value !== EmpId2.value && EmpId13.value !== EmpId3.value && EmpId13.value !== EmpId4.value && EmpId13.value !== EmpId5.value && EmpId13.value !== EmpId6.value && EmpId13.value !== EmpId7.value && EmpId13.value !== EmpId8.value && EmpId13.value !== EmpId9.value && EmpId13.value !== EmpId10.value && EmpId13.value !== EmpId11.value && EmpId13.value !== EmpId12.value && EmpId13.value !== EmpId14.value && EmpId13.value !== EmpId15.value && EmpId13.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours13.enabled = true;
+                    HDTHS13.enabled = true;
+                    ComboCode13.enabled = true;
+                    Days13.enabled = true;
+                  	PayrolOFRate13.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec13.value = myresopnse[0].EMPL_RCD;
+                        Initials13.value = myresopnse[0].FIRST_NAME;
+                        SSN13.value = myresopnse[0].LAST4SSN;
+                      SSN13_13.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN13.value;
+                       SSN13_13.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN13.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName13.value = myresopnse[0].LAST_NAME;
+                        Class13.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec13.value = myresopnse[n].EMPL_RCD;
+                                    Initials13.value = myresopnse[n].FIRST_NAME;
+                                    SSN13.value = myresopnse[n].LAST4SSN;
+                                   SSN13_13.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN13.value;
+                                   SSN13_13.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN13.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName13.value = myresopnse[n].LAST_NAME;
+                                    Class13.value = myresopnse[n].Jobcode;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec13.value = "";
+                        Initials13.value = "";
+                        SSN13.value = "";
+                       SSN13_13.value = "";
+                        LastName13.value = "";
+                        Class13.value = "";
+                        Serial13.value = "";
+                        TRC13.value = "";
+                        Hours13.value = "";
+                        HDTHS13.value = "";
+                        PayrolOFRate13.value = "";
+                        ComboCode13.value = "";
+                        Days13.value = "";
+                        Days13.enabled = false;
+                        Hours13.enabled = false;
+                        HDTHS13.enabled = false;
+                        PayrolOFRate13.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+		}
+       /* } else {
+            EmpId13.value = null;
+            EmpRec13.value = "";
+            Initials13.value = "";
+            SSN13.value = "";
+          SSN13_13.value = "";
+            LastName13.value = "";
+            Class13.value = "";
+            Serial13.value = "";
+            TRC13.value = "";
+            Hours13.value = "";
+            HDTHS13.value = "";
+            PayrolOFRate13.value = "";
+            ComboCode13.value = "";
+            Days13.value = "";
+            Days13.enabled = false;
+            Hours13.enabled = false;
+            HDTHS13.enabled = false;
+            PayrolOFRate13.enabled = false;
+          //  gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+        EmpRec13.value = "";
+        Initials13.value = "";
+        SSN13.value = "";
+      SSN13_13.value = "";
+        LastName13.value = "";
+        Class13.value = "";
+        Serial13.value = "";
+        TRC13.value = "";
+        Hours13.value = "";
+        HDTHS13.value = "";
+        PayrolOFRate13.value = "";
+        ComboCode13.value = "";
+        Days13.value = "";
+        Days13.enabled = false;
+        Hours13.enabled = false;
+        HDTHS13.enabled = false;
+        PayrolOFRate13.enabled = false;
+       // gifModal.style.display = "none";
+    }
+}
+        }
+	}
+}
+/**
  * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId14_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -4292,6 +7572,256 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
                                     SSN14.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
                                     LastName14.value = myresopnse[n].LAST_NAME;
                                     Class14.value = myresopnse[n].JOBCODE;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec14.value = "";
+                        Initials14.value = "";
+                        SSN14.value = "";
+                      SSN14_14.value = "";
+                        LastName14.value = "";
+                        Class14.value = "";
+                        Serial14.value = "";
+                        TRC14.value = "";
+                        Hours14.value = "";
+                        HDTHS14.value = "";
+                        PayrolOFRate14.value = "";
+                        ComboCode14.value = "";
+                        Days14.value = "";
+                        Days14.enabled = false;
+                        Hours14.enabled = false;
+                        HDTHS14.enabled = false;
+                        PayrolOFRate14.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	   }
+       /* } else {
+            EmpId14.value = null;
+            EmpRec14.value = "";
+            Initials14.value = "";
+            SSN14.value = "";
+            SSN14_14.value = "";
+            LastName14.value = "";
+            Class14.value = "";
+            Serial14.value = "";
+            TRC14.value = "";
+            Hours14.value = "";
+            HDTHS14.value = "";
+            PayrolOFRate14.value = "";
+            ComboCode14.value = "";
+            Days14.value = "";
+            Days14.enabled = false;
+            Hours14.enabled = false;
+            HDTHS14.enabled = false;
+            PayrolOFRate14.enabled = false;
+           // gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+        EmpRec14.value = "";
+        Initials14.value = "";
+        SSN14.value = "";
+       SSN14_14.value = "";
+        LastName14.value = "";
+        Class14.value = "";
+        Serial14.value = "";
+        TRC14.value = "";
+        Hours14.value = "";
+        HDTHS14.value = "";
+        PayrolOFRate14.value = "";
+        ComboCode14.value = "";
+        Days14.value = "";
+        Days14.enabled = false;
+        Hours14.enabled = false;
+        HDTHS14.enabled = false;
+        PayrolOFRate14.enabled = false;
+        //gifModal.style.display = "none";
+    }
+}
+        }
+	}
+}
+/**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId14_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId14_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN14_14.value !== null){
+      	var checkEmpl = SSN14_14.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+       /* if (EmpId14.value !== EmpId1.value && EmpId14.value !== EmpId2.value && EmpId14.value !== EmpId3.value && EmpId14.value !== EmpId4.value && EmpId14.value !== EmpId5.value && EmpId14.value !== EmpId6.value && EmpId14.value !== EmpId7.value && EmpId14.value !== EmpId8.value && EmpId14.value !== EmpId9.value && EmpId14.value !== EmpId10.value && EmpId14.value !== EmpId11.value && EmpId14.value !== EmpId12.value && EmpId14.value !== EmpId13.value && EmpId14.value !== EmpId15.value && EmpId14.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                 url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours14.enabled = true;
+                    HDTHS14.enabled = true;
+                    ComboCode14.enabled = true;
+                    Days14.enabled = true;
+                  	PayrolOFRate14.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec14.value = myresopnse[0].EMPL_RCD;
+                        Initials14.value = myresopnse[0].FIRST_NAME;
+                        SSN14.value = myresopnse[0].LAST4SSN;
+                      SSN14_14.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN14.value;
+                       SSN14_14.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN14.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName14.value = myresopnse[0].LAST_NAME;
+                        Class14.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec14.value = myresopnse[n].EMPL_RCD;
+                                    Initials14.value = myresopnse[n].FIRST_NAME;
+                                    SSN14.value = myresopnse[n].LAST4SSN;
+                                   SSN14_14.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN14.value;
+                                   SSN14_14.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN14.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName14.value = myresopnse[n].LAST_NAME;
+                                    Class14.value = myresopnse[n].Jobcode;
 
                                     rButtonStatus = true;
                                     modal.style.display = "none";
@@ -4635,6 +8165,256 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
 	}
 }
 /**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId15_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId15_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN15_15.value !== null){
+      	var checkEmpl = SSN15_15.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+       /* if (EmpId15.value !== EmpId1.value && EmpId15.value !== EmpId2.value && EmpId15.value !== EmpId3.value && EmpId15.value !== EmpId4.value && EmpId15.value !== EmpId5.value && EmpId15.value !== EmpId6.value && EmpId15.value !== EmpId7.value && EmpId15.value !== EmpId8.value && EmpId15.value !== EmpId9.value && EmpId15.value !== EmpId10.value && EmpId15.value !== EmpId11.value && EmpId15.value !== EmpId12.value && EmpId15.value !== EmpId13.value && EmpId15.value !== EmpId14.value && EmpId15.value !== EmpId16.value) {*/
+            var userID = logUser.value;
+
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours15.enabled = true;
+                    HDTHS15.enabled = true;
+                    ComboCode15.enabled = true;
+                    Days15.enabled = true;
+                  	PayrolOFRate15.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec15.value = myresopnse[0].EMPL_RCD;
+                        Initials15.value = myresopnse[0].FIRST_NAME;
+                        SSN15.value = myresopnse[0].LAST4SSN;
+                      SSN15_15.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN15.value;
+                       SSN15_15.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN15.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName15.value = myresopnse[0].LAST_NAME;
+                        Class15.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec15.value = myresopnse[n].EMPL_RCD;
+                                    Initials15.value = myresopnse[n].FIRST_NAME;
+                                    SSN15.value = myresopnse[n].LAST4SSN;
+                                   SSN15_15.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN15.value;
+                                   SSN15_15.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN15.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName15.value = myresopnse[n].LAST_NAME;
+                                    Class15.value = myresopnse[n].Jobcode;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec15.value = "";
+                        Initials15.value = "";
+                        SSN15.value = "";
+                      SSN15_15.value = "";
+                        LastName15.value = "";
+                        Class15.value = "";
+                        Serial15.value = "";
+                        TRC15.value = "";
+                        Hours15.value = "";
+                        HDTHS15.value = "";
+                        PayrolOFRate15.value = "";
+                        ComboCode15.value = "";
+                        Days15.value = "";
+                        Days15.enabled = false;
+                        Hours15.enabled = false;
+                        HDTHS15.enabled = false;
+                        PayrolOFRate15.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	   }
+       /* } else {
+            EmpId15.value = null;
+            EmpRec15.value = "";
+            Initials15.value = "";
+            SSN15.value = "";
+          SSN15_15.value = "";
+            LastName15.value = "";
+            Class15.value = "";
+            Serial15.value = "";
+            TRC15.value = "";
+            Hours15.value = "";
+            HDTHS15.value = "";
+            PayrolOFRate15.value = "";
+            ComboCode15.value = "";
+            Days15.value = "";
+            Days15.enabled = false;
+            Hours15.enabled = false;
+            HDTHS15.enabled = false;
+            PayrolOFRate15.enabled = false;
+           // gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+        EmpRec15.value = "";
+        Initials15.value = "";
+        SSN15.value = "";
+      SSN15_15.value = "";
+        LastName15.value = "";
+        Class15.value = "";
+        Serial15.value = "";
+        TRC15.value = "";
+        Hours15.value = "";
+        HDTHS15.value = "";
+        PayrolOFRate15.value = "";
+        ComboCode15.value = "";
+        Days15.value = "";
+        Days15.enabled = false;
+        Hours15.enabled = false;
+        HDTHS15.enabled = false;
+        PayrolOFRate15.enabled = false;
+       // gifModal.style.display = "none";
+    }
+}
+        }
+	}
+}
+/**
  * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId16_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -4791,6 +8571,255 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
                                     SSN16.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
                                     LastName16.value = myresopnse[n].LAST_NAME;
                                     Class16.value = myresopnse[n].JOBCODE;
+
+                                    rButtonStatus = true;
+                                    modal.style.display = "none";
+                                    break;
+                                }
+                            }
+                            if (rButtonStatus === false) {
+                                showErrorModal("Alert!", "Please select the department");
+                                modal.style.display = "block";
+                            }
+                        };
+                        var footerModal = document.getElementById("modal_footer");
+
+                        footerModal.appendChild(okButton);
+
+                    } else {
+                        showErrorModal("Alert!", "No matching records found");
+                        EmpRec16.value = "";
+                        Initials16.value = "";
+                        SSN16.value = "";
+                      SSN16_16.value = "";
+                        LastName16.value = "";
+                        Class16.value = "";
+                        Serial16.value = "";
+                        TRC16.value = "";
+                        Hours16.value = "";
+                        HDTHS16.value = "";
+                        PayrolOFRate16.value = "";
+                        ComboCode16.value = "";
+                        Days16.value = "";
+                        Days16.enabled = false;
+                        Hours16.enabled = false;
+                        HDTHS16.enabled = false;
+                        PayrolOFRate16.enabled = false;
+                        gifModal.style.display = "none";
+
+                    }
+
+                    span.onclick = function() {
+
+                        modal.style.display = "none";
+                    };
+
+                }
+            });
+	   }
+      /*  } else {
+            EmpId16.value = null;
+            EmpRec16.value = "";
+            Initials16.value = "";
+           SSN16_16.value = "";
+            SSN16.value = "";
+            LastName16.value = "";
+            Class16.value = "";
+            Serial16.value = "";
+            TRC16.value = "";
+            Hours16.value = "";
+            HDTHS16.value = "";
+            PayrolOFRate16.value = "";
+            ComboCode16.value = "";
+            Days16.value = "";
+            Days16.enabled = false;
+            Hours16.enabled = false;
+            HDTHS16.enabled = false;
+            PayrolOFRate16.enabled = false;
+          //  gifModal.style.display = "none";
+            showErrorModal("Alert !", "This Employee ID is already added, Please add a different one");
+        }*/
+    } else {
+        EmpRec16.value = "";
+        Initials16.value = "";
+        SSN16.value = "";
+       SSN16_16.value = "";
+        LastName16.value = "";
+        Class16.value = "";
+        Serial16.value = "";
+        TRC16.value = "";
+        Hours16.value = "";
+        HDTHS16.value = "";
+        PayrolOFRate16.value = "";
+        ComboCode16.value = "";
+        Days16.value = "";
+        Days16.enabled = false;
+        Hours16.enabled = false;
+        HDTHS16.enabled = false;
+        PayrolOFRate16.enabled = false;
+       // gifModal.style.display = "none";
+    }
+}
+        }
+	}
+}
+/**
+ * @function misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId16_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.generated_EmpId16_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    var cwid = this.value;
+	
+	var duplicateID = "";
+  	if(SSN16_16.value !== null){
+      	var checkEmpl = SSN16_16.value;                  	
+        var bothValue = checkEmpl.split(" - "); 
+        //var unMaskedSSN = bothValue[0]; 
+        duplicateID = bothValue[1];      
+    }
+    if (cwid !== null) {
+		if(cwid != duplicateID){
+       /* if (EmpId16.value !== EmpId1.value && EmpId16.value !== EmpId2.value && EmpId16.value !== EmpId3.value && EmpId16.value !== EmpId4.value && EmpId16.value !== EmpId5.value && EmpId16.value !== EmpId6.value && EmpId16.value !== EmpId7.value && EmpId16.value !== EmpId8.value && EmpId16.value !== EmpId9.value && EmpId16.value !== EmpId10.value && EmpId16.value !== EmpId11.value && EmpId16.value !== EmpId12.value && EmpId16.value !== EmpId13.value && EmpId16.value !== EmpId14.value && EmpId16.value !== EmpId15.value) {*/
+            var userID = logUser.value;
+            var gifModal = document.getElementById('gifModal');
+            gifModal.style.display = "block";
+            $.ajax({
+                type: 'GET',
+                url: "/bin/getHourlyINTEmp",
+                data: {
+                    empId: cwid,
+                    userId: userID
+                },
+                dataType: 'json',
+
+                success: function(myresopnse) {
+                    //alert("myresopnse.length="+myresopnse);
+                    // debugger;
+                    var modal = document.getElementById('myModal');
+                    var span = document.getElementsByClassName("close")[0];
+                    var gifModal = document.getElementById('gifModal');
+                    Hours16.enabled = true;
+                    HDTHS16.enabled = true;
+                    ComboCode16.enabled = true;
+                    Days16.enabled = true;
+                  	PayrolOFRate16.enabled = true;
+                    if (myresopnse.length === 1) {
+
+                        EmpRec16.value = myresopnse[0].EMPL_RCD;
+                        Initials16.value = myresopnse[0].FIRST_NAME;
+                        SSN16.value = myresopnse[0].LAST4SSN;
+                      SSN16_16.value = myresopnse[0].LAST4SSN;
+                        var numbers = SSN16.value;
+                       SSN16_16.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                        SSN16.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                        LastName16.value = myresopnse[0].LAST_NAME;
+                        Class16.value = myresopnse[0].Jobcode;
+
+
+                        gifModal.style.display = "none";
+
+                    } else if (myresopnse.length > 1) {
+
+                        gifModal.style.display = "none";
+                        modal.style.display = "block";
+
+                        var col = [];
+
+                        //col.push("EMPLID");
+
+                        col.push("FIRST_NAME");
+
+                        col.push("LAST_NAME");
+
+                        col.push("Jobcode");
+                        col.push("EMPL_RCD");
+
+                        col.push("LAST4SSN");
+
+                        var table = document.createElement("table");
+                        table.id = "tb";
+                        var tr = table.insertRow(-1);
+                        //var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
+                        var headings = ["", "Initials", "Last_Name", "Jobcode", "Empl_RCD", "SSN"];
+                        for (var j = 0; j < headings.length; j++) {
+                            var th = document.createElement("th");
+                            th.innerHTML = headings[j];
+                            tr.appendChild(th);
+                        }
+                        for (var k = 0; k < myresopnse.length; k++) {
+                            tr = table.insertRow(-1);
+                            // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
+                            var button = document.createElement("input");
+                            button.type = "radio";
+                            button.setAttribute("class", "rb");
+                            button.id = "rbtn";
+                            button.name = "group";
+                            button.value = "";
+
+
+
+                            var tabCell1 = tr.insertCell(-1);
+                            tabCell1.appendChild(button);
+                            for (var l = 0; l < col.length; l++) {
+                                var tabCell = tr.insertCell(-1);
+                                if (col[l] == "LAST4SSN") {
+                                    tabCell.innerHTML = 'XXX-' + 'XX-' + (myresopnse[k][col[l]]).substr(5, 4);
+                                } else {
+                                    tabCell.innerHTML = myresopnse[k][col[l]];
+
+                                }
+                            }
+                        }
+
+                        var divContainer = document.getElementById("showData");
+                        divContainer.innerHTML = "";
+                        divContainer.appendChild(table);
+                        /*var cancelButton = document.createElement("input");
+                        cancelButton.type = "button";
+                        cancelButton.setAttribute("class", "cancelBtn");
+                        cancelButton.id = "cBtn";
+                        cancelButton.value = "Cancel";
+                        cancelButton.onclick = function(event) {
+                            modal.style.display = "none";
+                        };
+                        
+
+                        footerModal.appendChild(cancelButton);*/
+                        //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
+                        var footerModal = document.getElementById("modal_footer");
+                        var okButton = document.createElement("input");
+                        okButton.type = "button";
+                        okButton.setAttribute("class", "okBtn");
+                        //okButton.id = "okBtn";
+                        okButton.value = "Ok";
+                        okButton.onclick = function(event) {
+                            /*if (cbidHidden.value === null) {
+                                alert("Please select any one of the Staff");
+                                modal.style.display = "block";
+                            }*/
+                            var n;
+                            var rButtonStatus;
+                            //var rButtonStatusFalse;
+                            var rButtons = document.getElementsByClassName("rb");
+                            for (n = 0; n < rButtons.length; n++) {
+                                if (rButtons[n].checked === false) {
+
+                                    rButtonStatus = false;
+                                } else {
+
+                                    EmpRec16.value = myresopnse[n].EMPL_RCD;
+                                    Initials16.value = myresopnse[n].FIRST_NAME;
+                                    SSN16.value = myresopnse[n].LAST4SSN;
+                                   SSN16_16.value = myresopnse[0].LAST4SSN;
+                                    var numbers = SSN16.value;
+                                   SSN16_16.value = numbers.substr(0, 3)+"-"+numbers.substr(3, 2)+"-"+numbers.substr(5, 4)  + " - " + cwid;
+                                    SSN16.value = 'XXX-' + 'XX-' + numbers.substr(5, 4);
+                                    LastName16.value = myresopnse[n].LAST_NAME;
+                                    Class16.value = myresopnse[n].Jobcode;
 
                                     rButtonStatus = true;
                                     modal.style.display = "none";
@@ -5062,16 +9091,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             if(StageIndicator.value === null){
 if (this.value == 1) {
     
-        var dateString = new Date().toLocaleString("en-US", {
+       /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        AuthDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        AuthDate.value = getDateforAdaptiveForm();
 
         AuthDate.enabled = false;
          $.ajax({
@@ -5195,16 +9224,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             if(StageIndicator.value == "ToManager"){
 if (this.value == 1) {
     
-        var dateString = new Date().toLocaleString("en-US", {
+       /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        ManagerDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        ManagerDate.value = getDateforAdaptiveForm();
 
         ManagerDate.enabled = false;
          $.ajax({
@@ -5268,16 +9297,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             if(StageIndicator.value === "ToPayroll"){
 if (this.value == 1) {
     
-        var dateString = new Date().toLocaleString("en-US", {
+       /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        PayRollDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        PayRollDate.value = getDateforAdaptiveForm();
 
         PayRollDate.enabled = false;
          $.ajax({
@@ -5687,7 +9716,7 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
         with(scope) {
             var submitFlag =0;
 
-emailSubject.value = "Miscellaneous Payroll Request";
+emailSubject.value = "Miscellaneous Payroll Request Distributed";
 
 if(submitFlag === 0){
    if(DepartmentId.value !== null){
@@ -5698,8 +9727,8 @@ if(submitFlag === 0){
   
   //ManagerEmailId.value = "yjayaram@fullerton.edu";
   //ManagerEmailId.value = "ajeet.chhonkar@thoughtfocus.com";
-  ManagerEmailId.value = "soumya.ravindra@thoughtfocus.com";
-  HiddenManagerEmail.value = "soumya.ravindra@thoughtfocus.com";
+  //ManagerEmailId.value = "yjayaram@fullerton.edu";
+  //HiddenManagerEmail.value = "yjayaram@fullerton.edu";
  
   
   if(EmpId1.value === null){

@@ -60,31 +60,3 @@ test_forms_test_attachemnets.generated_WorkflowInstanceID_init0 = function (scop
         }
 	}
 }
-/**
- * @function test_forms_test_attachemnets.generated_casedID_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-test_forms_test_attachemnets.generated_casedID_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (casedID.value === null) {
-    $.ajax({
-
-        type: 'GET',
-
-        url: "/bin/getCaseID",
-
-        dataType: 'json',
-
-        success: function(myresponse) {
-
-            casedID.value = myresponse.CASEID;
-
-        },
-
-    });
-}
-        }
-	}
-}

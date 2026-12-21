@@ -56,8 +56,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-                //StudentEmailId.value = response[0].PREF_EMAIL;
-                StudentEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 firstName.enabled = false;
                 lastName.enabled = false;
@@ -399,9 +398,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-                //StudentEmailId.value = response[0].PREF_EMAIL;
-                //StudentEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-               StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 firstName.enabled = false;
                 lastName.enabled = false;
@@ -575,7 +572,6 @@ function getCDAFinancialAidYear(financialAidYear) {
     taxFilingYear = taxFilingYear - 1;
     var taxFilingYear1 = AidYear.value;
 
-
     var aidYearVal = AidYear.value;
     var textChange = getUniqueStatements("FEDERAL_DIRECT_LOAN_REQUEST", aidYearVal, "");
 
@@ -623,7 +619,6 @@ function getCDAFinancialAidYear(financialAidYear) {
     $("#FDLRDeclarationFallGradLevelText").html(fallGradeLevelTextVal);
     $("#FDLRDeclarationSpringGradLevelText").html(springGradeLevelTextVal);
 
-
 }
 
 function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal){
@@ -660,6 +655,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal){
         });
     }
 }
+
         }
 	}
 }
@@ -750,7 +746,7 @@ federal_direct_loan_request_federal_direct_loan_request.generated_Date_1_init0 =
             	  this.enabled = false;
 if(StageIndicator.value === null){
 	 
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -758,8 +754,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1011,7 +1007,8 @@ federal_direct_loan_request_federal_direct_loan_request.generated_FinancialAidSi
 federal_direct_loan_request_federal_direct_loan_request.generated_generateDOR_click0 = function (scope) {
     with(this) {
         with(scope) {
-            if (AidYear.value !== null) {
+            
+if (AidYear.value !== null) {
     getPdf();
 }else{
   alert("Please fill all the required fields");
@@ -1020,6 +1017,7 @@ federal_direct_loan_request_federal_direct_loan_request.generated_generateDOR_cl
 
 function getPdf() {
     console.log("in view pdf");
+ 
     window.guideBridge.getDataXML({
         success: function(result) {
            console.log("in view pdf="+result.data);
@@ -1101,8 +1099,6 @@ federal_direct_loan_request_federal_direct_loan_request.generated_submit15752641
             if(StageIndicator.value === null){
   aftiaDescCWID.value = StudentName.value+" "+cwid.value;
   EmailSubject.value = "Federal Direct Loan Request - "+cwid.value;
- // StudentEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
 }
 guideBridge.submit();
 

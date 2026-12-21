@@ -44,8 +44,9 @@ function getStudentDetails(userValue) {
                 studentfirstName.value = response[0].STUDENT_FNAME;
                 studentlastName.value = response[0].STUDENT_LNAME;
                 HiddenStudentUserID.value = response[0].STUDENT_USERID;
-             //   StudentPhone.value = response[0].STUDENT_PHONE;                
-                studentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+             //   StudentPhone.value = response[0].STUDENT_PHONE;  
+                studentEmail.value = response[0].STUDENT_EMAIL;              
+              //  studentEmail.value = "yjayaram@fullerton.edu";
                 HiddenStudentName.value = studentfirstName.value + " " + studentlastName.value;
              //   AdmittedTerm.value = response[0].ADMIT_TERM_DESCR;
               //  StudentMajor.value = response[0].PROGRAMS;
@@ -610,9 +611,8 @@ parental_guardian_consent_form_for_use_of_campus_ai_services_parental_guardian_c
     with(this) {
         with(scope) {
             aftiaDescCWID.value = HiddenStudentName.value + " " + studentCwid.value;
-EmailSubject.value = "Test - Parental / Guardian Consent Form for Use of Campus AI Services -" + " " + HiddenStudentName.value + " " + studentCwid.value;
+EmailSubject.value = "Parental / Guardian Consent Form for Use of Campus AI Services -" + " " + HiddenStudentName.value + " " + studentCwid.value;
 documentNameForAdobeSign.value = "Parental / Guardian Consent Form for Use of Campus AI Services";
-studentEmail.value = "yjayaram@fullerton.edu";
 guideBridge.submit();
         }
 	}
@@ -641,9 +641,8 @@ else {
 
 function submitAction(){
 aftiaDescCWID.value = HiddenStudentName.value + " " + studentCwid.value;
-EmailSubject.value = "Test - Parental / Guardian Consent Form for Use of Campus AI Services -" + " " + HiddenStudentName.value + " " + studentCwid.value;
+EmailSubject.value = "Parental / Guardian Consent Form for Use of Campus AI Services -" + " " + HiddenStudentName.value + " " + studentCwid.value;
 documentNameForAdobeSign.value = "Parental / Guardian Consent Form for Use of Campus AI Services";
-studentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
 guideBridge.submit();
 }
         }

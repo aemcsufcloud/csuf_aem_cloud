@@ -71,8 +71,8 @@ if (StageIndicator.value === null) {
 */
 
 if (StageIndicator.value === null) {
-  
- /* showErrorModal("Alert!","The submission deadline has passed!");
+ 
+  showErrorModal("Alert!","The submission deadline has passed!");
   submit1600234699256.visible = false;
   this.enabled = false;
    var elements = document.getElementsByClassName('guideTopNavIcon');
@@ -80,7 +80,7 @@ if (StageIndicator.value === null) {
         elements[i].style.display = "none";
     }
   var gifModal = document.getElementById('gifModal');
-    gifModal.style.display = "none";*/
+    gifModal.style.display = "none";
   
   getStudentDetails();
 }
@@ -128,8 +128,7 @@ var gifModal = document.getElementById('gifModal');
                             if (response[0].ACAD_CAREER == "PBAC") {
                                 grad_CWID.value = response[0].EMPLID;
                                 grad_name.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
-                               // grad_email.value = response[0].PREF_EMAIL;
-                                grad_email.value = "yjayaram@fullerton.edu";
+                                grad_email.value = response[0].PREF_EMAIL;
                                 grad_phone.value = response[0].CELL_PHONE;
                                 grad_address.value = response[0].ADDRESS1 + ", " + response[0].CITY + ", " + response[0].STATE + ", " + response[0].POSTAL;
                                 grad_degreeProgram.value = response[0].PROGRAMS;
@@ -213,8 +212,7 @@ var gifModal = document.getElementById('gifModal');
                                         if (response[n].ACAD_CAREER == "PBAC") {
                                             grad_CWID.value = response[n].EMPLID;
                                             grad_name.value = response[n].FIRST_NAME + " " + response[n].LAST_NAME;
-                                           // grad_email.value = response[n].PREF_EMAIL;
-                                            grad_email.value = "yjayaram@fullerton.edu";
+                                            grad_email.value = response[n].PREF_EMAIL;
                                             grad_phone.value = response[n].CELL_PHONE;
                                             grad_address.value = response[n].ADDRESS1 + response[n].CITY + ", " + response[n].STATE + ", " +
                                                 response[n].POSTAL;
@@ -274,18 +272,20 @@ function getChairData(deptId) {
         },
         dataType: 'json',
         success: function(response) {
-         
           if(response.length > 0){
             hidden_chair_userID.value = response[0].CHAIR_USERID;
             hidden_chair_name.value = response[0].CHAIR_NAME;
-            //hidden_chair_email.value = response[0].CHAIR_EMAIL;
-            hidden_chair_email.value = "yjayaram@fullerton.edu";
+            hidden_chair_email.value = response[0].CHAIR_EMAIL;
+            if (response[0].CHAIR_NAME && response[0].CHAIR_NAME.trim().toLowerCase().includes("diane mazzey")) {
+            hidden_chair_userID.value = "kcarter";
+            hidden_chair_name.value = "Kellee Carter";
+            hidden_chair_email.value = "kcarter@FULLERTON.EDU";
+            }
           }
           else{
     hidden_chair_userID.value = "admin";
     hidden_chair_name.value = "Administrator";
-	//hidden_chair_email.value = "csuf@fullerton.edu";
-            hidden_chair_email.value = "yjayaram@fullerton.edu";
+	hidden_chair_email.value = "csuf@fullerton.edu";
   }
         }
     });
@@ -919,6 +919,18 @@ if (StageIndicator.value == "ToAdvisor" || StageIndicator.value == "ToARSC" || S
     spring_semester.items = "1 = Fall Semester 20";
     spring_semester.value = 1;
     }
+   if(this.value == "Spring 2026"){
+    spring_semester.items = "1 = Spring Semester 20";
+    spring_semester.value = 1;
+    }
+   if(this.value == "Summer 2026"){
+    spring_semester.items = "1 = Summer Semester 20";
+    spring_semester.value = 1;
+    }
+  if(this.value == "Fall 2026"){
+    spring_semester.items = "1 = Fall Semester 20";
+    spring_semester.value = 1;
+    }
 }
 
         }
@@ -966,13 +978,13 @@ winterValidation();
 function submitAction(){
 	
 	aftiaDescCWID.value = grad_name.value + " "+ grad_CWID.value;
-	EmailSubject.value = "Test - Request of Excess Units (Graduate) - " + grad_CWID.value;
+	EmailSubject.value = "Request of Excess Units (Graduate) - " + grad_CWID.value;
 
-	var testEmail = "yjayaram@fullerton.edu";
+/*	var testEmail = "yjayaram@fullerton.edu";
 
 	grad_email.value = testEmail;
 	hidden_advisor_email.value = testEmail;
-	hidden_chair_email.value = testEmail; 
+	hidden_chair_email.value = testEmail; */
 
 	guideBridge.submit();
 }

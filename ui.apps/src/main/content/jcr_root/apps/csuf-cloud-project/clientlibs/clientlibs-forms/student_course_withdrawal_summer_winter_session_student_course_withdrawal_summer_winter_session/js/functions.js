@@ -8769,9 +8769,7 @@ var button = document.getElementsByClassName("rb1");
 student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_typeOfForm_init0 = function (scope) {
     with(this) {
         with(scope) {
-             Email.value = "chaitanya.sai@thoughtfocus.com";
-
-if(stepRef.value === null){
+            if(stepRef.value === null){
  
   
 
@@ -8795,20 +8793,14 @@ loadingText.visible = true;
 var userId = userValue;
 //var userId = userValue;
 var typeOfWithdrawal = typeOfForm.value;
-//var term = "2245";
-  var term = "2255";
-  userId= "siddman2002";
-//userId = "steven.gellman"; 
-//userId = "nkaroglu";
-workflow_initiator.value = userId;
+var term = "2265";
+//userId = "steven.gellman";
+workflow_initiator.value = userValue;
 $.ajax({
 
     type: 'GET',
 
-    //url: "/bin/getCourseInfoSummerWinterSession",
-   //url: "/bin/getCourseInfoSpringFallSession",
-   //
-   url: "/bin/getCourseInfoSummerWinterSessionUpdatedTest",
+    url: "/bin/getCourseInfoSummerWinterSession",
 
 
 
@@ -8825,8 +8817,7 @@ $.ajax({
     ProgramPlan.value = myresponse.PROGRAM_PLAN;
     LastName.value = myresponse.LNAME;
     FirstName.value = myresponse.FNAME;
-  //  Email.value = myresponse.STUDENT_EMAIL;
-       Email.value = "chaitanya.sai@thoughtfocus.com";
+    Email.value = myresponse.STUDENT_EMAIL;
       caseId.value = myresponse.CASEID;
       StudentID.value = myresponse.CWID;
       Major.value = myresponse.MAJOR_DESCR;
@@ -8871,11 +8862,9 @@ for(tItems in myresponse.COURSES)
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-   InstructorEmail1.value=Email.value;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-   ChairEmailID1.value=Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -8919,11 +8908,9 @@ if(responselength == 2)
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail1.value= Email.value;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID1.value= Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -8942,11 +8929,9 @@ if(responselength == 2)
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail2.value=Email.value;
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID2.value=Email.value;
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -8988,11 +8973,9 @@ if(responselength == 3)
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail1.value=Email.valueL;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-       ChairEmailID1.value=Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9011,11 +8994,9 @@ if(responselength == 3)
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail2.value=Email.value;
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID2.value=Email.value;
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9034,11 +9015,9 @@ if(responselength == 3)
 	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail3.value=Email.value;
+    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-       ChairEmailID3.value=Email.value;
+    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9080,11 +9059,9 @@ if(responselength == 4)
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail1.value=Email.value;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID1.value=Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9103,11 +9080,9 @@ if(responselength == 4)
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail2.value=Email.value;
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID2.value=Email.value;
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9129,11 +9104,9 @@ if(responselength == 4)
 	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail3.value=Email.value;
+    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID3.value=Email.value;
+    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9155,11 +9128,9 @@ if(responselength == 4)
 	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail4.value=Email.value;
+    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID4.value=Email.value;
+    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9200,11 +9171,9 @@ if(responselength == 5)
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail1.value=Email.value;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID1.value=Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName1:"+ChairName1.value);
@@ -9224,11 +9193,9 @@ if(responselength == 5)
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail2.value=Email.value;
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID2.value=Email.value;
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName2:"+ChairName2.value);
@@ -9248,11 +9215,9 @@ if(responselength == 5)
 	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-      InstructorEmail3.value=Email.value;
+    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID3.value=Email.value;
+    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName3:"+ChairName3.value);
@@ -9272,11 +9237,9 @@ if(responselength == 5)
 	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail4.value=Email.value;
+    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID4.value=Email.value;
+    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
     ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairNam4:"+ChairName4.value);
@@ -9296,11 +9259,9 @@ if(responselength == 5)
 	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail5.value=Email.value;
+    InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID5.value=Email.value;
+    ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //alert("ChairName5:"+ChairName5.value);
@@ -9344,11 +9305,9 @@ if(responselength == 6)
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail1.value=Email.value;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-    ChairEmailID1.value=Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9367,11 +9326,9 @@ if(responselength == 6)
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    //InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail2.value=Email.value;
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID2.value=Email.value;
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9390,11 +9347,9 @@ if(responselength == 6)
 	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail3.value=Email.value;
+    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID3.value=Email.value;
+    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9413,11 +9368,9 @@ if(responselength == 6)
 	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-  //  InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail4.value=Email.value;
+    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID4.value=Email.value;
+    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9436,11 +9389,9 @@ if(responselength == 6)
 	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail5.value=Email.value;
+    InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID5.value=Email.value;
+    ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9459,11 +9410,9 @@ if(responselength == 6)
 	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail6.value=Email.value;
+    InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID6.value=Email.value;
+    ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -9504,14 +9453,12 @@ if(responselength == 7)
 	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
-    //  InstructorEmail1.value = Email.value;
+    InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
+    
     InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail1.value=Email.value;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID1.value=Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
@@ -9526,11 +9473,9 @@ if(responselength == 7)
 	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-      InstructorEmail2.value=Email.value;
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID2.value=Email.value;
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9543,11 +9488,9 @@ if(responselength == 7)
 	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail3.value=Email.value;
+    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID3.value=Email.value;
+    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9560,11 +9503,9 @@ if(responselength == 7)
 	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail4.value=Email.value;
+    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID4.value=Email.value;
+    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
@@ -9578,11 +9519,9 @@ if(responselength == 7)
 	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail5.value=Email.value;
+    InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID5.value=Email.value;
+    ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
@@ -9596,11 +9535,9 @@ if(responselength == 7)
 	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail6.value=Email.value;
+    InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    //ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID6.value=Email.value;
+    ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9613,11 +9550,9 @@ if(responselength == 7)
 	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail7.value=Email.value;
+    InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID7.value=Email.value;
+    ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9653,15 +9588,12 @@ if(responselength == 8)
 	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
     InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail1.value=Email.value;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-    ChairEmailID1.value=Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
@@ -9676,11 +9608,9 @@ if(responselength == 8)
 	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    //InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail2.value=Email.value;
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID2.value=Email.value;
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9693,11 +9623,9 @@ if(responselength == 8)
 	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-    //InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail3.value=Email.value;
+    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    //ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID3.value=Email.value;
+    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9710,11 +9638,9 @@ if(responselength == 8)
 	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail4.value=Email.value;
+    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID4.value=Email.value;
+    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
@@ -9744,11 +9670,9 @@ if(responselength == 8)
 	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
-    //InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail6.value=Email.value;
+    InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-    ChairEmailID6.value=Email.value;
+    ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9761,11 +9685,9 @@ if(responselength == 8)
 	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail7.value=Email.value;
+    InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID7.value=Email.value;
+    ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9778,11 +9700,9 @@ if(responselength == 8)
 	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail8.value=Email.value;
+    InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-    ChairEmailID8.value=Email.value;
+    ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9818,14 +9738,12 @@ if(responselength == 9)
 	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
-  //  InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
     InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    //InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-      InstructorEmail1.value=Email.value;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID1.value=Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
@@ -9840,11 +9758,9 @@ if(responselength == 9)
 	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail2.value=Email.value;
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID2.value=Email.value;
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9857,11 +9773,9 @@ if(responselength == 9)
 	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail3.value=Email.value;
+    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID3.value=Email.value;
+    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9874,11 +9788,9 @@ if(responselength == 9)
 	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail4.value=Email.value;
+    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    //ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID4.value=Email.value;
+    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
@@ -9892,11 +9804,9 @@ if(responselength == 9)
 	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail5.value=Email.value;
+    InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID5.value=Email.value;
+    ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
@@ -9909,12 +9819,10 @@ if(responselength == 9)
 	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
 	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
-   InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail6.value=Email.value;
+    InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
+    InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID6.value=Email.value;
+    ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9926,12 +9834,10 @@ if(responselength == 9)
 	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
 	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
-   // InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail7.value=Email.valueL;
+    InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
+    InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID7.value=Email.value;
+    ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9944,11 +9850,9 @@ if(responselength == 9)
 	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail8.value=Email.value;
+    InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID8.value=Email.value;
+    ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -9961,11 +9865,9 @@ if(responselength == 9)
 	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail9.value=Email.value;
+    InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
-  //  ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID9.value=Email.value;
+    ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 	
@@ -9999,14 +9901,12 @@ if(responselength == 10)
 	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
     InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail1.value=Email.value;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID1.value=Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
@@ -10021,11 +9921,9 @@ if(responselength == 10)
 	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail2.value=Email.value;
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID2.value=Email.value;
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -10038,11 +9936,9 @@ if(responselength == 10)
 	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail3.value=Email.value;
+    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID3.value=Email.value;
+    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -10055,11 +9951,9 @@ if(responselength == 10)
 	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail4.value=Email.value;
+    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID4.value=Email.value;
+    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
@@ -10073,11 +9967,9 @@ if(responselength == 10)
 	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
-    //InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail5.value=Email.value;
+    InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    //ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID5.value=Email.value;
+    ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
@@ -10091,11 +9983,9 @@ if(responselength == 10)
 	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail6.value=Email.value;
+    InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-    ChairEmailID6.value=Email.value;
+    ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -10108,11 +9998,9 @@ if(responselength == 10)
 	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail7.value=Email.value;
+    InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID7.value=Email.value;
+    ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -10125,11 +10013,9 @@ if(responselength == 10)
 	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail8.value=Email.value;
+    InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID8.value=Email.value;
+    ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -10142,11 +10028,9 @@ if(responselength == 10)
 	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail9.value=Email.value;
+    InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID9.value=Email.value;
+    ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 	
@@ -10157,11 +10041,9 @@ if(responselength == 10)
 	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
-    //InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail10.value=Email.value;
+    InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    //ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID10.value=Email.value;
+    ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
 	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
@@ -10197,14 +10079,12 @@ if(responselength == 11)
 	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
-    //InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
     InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail1.value=Email.value;
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-    ChairEmailID1.value=Email.value;
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
@@ -10219,11 +10099,9 @@ if(responselength == 11)
 	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-    InstructorEmail2.value=myresponse.COURSES[tItems].Email.value;
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID2.value=myresponse.COURSES[tItems].Email.value;
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -10236,11 +10114,9 @@ if(responselength == 11)
 	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
 	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail3.value=Email.value;
+    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID3.value=Email.value;
+    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
 	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
@@ -11517,19 +11393,17 @@ if(stepRef.value === null){
 DataUnavailableText.visible = false;
 loadingText.visible = true;
 workflow_initiator.value = userValue;
-  userId= "siddman2002";
-//var userId = userValue;
+var userId = userValue;
 //var userId = "steven.gellman";
 var typeOfWithdrawal = typeOfForm.value;
-var term = "2255";
+var term = "2265";
 //userId = "josephfarnam";
-//userId = "nkaroglu";
 $.ajax({
 
     type: 'GET',
-    
-   // url: "/bin/getCourseInfoSummerWinterSession",
-    url: "/bin/getCourseInfoSummerWinterSessionUpdatedTest",
+
+    url: "/bin/getCourseInfoSummerWinterSession",
+
 
 
     data: {
@@ -11545,8 +11419,7 @@ $.ajax({
     ProgramPlan.value = myresponse.PROGRAM_PLAN;
     LastName.value = myresponse.LNAME;
     FirstName.value = myresponse.FNAME;
-   // Email.value = myresponse.STUDENT_EMAIL;
-       Email.value = "chaitanya.sai@thoughtfocus.com";
+    Email.value = myresponse.STUDENT_EMAIL;
       caseId.value = myresponse.CASEID;
       StudentID.value = myresponse.CWID;
       Major.value = myresponse.MAJOR_DESCR;
@@ -11590,11 +11463,9 @@ for(tItems in myresponse.COURSES)
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-   InstructorEmail1.value="chaitanya.sai@thoughtfocus.com";
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-   ChairEmailID1.value="chaitanya.sai@thoughtfocus.com";
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -11638,11 +11509,9 @@ if(responselength == 2)
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail1.value="shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID1.value="shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -11661,11 +11530,9 @@ if(responselength == 2)
 	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail2.value="shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-      ChairEmailID2.value="shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -11707,11 +11574,9 @@ if(responselength == 3)
 	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
 	
 	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
-     InstructorEmail1.value="shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-     ChairEmailID1.value="shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
 	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
 	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
@@ -19462,24 +19327,6 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 	}
 }
 /**
- * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendInstructor_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendInstructor_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if(stepRef.value == "ToInstructor"){
-if(this.value == "2"){
-  InstructorComment.mandatory = true;
-}else{
- InstructorComment.mandatory = false;
-}
-}
-        }
-	}
-}
-/**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendInstructor_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -19497,6 +19344,24 @@ if(this.value == "2"){
   InstructorDenialReasons.value = null;
   InstructorDenialReasons.enabled = false;
 }
+}
+        }
+	}
+}
+/**
+ * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendInstructor_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendInstructor_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (stepRef.value == "ToInstructor") {
+    if (this.value == "2") {
+        InstructorComment.mandatory = true;
+    } else {
+        InstructorComment.mandatory = false;
+    }
 }
         }
 	}
@@ -19699,12 +19564,12 @@ if(this.value == "2"){
 student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendChair_valueCommit2 = function (scope) {
     with(this) {
         with(scope) {
-            if(stepRef.value == "ToInstructor"){
-if(this.value == "2"){
-  RecommendChair.mandatory = true;
-}else{
- RecommendChair.mandatory = false;
-}
+            if (stepRef.value == "ToChair") {
+    if (this.value == "2") {
+        ChairComment.mandatory = true;
+    } else {
+        ChairComment.mandatory = false;
+    }
 }
         }
 	}
@@ -19946,6 +19811,104 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     with(this) {
         with(scope) {
             this.enabled = false;
+        }
+	}
+}
+/**
+ * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_generateDOR_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_generateDOR_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(stepRef.value !== null){
+this.visible = true;
+}else{
+  this.visible = false;
+}
+        }
+	}
+}
+/**
+ * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_generateDOR_click0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_generateDOR_click0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(stepRef.value !== null){
+getPdf();
+}
+function getPdf() {
+    console.log("in view pdf");
+    window.guideBridge.getDataXML({
+        success: function(result) {
+            var jsonData = new FormData();
+            jsonData.append('data', result.data.replace(/&amp;/g, 'and'));
+            jsonData.append('formPath', '/content/forms/af/student-course-withdrawal-summer-winter-session/student-course-withdrawal-summer-winter-session');
+            jsonData.append('fileName', FirstName.value + "_" + LastName.value + "(" + StudentID.value + ")" + "_Student_Course_Withdrawal_Form_" + Date.now());          
+            console.log("jsonData: " + jsonData);
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/bin/getDoR', true);
+            xhr.responseType = 'blob';	
+            xhr.send(jsonData);	
+            xhr.onload  = function () {
+                if (this.status === 200) {
+                    var filename = "";
+                    var disposition = xhr.getResponseHeader('Content-Disposition');
+                    if (disposition && disposition.indexOf('attachment') !== -1) {
+                        var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                        var matches = filenameRegex.exec(disposition);
+                        if (matches !== null && matches[1]) filename = matches[1].replace(/['"]/g, '');
+                    }
+                    var type = xhr.getResponseHeader('Content-Type');
+
+                    var blob;
+                    if (typeof File === 'function') {
+                        try {
+                            blob = new File([this.response], filename, { type: type });
+                        } catch (e) { /* Edge */ }
+                    }
+                    if (typeof blob === 'undefined') {
+                        blob = new Blob([this.response], { type: type });
+                    }
+
+                    if (typeof window.navigator.msSaveBlob !== 'undefined') {
+                        // IE workaround for "HTML7007: One or more blob URLs were revoked by closing the blob for which they were created. These URLs will no longer resolve as the data backing the URL has been freed."
+                        window.navigator.msSaveBlob(blob, filename);
+                    } else {
+                        var URL = window.URL || window.webkitURL;
+                        var downloadUrl = URL.createObjectURL(blob);
+
+                        if (filename) {
+                            // use HTML5 a[download] attribute to specify filename
+                            var a = document.createElement("a");
+                            // safari doesn't support this yet
+                            if (typeof a.download === 'undefined') {
+                                window.location = downloadUrl;
+                            } else {
+                                a.href = downloadUrl;
+                                a.download = filename;
+                                document.body.appendChild(a);								
+                                a.click();
+                            }
+                        } else {
+                            window.location = downloadUrl;
+                        }
+                        setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 100); // cleanup
+                    }
+                }
+            };	      
+        },
+        error: function(guideResultObject) {
+            console.log("got error");
+        },
+        guideState: null,
+        boundData: true
+    });
+}
         }
 	}
 }
@@ -20356,11 +20319,11 @@ if (CB1.value === null && CB2.value === null && CB3.value === null && CB4.value 
 
 
     SubjectLine.value = "";
-    SubjectLine.value = ("Test - Student Course Withdrawal Request - " + StudentID.value);
+    SubjectLine.value = ("Student Course Withdrawal Request - " + StudentID.value);
     SubjectLineARSC.value = "";
-    SubjectLineARSC.value = ("Test - Student Course Withdrawal - ARSC Review " + StudentID.value);
+    SubjectLineARSC.value = ("Student Course Withdrawal - ARSC Review " + StudentID.value);
     SubjectLineMedical.value = "";
-    SubjectLineMedical.value = ("Test - Student Course Withdrawal - Medical Review " + StudentID.value);
+    SubjectLineMedical.value = ("Student Course Withdrawal - Medical Review " + StudentID.value);
     if (typeOfForm.value == "2") {
         /*    
         ChairEmailID1.value = "csuf@fullerton.edu";
@@ -20396,60 +20359,25 @@ if (CB1.value === null && CB2.value === null && CB3.value === null && CB4.value 
         InstructorEmail14.value = "csuf@fullerton.edu";
         InstructorEmail15.value = "csuf@fullerton.edu";
         */
-       ChairEmailID1.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID2.value ="shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID3.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID4.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID5.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID6.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID7.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID8.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID9.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID10.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID11.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID12.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID13.value ="shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID14.value = "shreyas.manjunatha@thoughtfocus.com";
-        ChairEmailID15.value = "shreyas.manjunatha@thoughtfocus.com";
-
-          	 
-        InstructorEmail1.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail2.value ="shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail3.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail4.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail5.value ="shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail6.value ="shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail7.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail8.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail9.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail10.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail11.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail12.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail13.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail14.value = "shreyas.manjunatha@thoughtfocus.com";
-        InstructorEmail15.value = "shreyas.manjunatha@thoughtfocus.com";
-        
-      
-      
     }
 
 
     //Uncomment 255-269 and remove 270-316
-    AdminEmailID1.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID2.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID3.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID4.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID5.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID6.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID7.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID8.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID9.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID10.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID11.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID12.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID13.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID14.value = "soumya.ravindra@thoughtfocus.com";
-    AdminEmailID15.value = "soumya.ravindra@thoughtfocus.com";  
+    AdminEmailID1.value = "arscworkflow@fullerton.edu";
+    AdminEmailID2.value = "arscworkflow@fullerton.edu";
+    AdminEmailID3.value = "arscworkflow@fullerton.edu";
+    AdminEmailID4.value = "arscworkflow@fullerton.edu";
+    AdminEmailID5.value = "arscworkflow@fullerton.edu";
+    AdminEmailID6.value = "arscworkflow@fullerton.edu";
+    AdminEmailID7.value = "arscworkflow@fullerton.edu";
+    AdminEmailID8.value = "arscworkflow@fullerton.edu";
+    AdminEmailID9.value = "arscworkflow@fullerton.edu";
+    AdminEmailID10.value = "arscworkflow@fullerton.edu";
+    AdminEmailID11.value = "arscworkflow@fullerton.edu";
+    AdminEmailID12.value = "arscworkflow@fullerton.edu";
+    AdminEmailID13.value = "arscworkflow@fullerton.edu";
+    AdminEmailID14.value = "arscworkflow@fullerton.edu";
+    AdminEmailID15.value = "arscworkflow@fullerton.edu";  
     /*AdminEmailID1.value = "yjayaram@fullerton.edu";
     AdminEmailID2.value = "yjayaram@fullerton.edu";
     AdminEmailID3.value = "yjayaram@fullerton.edu";
@@ -20499,39 +20427,6 @@ if (CB1.value === null && CB2.value === null && CB3.value === null && CB4.value 
     InstructorEmail15.value = "yjayaram@fullerton.edu";
 
     Email.value = "yjayaram@fullerton.edu";*/
-   ChairEmailID1.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID2.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID3.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID4.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID5.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID6.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID7.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID8.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID9.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID10.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID11.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID12.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID13.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID14.value = "shreyas.manjunatha@thoughtfocus.com";
-    ChairEmailID15.value = "shreyas.manjunatha@thoughtfocus.com";
-  
-  InstructorEmail1.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail2.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail3.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail4.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail5.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail6.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail7.value ="shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail8.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail9.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail10.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail11.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail12.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail13.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail14.value = "shreyas.manjunatha@thoughtfocus.com";
-    InstructorEmail15.value = "shreyas.manjunatha@thoughtfocus.com";
-  
-  Email.value = "shreyas.manjunatha@thoughtfocus.com";
   
     //if (typeOfForm.value == "2") {
     if (supportDoc1.fileAttachment.value === null && supportDoc2.fileAttachment.value === null && supportDoc3.fileAttachment.value === null && supportDoc4.fileAttachment.value === null) {
@@ -20824,11 +20719,11 @@ InstructorLname12.value = (InstructorName12.value).substring(0, (InstructorName1
 		hiddenCourse15.value = CourseNo15.value;
     }
     SubjectLine.value = "";
-    SubjectLine.value = ("Test - Student Course Withdrawal Request - " + StudentID.value);
+    SubjectLine.value = ("Student Course Withdrawal Request - " + StudentID.value);
     SubjectLineARSC.value = "";
-    SubjectLineARSC.value = ("Test- Student Course Withdrawal - ARSC Review " + StudentID.value);
+    SubjectLineARSC.value = ("Student Course Withdrawal - ARSC Review " + StudentID.value);
     SubjectLineMedical.value = "";
-    SubjectLineMedical.value = ("Test - Student Course Withdrawal - Medical Review " + StudentID.value);
+    SubjectLineMedical.value = ("Student Course Withdrawal - Medical Review " + StudentID.value);
     if (typeOfForm.value == "2") {
         /* 
         ChairEmailID1.value = "csuf@fullerton.edu";
@@ -20868,52 +20763,21 @@ InstructorLname12.value = (InstructorName12.value).substring(0, (InstructorName1
 
 
     //Uncomment 477-491 and remove 492-539
-    AdminEmailID1.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID2.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID3.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID4.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID5.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID6.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID7.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID8.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID9.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID10.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID11.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID12.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID13.value ="chaitanya.sai@thoughtfocus.com";
-    AdminEmailID14.value = "chaitanya.sai@thoughtfocus.com";
-    AdminEmailID15.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID1.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID2.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID3.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID4.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID5.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID6.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID7.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID8.value ="chaitanya.sai@thoughtfocus.com";
-    ChairEmailID9.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID10.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID11.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID12.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID13.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID14.value = "chaitanya.sai@thoughtfocus.com";
-    ChairEmailID15.value = "chaitanya.sai@thoughtfocus.com";
-  
-  InstructorEmail1.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail2.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail3.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail4.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail5.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail6.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail7.value ="chaitanya.sai@thoughtfocus.com";
-    InstructorEmail8.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail9.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail10.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail11.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail12.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail13.value ="chaitanya.sai@thoughtfocus.com";
-    InstructorEmail14.value = "chaitanya.sai@thoughtfocus.com";
-    InstructorEmail15.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID1.value = "arscworkflow@fullerton.edu";
+    AdminEmailID2.value = "arscworkflow@fullerton.edu";
+    AdminEmailID3.value = "arscworkflow@fullerton.edu";
+    AdminEmailID4.value = "arscworkflow@fullerton.edu";
+    AdminEmailID5.value = "arscworkflow@fullerton.edu";
+    AdminEmailID6.value = "arscworkflow@fullerton.edu";
+    AdminEmailID7.value = "arscworkflow@fullerton.edu";
+    AdminEmailID8.value = "arscworkflow@fullerton.edu";
+    AdminEmailID9.value = "arscworkflow@fullerton.edu";
+    AdminEmailID10.value = "arscworkflow@fullerton.edu";
+    AdminEmailID11.value = "arscworkflow@fullerton.edu";
+    AdminEmailID12.value = "arscworkflow@fullerton.edu";
+    AdminEmailID13.value = "arscworkflow@fullerton.edu";
+    AdminEmailID14.value = "arscworkflow@fullerton.edu";
+    AdminEmailID15.value = "arscworkflow@fullerton.edu";
   /*AdminEmailID1.value = "yjayaram@fullerton.edu";
     AdminEmailID2.value = "yjayaram@fullerton.edu";
     AdminEmailID3.value = "yjayaram@fullerton.edu";
@@ -20963,7 +20827,6 @@ InstructorLname12.value = (InstructorName12.value).substring(0, (InstructorName1
     InstructorEmail15.value = "yjayaram@fullerton.edu";
 
     Email.value = "yjayaram@fullerton.edu";*/
-   Email.value = "chaitanya.sai@thoughtfocus.com";
   
     // if (typeOfForm.value == "2") {
     if (supportDoc1.fileAttachment.value === null && supportDoc2.fileAttachment.value === null && supportDoc3.fileAttachment.value === null && supportDoc4.fileAttachment.value === null) {

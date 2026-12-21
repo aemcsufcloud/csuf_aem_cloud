@@ -9,19 +9,12 @@ vsp_cobra_vsp_cobra.generated_guideRootPanel_init0 = function (scope) {
             var userID = "rpurohit";
   
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getCatastrophicLeaveRequest",
         data: {
             //cwid: cwid123,
             userID: userID
-        },*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCatastrophicLeaveRequest",
-			cwid: cwid123,
-            userID: userID
-		},
+        },
         dataType: 'json',
         success: function(myresopnse) {
             // debugger;
@@ -618,8 +611,7 @@ if(cwid !== null){
                   StreetAddress.value = myresopnse[0].ADDRESS1;
                   State.value = myresopnse[0].STATE;
                   ZipCode.value = myresopnse[0].POSTAL;
-                 //EmpEmail.value = myresopnse[0].EMP_EMAIL_ID;
-                   EmpEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                 EmpEmail.value = myresopnse[0].EMP_EMAIL_ID;
                  
                   
                 gifModal.style.display = "none";
@@ -719,8 +711,7 @@ if(cwid !== null){
                   StreetAddress.value = myresopnse[n].ADDRESS1;
                   State.value = myresopnse[n].STATE;
                   ZipCode.value = myresopnse[n].POSTAL;
-                 // EmpEmail.value = myresopnse[n].EMP_EMAIL_ID;
-                               EmpEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                  EmpEmail.value = myresopnse[n].EMP_EMAIL_ID;
                   
                   
 
@@ -1348,19 +1339,12 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
                 cwid: cwid,
               	dependentName : depName
-            },*/
-			url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getVSPCobraNameLookup",
-					cwid: cwid,
-					dependentName : depName
-				},
+            },
             dataType: 'json',
 
             success: function(myresopnse) {
@@ -1428,19 +1412,12 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
                 cwid: cwid,
               	dependentName : depName
-            },*/
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getVSPCobraNameLookup",
-				cwid: cwid,
-              	dependentName : depName
-			},
+            },
             dataType: 'json',
 
             success: function(myresopnse) {
@@ -1508,20 +1485,12 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
                 cwid: cwid,
               	dependentName : depName
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getVSPCobraNameLookup",
-				cwid: cwid,
-              	dependentName : depName
-			},
+            },
             dataType: 'json',
 
             success: function(myresopnse) {
@@ -1762,16 +1731,15 @@ vsp_cobra_vsp_cobra.generated_saveguidedraft1589870024328_click0 = function (sco
 vsp_cobra_vsp_cobra.generated_submit1589870048344_click0 = function (scope) {
     with(this) {
         with(scope) {
-            //BenefitsEmail.value = "DL-TotalWellness@FULLERTON.EDU";
-BenefitsEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+            BenefitsEmail.value = "DL-TotalWellness@FULLERTON.EDU";
 //EmpEmail.value="yjayaram@fullerton.edu";
 //BenefitsEmail.value = "pushpa.kawadi@thoughtfocus.com";
 
 
 if(LastName.value !== null){
-	EmailSubject.value = "Test- VSP COBRA Form - "+ LastName.value;
+	EmailSubject.value = "VSP COBRA Form - "+ LastName.value;
 }else{
- 	EmailSubject.value = "Test - VSP COBRA Form"; 
+ 	EmailSubject.value = "VSP COBRA Form"; 
 }
 
 guideBridge.submit();

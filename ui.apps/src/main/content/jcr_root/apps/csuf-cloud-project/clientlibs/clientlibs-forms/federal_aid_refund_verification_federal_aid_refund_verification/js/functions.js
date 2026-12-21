@@ -14,8 +14,8 @@ federal_aid_refund_verification_federal_aid_refund_verification.generated_guideR
         success: function(response) {
             // gifModal.style.display = "block";
 
-            //var userValue = response.userId;
-            var userValue = 'veronica.maciel'; // two Aid Year
+            var userValue = response.userId;
+            //var userValue = 'mariana2'; // two Aid Year
           //  var userValue = 'majesticallexi'; // one Aid Year
             //var userValue = 'mchoi88';			 	// no Aid Year
             workflow_initiator.value = userValue;
@@ -54,8 +54,7 @@ function getStudentDetails(userValue) {
             //    PrintStudentCWID.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].EMPLID;
-               // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].EMPLID;
 
@@ -366,8 +365,7 @@ function getStudentDetails(userValue) {
                 //    PrintStudentCWID.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].EMPLID;
-                // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].EMPLID;
 
@@ -582,6 +580,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
         });
     }
 }
+
         }
 	}
 }
@@ -655,7 +654,7 @@ federal_aid_refund_verification_federal_aid_refund_verification.generated_Date_1
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+      /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -663,8 +662,8 @@ federal_aid_refund_verification_federal_aid_refund_verification.generated_Date_1
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        this.value = date;
+        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1108,10 +1107,10 @@ federal_aid_refund_verification_federal_aid_refund_verification.generated_submit
             	
 if(cwid.value !== null){
   aftiaDescCWID.value = HiddenStudentName.value +" "+cwid.value;
-  EmailSubject.value = "Test - Federal Aid Refund Verification - "+cwid.value;
+  EmailSubject.value = "Federal Aid Refund Verification - "+cwid.value;
 }
 
-HiddenPanel.HiddenStudentEmail.value="shreyas.manjunatha@thoughtfocus.com";
+//HiddenPanel.HiddenStudentEmail.value="yjayaram@fullerton.edu";
 
 guideBridge.submit();
 

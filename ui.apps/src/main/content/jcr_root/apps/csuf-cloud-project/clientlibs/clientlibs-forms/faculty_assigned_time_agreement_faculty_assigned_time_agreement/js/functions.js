@@ -68,29 +68,24 @@ if (StageIndicator.value == "ToFaculty") {
     FacultySignPanel.visible = true;
     FacultySignPanel.enabled = true;
     // MonitoringPanel.visible = false;
-   // ChairSignPanel.visible = false;
-   // ChairSignPanel.enabled = false;
-    if(ChairCB.value == "1"){
-      ChairSignPanel.visible = true;
-      ChairSignPanel.enabled = false;
-    }else{
-      ChairSignPanel.visible = false;
-    }
-   // AdditionalReviewerSignaturePanel.visible = false;
-    if(AdditionalReviewerCB.value == "1"){
-      AdditionalReviewerSignaturePanel.visible = true;
-      AdditionalReviewerSignaturePanel.enabled = false;
-    }else{
-      AdditionalReviewerSignaturePanel.visible = false;
-    }
-   // DeanSignPanel.visible = false;
-   // DeanSignPanel.visible = false;
-    if(DeptCooCB.value == "1"){
-      DeanSignPanel.visible = true;
-      DeanSignPanel.enabled = false;
-    }else{
-      DeanSignPanel.visible = false;
-    }
+    if(ChairCB.value == "1"){ 
+      ChairSignPanel.visible = true; 
+      ChairSignPanel.enabled = false; 
+    }else{ 
+      ChairSignPanel.visible = false; 
+    } 
+    if(AdditionalReviewerCB.value == "1"){ 
+      AdditionalReviewerSignaturePanel.visible = true; 
+      AdditionalReviewerSignaturePanel.enabled = false; 
+    }else{ 
+      AdditionalReviewerSignaturePanel.visible = false; 
+    } 
+    if(DeptCooCB.value == "1"){ 
+      DeanSignPanel.visible = true; 
+      DeanSignPanel.enabled = false; 
+    }else{ 
+      DeanSignPanel.visible = false; 
+    } 
     if (AdditionalReviewerDropDown.value === null || AdditionalReviewerDropDown.value === "") {
         MonitoringPanel.visible = false;
     } else {
@@ -141,23 +136,21 @@ if (StageIndicator.value == "ToEvalFaculty") {
     DeanSignPanel.enabled = false;
     FacultySignPanel_2.visible = true;
     FacultySignPanel_2.enabled = true;
-   if (ChairCB2.value == "1"){
+    if (ChairCB2.value == "1"){
      ChairSignPanel_2.visible = true;
      ChairSignPanel_2.enabled = false;
    }else{
       ChairSignPanel_2.visible = false;
    }
-   
     if (BatchLaunchFlag.value == "Y") {
         MonitoringPanel.visible = false;
     }
-  if(AdditionalReviewerCB2.value == "1"){
+     if(AdditionalReviewerCB2.value == "1"){
     AdditionalReviewerSignaturePanel_2.visible = true;
     AdditionalReviewerSignaturePanel_2.enabled = false;
   }else{
     AdditionalReviewerSignaturePanel_2.visible = false;
   }
-    
     if (AdditionalReviewerCB.value == "1") {
         AdditionalReviewerSignaturePanel.visible = true;
         AdditionalReviewerSignaturePanel.enabled = false;
@@ -169,7 +162,7 @@ if (StageIndicator.value == "ToEvalFaculty") {
 
 if (StageIndicator.value == "ToChair") {
     BasicDetails.enabled = true;
-    CWID.enabled=false;
+    CWID.enabled = false;
     AfterTheFactEvaluationPanel.visible = false;
     AftertheFactSignaturePanel.visible = false;
     TermsOfAgreementPanel.visible = true;
@@ -187,13 +180,12 @@ if (StageIndicator.value == "ToChair") {
         FacultySignPanel.visible = false;
     }
     FacultySignPanel.enabled = false;
-   // AdditionalReviewerSignaturePanel.visible = false;
-    if(AdditionalReviewerCB.value == "1"){
-      AdditionalReviewerSignaturePanel.visible = true;
-      AdditionalReviewerSignaturePanel.enabled = false;
-    }else{
-      AdditionalReviewerSignaturePanel.visible = false;
-    }
+    if(AdditionalReviewerCB.value == "1"){ 
+      AdditionalReviewerSignaturePanel.visible = true; 
+      AdditionalReviewerSignaturePanel.enabled = false; 
+    }else{ 
+      AdditionalReviewerSignaturePanel.visible = false; 
+    } 
     // MonitoringPanel.visible = false;
     if (AdditionalReviewerDropDown.value === null || AdditionalReviewerDropDown.value === "") {
         MonitoringPanel.visible = false;
@@ -203,13 +195,12 @@ if (StageIndicator.value == "ToChair") {
     }
     ChairSignPanel.visible = true;
     ChairSignPanel.enabled = true;
-    //DeanSignPanel.visible = false;
-    if(DeptCooCB.value == "1"){
-      DeanSignPanel.visible = true;
-      DeanSignPanel.enabled = false;
-    }else{
-      DeanSignPanel.visible = false;
-    }
+    if(DeptCooCB.value == "1"){ 
+      DeanSignPanel.visible = true; 
+      DeanSignPanel.enabled = false; 
+    }else{ 
+      DeanSignPanel.visible = false; 
+    } 
     if (BatchLaunchFlag.value == "Y") {
         MonitoringPanel.visible = false;
     }
@@ -285,7 +276,7 @@ if (StageIndicator.value == "ToEvalChair") {
 
 if (StageIndicator.value == "ToAdditionalReviewer") {
     BasicDetails.enabled = true;
-    CWID.enabled=false;
+    CWID.enabled = false;
     AfterTheFactEvaluationPanel.visible = false;
     AftertheFactSignaturePanel.visible = false;
     TermsOfAgreementPanel.visible = true;
@@ -315,13 +306,12 @@ if (StageIndicator.value == "ToAdditionalReviewer") {
     }
     AdditionalReviewerSignaturePanel.visible = true;
     AdditionalReviewerSignaturePanel.enabled = true;
-    //DeanSignPanel.visible = false;
-     if(DeptCooCB.value == "1"){
-      DeanSignPanel.visible = true;
-      DeanSignPanel.enabled = false;
-    }else{
-      DeanSignPanel.visible = false;
-    }
+    if(DeptCooCB.value == "1"){ 
+      DeanSignPanel.visible = true; 
+      DeanSignPanel.enabled = false; 
+    }else{ 
+      DeanSignPanel.visible = false; 
+    } 
     if (BatchLaunchFlag.value == "Y") {
         MonitoringPanel.visible = false;
     }
@@ -391,7 +381,7 @@ if (StageIndicator.value == "ToEvalAdditionalReviewer") {
 
 if (StageIndicator.value == "ToDean") {
     BasicDetails.enabled = true;
-    CWID.enabled=false;
+    CWID.enabled = false;
     AfterTheFactEvaluationPanel.visible = false;
     AftertheFactSignaturePanel.visible = false;
     TermsOfAgreementPanel.visible = true;
@@ -475,7 +465,7 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_guideR
                             CWID.value = myresopnse[0].EMPLID;
                             FirstName.value = myresopnse[0].FIRST_NAME;
                             LastName.value = myresopnse[0].LAST_NAME;
-                            // FacultyEmail.value = myresopnse[0].EMAILID;
+                            FacultyEmail.value = myresopnse[0].EMAILID;
                             FacultyUserID.value = myresopnse[0].EMP_USERID;
                             FacultyName.value = FirstName.value + " " + LastName.value;
                             DeptId.value = myresopnse[0].DEPTID;
@@ -483,7 +473,7 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_guideR
                             InitiatorFlag.value = false;
                             InitiatorUserId.value = myresopnse[0].EMP_USERID;
                             InitiatorName.value = FirstName.value + " " + LastName.value;
-                            // InitiatorEmail.value = myresopnse[0].EMAILID;
+                            InitiatorEmail.value = myresopnse[0].EMAILID;
                             FulCollege.value = myresopnse[0].FUL_COLLEGE;
                             EmplId.value = myresopnse[0].EMPLID;
                             //  getManager(EmplId.value,DeptId.value,EmpUnionCD.value);
@@ -546,14 +536,14 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_guideR
                                         CWID.value = myresopnse[n].EMPLID;
                                         FirstName.value = myresopnse[n].FIRST_NAME;
                                         LastName.value = myresopnse[n].LAST_NAME;
-                                        // FacultyEmail.value = myresopnse[n].EMAILID;
+                                        FacultyEmail.value = myresopnse[n].EMAILID;
                                         FacultyUserID.value = myresopnse[n].EMP_USERID;
                                         FacultyName.value = FirstName.value + " " + LastName.value;
                                         DeptId.value = myresopnse[n].DEPTID;
                                         College.value = myresopnse[n].FUL_COLLEGE_NAME;
                                         InitiatorUserId.value = myresopnse[n].EMP_USERID;
                                         InitiatorName.value = FirstName.value + " " + LastName.value;
-                                        // InitiatorEmail.value = myresopnse[n].EMAILID;
+                                        InitiatorEmail.value = myresopnse[n].EMAILID;
                                         FulCollege.value = myresopnse[n].FUL_COLLEGE;
                                         EmplId.value = myresopnse[n].EMPLID;
                                         InitiatorFlag.value = false;
@@ -675,7 +665,7 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_guideR
         with(scope) {
             //if((StageIndicator.value == "ToDean") || (StageIndicator.value == "ToEvalInitiator") || (StageIndicator.value == "ToEvalFaculty")){
 if (StageIndicator.value == "ToDean") {
-  /*  var cwid = CWID.value;
+ /*   var cwid = CWID.value;
     var startTerm = StartTerm.value;
     var endTerm = EndTerm.value;
 
@@ -698,11 +688,35 @@ if (StageIndicator.value == "ToDean") {
             alert("error block=" + error);
         }
     });*/
-  	var wId = localStorage.getItem("workItemId");
+  var wId = localStorage.getItem("workItemId");
   	if(wId !== null){
      FactAgreementWorkflowInstanceID.value = wId.substring(0, wId.indexOf("workItems")-1);
     }
 }
+        }
+	}
+}
+/**
+ * @function faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_guideRootPanel_init3
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_guideRootPanel_init3 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value === null) {
+    showErrorModal("Alert!", "This assigned time reporting form/process has been disabled. A new, improved process is coming soon. Please contact your associate dean with questions.");
+BasicDetails.visible = false;
+TermsOfAgreementPanel.visible = false;
+AfterTheFactEvaluationPanel.visible = false;
+AssignedTimeReasonsPanel.visible = false;
+SignatureACK.visible = false;
+AftertheFactSignaturePanel.visible = false;
+HiddenPanel.visible = false;
+generateDOR.visible = false;
+submit1600234699256.visible = false;
+}
+
         }
 	}
 }
@@ -743,7 +757,7 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_CWID_v
                             CWID.value = myresopnse[0].EMPLID;
                             FirstName.value = myresopnse[0].FIRST_NAME;
                             LastName.value = myresopnse[0].LAST_NAME;
-                            // FacultyEmail.value = myresopnse[0].EMAILID;
+                            FacultyEmail.value = myresopnse[0].EMAILID;
                             FacultyUserID.value = myresopnse[0].EMP_USERID;
                             FacultyName.value = FirstName.value + " " + LastName.value;
                             DeptId.value = myresopnse[0].DEPTID;
@@ -812,7 +826,7 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_CWID_v
                                         CWID.value = myresopnse[n].EMPLID;
                                         FirstName.value = myresopnse[n].FIRST_NAME;
                                         LastName.value = myresopnse[n].LAST_NAME;
-                                        // FacultyEmail.value = myresopnse[n].EMAILID;
+                                        FacultyEmail.value = myresopnse[n].EMAILID;
                                         FacultyUserID.value = myresopnse[n].EMP_USERID;
                                         FacultyName.value = FirstName.value + " " + LastName.value;
                                         DeptId.value = myresopnse[n].DEPTID;
@@ -916,7 +930,7 @@ function ChairDeanInfo(deptId) {
         success: function(chairInfoResult) {
             if (chairInfoResult.length !== 0) {
                 ChairUserID.value = chairInfoResult[0].CHAIR_USERID;
-                //ChairEmail.value = chairInfoResult[0].CHAIR_EMAIL;
+                ChairEmail.value = chairInfoResult[0].CHAIR_EMAIL;
                 HiddenChairName.value = chairInfoResult[0].CHAIR_NAME;
             }
         }
@@ -1298,7 +1312,6 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_StartT
         with(scope) {
             //if((StageIndicator.value == "ToDean") || (StageIndicator.value == "ToEvalInitiator") || (StageIndicator.value == "ToEvalFaculty")){
 if (StageIndicator.value === null || StageIndicator.value == "ToFaculty" || StageIndicator.value == "ToChair" || StageIndicator.value == "ToAdditionalReviewer" || StageIndicator.value == "ToDean") {
-  if(BatchLaunchFlag.value != "Y"){
     var startTerm = "";
 
     if (this.value == "SP21") {
@@ -1346,7 +1359,6 @@ if (StageIndicator.value === null || StageIndicator.value == "ToFaculty" || Stag
             alert("error block=" + error);
         }
     });
-  }
 }
         }
 	}
@@ -1372,7 +1384,6 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_EndTer
     with(this) {
         with(scope) {
             if (StageIndicator.value === null || StageIndicator.value == "ToFaculty" || StageIndicator.value == "ToChair" || StageIndicator.value == "ToAdditionalReviewer" || StageIndicator.value == "ToDean") {
-  if(BatchLaunchFlag.value != "Y"){
     var endTerm = "";
     if (this.value == "SP21") {
         this.value = "Spring 2021";
@@ -1428,7 +1439,6 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_EndTer
             alert("error block=" + error);
         }
     });
-  }
 }
 
 
@@ -1500,8 +1510,7 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_textbo
                     for (var i = 0; i < fundApproverResult.length; i++) {
                         var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
                         //var uid = fundApproverResult[i].USERID;
-                       // var uid = fundApproverResult[i].EMAILID;
-                       var uid = "shreyas.manjunatha@thoughtfocus.com";
+                        var uid = fundApproverResult[i].EMAILID;
                         var idItem = i + 1;
                         //var jbcode = item.text;
                         appResult.push(item + " - " + uid);
@@ -1577,9 +1586,8 @@ function getEmployeeDetails(approverEmplId) {
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         AdditionalReviewerUserId.value = myresopnse[0].EMP_USERID;
-                        // AdditionalReviewerEmailId.value = myresopnse[0].EMAILID;
-                      //  AdditionalReviewerEmailId.value = "yjayaram@fullerton.edu";
-                              AdditionalReviewerEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                        AdditionalReviewerEmailId.value = myresopnse[0].EMAILID;
+                       
                     } else {
                         AdditionalReviewerName.value = "";
                         AdditionalReviewerUserId.value = "";
@@ -1605,6 +1613,7 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_Projec
   BriefDescription.value = this.value;
   this.value = "";
 }
+
         }
 	}
 }
@@ -1647,6 +1656,22 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_FactEv
 	}
 }
 /**
+ * @function faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_FactEvaluationSummary_init1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_FactEvaluationSummary_init1 = function (scope) {
+    with(this) {
+        with(scope) {
+            if (StageIndicator.value == "ToEvalFaculty") {
+  this.mandatory = true;
+}else{
+  this.mandatory = false;
+}
+        }
+	}
+}
+/**
  * @function faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_DeptCooCB_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1656,15 +1681,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_DeptCo
         with(scope) {
             if (StageIndicator.value == "ToDean") {
     if (this.value == 1) {
-        var dateString = new Date().toLocaleString("en-US", {
+       /* var dateString = new Date().toLocaleString("en-US", {
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        DeanDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        DeanDate.value = getDateforAdaptiveForm();
         DeanDate.enabled = false;
         $.ajax({
             type: 'GET',
@@ -1737,15 +1762,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_ChairC
         with(scope) {
             if (StageIndicator.value == "ToChair") {
     if (this.value == 1) {
-        var dateString = new Date().toLocaleString("en-US", {
+     /*   var dateString = new Date().toLocaleString("en-US", {
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        Chair1Date.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        Chair1Date.value = getDateforAdaptiveForm();
         Chair1Date.enabled = false;
         $.ajax({
             type: 'GET',
@@ -1818,15 +1843,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_Facult
         with(scope) {
             if (StageIndicator.value === null || StageIndicator.value == "ToFaculty") {
     if (this.value == 1) {
-        var dateString = new Date().toLocaleString("en-US", {
+     /*   var dateString = new Date().toLocaleString("en-US", {
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        Faculty1Date.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        Faculty1Date.value = getDateforAdaptiveForm();
 
         Faculty1Date.enabled = false;
         $.ajax({
@@ -1974,15 +1999,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_Additi
         with(scope) {
             if (StageIndicator.value === null || StageIndicator.value == "ToAdditionalReviewer") {
     if (this.value == 1) {
-        var dateString = new Date().toLocaleString("en-US", {
+     /*   var dateString = new Date().toLocaleString("en-US", {
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        AdditionalReviewerSignatureDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        AdditionalReviewerSignatureDate.value = getDateforAdaptiveForm();
         AdditionalReviewerSignatureDate.enabled = false;
         $.ajax({
             type: 'GET',
@@ -2054,15 +2079,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_Facult
         with(scope) {
             if (StageIndicator.value == "ToEvalFaculty") {
     if (this.value == 1) {
-        var dateString = new Date().toLocaleString("en-US", {
+     /*   var dateString = new Date().toLocaleString("en-US", {
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        Faculty2Date.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        Faculty2Date.value = getDateforAdaptiveForm();
         Faculty2Date.enabled = false;
         $.ajax({
             type: 'GET',
@@ -2135,15 +2160,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_ChairC
         with(scope) {
             if (StageIndicator.value == "ToEvalChair") {
     if (this.value == 1) {
-        var dateString = new Date().toLocaleString("en-US", {
+       /* var dateString = new Date().toLocaleString("en-US", {
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        Chair2Date.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+        Chair2Date.value = getDateforAdaptiveForm();
         Chair2Date.enabled = false;
         $.ajax({
             type: 'GET',
@@ -2216,15 +2241,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_Initia
         with(scope) {
             if (StageIndicator.value == "ToEvalInitiator") {
     if (this.value == 1) {
-        var dateString = new Date().toLocaleString("en-US", {
+      /*  var dateString = new Date().toLocaleString("en-US", {
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        Initiator2Date.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        Initiator2Date.value = getDateforAdaptiveForm();
         Initiator2Date.enabled = false;
         $.ajax({
             type: 'GET',
@@ -2297,15 +2322,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_Additi
         with(scope) {
             if (StageIndicator.value === null || StageIndicator.value == "ToEvalAdditionalReviewer") {
     if (this.value == 1) {
-        var dateString = new Date().toLocaleString("en-US", {
+     /*   var dateString = new Date().toLocaleString("en-US", {
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        AdditionalReviewer2SignatureDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+        AdditionalReviewer2SignatureDate.value = getDateforAdaptiveForm();
         AdditionalReviewer2SignatureDate.enabled = false;
         $.ajax({
             type: 'GET',
@@ -2436,7 +2461,7 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_DeptId
         success: function(chairInfoResult) {
             if (chairInfoResult.length !== 0) {
                 ChairUserID.value = chairInfoResult[0].CHAIR_USERID;
-                //ChairEmail.value = chairInfoResult[0].CHAIR_EMAIL;
+                ChairEmail.value = chairInfoResult[0].CHAIR_EMAIL;
                 HiddenChairName.value = chairInfoResult[0].CHAIR_NAME;
             }
         }
@@ -2465,7 +2490,7 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_FulCol
         success: function(myresponse) {
             DeanUserID.value = myresponse[0].EMP_USERID;
             HiddenDeanName.value = myresponse[0].EMPNAME;
-            //DeanEmail.value = myresponse[0].EMP_EMAIL;
+            DeanEmail.value = myresponse[0].EMP_EMAIL;
         }
     });
 }
@@ -2490,6 +2515,20 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_workfl
             workflow_initiator.value = myresopnse.userId;
         }
     });
+}
+        }
+	}
+}
+/**
+ * @function faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_EmailSubject_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_EmailSubject_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(BatchLaunchFlag.value == "Y"){
+  this.value = "Faculty Assigned Time Agreement - " + FirstName.value + " " + LastName.value + " - " + CWID.value;
 }
         }
 	}
@@ -2580,15 +2619,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_Initia
         with(scope) {
             if (StageIndicator.value === null) {
     this.enabled = false;
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-    }).replace(/[^ -~]/g, '');
+    }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -2756,48 +2795,20 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_submit
         if (CWID.value !== null) {
             aftiaDescCWID.value = FirstName.value + " " + LastName.value + " " + CWID.value;
         }
-        EmailSubject.value = "Test - Faculty Assigned Time Agreement - " + FirstName.value + ", " + LastName.value + " - " + CWID.value;
-      // var email = "chaitanya.sai@thoughtfocus.com";
-       var email = "shreyas.manjunatha@thoughtfocus.com";
-       // var email = "yjayaram@fullerton.edu";
+      
+        EmailSubject.value = "Faculty Assigned Time Agreement - " + FirstName.value + " " + LastName.value + " - " + CWID.value;
+        /*var email = "yjayaram@fullerton.edu";
         FacultyEmail.value = email;
         ChairEmail.value = email;
         DeanEmail.value = email;
         InitiatorEmail.value = email;
-        AdditionalReviewerEmailId.value = email;
+        AdditionalReviewerEmailId.value = email;*/
 
         var flag = 0;
         if (flag === 0) {
             guideBridge.submit();
         }
     }
-}
-        }
-	}
-}
-/**
- * @function faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_submit1600234699256_click1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_submit1600234699256_click1 = function (scope) {
-    with(this) {
-        with(scope) {
-            if(StageIndicator.value === null){
-if(CWID.value !== null){
- aftiaDescCWID.value = FirstName.value + " " + LastName.value + " "+CWID.value ;
-}
-EmailSubject.value = "Test - Faculty Assigned Time Agreement "+FirstName.value+", "+LastName.value;
-var email="thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-FacultyEmail.value = email;
-ChairEmail.value =email;
-DeanEmail.value = email;
-InitiatorEmail.value = email;
-
-var flag = 0;
-if(flag === 0 ){
-guideBridge.submit();
-}
 }
         }
 	}

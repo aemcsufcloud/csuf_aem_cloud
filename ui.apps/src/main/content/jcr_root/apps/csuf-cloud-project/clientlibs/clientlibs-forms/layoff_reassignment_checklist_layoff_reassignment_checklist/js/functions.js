@@ -361,7 +361,7 @@ layoff_reassignment_checklist_layoff_reassignment_checklist.generated_DateInitia
         with(scope) {
             this.enabled = false;
 
-   var dateString = new Date().toLocaleString("en-US", {
+   /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -370,8 +370,8 @@ layoff_reassignment_checklist_layoff_reassignment_checklist.generated_DateInitia
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-  this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+  this.value = getDateforAdaptiveForm();
 
         }
 	}
@@ -460,11 +460,9 @@ $.ajax({
 	success: function(managerDetails) {
 	 AppropriateAdmin.value = managerDetails[0].ADMIN_EMP_NAME;  	
      var adminEmail = managerDetails[0].ADMIN_EMP_USERID;
-	// AdminExt.value = adminEmail.concat("@FULLERTON.EDU");
-       AdminExt.value = "shreyas.manjunatha@thoughtfocus.com";
+	 AdminExt.value = adminEmail.concat("@FULLERTON.EDU");
      var supEmail = managerDetails[0].MANAGER_EMP_USERID;
-	// MPPExt.value = supEmail.concat("@FULLERTON.EDU");
-       MPPExt.value ="shreyas.manjunatha@thoughtfocus.com";
+	 MPPExt.value = supEmail.concat("@FULLERTON.EDU");
 
 	},
 	error: function(error) {

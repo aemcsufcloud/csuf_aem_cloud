@@ -49,10 +49,10 @@ function loggedInDetails() {
         success: function(response) {
             // gifModal.style.display = "block";
 
-           var userValue = response.userId;
-           // var userValue = 'veronica.maciel';	 	  	// two Aid Year
+            var userValue = response.userId;
+            //var userValue = 'veronica.maciel';	 	  	// two Aid Year
             //var userValue = 'majesticallexi'; // one Aid Year
-            var userValue = 'ankchinen';			 	// no Aid Year
+            //var userValue = 'ankchinen';			 	// no Aid Year
             workflow_initiator.value = userValue;
             caseID();
             getStudentDetails(userValue);
@@ -67,13 +67,9 @@ function loggedInDetails() {
 
 function caseID() {
     $.ajax({
-        /*type: 'GET',
-        url: "/bin/getCaseID",*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
+
+        type: 'GET',
+        url: "/bin/getCaseID",
         dataType: 'json',
         success: function(response) {
             caseId.value = response.CASEID;
@@ -86,21 +82,14 @@ function caseID() {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getCitizenShipData",
 
         data: {
            userID: userValue,
-           action:"CV_USER_DETAILS"
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			userID: userValue,
             action:"CV_USER_DETAILS"
-		},
+        },
+
         dataType: 'json',
         success: function(response) {
 
@@ -115,8 +104,7 @@ function getStudentDetails(userValue) {
                 cwid.value = response[0].EMPLID;
                 //studentIDNumber.value = response[0].student_ID;
               	studentCWID.value = response[0].EMPLID;
-                HiddenStudentEmail.value = response[0].PREF_EMAIL;       
-               HiddenStudentEmail.value = "yjayaram@fullerton.edu";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;               
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
 
             } else {
@@ -136,21 +124,12 @@ function getStudentAidYearDetails(studentCWID) {
 
     $.ajax({
 
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTaxFilingStatementDetails",
-			action: 'STUDENT_DETAILS',
-            cwid: studentCWID
-		},
-	
+        },
         dataType: 'json',
         success: function(response) {
 
@@ -181,8 +160,7 @@ function getStudentAidYearDetails(studentCWID) {
                 if (identifyAidYearFlag == "OneAidYear" && typeOfAidYear != "0" && typeOfAidYear != "1") {
                     singleAidYear(typeOfAidYear, identifyAidYearFlag);
                 }else if (identifyAidYearFlag == "TwoAidYear" && typeOfAidYear != "0" && typeOfAidYear != "1") {
-                   // aidYearPopup();
-                    singleAidYear(typeOfAidYear, identifyAidYearFlag);
+                    aidYearPopup();
                 }else if (typeOfAidYear == "0" || typeOfAidYear == "1") {
                     singleAidYear(typeOfAidYear, identifyAidYearFlag);
                 }else if (identifyAidYearFlag == "OneAidYear" && typeOfAidYear === undefined) {
@@ -190,14 +168,10 @@ function getStudentAidYearDetails(studentCWID) {
                 }else if (identifyAidYearFlag == "TwoAidYear" && typeOfAidYear === undefined) {
                     singleAidYear(typeOfAidYear, identifyAidYearFlag);
                 } else {
-                    //showErrorModal("Alert !", "No matching records found for the Aid Year");
-                    singleAidYear(typeOfAidYear, identifyAidYearFlag);
+                    showErrorModal("Alert !", "No matching records found for the Aid Year");
                 }
             } else {
-                //showErrorModal("Alert !", "No matching records found");
-              var typeOfAidYearVal = getUrlParameters('aidYear');
-              var identifyAidYearFlagVal="";
-              singleAidYear(typeOfAidYearVal, identifyAidYearFlagVal);
+                showErrorModal("Alert !", "No matching records found");
             }
         }
     });
@@ -209,34 +183,93 @@ function singleAidYear(typeOfAidYear, identifyAidYearFlag) {
   
     //var typeOfAidYear = getUrlParameters('aidYear'); 
     var financialAidYearVal = "";
-    var formCodeVal = "";
-    var financialAidvalues = getAidYearValuesOnSingleAidYear();
     
-   if (typeOfAidYear == '0') {
-        financialAidYearVal = financialAidvalues.FinAidYearZero;
-        aidYear.value = financialAidvalues.AidYearZero;
+
+    if (typeOfAidYear == '0' && identifyAidYearFlag == "OneAidYear") {
+        financialAidYearVal = "2021-2022";
+        aidYear.value = "2022";
         financialAidYear.value = financialAidYearVal;
         aidYearValue = financialAidYear.value;
         formCode.value = "F0CITZ";
-        formCodeVal = "F0CITZ";
+        financialAidYearVal = "2021-2022";
+      	certificationOfCitizenship.visible = false;
         getFAFSAFinancialAidYear(aidYearValue);
         checkforDuplicateSubmissions(financialAidYearVal);
-    } else if(typeOfAidYear == '1') {
-        financialAidYearVal = financialAidvalues.FinAidYearOne;
-        aidYear.value = financialAidvalues.AidYearOne;
+    } else if(typeOfAidYear == '0' && identifyAidYearFlag == "TwoAidYear") {
+		financialAidYearVal = "2021-2022";
+        aidYear.value = "2022";
+        financialAidYear.value = financialAidYearVal;
+        aidYearValue = financialAidYear.value;
+        formCode.value = "F0CITZ";
+        financialAidYearVal = "2021-2022";
+      	certificationOfCitizenship.visible = false;
+        getFAFSAFinancialAidYear(aidYearValue);
+        checkforDuplicateSubmissions(financialAidYearVal);
+    }else if(typeOfAidYear == '1' && identifyAidYearFlag == "OneAidYear") {
+        financialAidYearVal = "2022-2023";
+        aidYear.value = "2023";
         financialAidYear.value = financialAidYearVal;
         aidYearValue = financialAidYear.value;
         formCode.value = "F1CITZ";
-        formCodeVal = "F1CITZ";
+        financialAidYearVal = "2022-2023";
+      	certificationOfCitizenship.visible = true;
+        getFAFSAFinancialAidYear(aidYearValue);
+        checkforDuplicateSubmissions(financialAidYearVal);
+    }else if(typeOfAidYear == '1' && identifyAidYearFlag == "TwoAidYear") {
+        financialAidYearVal = "2022-2023";
+        aidYear.value = "2023";
+        financialAidYear.value = financialAidYearVal;
+        aidYearValue = financialAidYear.value;
+        formCode.value = "F1CITZ";
+      	certificationOfCitizenship.visible = true;
+        getFAFSAFinancialAidYear(aidYearValue);
+        checkforDuplicateSubmissions(financialAidYearVal);
+    }else if(identifyAidYearFlag == "OneAidYear") {
+        financialAidYearVal = "2021-2022";
+        aidYear.value = "2022";
+        financialAidYear.value = financialAidYearVal;
+        aidYearValue = financialAidYear.value;
+        formCode.value = "F0CITZ";
+        financialAidYearVal = "2022-2023";
+      	certificationOfCitizenship.visible = false;
+        getFAFSAFinancialAidYear(aidYearValue);
+        checkforDuplicateSubmissions(financialAidYearVal);
+    }else if(identifyAidYearFlag == "TwoAidYear") {
+        financialAidYearVal = "2022-2023";
+        aidYear.value = "2023";
+        financialAidYear.value = financialAidYearVal;
+        aidYearValue = financialAidYear.value;
+        formCode.value = "F1CITZ";
+      	certificationOfCitizenship.visible = true;
+        getFAFSAFinancialAidYear(aidYearValue);
+        checkforDuplicateSubmissions(financialAidYearVal);
+    } else if(typeOfAidYear == '0') {
+        financialAidYearVal = "2021-2022";
+        aidYear.value = "2022";
+        financialAidYear.value = financialAidYearVal;
+        aidYearValue = financialAidYear.value;
+        formCode.value = "F0CITZ";
+        financialAidYearVal = "2022-2023";
+      	certificationOfCitizenship.visible = false;
+        getFAFSAFinancialAidYear(aidYearValue);
+        checkforDuplicateSubmissions(financialAidYearVal);
+    } else if(typeOfAidYear == '1') {
+        financialAidYearVal = "2022-2023";
+        aidYear.value = "2023";
+        financialAidYear.value = financialAidYearVal;
+        aidYearValue = financialAidYear.value;
+        formCode.value = "F1CITZ";
+      	certificationOfCitizenship.visible = true;
         getFAFSAFinancialAidYear(aidYearValue);
         checkforDuplicateSubmissions(financialAidYearVal);
     } else{
-        financialAidYearVal = financialAidvalues.FinAidYearGeneral;
-        aidYear.value = financialAidvalues.AidYearGeneral;
+        financialAidYearVal = "2021-2022";
+        aidYear.value = "2022";
         financialAidYear.value = financialAidYearVal;
         aidYearValue = financialAidYear.value;
-        formCode.value = financialAidvalues.FormCodeGeneral+"CITZ";
-        formCodeVal = financialAidvalues.FormCodeGeneral+"CITZ";
+        formCode.value = "F0CITZ";
+        financialAidYearVal = "2022-2023";
+      	certificationOfCitizenship.visible = false;
         getFAFSAFinancialAidYear(aidYearValue);
         checkforDuplicateSubmissions(financialAidYearVal);
     }
@@ -248,8 +281,6 @@ function aidYearPopup() {
     var modal = document.getElementById("myModal");
     var span = document.getElementsByClassName("close")[0];
     var financialAidYearVal = "";
-  
-    var financialAidvalues = getAidYearValuesOnPopup(); 
 
     modal.style.display = "block";
     span.onclick = function() {
@@ -265,22 +296,25 @@ function aidYearPopup() {
 
     document.getElementById("button1").onclick = function() {
         modal.style.display = "none";
-        var financialAidYearVal = financialAidvalues.FinAidYearOne;
-        aidYear.value = financialAidvalues.AidYearOne;
+        var financialAidYearVal = "2021-2022";
+        aidYear.value = "2022";
         financialAidYear.value = financialAidYearVal;
-        aidYearValue = financialAidYearVal;
-        formCode.value = financialAidvalues.FinAidYearFormCodeOne+"CITZ";
+        aidYearValue = financialAidYear.value;
+        formCode.value = "F0CITZ";
+        financialAidYearVal = "2021-2022";
+      	certificationOfCitizenship.visible = false;
         getFAFSAFinancialAidYear(aidYearValue);
         checkforDuplicateSubmissions(financialAidYearVal);
     };
 
     document.getElementById("button2").onclick = function() {
         modal.style.display = "none";
-        var financialAidYearVal = financialAidvalues.FinAidYearTwo;
-        aidYear.value = financialAidvalues.AidYearTwo;
+        var financialAidYearVal = "2022-2023";
+        aidYear.value = "2023";
         financialAidYear.value = financialAidYearVal;
         aidYearValue = financialAidYear.value;
-        formCode.value = financialAidvalues.FinAidYearFormCodeTwo+"CITZ";
+        formCode.value = "F1CITZ";
+        financialAidYearVal = "2022-2023";
         getFAFSAFinancialAidYear(aidYearValue);
         checkforDuplicateSubmissions(financialAidYearVal);
     };
@@ -295,32 +329,30 @@ if (StageIndicator.value !== null) {
 
 
 function getFAFSAFinancialAidYear(aidYearValue) {
-  
-   if(financialAidYear.value == "2021-2022"){
-     certificationOfCitizenship.visible = false;
-   } else {
-     certificationOfCitizenship.visible = true;
-   }
-  
-    var financialAidYearVal = financialAidYear.value;
-    var formCodeTextValue = formCode.value;
-    var titleTextVal = "<p><b>CITIZENSHIP VERIFICATION (".concat(financialAidYearVal).concat(")</b></p>");
-    var formCodeTextVal = "<p><b> ".concat(formCodeTextValue).concat(" </b></p>");
+   
+    var formCodeTextVal;
+    var titleTextVal;
 
+    if (aidYearValue == "2021-2022") {
+        formCodeTextVal = "<p><b>F0CITZ</b></p>";
+        titleTextVal = "<p><b>CITIZENSHIP VERIFICATION(2021-22)</b></p>";
+    } else if (aidYearValue == "2022-2023") {
+        formCodeTextVal = "<p><b>F1CITZ</b></p>";
+        titleTextVal = "<p><b>CITIZENSHIP VERIFICATION(2022-23)</b></p>";
+    }
 
     $("#mainHeadingText").html(formCodeTextVal);
     $("#f0citzHeadingText").html(titleTextVal);
 }
 
 function checkforDuplicateSubmissions(formCodeVal){
- 
 var tableName = "AEM_CITIZENSHIP_VERIFICATION";
 var financialAidDecisionColumnName = "FIN_AID_DECISION";
 var formCodeColumnName = "FINANCIAL_AID_YEAR";
 var faDecision = "Approved";
 if (StageIndicator.value === null) {
 	$.ajax({
-		/*type: 'GET',
+		type: 'GET',
 		url: "/bin/getCitizenShipData",
 		data: {
 			action: 'CV_DUPLICATE_CHECK_DETAILS',
@@ -330,24 +362,9 @@ if (StageIndicator.value === null) {
           formCodeColumnName:formCodeColumnName,
           formCode: formCodeVal,
           faDecision: faDecision
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action: 'CV_DUPLICATE_CHECK_DETAILS',
-			cwid: cwid.value,
-          faDecisionColumnName:financialAidDecisionColumnName,
-          tableName: tableName,
-          formCodeColumnName:formCodeColumnName,
-          formCode: formCodeVal,
-          faDecision: faDecision
-		},
-	
+        },
 		dataType: 'json',
 		success: function(myresponse) {
-   
           if(myresponse.length >=1){
                 showErrorModal("Alert!", "Duplicate submissions are not allowed");
                 submit1608529416101.enabled=false;            
@@ -357,7 +374,6 @@ if (StageIndicator.value === null) {
 	});
 }
 }
-
         }
 	}
 }
@@ -369,14 +385,13 @@ if (StageIndicator.value === null) {
 citizenship_verification_citizenship_verification.generated_guideRootPanel_init2 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
-if (StageIndicator.value === null) {
+            if (StageIndicator.value === null) {
     /*var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "none";*/
 
     loggedInDetails();
 }
-debugger;
+
 function loggedInDetails() {
     $.ajax({
 
@@ -387,13 +402,12 @@ function loggedInDetails() {
         success: function(response) {
             // gifModal.style.display = "block";
 
-         //  var userValue = response.userId;
-           var userValue = 'veronica.maciel';	 	  	// two Aid Year
+           var userValue = response.userId;
+           // var userValue = 'veronica.maciel';	 	  	// two Aid Year
             //var userValue = 'majesticallexi'; // one Aid Year
-            //var userValue = 'ankchinen';			 	// no Aid Year
+           // var userValue = 'mchoi88';			 	// no Aid Year
             workflow_initiator.value = userValue;
             caseID();
-          debugger;
             getStudentDetails(userValue);
 
         },
@@ -407,13 +421,8 @@ function loggedInDetails() {
 function caseID() {
     $.ajax({
 
-        /*type: 'GET',
-        url: "/bin/getCaseID",*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
+        type: 'GET',
+        url: "/bin/getCaseID",
         dataType: 'json',
         success: function(response) {
             caseId.value = response.CASEID;
@@ -423,23 +432,16 @@ function caseID() {
 
 
 
-debugger;
+
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getCitizenShipData",
+
         data: {
            userID: userValue,
-           action:"CV_USER_DETAILS"
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			userID: userValue,
             action:"CV_USER_DETAILS"
-		},
+        },
 
         dataType: 'json',
         success: function(response) {
@@ -455,9 +457,8 @@ function getStudentDetails(userValue) {
                 cwid.value = response[0].EMPLID;
                 //studentIDNumber.value = response[0].student_ID;
               	studentCWID.value = response[0].EMPLID;
-               // HiddenStudentEmail.value = response[0].PREF_EMAIL;       
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;       
                //HiddenStudentEmail.value = "yjayaram@fullerton.edu";
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
 
             } else {
@@ -472,29 +473,20 @@ function getStudentDetails(userValue) {
 
 
 
-debugger;
+
 function getStudentAidYearDetails(studentCWID) {
 
     $.ajax({
 
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTaxFilingStatementDetails",
-			action: 'STUDENT_DETAILS',
-            cwid: studentCWID
-		},
-		
+        },
         dataType: 'json',
         success: function(response) {
-debugger;
+
             if (response.length > 0) {               
 
                 var aidYears = [];
@@ -545,13 +537,13 @@ debugger;
 }
 
 
-debugger;
+
 function singleAidYear(typeOfAidYear, identifyAidYearFlag) {   
   
     //var typeOfAidYear = getUrlParameters('aidYear'); 
     var financialAidYearVal = "";
     var formCodeVal = "";
- //   var financialAidvalues = getAidYearValuesOnSingleAidYear();
+   // var financialAidvalues = getAidYearValuesOnSingleAidYear();
     var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated();
     
    if (typeOfAidYear == '0') {
@@ -662,30 +654,17 @@ var formCodeColumnName = "FINANCIAL_AID_YEAR";
 var faDecision = "Approved";
 if (StageIndicator.value === null) {
 	$.ajax({
-		/*type: 'GET',
+		type: 'GET',
 		url: "/bin/getCitizenShipData",
 		data: {
 			action: 'CV_DUPLICATE_CHECK_DETAILS',
 			cwid: cwid.value,
-			 faDecisionColumnName:financialAidDecisionColumnName,
-			  tableName: tableName,
-			  formCodeColumnName:formCodeColumnName,
-			  formCode: formCodeVal,
-			  faDecision: faDecision
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action: 'CV_DUPLICATE_CHECK_DETAILS',
-			cwid: cwid.value,
-			faDecisionColumnName:financialAidDecisionColumnName,
-			tableName: tableName,
-			formCodeColumnName:formCodeColumnName,
-			formCode: formCodeVal,
-			faDecision: faDecision
-		},
+          faDecisionColumnName:financialAidDecisionColumnName,
+          tableName: tableName,
+          formCodeColumnName:formCodeColumnName,
+          formCode: formCodeVal,
+          faDecision: faDecision
+        },
 		dataType: 'json',
 		success: function(myresponse) {
    
@@ -734,36 +713,17 @@ citizenship_verification_citizenship_verification.generated_cwid_init0 = functio
 citizenship_verification_citizenship_verification.generated_Date_1_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
-if(StageIndicator.value === null){
+            if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-       // var d = ("2024" + "-" + "09" + "-" + "24");
-  Date_1.value = d;
-}
-        }
-	}
-}
-/**
- * @function citizenship_verification_citizenship_verification.generated_Date_1_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-citizenship_verification_citizenship_verification.generated_Date_1_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger; 
-if(StageIndicator.value === null){
-	  this.enabled = false;
-
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
   Date_1.value = getDateforAdaptiveForm();
 }
         }
@@ -1833,11 +1793,10 @@ else{
 
 function submitAction(){
   aftiaDescCWID.value = firstName.value+ " " + lastName.value + " " + cwid.value;
-  EmailSubject.value = "Test - Citizenship Verification - (" + cwid.value+")";
+  EmailSubject.value = "Citizenship Verification - (" + cwid.value+")";
   
-   var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-  // var testEmail = "anupama.dhar@thoughtfocus.com";
-   HiddenStudentEmail.value = testEmail;  
+   //var testEmail = "nvadlakunta@fullerton.edu";  
+ // HiddenStudentEmail.value = testEmail;  
 
   guideBridge.submit();
 }

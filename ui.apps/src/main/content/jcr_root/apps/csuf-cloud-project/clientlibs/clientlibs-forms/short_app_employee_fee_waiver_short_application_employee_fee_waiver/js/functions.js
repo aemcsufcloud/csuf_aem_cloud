@@ -687,9 +687,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
                                                     City.value = myresopnse[0].CITY;
                                                     userID.value = myresopnse[0].USERID;
                                                     var userVal = myresopnse[0].USERID;
-                                                  //var emailVal = userVal.concat("@fullerton.edu");
-                                                    var emailVal = "shreyas.manjunatha@thoughtfocus.com";
-                                                   // var emailVal = "yjayaram@fullerton.edu";
+                                                 var emailVal = userVal.concat("@fullerton.edu");
+                                                //    var emailVal = "yjayaram@fullerton.edu";
                                                     Email.value = emailVal;
 
                                                     SSN.value = myresopnse[0].NATIONAL_ID;
@@ -708,8 +707,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
                                                    // //EMPLID.value = myresopnse[0].ADDRESS2;
                                                    EmplID.value = myresopnse[0].EMPLID;
                                                    ChrsID.value = myresopnse[0].CSU_CHRS_ID;
-                                                    FeeWaiverRequestedBy.value = myresopnse[0].EMPLID;
-                                                  //// FeeWaiverRequestedBy.value = myresopnse[0].CSU_CHRS_ID;
+                                                   // FeeWaiverRequestedBy.value = myresopnse[0].EMPLID;
+                                                   FeeWaiverRequestedBy.value = myresopnse[0].EMPLID;
                                                    // UserLookupFlag.value = myresopnse[0].EMPLID;
                                                    UserLookupFlag.value = myresopnse[0].CSU_CHRS_ID;
                                                     CBID.value = myresopnse[0].UNION_CD;
@@ -735,9 +734,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
                                                         success: function(managerDetails) {
 
                                                             ManagerUserID.value = managerDetails[0].MANAGER_EMP_USERID;
-                                                           // ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
-                                                            ManagerEmailID.value = "shreyas.manjunatha@thoughtfocus.com";
-                                                          //  ManagerEmailID.value = "yjayaram@fullerton.edu";
+                                                            ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
+                                                         //   ManagerEmailID.value = "yjayaram@fullerton.edu";
                                                             managerName.value = managerDetails[0].MANAGER_NAME;
                                                             
 
@@ -759,12 +757,12 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
                                                     EmpRCD.value = myresopnse[0].EMPL_RCD;
                                                    // UserLookupFlag.value = myresopnse[0].EMPLID;
                                                    UserLookupFlag.value = myresopnse[0].CSU_CHRS_ID;
-                                                    FeeWaiverRequestedBy.value = myresopnse[0].EMPLID;
-                                                 ////  FeeWaiverRequestedBy.value = myresopnse[0].CSU_CHRS_ID;
+                                                   // FeeWaiverRequestedBy.value = myresopnse[0].EMPLID;
+                                                   FeeWaiverRequestedBy.value = myresopnse[0].EMPLID;
                                                     var col = [];
                                                     col.push("CSU_CHRS_ID");
-                                                    col.push("EMPLID");
-                                                   
+                                                    col.push("EMPLID");                                                   
+                                                  
                                                     col.push("LAST_NAME");
                                                     col.push("FIRST_NAME");
                                                     col.push("DEPTID");
@@ -801,7 +799,7 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
                                                            // //classificationHidden.value = event.currentTarget.parentNode.parentElement.childNodes[7].innerText;
                                                            // // RangeHidden.value = event.currentTarget.parentNode.parentElement.childNodes[8].innerText;
                                                             EmpIdHidden.value = event.currentTarget.parentNode.parentElement.childNodes[2].innerText;
-                                                          ChrsIdHidden.value = event.currentTarget.parentNode.parentElement.childNodes[1].innerText;
+                                                            ChrsIdHidden.value = event.currentTarget.parentNode.parentElement.childNodes[1].innerText;
                                                          
                                                            // // empRCDHidden.value = event.currentTarget.parentNode.parentElement.childNodes[9].innerText;
                                                         };
@@ -857,9 +855,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
                                                                 City.value = myresopnse[n].CITY;
                                                                 userID.value = myresopnse[n].USERID;
                                                                 var userVal = myresopnse[n].USERID;
-                                                               // var emailVal = userVal.concat("@fullerton.edu");
-                                                                var emailVal = "shreyas.manjunatha@thoughtfocus.com";
-                                                             //  var emailVal = "yjayaram@fullerton.edu";
+                                                                var emailVal = userVal.concat("@fullerton.edu");
+                                                            //   var emailVal = "yjayaram@fullerton.edu";
                                                                 Email.value = emailVal;
 
                                                                 SSN.value = myresopnse[n].NATIONAL_ID;
@@ -908,9 +905,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
                                                                 success: function(managerDetails) {
                                                                     ManagerUserID.value = managerDetails[0].MANAGER_EMP_USERID; //MANAGER_EMP_USERID
 
-                                                                    //ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
-                                                                     ManagerEmailID.value = "shreyas.manjunatha@thoughtfocus.com";
-                                                                  //  ManagerEmailID.value = "yjayaram@fullerton.edu";
+                                                                    ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
+                                                               //     ManagerEmailID.value = "yjayaram@fullerton.edu";
 
                                                                     managerName.value = managerDetails[0].MANAGER_NAME;
 
@@ -1089,25 +1085,6 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_CS
 	}
 }
 /**
- * @function short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_ChrsID_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_ChrsID_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            	
-
-if (StageIndicator.value === null && this.value === null) {
-  this.mandatory=true;
-}
-else{
-  this.enabled = false;
-}
-        }
-	}
-}
-/**
  * @function short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_ChrsID_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1115,424 +1092,12 @@ else{
 short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_ChrsID_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            if (StageIndicator.value === null) {
-    
-    var status;
-    var userLookup = UserLookupFlag.value;
-    if (formSavedStatus.value !== null) {
-
-        UserLookupFlag.value = FeeWaiverRequestedBy.value;
-
-
-    }
-    if (UserLookupFlag.value !== this.value) {
-        var cwidVal = this.value;
-        $.ajax({
-                    type: 'GET',
-                    url: "/bin/getLoggedUserId",
-                    dataType: 'json',
-                    success: function(myresponse) {
-                        if (myresponse.Status == "Success") {
-                            var userValue = myresponse.userId;
-                            logUser.value = userValue;
-                            //userValue  = 'nvadlakunta';
-
-                            $.ajax({
-                                    type: 'GET',
-                                    url: "/bin/checkTheUserIsAnAuthorizableMember",
-                                    data: {
-                                        userId: logUser.value,
-                                        groupId: "Fee-Waiver-Reviewers"
-                                    },
-                                    dataType: 'json',
-                                    success: function(userDetails) {
-                                        status = userDetails.Result;
-                                        AuthUserStatus.value  = status;
-                                        if (status === true) {
-
-                                            if (FeeWaiverRequestedBy.value !== cwidVal) {
-                                                EmpSignPanel.visible = false;
-                                                EmpComments.value = "";
-                                                Signature.value = "";
-                                                SignedDate.value = "";
-                                                HRPanel.visible = false;
-                                            } else {
-                                                EmpSignPanel.visible = true;
-                                                hrComments.value = "";
-                                                hrSign.value = "";
-                                                hrSigneddate.value = "";
-
-                                                HRPanel.visible = false;
-                                            }
-                                            UserLookupFlag.value = userLookup;
-                                            if (UserLookupFlag.value !== cwidVal) {
-                                                var gifModal = document.getElementById('gifModal');
-                                                gifModal.style.display = "block";
-                                                $.ajax({
-                                                    type: 'GET',
-                                                    url: "/bin/getShortAppEmpLook",
-                                                    data: {
-                                                        cwid: cwidVal,
-                                                        //userID: userValue
-                                                        //userID: 'nvadlakunta'
-                                                    },
-                                                    dataType: 'json',
-                                                    success: function(myresopnse) {
-
-                                                        var modal = document.getElementById('myModal');
-                                                        var span = document.getElementsByClassName("close")[0];
-
-                                                        if (myresopnse.length === 1) {
-                                                            ZipPostalCode.value = myresopnse[0].POSTAL;
-                                                            State.value = myresopnse[0].STATE;
-                                                            BirthDate.value = myresopnse[0].BIRTHDATE;
-                                                            LastName.value = myresopnse[0].LAST_NAME;
-                                                            FirstName.value = myresopnse[0].FIRST_NAME;
-
-                                                            EmpRCD.value = myresopnse[0].EMPL_RCD;
-
-                                                            var maleVal = myresopnse[0].MALE;
-                                                            var femaleVal = myresopnse[0].FEMALE;
-
-
-                                                            if (maleVal === "1") {
-                                                                Gender.value = "1";
-                                                            } else if (femaleVal === "1") {
-                                                                Gender.value = "2";
-                                                            }
-                                                            City.value = myresopnse[0].CITY;
-                                                            userID.value = myresopnse[0].USERID;
-                                                            var userVal = myresopnse[0].USERID;
-                                                            var emailVal = userVal.concat("@fullerton.edu");
-                                                            Email.value = emailVal;
-
-                                                            SSN.value = myresopnse[0].NATIONAL_ID;
-                                                            var str = myresopnse[0].NATIONAL_ID;
-                                                            var substr = str.substring(str.length - 4, str.length);
-                                                            var ssn1 = "XXX-XX-";
-                                                            var resultVal = ssn1.concat(substr);
-                                                            SSN.value = resultVal;
-
-                                                            //var numbers = SSN.value;
-                                                            //SSN.value = numbers.substr(0, 3) + '-' + numbers.substr(3, 2) + '-' + numbers.substr(5, 4);
-
-                                                            MiddleName.value = myresopnse[0].MIDDLE_NAME;
-                                                            Phone.value = myresopnse[0].HOME_PHONE;
-                                                            StreetNumber.value = myresopnse[0].ADDRESS1;
-                                                            //EMPLID.value = myresopnse[0].ADDRESS2;
-                                                            EmplID.value = myresopnse[0].EMPLID;
-                                                            UserLookupFlag.value = myresopnse[0].EMPLID;
-                                                            CBID.value = myresopnse[0].UNION_CD;
-                                                            deptID.value = myresopnse[0].DEPTID;
-                                                            deptName.value = myresopnse[0].DEPTNAME;
-
-                                                            var cbidVal = CBID.value;
-                                                            var deptIdVal = deptID.value;
-                                                            var empIdVal = EmplID.value;
-
-                                                            $.ajax({
-
-                                                                type: 'GET',
-
-                                                                url: "/bin/getManagerDetails",
-                                                                data: {
-                                                                    deptid: deptIdVal,
-                                                                    cwid: empIdVal,
-                                                                    union_cd: cbidVal
-
-                                                                },
-                                                                dataType: 'json',
-                                                                success: function(managerDetails) {
-
-                                                                    ManagerUserID.value = managerDetails[0].MANAGER_EMP_USERID;
-                                                                    ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
-                                                                    managerName.value = managerDetails[0].MANAGER_NAME;
-                                                                    
-
-                                                                },
-                                                                error: function(error) {
-                                                                    alert("error block=" + error);
-                                                                }
-                                                            });
-
-                                                            gifModal.style.display = "none";
-                                                            modal.style.display = "none";
-
-                                                        } else if (myresopnse.length > 1) {
-                                                            gifModal.style.display = "none";
-                                                            modal.style.display = "block";
-                                                            fnameHidden.value = myresopnse[0].FIRST_NAME;
-                                                            lnameHidden.value = myresopnse[0].LAST_NAME;
-                                                            CBID.value = myresopnse[0].UNION_CD;
-                                                            EmpRCD.value = myresopnse[0].EMPL_RCD;
-
-                                                            var col = [];
-                                                            col.push("EMPLID");
-                                                            col.push("LAST_NAME");
-                                                            col.push("FIRST_NAME");
-                                                            col.push("DEPTID");
-                                                            col.push("DEPTNAME");
-                                                            /*col.push("EMPL_RCD");
-                                                            col.push("DESCR");
-                                                            col.push("GRADE");
-                                                            col.push("UNION_CD");*/
-
-                                                            var table = document.createElement("table");
-                                                            table.id = "tb";
-                                                            var tr = table.insertRow(-1);
-                                                            var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
-                                                            for (var j = 0; j < headings.length; j++) {
-                                                                var th = document.createElement("th");
-                                                                th.innerHTML = headings[j];
-                                                                tr.appendChild(th);
-                                                            }
-                                                            for (var k = 0; k < myresopnse.length; k++) {
-                                                                tr = table.insertRow(-1);
-                                                                // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
-                                                                var button = document.createElement("input");
-                                                                button.type = "radio";
-                                                                button.setAttribute("class", "rb");
-                                                                button.id = "rbtn";
-                                                                button.name = "group";
-                                                                button.value = "";
-                                                                button.onclick = function(event) {
-                                                                    //alert("xcvbn");
-                                                                    //debugger;
-                                                                    deptHidden.value = event.currentTarget.parentNode.parentElement.childNodes[4].innerText;
-                                                                    DeptNameHidden.value = event.currentTarget.parentNode.parentElement.childNodes[5].innerText;
-                                                                    //cbidHidden.value = event.currentTarget.parentNode.parentElement.childNodes[6].innerText;
-                                                                    //classificationHidden.value = event.currentTarget.parentNode.parentElement.childNodes[7].innerText;
-                                                                    // RangeHidden.value = event.currentTarget.parentNode.parentElement.childNodes[8].innerText;
-                                                                    EmpIdHidden.value = event.currentTarget.parentNode.parentElement.childNodes[1].innerText;
-                                                                    // empRCDHidden.value = event.currentTarget.parentNode.parentElement.childNodes[9].innerText;
-                                                                };
-                                                                var tabCell1 = tr.insertCell(-1);
-                                                                tabCell1.appendChild(button);
-                                                                for (var l = 0; l < col.length; l++) {
-                                                                    var tabCell = tr.insertCell(-1);
-                                                                    tabCell.innerHTML = myresopnse[k][col[l]];
-                                                                }
-                                                            }
-                                                            var divContainer = document.getElementById("showData");
-                                                            divContainer.innerHTML = "";
-                                                            divContainer.appendChild(table);
-
-                                                            var footerModal = document.getElementById("modal_footer");
-
-
-                                                            //if(table.rows[1].cells[0].childNodes[0].checked){alert("hi");}else{alert("hello");}
-                                                            var okButton = document.createElement("input");
-                                                            okButton.type = "button";
-                                                            okButton.setAttribute("class", "okBtn");
-                                                            //okButton.id = "okBtn";
-                                                            okButton.value = "OK";
-                                                            okButton.onclick = function(event) {
-                                                                /*if (cbidHidden.value === null) {
-                                                                    alert("Please select any one of the Staff");
-                                                                    modal.style.display = "block";
-                                                                }*/
-                                                                var n;
-                                                                var rButtonStatus;
-                                                                //var rButtonStatusFalse;
-                                                                var rButtons = document.getElementsByClassName("rb");
-                                                                for (n = 0; n < rButtons.length; n++) {
-                                                                    if (rButtons[n].checked === false) {
-                                                                        rButtonStatus = false;
-                                                                    } else {
-                                                                        ZipPostalCode.value = myresopnse[n].POSTAL;
-                                                                        State.value = myresopnse[n].STATE;
-                                                                        BirthDate.value = myresopnse[n].BIRTHDATE;
-                                                                        LastName.value = myresopnse[n].LAST_NAME;
-                                                                        FirstName.value = myresopnse[n].FIRST_NAME;
-
-                                                                        EmpRCD.value = myresopnse[n].EMPL_RCD;
-                                                                        var maleVal = myresopnse[n].MALE;
-                                                                        var femaleVal = myresopnse[n].FEMALE;
-
-
-                                                                        if (maleVal === "1") {
-                                                                            Gender.value = "1";
-                                                                        } else if (femaleVal === "1") {
-                                                                            Gender.value = "2";
-                                                                        }
-                                                                        City.value = myresopnse[n].CITY;
-                                                                        userID.value = myresopnse[n].USERID;
-                                                                        var userVal = myresopnse[n].USERID;
-                                                                        var emailVal = userVal.concat("@fullerton.edu");
-                                                                        Email.value = emailVal;
-
-                                                                        SSN.value = myresopnse[n].NATIONAL_ID;
-                                                                        var str = myresopnse[n].NATIONAL_ID;
-                                                                        var substr = str.substring(str.length - 4, str.length);
-                                                                        var ssn1 = "XXX-XX-";
-                                                                        var resultVal = ssn1.concat(substr);
-                                                                        SSN.value = resultVal;
-
-                                                                        //var numbers = SSN.value;
-                                                                        //SSN.value = numbers.substr(0, 3) + '-' + numbers.substr(3, 2) + '-' + numbers.substr(5, 4);
-
-                                                                        MiddleName.value = myresopnse[n].MIDDLE_NAME;
-                                                                        Phone.value = myresopnse[n].HOME_PHONE;
-                                                                        StreetNumber.value = myresopnse[n].ADDRESS1;
-                                                                        //EMPLID.value = myresopnse[0].ADDRESS2;
-                                                                        EmplID.value = myresopnse[n].EMPLID;
-                                                                        UserLookupFlag.value = myresopnse[n].EMPLID;
-                                                                        CBID.value = myresopnse[n].UNION_CD;
-                                                                        deptID.value = myresopnse[n].DEPTID;
-                                                                        deptName.value = myresopnse[n].DEPTNAME;
-                                                                        rButtonStatus = true;
-                                                                        break;
-                                                                    }
-                                                                }
-                                                                if (rButtonStatus === false) {
-                                                                    alert("Please select the department");
-                                                                    modal.style.display = "block";
-                                                                } else {
-                                                                    var cbidVal = CBID.value;
-                                                                    var deptIdVal = deptID.value;
-                                                                    var empIdVal = EmplID.value;
-
-                                                                    $.ajax({
-
-                                                                        type: 'GET',
-
-                                                                        url: "/bin/getManagerDetails",
-                                                                        data: {
-                                                                            deptid: deptIdVal,
-                                                                            cwid: empIdVal,
-                                                                            union_cd: cbidVal
-
-                                                                        },
-                                                                        dataType: 'json',
-                                                                        success: function(managerDetails) {
-                                                                            ManagerUserID.value = managerDetails[0].MANAGER_EMP_USERID; //MANAGER_EMP_USERID
-
-                                                                            ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
-
-                                                                            managerName.value = managerDetails[0].MANAGER_NAME;
-
-                                                                           
-
-                                                                        },
-                                                                        error: function(error) {
-                                                                            alert("error block=" + error);
-                                                                        }
-                                                                    });
-                                                                    //FirstName.value = fnameHidden.value;
-                                                                    // LastName.value = lnameHidden.value;
-
-                                                                    //DepartmentName.value = DeptNameHidden.value;
-                                                                    //CBID.value = cbidHidden.value;
-                                                                    // Classification.value = classificationHidden.value;
-                                                                    //Range.value = RangeHidden.value;
-                                                                    //  EMPLID.value = EmpIdHidden.value;
-                                                                    //EmpID1.value = EMPLID.value;
-                                                                    //EmpFN.value = FirstName.value;
-                                                                    //EmpLN.value = LastName.value;
-                                                                    //EMPLRCD1.value = EmpRCD.value;
-                                                                    //Department1.value = DepartmentName.value;
-
-                                                                    // gifModal.style.display = "none";
-                                                                    modal.style.display = "none";
-                                                                }
-                                                            };
-                                                            // footerModal = document.getElementById("modal_footer");
-                                                            footerModal.appendChild(okButton);
-                                                            // document.getElementById('cBtn').parentNode.removeChild(document.getElementById('cBtn'));
-
-                                                        } else {
-                                                            //alert("No matching records found");
-                                                            var modalError = document.getElementById("errorPopup");
-                                                            var para = document.getElementById("para");
-                                                            para.innerHTML = "";
-                                                            para.innerHTML = "No matching records found";
-                                                            var errorBody = document.getElementById('errorData');
-                                                            errorBody.innerHTML = "";
-                                                            errorBody.appendChild(para);
-                                                            var footerModalError = document.getElementById("errorPopup-footer");
-                                                            var okButtonError = document.createElement("input");
-                                                            okButtonError.type = "button";
-                                                            okButtonError.setAttribute("class", "okBtn");
-                                                            //okButtonError.id = "okBtn";
-                                                            okButtonError.value = "Ok";
-                                                            okButtonError.onclick = function(event) {
-                                                                modalError.style.display = "none";
-                                                            };
-                                                            footerModalError.appendChild(okButtonError);
-                                                            modalError.style.display = "block";
-
-
-                                                            FirstName.value = null;
-                                                            LastName.value = null;
-                                                            // DepartmentName.value = null;
-                                                            // BargainingUnit.value = null;
-
-
-                                                            //  EMPLRCD.value = null;
-
-                                                            deptHidden.value = null;
-                                                            DeptNameHidden.value = null;
-
-                                                            EmpIdHidden.value = null;
-                                                            //  empRCDHidden.value = null;
-                                                            fnameHidden.value = null;
-                                                            lnameHidden.value = null;
-
-                                                            EmpID1.value = null;
-                                                            EmpFN.value = null;
-                                                            EmpLN.value = null;
-                                                            EMPLRCD1.value = null;
-                                                            Department1.value = null;
-
-                                                            gifModal.style.display = "none";
-                                                        }
-                                                        ////////////////////////////////////////////
-                                                        span.onclick = function() {
-
-                                                            var n;
-                                                            var rButtonStatus;
-                                                            //var rButtonStatusFalse;
-                                                            var rButtons = document.getElementsByClassName("rb");
-                                                            for (n = 0; n < rButtons.length; n++) {
-                                                                if (rButtons[n].checked === false) {
-                                                                    rButtonStatus = false;
-                                                                } else {
-                                                                    rButtonStatus = true;
-                                                                    break;
-                                                                }
-                                                            }
-                                                            if (rButtonStatus === false) {
-                                                                alert("Please select the department");
-                                                                modal.style.display = "block";
-                                                            } else {
-
-                                                                alert("Please select the department");
-                                                                modal.style.display = "block";
-                                                            }
-
-                                                        };
-                                                        // When the user clicks anywhere outside of the modal, close it
-                                                        window.onclick = function(event) {
-                                                            if (event.target == modal) {
-                                                                modal.style.display = "none";
-                                                            }
-                                                        };
-                                                    }
-
-                                                }); //here
-                                            }
-                                        }
-									}
-							});
-                                    }
-                                },
-                                error: function(error) {
-                                    alert("error block=" + error);
-                                    loadingText.visible = false;
-                                }
-                            });
-                    }
-                }
+            if (StageIndicator.value === null && this.value === null) {
+  this.mandatory=true;
+}
+else{
+  this.enabled = false;
+}
         }
 	}
 }
@@ -1635,9 +1200,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ch
                                                             City.value = myresopnse[0].CITY;
                                                             userID.value = myresopnse[0].USERID;
                                                             var userVal = myresopnse[0].USERID;
-                                                          //  var emailVal = userVal.concat("@fullerton.edu");
-                                                           var emailVal = "shreyas.manjunatha@thoughtfocus.com";
-                                                          //   var emailVal = "yjayaram@fullerton.edu";
+                                                            var emailVal = userVal.concat("@fullerton.edu");
+                                                           //  var emailVal = "yjayaram@fullerton.edu";
                                                             Email.value = emailVal;
 
                                                             SSN.value = myresopnse[0].NATIONAL_ID;
@@ -1681,9 +1245,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ch
                                                                 success: function(managerDetails) {
 
                                                                     ManagerUserID.value = managerDetails[0].MANAGER_EMP_USERID;
-                                                                    //ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
-                                                                   ManagerEmailID.value = "shreyas.manjunatha@thoughtfocus.com";
-                                                                  //  ManagerEmailID.value = "yjayaram@fullerton.edu";
+                                                                    ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
+                                                                   // ManagerEmailID.value = "yjayaram@fullerton.edu";
                                                                     managerName.value = managerDetails[0].MANAGER_NAME;
                                                                     
 
@@ -1744,7 +1307,7 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ch
                                                                     //classificationHidden.value = event.currentTarget.parentNode.parentElement.childNodes[7].innerText;
                                                                     // RangeHidden.value = event.currentTarget.parentNode.parentElement.childNodes[8].innerText;
                                                                     EmpIdHidden.value = event.currentTarget.parentNode.parentElement.childNodes[2].innerText;
-                                                                   ChrsIdHidden.value = event.currentTarget.parentNode.parentElement.childNodes[1].innerText;
+                                                                    ChrsIdHidden.value = event.currentTarget.parentNode.parentElement.childNodes[1].innerText;
                                                                     // empRCDHidden.value = event.currentTarget.parentNode.parentElement.childNodes[9].innerText;
                                                                 };
                                                                 var tabCell1 = tr.insertCell(-1);
@@ -1800,8 +1363,7 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ch
                                                                         City.value = myresopnse[n].CITY;
                                                                         userID.value = myresopnse[n].USERID;
                                                                         var userVal = myresopnse[n].USERID;
-                                                                       // var emailVal = userVal.concat("@fullerton.edu");
-                                                                        var emailVal = "shreyas.manjunatha@thoughtfocus.com";
+                                                                        var emailVal = userVal.concat("@fullerton.edu");
                                                                        // var emailVal = "yjayaram@fullerton.edu";
                                                                         Email.value = emailVal;
 
@@ -1853,9 +1415,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ch
                                                                         success: function(managerDetails) {
                                                                             ManagerUserID.value = managerDetails[0].MANAGER_EMP_USERID; //MANAGER_EMP_USERID
 
-                                                                            //ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
-                                                                          ManagerEmailID.value = "shreyas.manjunatha@thoughtfocus.com";
-                                                                         //  ManagerEmailID.value = "yjayaram@fullerton.edu";
+                                                                            ManagerEmailID.value = managerDetails[0].MANAGER_EMAIL_ID;
+                                                                        //   ManagerEmailID.value = "yjayaram@fullerton.edu";
 
                                                                             managerName.value = managerDetails[0].MANAGER_NAME;
 
@@ -2506,9 +2067,7 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_de
 
                                          ChairUserId.value  = chairInfoResult[0].CHAIR_USERID;
 
-                                         //ChairEmail.value  = chairInfoResult[0].CHAIR_EMAIL;
-                                        ChairEmail.value  ="shreyas.manjunatha@thoughtfocus.com";
-                                       //  ChairEmail.value  ="yjayaram@fullerton.edu";
+                                         ChairEmail.value  = chairInfoResult[0].CHAIR_EMAIL;
                                        chairName.value = chairInfoResult[0].CHAIR_NAME;
 
                                         
@@ -2608,7 +2167,7 @@ if(this.value == "1"){
   var signEmp = fnVal.concat(" ").concat(lnVal);
   Signature.value = signEmp;
   //EmpSign2.value = signEmp;
-  var dateString = new Date().toLocaleString("en-US", {
+ /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -2616,8 +2175,8 @@ if(this.value == "1"){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-  SignedDate.value=d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+  SignedDate.value=getDateforAdaptiveForm();
   SignedDate.enabled = false;
   Signature.enabled = false;
 }else{
@@ -2651,7 +2210,7 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_ch
             if (this.value == 1) {
     if (StageIndicator.value === "ToChair" ) {
       if (deptchairSignedDate.value === null) {
-        var dateString = new Date().toLocaleString("en-US", {
+        /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -2659,8 +2218,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_ch
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        deptchairSignedDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        deptchairSignedDate.value = getDateforAdaptiveForm();
 
         deptchairSignedDate.enabled = false;
          $.ajax({
@@ -2714,7 +2273,7 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_su
             if (this.value == 1) {
     if (StageIndicator.value === "ToSupervisor" ) {
       if (supervisorSignedDate.value === null) {
-        var dateString = new Date().toLocaleString("en-US", {
+        /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -2722,8 +2281,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_su
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        supervisorSignedDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        supervisorSignedDate.value = getDateforAdaptiveForm();
 
         supervisorSignedDate.enabled = false;
          $.ajax({
@@ -2765,7 +2324,7 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ad
             if (this.value == 1) {
     if (StageIndicator.value === "ToAdmissionOffice" ) {
       if (AdmissionOfficeSignedDate.value === null) {
-        var dateString = new Date().toLocaleString("en-US", {
+        /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -2773,8 +2332,8 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ad
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        AdmissionOfficeSignedDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        AdmissionOfficeSignedDate.value = getDateforAdaptiveForm();
 
         AdmissionOfficeSignedDate.enabled = false;
          $.ajax({
@@ -2823,7 +2382,7 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_hr
 if (this.value == 1) {
     if (StageIndicator.value === "ToHR" || StageIndicator.value === null || StageIndicator.value === "ToHRInitial") {
       if (hrSigneddate.value === null) {
-        var dateString = new Date().toLocaleString("en-US", {
+        /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -2831,8 +2390,8 @@ if (this.value == 1) {
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        hrSigneddate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        hrSigneddate.value = getDateforAdaptiveForm();
 
         hrSigneddate.enabled = false;
          $.ajax({
@@ -3051,14 +2610,10 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_su
 ChairEmail.value = "swathi.kumari@thoughtfocus.com";
 Email.value = "swathi.kumari@thoughtfocus.com";*/
 
-ManagerEmailID.value = "shreyas.manjunatha@thoughtfocus.com";
-ChairEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-Email.value = "shreyas.manjunatha@thoughtfocus.com";
 
-
-/*ManagerEmailID.value = "yjayaram@fullerton.edu";
-ChairEmail.value = "yjayaram@fullerton.edu";
-Email.value = "yjayaram@fullerton.edu";*/
+/*ManagerEmailID.value = "ram.singh@thoughtfocus.com";
+ChairEmail.value = "ram.singh@thoughtfocus.com";
+Email.value = "ram.singh@thoughtfocus.com";*/
 
 var submitFlag = 0;
 //alert("here"+FirstName.value);
@@ -3107,9 +2662,9 @@ if(submitFlag  === 0){
   EMPLRCD1.value = EMPLRCD.value;
   Department1.value = DepartmentName.value;*/
   if(LastName.value !== null){
-    EmailSubject.value = "Test - Short Application Employee Fee Waiver - "+LastName.value;
+    EmailSubject.value = "Short Application Employee Fee Waiver - "+LastName.value;
   }else{
-    EmailSubject.value = "Test - Short Application Employee Fee Waiver";
+    EmailSubject.value = "Short Application Employee Fee Waiver";
   }
   guideBridge.submit();
 }

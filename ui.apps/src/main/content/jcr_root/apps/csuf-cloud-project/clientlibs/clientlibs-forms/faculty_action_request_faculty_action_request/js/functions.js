@@ -24,17 +24,9 @@ if(StageIndicator.value === null){
              
 
 				$.ajax({
-				 /*type: 'GET',
+				 type: 'GET',
 						url: "/bin/getFARData",
-						data: {action: "FAR_USER_DATA",userID:userValue},*/
-						
-						url: window.location.origin + "/bin/fullertonProxy",
-						type: 'GET',
-						data: {
-							path: "getFARData",
-							action: "FAR_USER_DATA",
-							userID: userValue
-						},
+						data: {action: "FAR_USER_DATA",userID:userValue},
 						dataType: 'json',
 						success: function(myresopnse) {
 						  
@@ -537,26 +529,15 @@ logUser.value = userValue;
 
   $.ajax({
 
-  /*type: 'GET',
+  type: 'GET',
 
   url: "/bin/getEvaluationFormData",
-    data : {action : "EMP_DETAILS"},*/
-	
-	url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getEvaluationFormData",
-		action: "EMP_DETAILS"
-	},
-			
-			
+    data : {action : "EMP_DETAILS"},
   dataType: 'json',
   success: function(myresopnse) {
     var preByValue = myresopnse[0].EMP_NAME;
     PreparedBy.value = preByValue;
-    //PreparerEmailID.value = myresopnse[0].EMAILID;
-     PreparerEmailID.value = "shreyas.manjunatha@thoughtfocus.com";
-   //  PreparerEmailID.value ="yjayaram@fullerton.edu";
+    PreparerEmailID.value = myresopnse[0].EMAILID;
     LoggedInUserDeptID.value = myresopnse[0].DEPTID;
     Division.value = myresopnse[0].DIVSION;
     
@@ -571,6 +552,43 @@ logUser.value = userValue;
 });
 }
 
+        }
+	}
+}
+/**
+ * @function faculty_action_request_faculty_action_request.generated_guideRootPanel_init3
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+faculty_action_request_faculty_action_request.generated_guideRootPanel_init3 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value === null){
+  var modalError = document.getElementById("errorPopup");
+								  var para = document.getElementById("para");
+								  para.innerHTML = "";
+								  para.innerHTML = "This form is no longer available.";
+								  var errorBody = document.getElementById('errorData');
+								  errorBody.innerHTML = "";
+								  errorBody.appendChild(para);
+								  var footerModalError = document.getElementById("errorPopup-footer");
+								  var okButtonError = document.createElement("input");
+								  okButtonError.type = "button";
+								  okButtonError.setAttribute("class", "okBtn");
+								  //okButtonError.id = "okBtn";
+								  okButtonError.value = "Ok";
+								  okButtonError.onclick = function(event) {
+								  modalError.style.display = "none";
+							  };
+							  footerModalError.appendChild(okButtonError);
+							  modalError.style.display = "block"; 
+  this.enabled = false;
+  generateDOR.visible = false;
+  reset1600234675625.visible = false;
+  saveguidedraft1600234692666.visible = false;
+  submit1600234699256.visible = false;
+  
+}
         }
 	}
 }
@@ -620,20 +638,15 @@ if (StageIndicator.value === null) {
         var gifModal = document.getElementById('gifModal');
         gifModal.style.display = "block";
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/chrsIDUpdateServlet",
             data: {
+
                 action: "EMP_DETAILS_CSU_CHRS_ID",
+
                 chrsId: chrsid
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "chrsIDUpdateServlet",
-				action: "EMP_DETAILS_CSU_CHRS_ID",
-				chrsId: chrsid
-			},
+
+            },
             dataType: 'json',
             success: function(myresopnse) {
                 debugger;
@@ -813,22 +826,12 @@ if (StageIndicator.value === null && formSavedStatus.value != "1") {
   if (posNo !== null) {
 
     $.ajax({
-      /*type: 'GET',
+      type: 'GET',
       url: "/bin/getSubstituteFacultyData",
       data: {
         action: "SUB_FACULTY_POSITION_LOOKUP",
         position_nbr: posNo
-      },*/
-	  
-	  url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getSubstituteFacultyData",
-		action: "SUB_FACULTY_POSITION_LOOKUP",
-        position_nbr: posNo
-	},
-	
-	
+      },
       dataType: 'json',
       success: function (response) {
 
@@ -877,24 +880,13 @@ function getJobCode(){
   var depID = DeptId.value;
 
   $.ajax({
-    /*type: 'GET',
+    type: 'GET',
     url: "/bin/getFARData",
     data: {
       cwid: cwid,
       depID: depID,
       action: "FULL_COLLEGE_DATA"
-    },*/
-
-	
-	url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getFAERData",
-		cwid: cwid,
-		  depID: depID,
-		  action: "FULL_COLLEGE_DATA"
-	},
-			
+    },
     dataType: 'json',
     success: function (myresponse) {
 
@@ -993,31 +985,20 @@ faculty_action_request_faculty_action_request.generated_EnterLastNameText_valueC
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getFAERData",
             data: {
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getFAERData",
-				action: "FAER_SEARCH_APPROVER",
-				lastName: this.value
-			},
-				
+            },
             dataType: 'json',
             success: function(fundApproverResult) {
                 if (fundApproverResult.length !== 0) {
                     //appResult.push("Select Optional Reviewer");
                     for (var i = 0; i < fundApproverResult.length; i++) {
                         var item = fundApproverResult[i].FIRSTNAME + " " + fundApproverResult[i].LASTNAME;
-                      //  //var uid = fundApproverResult[i].USERID;
-                      // var uid = fundApproverResult[i].EMAILID;
-                       var uid ="shreyas.manjunatha@thoughtfocus.com";
-                      // var uid ="yjayaram@fullerton.edu";
+                        //var uid = fundApproverResult[i].USERID;
+                        var uid = fundApproverResult[i].EMAILID;
                         var idItem = i + 1;
                         //var jbcode = item.text;
                         appResult.push(item + " - " + uid);
@@ -1088,28 +1069,17 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
         if (approverEmplId !== null) {
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
-                },*/
-				
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getFAERData",
-					action: "FAER_APPROVER_DETAILS",
-					approverEmplID: approverEmplId
-				},
-	
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     if (myresopnse.length !== 0) {
                         OptionalReviewerUserId.value = myresopnse[0].EMP_USERID;
-                       // OptionalReviewerEmailId.value = myresopnse[0].EMAILID;
-                         OptionalReviewerEmailId.value ="shreyas.manjunatha@thoughtfocus.com";
-                       // OptionalReviewerEmailId.value ="yjayaram@fullerton.edu";
+                        OptionalReviewerEmailId.value = myresopnse[0].EMAILID;
                         OptionalReviewerFlag.value = "true";
                     } else {
                         OptionalReviewerName.value = "";
@@ -1173,23 +1143,13 @@ faculty_action_request_faculty_action_request.generated_Division_valueCommit0 = 
             if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
 
   $.ajax({
-    /*type: 'GET',
+    type: 'GET',
     url: "/bin/getFAERData",
     data: {
       action: "FAER_DEAN_DATA",
       division: Division.value,
       union_cd: "M80"
-    },*/
-	
-	url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getFARData",
-	 action: "FAER_DEAN_DATA",
-      division: Division.value,
-      union_cd: "M80"
-	},
-	
+    },
     dataType: 'json',
 
     success: function (DeanDeatils) {
@@ -1272,23 +1232,13 @@ faculty_action_request_faculty_action_request.generated_DeptId_valueCommit0 = fu
   var depID = DeptId.value;
 
   $.ajax({
-    /*type: 'GET',
+    type: 'GET',
     url: "/bin/getFARData",
     data: {
       cwid: cwid,
       depID: depID,
       action: "FULL_COLLEGE_DATA"
-    },*/
-	
-	url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getFARData",
-		cwid: cwid,
-		depID: depID,
-		action: "FULL_COLLEGE_DATA"
-	},
-						
+    },
     dataType: 'json',
     success: function (myresponse) {
 
@@ -1413,17 +1363,8 @@ faculty_action_request_faculty_action_request.generated_NewDeptID_valueCommit0 =
 if(StageIndicator.value === null || StageIndicator.value == "ToRequestor"){
   $.ajax({
 				 type: 'GET',
-						/*url: "/bin/getFARData",
-						data: {action: "FAR_CHAIR_DEAN_DATA",depID:depIDVal},*/
-						
-						url: window.location.origin + "/bin/fullertonProxy",
-						type: 'GET',
-						data: {
-							path: "getFARData",
-							action: "FAR_CHAIR_DEAN_DATA",
-							depID:depIDVal
-						},
-						
+						url: "/bin/getFARData",
+						data: {action: "FAR_CHAIR_DEAN_DATA",depID:depIDVal},
 						dataType: 'json',
 						success: function(myresopnse) {
                           if(myresopnse.length !== 0){
@@ -1432,9 +1373,8 @@ if(StageIndicator.value === null || StageIndicator.value == "ToRequestor"){
                           DeanDesigneeEmail.value = "julnunez@fullerton.edu";
                           DeanDesigneeName.value =  myresopnse[0].DEAN_NAME;
                           DeanDesigneeUserID.value =  myresopnse[0].DEAN_USERID;*/
-                        //  ChairEmail.value =  myresopnse[0].CHAIR_EMAIL;
-                             ChairEmail.value ="shreyas.manjunatha@thoughtfocus.com";
-                         // ChairEmail.value = "yjayaram@fullerton.edu";
+                          ChairEmail.value =  myresopnse[0].CHAIR_EMAIL;
+                          //ChairEmail.value = "yjayaram@fullerton.edu";
                           //ChairEmail.value = "julnunez@fullerton.edu";
                           //ChairEmail.value = "pushpa.kawadi@thoughtfocus.com";
                           ChairUserID.value =  myresopnse[0].CHAIR_USERID;
@@ -1565,9 +1505,7 @@ if(StageIndicator.value === null || StageIndicator.value == "ToRequestor"){
 				  
 				  if(departmentHeadInfo == key){				  
 					  departmentHeadActualInfoArray = departmentDetailsListObj[key].split(" - ");
-                    	//DeanDesigneeEmail.value = departmentHeadActualInfoArray[0];
-                    DeanDesigneeEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-                    //  DeanDesigneeEmail.value = "yjayaram@fullerton.edu";
+                    	DeanDesigneeEmail.value = departmentHeadActualInfoArray[0];
                     	DeanDesigneeUserID.value = departmentHeadActualInfoArray[1];
                     
                         DeanDesigneeName.value = DeanNameSelectDD.value;
@@ -1604,10 +1542,8 @@ faculty_action_request_faculty_action_request.generated_HRCB_valueCommit0 = func
         HRDISignature.value = userValue;
         HRDIDate.value = myresopnse[0].SERVER_DATE;
         HRDIPrintedName.value = userValue;
-      //  //HRDIExt.value = "academichr@fullerton.edu";
-       // HRSignEmailID.value = "academichr@fullerton.edu";
-        HRSignEmailID.value ="shreyas.manjunatha@thoughtfocus.com";
-        // HRSignEmailID.value ="yjayaram@fullerton.edu";
+        //HRDIExt.value = "academichr@fullerton.edu";
+        HRSignEmailID.value = "academichr@fullerton.edu";
       },
       error: function (error) {
         alert("error block=" + error);
@@ -1699,9 +1635,7 @@ faculty_action_request_faculty_action_request.generated_DeanCB_valueCommit0 = fu
         DeanPrintedName.value = userValue;
         DeanDate.value = myresopnse[0].SERVER_DATE;
         DeanSignature.value = userValue;
-       // DeanSignEmailID.value = myresopnse[0].EMAILID;
-          DeanSignEmailID.value = "shreyas.manjunatha@thoughtfocus.com";
-       //  DeanSignEmailID.value ="yjayaram@fullerton.edu";
+        DeanSignEmailID.value = myresopnse[0].EMAILID;
       },
       error: function (error) {
         alert("error block=" + error);
@@ -1795,9 +1729,7 @@ faculty_action_request_faculty_action_request.generated_DeptChairCB_valueCommit0
         DeptChairSignature.value = userValue;
         DeptChairDate.value = myresopnse[0].SERVER_DATE;
         
-      //  ChairSignEmailID.value = myresopnse[0].EMAILID;
-         ChairSignEmailID.value ="shreyas.manjunatha@thoughtfocus.com";
-      //   ChairSignEmailID.value ="yjayaram@fullerton.edu";
+        ChairSignEmailID.value = myresopnse[0].EMAILID;
 
       },
       error: function (error) {
@@ -1892,12 +1824,9 @@ faculty_action_request_faculty_action_request.generated_RequestorCB_valueCommit0
         PreparedPrintName.value = userValue;
         PreparedSignature.value = userValue;
 
-        //PreparedDate.value = myresopnse[0].SERVER_DATE;
-        PreparedDate.value  = getDateforAdaptiveForm();
+        PreparedDate.value = myresopnse[0].SERVER_DATE;
         
-        // PreparerSignEmailID.value =myresopnse[0].EMAILID;
-         PreparerSignEmailID.value ="shreyas.manjunatha@thoughtfocus.com";
-       //  PreparerSignEmailID.value ="yjayaram@fullerton.edu";
+         PreparerSignEmailID.value =myresopnse[0].EMAILID;
       },
       error: function (error) {
         alert("error block=" + error);
@@ -1978,7 +1907,7 @@ faculty_action_request_faculty_action_request.generated_OptionalReviewerCB_value
             if (StageIndicator.value === "ToOptional") {
     if (this.value == 1) {
 
-        var dateString = new Date().toLocaleString("en-US", {
+     /*   var dateString = new Date().toLocaleString("en-US", {
 
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -1986,8 +1915,8 @@ faculty_action_request_faculty_action_request.generated_OptionalReviewerCB_value
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        OptionalReviewerSignatureDate.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        OptionalReviewerSignatureDate.value = getDateforAdaptiveForm();
 
         OptionalReviewerSignatureDate.enabled = false;
         $.ajax({
@@ -2040,9 +1969,7 @@ faculty_action_request_faculty_action_request.generated_PayrollCB_valueCommit0 =
         PayrollDate.value = myresopnse[0].SERVER_DATE;
         PayrollName.value = userValue;
         
-      //  PayrollSignEmailID.value = "payroll@fullerton.edu";
-        PayrollSignEmailID.value ="shreyas.manjunatha@thoughtfocus.com";
-        // PayrollSignEmailID.value ="yjayaram@fullerton.edu";
+        PayrollSignEmailID.value = "payroll@fullerton.edu";
       },
       error: function (error) {
         alert("error block=" + error);
@@ -2249,17 +2176,14 @@ faculty_action_request_faculty_action_request.generated_submit1600234699256_clic
     with(this) {
         with(scope) {
             
-/*ChairEmail.value="yjayaram@fullerton.edu";
-PreparerEmailID.value="yjayaram@fullerton.edu";
-DeanDesigneeEmail.value = "yjayaram@fullerton.edu";*/
 
-ChairEmail.value="shreyas.manjunatha@thoughtfocus.com";
-PreparerEmailID.value="shreyas.manjunatha@thoughtfocus.com";
-DeanDesigneeEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+/*ChairEmail.value="nvadlakunta@fullerton.edu";
+PreparerEmailID.value="nvadlakunta@fullerton.edu";
+DeanDesigneeEmail.value = "nvadlakunta@fullerton.edu";*/
 
 if (CWID.value !== null) {
   aftiaDescCWID.value = FirstName.value + " " + LastName.value + " " + CWID.value;
-  EmailSubject.value = "Test - Faculty Action Request - " + LastName.value + "," + FirstName.value + " - " + ReportingUnit.value;
+  EmailSubject.value = "Faculty Action Request - " + LastName.value + "," + FirstName.value + " - " + ReportingUnit.value;
 }
 /*if(TempFaculty.value === null && TA.value === null && GA.value === null && ISA.value === null){
   showErrorModal("Alert!","Please check all that apply");

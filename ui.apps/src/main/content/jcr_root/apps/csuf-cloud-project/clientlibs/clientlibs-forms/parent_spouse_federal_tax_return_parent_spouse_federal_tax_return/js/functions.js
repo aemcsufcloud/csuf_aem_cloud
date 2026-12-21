@@ -371,8 +371,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
-               // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 firstName.enabled = false;
                 lastName.enabled = false;
@@ -689,7 +688,7 @@ parent_spouse_federal_tax_return_parent_spouse_federal_tax_return.generated_Date
             debugger;
 if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+      /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -697,8 +696,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1483,8 +1482,6 @@ function submitAction(){
 if(StageIndicator.value === null){
   aftiaDescCWID.value = HiddenStudentName.value+" "+cwid.value;
   EmailSubject.value = "Parent Spouse Federal Tax Return Form - (" + cwid.value + ")";
-  //HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
 }
 documentNameForAdobeSign.value = "Parent Spouse Federal Tax Return - " + formCode.value;
 guideBridge.submit();

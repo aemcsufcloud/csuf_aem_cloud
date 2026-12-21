@@ -81,8 +81,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 cwid.value = response[0].EMPLID;
                 studentCWID.value = response[0].EMPLID;
-                //HiddenStudentEmail.value = response[0].student_Email;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -296,12 +295,10 @@ function checkforDuplicateSubmissions(formCodeVal) {
 f1gone_request_to_cancel_financial_aid_processing_request_to_cancel_financial_aid_processing.generated_guideRootPanel_init2 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
-if (StageIndicator.value === null) {
+            if (StageIndicator.value === null) {
     /*var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "none";*/
     loggedInDetails();
- 
 }
 function loggedInDetails() {
     $.ajax({
@@ -310,8 +307,8 @@ function loggedInDetails() {
         dataType: 'json',
         success: function(response) {
             // gifModal.style.display = "block";
-            //var userValue = response.userId;
-             var userValue = 'akuntsevich';	 	  	// two Aid Year
+            var userValue = response.userId;
+            // var userValue = 'veronica.maciel';	 	  	// two Aid Year
             //var userValue = 'majesticallexi'; // one Aid Year
             //var userValue = 'mchoi88';			 	// no Aid Year
             workflow_initiator.value = userValue;
@@ -352,7 +349,7 @@ function getStudentDetails(userValue) {
                 cwid.value = response[0].EMPLID;
                 studentCWID.value = response[0].EMPLID;
                 //HiddenStudentEmail.value = response[0].student_Email;
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -374,50 +371,50 @@ function getStudentAidYearDetails(studentCWID) {
         dataType: 'json',
         success: function(response) {
             if (response.length > 0) {
-              debugger;
                 var aidYears = [];
                 var aidYearsObj = {};
                 var identifyAidYearFlag;
                 for (var a = 0; a < response.length; a++) {
                     aidYears.push(response[a]);
                 }
-
                 for (var b = 0; b < aidYears.length; b++) {
                     aidYearsObj = aidYears[b];
                     for (var key in aidYearsObj) {
                         if ("AID_YEAR" == key) {
                             identifyAidYearFlag = "OneAidYear";
-                            flag = "OneAidYear";
                         } else if ("SECOND_AID_YEAR" == key) {
                             identifyAidYearFlag = "TwoAidYear";
-                            flag = "TwoAidYear";
                         }
                     }
                 }
-                var typeOfAidYear = getUrlParameters('aidYear');
-                if (typeOfAidYear == "0") {
-                    singleAidYear();
-                } else if (typeOfAidYear == "1") {
-                    singleAidYear();
-                } else if (identifyAidYearFlag == "OneAidYear" && (typeOfAidYear != "0" || typeOfAidYear != "1")) {
-                    singleAidYear();
-                } else if (identifyAidYearFlag == "TwoAidYear" && (typeOfAidYear != "0" || typeOfAidYear != "1")) {
-                    //aidYearPopup();
-                    singleAidYear();
+                var typeOfAidYear = "";
+                typeOfAidYear = getUrlParameters('aidYear');
+                if (identifyAidYearFlag == "OneAidYear" && typeOfAidYear != "0" && typeOfAidYear != "1") {
+                    singleAidYear(typeOfAidYear, identifyAidYearFlag);
+                } else if (identifyAidYearFlag == "TwoAidYear" && typeOfAidYear != "0" && typeOfAidYear != "1") {
+                    aidYearPopup();
+                } else if (typeOfAidYear == "0" || typeOfAidYear == "1") {
+                    singleAidYear(typeOfAidYear, identifyAidYearFlag);
+                } else if (identifyAidYearFlag == "OneAidYear" && typeOfAidYear === undefined) {
+                    singleAidYear(typeOfAidYear, identifyAidYearFlag);
+                } else if (identifyAidYearFlag == "TwoAidYear" && typeOfAidYear === undefined) {
+                    singleAidYear(typeOfAidYear, identifyAidYearFlag);
                 } else {
-                    //showErrorModal("Alert !", "No matching records found for the Aid Year");
-                    singleAidYear();
+                   // showErrorModal("Alert !", "No matching records found for the Aid Year");
+                    singleAidYear(typeOfAidYear, identifyAidYearFlag);
                 }
             } else {
                 //showErrorModal("Alert !", "No matching records found");
-                singleAidYear();
+              var typeOfAidYearVal = getUrlParameters('aidYear');
+              var identifyAidYearFlagVal="";
+              singleAidYear(typeOfAidYearVal, identifyAidYearFlagVal);
             }
         }
     });
 }
-function singleAidYear() {
+function singleAidYear(typeOfAidYear, identifyAidYearFlag) {
     var formCodeVal = "";
-    var typeOfAidYear = getUrlParameters('aidYear');
+   // var typeOfAidYear = getUrlParameters('aidYear');
     var financialAidYearVal = "";
   
     //var financialAidvalues = getAidYearValuesOnSingleAidYear();
@@ -589,16 +586,16 @@ f1gone_request_to_cancel_financial_aid_processing_request_to_cancel_financial_ai
         with(scope) {
             if (StageIndicator.value === null) {
     this.enabled = false;
-    var dateString = new Date().toLocaleString("en-US", {
+  /*  var dateString = new Date().toLocaleString("en-US", {
 
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-    }).replace(/[^ -~]/g, '');
+    }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    Date_1.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -860,9 +857,9 @@ f1gone_request_to_cancel_financial_aid_processing_request_to_cancel_financial_ai
 }
 function submitAction() {
     aftiaDescCWID.value = firstName.value + " " + lastName.value + " " + cwid.value;
-    EmailSubject.value = "Test - Request to cancel Financial Aid Processing - (" + cwid.value + ")";
-    var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-    HiddenStudentEmail.value = testEmail;
+    EmailSubject.value = "Request to Cancel Financial Aid Processing - (" + cwid.value + ")";
+   // var testEmail = "yjayaram@fullerton.edu";
+   // HiddenStudentEmail.value = testEmail;
     guideBridge.submit();
 }
         }

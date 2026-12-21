@@ -83,23 +83,14 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
        // url: "/bin/getStudentPeronalInformationWithUserID",
        url: "/bin/getCitizenShipData",
 
         data: {
             action:"CV_USER_DETAILS",
             userID: userValue
-        },*/
-		
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action:"CV_USER_DETAILS",
-            userID: userValue
-		},
+        },
 
         dataType: 'json',
         success: function(response) {
@@ -116,9 +107,7 @@ function getStudentDetails(userValue) {
                 StudentCWID.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].student_ID;
                 // HiddenStudentEmail.value = response[0].student_Email;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-              HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].student_ID;
 
@@ -172,15 +161,12 @@ function getStudentAidYearDetails(CWID) {
                 } else if ((identifyAidYearFlag == "OneAidYear") && (typeOfAidYear != "0" && typeOfAidYear != "1")) {
                     singleAidYear();
                 } else if ((identifyAidYearFlag == "TwoAidYear") && (typeOfAidYear != "0" && typeOfAidYear != "1")) {
-                    //aidYearPopup();
-                    singleAidYear();
+                    aidYearPopup();
                 } else {
-                  //  showErrorModal("Alert !", "No matching records found for the Aid Year");
-                   singleAidYear();
+                    showErrorModal("Alert !", "No matching records found for the Aid Year");
                 }
             } else {
-              //  showErrorModal("Alert !", "No matching records found");
-               singleAidYear();
+                showErrorModal("Alert !", "No matching records found");
             }
         }
     });
@@ -437,23 +423,14 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         // url: "/bin/getStudentPeronalInformationWithUserID",
         url: "/bin/getCitizenShipData",
 
         data: {
             action: "CV_USER_DETAILS",
             userID: userValue
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action: "CV_USER_DETAILS",
-            userID: userValue
-		},
-
+        },
 
         dataType: 'json',
         success: function(response) {
@@ -470,8 +447,7 @@ function getStudentDetails(userValue) {
                 StudentCWID.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].student_ID;
                 // HiddenStudentEmail.value = response[0].student_Email;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "soumya.ravindra@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].student_ID;
 
@@ -488,21 +464,12 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(CWID) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
             action: 'STUDENT_DETAILS',
             cwid: CWID
-        },*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTaxFilingStatementDetails",
-			action: 'STUDENT_DETAILS',
-			cwid: CWID
-		},
-		
-		
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length > 0) {
@@ -719,7 +686,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
     var faDecision = "1";
     if (StageIndicator.value === null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
@@ -731,23 +698,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
                 faDecision: faDecision,
                 financialAidYear: financialAidYearVal,
                 financialAidYearColumn: financialAidYearColumnName
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getCitizenShipData",
-				action: 'CV_UPDATED_DUPLICATE_CHECK',
-                cwid: cwid.value,
-                faDecisionColumnName: financialAidDecisionColumnName,
-                tableName: tableName,
-                formCodeColumnName: formCodeColumnName,
-                formCode: formCodeVal,
-                faDecision: faDecision,
-                financialAidYear: financialAidYearVal,
-                financialAidYearColumn: financialAidYearColumnName
-			},
-	
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
@@ -759,6 +710,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
         });
     }
 }
+
         }
 	}
 }
@@ -773,15 +725,8 @@ dependency_override_renewal_dependency_override_renewal.generated_caseId_init0 =
             if(StageIndicator.value === null){
 $.ajax({
 
-/*type: 'GET',
-url:"/bin/getCaseID",*/
-
-url: window.location.origin + "/bin/fullertonProxy",
 type: 'GET',
-data: {
-	path: "getCaseID"
-},
-		
+url:"/bin/getCaseID",
 dataType: 'json',
 
 success: function(myresponse){
@@ -852,7 +797,7 @@ dependency_override_renewal_dependency_override_renewal.generated_Date_1_init0 =
             	
 if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -860,8 +805,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        this.value = date;
+        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1736,8 +1681,7 @@ else{
 function submitAction(){
   aftiaDescCWID.value = firstName.value +" "+cwid.value;
   EmailSubject.value = "Dependency Override Renewal - "+cwid.value;
-  //HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-  HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+
   guideBridge.submit();
 }  
         }

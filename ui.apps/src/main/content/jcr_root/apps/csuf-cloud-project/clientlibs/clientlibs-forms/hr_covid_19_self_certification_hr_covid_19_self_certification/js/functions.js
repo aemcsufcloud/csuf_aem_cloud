@@ -18,8 +18,7 @@ $.ajax({
             RequestorName.value = userValue;
             
             RequestorUserID.value = myresopnse[0].EMPUSERID;
-          //  RequestorEmail.value = myresopnse[0].EMAILID;
-              RequestorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+            RequestorEmail.value = myresopnse[0].EMAILID;
             //InitiatorUserName.value = userValue;
             
           },
@@ -40,6 +39,7 @@ hr_covid_19_self_certification_hr_covid_19_self_certification.generated_guideRoo
     with(this) {
         with(scope) {
             //New code
+debugger;
 if (StageIndicator.value === null) {
     $.ajax({
 
@@ -72,14 +72,12 @@ if (StageIndicator.value === null) {
 
                     if (myresponse.length !== 0) {
                       if(myresponse[0].MANAGER !== undefined){
-                     //  var name = (myresponse[0].EMAIL).toLowerCase();
-                         var name = ("shreyas.manjunatha@thoughtfocus.com").toLowerCase();
+                       var name = (myresponse[0].EMAIL).toLowerCase();
                               if(name.lastIndexOf("exchange.")!= -1){
                               name = name.replace("exchange.","");
                               }
                         CWID.value = myresponse[0].EMPLID;
-                       // CampusEmail.value = name;
-                         CampusEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                        CampusEmail.value = name;
                         FirstName.value = myresponse[0].FIRST_NAME;
                         LastName.value = myresponse[0].LAST_NAME;
                         DepartmentID.value = myresponse[0].DEPTID;
@@ -111,16 +109,13 @@ if (StageIndicator.value === null) {
                             EmploymentCatagory.value = "3";
                         } 
                         
-                       // EmployeeEmail.value = myresponse[0].EMAIL;
-                      //  ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
-                        
-                          EmployeeEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-                        ManagerEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                        EmployeeEmail.value = myresponse[0].EMAIL;
+                        RequestorEmail.value = myresponse[0].EMAIL;
+                        ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
                       }else{
                        
                         CWID.value = myresponse[0].CWID;
-                      //  CampusEmail.value = myresponse[0].EMAIL;
-                         CampusEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                        CampusEmail.value = myresponse[0].EMAIL;
                         FirstName.value = myresponse[0].FIRST_NAME;
                         LastName.value = myresponse[0].LAST_NAME;
                         DepartmentID.value = myresponse[0].DEPT_ID;
@@ -145,8 +140,9 @@ if (StageIndicator.value === null) {
                             EmploymentCatagory.value = "3";
                         } 
                         
-                      //  EmployeeEmail.value = myresponse[0].EMAIL;
-                        EmployeeEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                        EmployeeEmail.value = myresponse[0].EMAIL;
+                        RequestorName.value = FirstName.value + " " + LastName.value;            
+           				RequestorEmail.value = myresponse[0].EMAIL;
                       }
                         gifModal.style.display = "none";
                         modal.style.display = "none";
@@ -194,374 +190,6 @@ hr_covid_19_self_certification_hr_covid_19_self_certification.generated_CWID_ini
     with(this) {
         with(scope) {
             this.enabled=false;
-        }
-	}
-}
-/**
- * @function hr_covid_19_self_certification_hr_covid_19_self_certification.generated_CWID_valueCommit0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-hr_covid_19_self_certification_hr_covid_19_self_certification.generated_CWID_valueCommit0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (StageIndicator.value === null) {
-    $.ajax({
-
-        type: 'GET',
-
-        url: "/bin/getLoggedUserId",
-        dataType: 'json',
-        success: function(myresponse) {
-            var userValue = myresponse.userId;
-            logUser.value = userValue;
-            workflow_initiator.value = userValue;
-            var cwidValue = CWID.value;
-            var pattern = /^8\d{8}$/;
-            var result = pattern.test(cwidValue);
-            if (result !== true) {
-                CampusEmail.value = "";
-                FirstName.value = "";
-                LastName.value = "";
-                DepartmentID.value = "";
-                DepartmentName.value = "";
-                Division.value = "";
-                //  DivisionID.value = "";
-                Title.value = "";
-                CampusExtension.value = "";
-                AppropriateAdministrator.value = "";
-                ManagerUserID.value = "";
-                ManagerName.value = "";
-                EmployeeUserID.value = "";
-                AppointmentEndDate.value = "";
-                EmploymentCatagory.value = "";
-                EmployeeName.value = "";
-                ManagerEmail.value = "";
-
-                showErrorModal("Alert!", "Please enter a valid Employee ID");
-
-            } else {
-                //if (CWID.value !== null) {
-
-                var gifModal = document.getElementById('gifModal');
-                gifModal.style.display = "block";
-                var cwidVal = CWID.value;
-
-                $.ajax({
-                    type: 'GET',
-                    url: "/bin/getFinancialARFData",
-                    data: {
-                        cwid: cwidVal,
-                        action: "FS_EMP_DATA"
-                    },
-                    dataType: 'json',
-                    success: function(myresponse) {
-
-                        var modal = document.getElementById('myModal');
-                        var span = document.getElementsByClassName("close")[0];
-                        var name = (myresponse[n].EMAIL).toLowerCase();
-                                          if(name.lastIndexOf("exchange.")!= -1){
-                                          name = name.replace("exchange.","");
-                                          }
-                      
-                        if (myresponse.length === 1) {
-                          
-                            CampusEmail.value = name;
-                            FirstName.value = myresponse[0].FIRST_NAME;
-                            LastName.value = myresponse[0].LAST_NAME;
-                            DepartmentID.value = myresponse[0].DEPTID;
-                            DepartmentName.value = myresponse[0].DEPTNAME;
-                            Division.value = myresponse[0].FUL_DIVISION_NAME;
-                            // DivisionID.value = myresponse[0].FUL_DIVISION;
-                            Title.value = myresponse[0].DESCR;
-                            //   CampusExtension.value = myresponse[0].PHONE;
-                            //   CampusLocation.value = myresponse[0].BUILDING;
-                            //AppropriateAdministrator.value = myresponse[0].MANAGER;
-
-                            var myArr = (myresponse[0].MANAGER).split("|");
-                            ManagerUserID.value = myArr[1];
-                            ManagerName.value = myArr[0];
-                            AppropriateAdministrator.value = myArr[0];
-                            EmployeeUserID.value = myresponse[0].USERID;
-                            EmployeeName.value = FirstName.value + " " + LastName.value;
-                            var empType = myresponse[0].EMP_TYPE;
-                            if (empType == "Permanent") {
-                                EmploymentType.value = "1";
-                            } else {
-                                EmploymentType.value = "2";
-                            }
-
-
-                            if (myresponse[0].EXPECTED_END_DATE.trim() !== "N/A") {
-                                var dateVal = myresponse[0].EXPECTED_END_DATE;
-                                var d = (dateVal.substring(6, dateVal.length) + "-" + dateVal.substring(0, 2) + "-" + dateVal.substring(3, 5));
-                                AppointmentEndDate.value = d;
-                            }
-                            var empPosition = myresponse[0].POSITION;
-                            if (empPosition == "Faculty") {
-                                EmploymentCatagory.value = "1";
-                            } else if (empPosition == "Staff") {
-                                EmploymentCatagory.value = "2";
-                            } else if (empPosition == "Management") {
-                                EmploymentCatagory.value = "3";
-                            } else if (empPosition == "Student") {
-                                EmploymentCatagory.value = "4";
-                            } else if (empPosition == "Other") {
-                                EmploymentCatagory.value = "5";
-                            }
-                            EmployeeEmail.value = myresponse[0].EMAIL;
-                            ManagerEmail.value = myresponse[0].MANAGER_EMAIL_ID;
-                            gifModal.style.display = "none";
-                            modal.style.display = "none";
-
-                        } else if (myresponse.length > 1) {
-                            gifModal.style.display = "none";
-                            modal.style.display = "block";
-
-                            var col = [];
-                            col.push("EMPLID");
-                            col.push("LAST_NAME");
-                            col.push("FIRST_NAME");
-                            col.push("DEPTID");
-                            col.push("DEPTNAME");
-
-                            var table = document.createElement("table");
-                            table.id = "tb";
-                            var tr = table.insertRow(-1);
-                            var headings = ["", "Emp ID", "Last Name", "First Name", "Department Id", "Department Name"];
-                            for (var j = 0; j < headings.length; j++) {
-                                var th = document.createElement("th");
-                                th.innerHTML = headings[j];
-                                tr.appendChild(th);
-                            }
-                            for (var k = 0; k < myresponse.length; k++) {
-                                tr = table.insertRow(-1);
-                                // tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
-                                var button = document.createElement("input");
-                                button.type = "radio";
-                                button.setAttribute("class", "rb");
-                                button.id = "rbtn";
-                                button.name = "group";
-                                button.value = "";
-
-                                var tabCell1 = tr.insertCell(-1);
-                                tabCell1.appendChild(button);
-                                for (var l = 0; l < col.length; l++) {
-                                    var tabCell = tr.insertCell(-1);
-                                    tabCell.innerHTML = myresponse[k][col[l]];
-                                }
-                            }
-                            var divContainer = document.getElementById("showData");
-                            divContainer.innerHTML = "";
-                            divContainer.appendChild(table);
-
-                            var footerModal = document.getElementById("modal_footer");
-
-                            var okButton = document.createElement("input");
-                            okButton.type = "button";
-                            okButton.setAttribute("class", "okBtn");
-
-                            okButton.value = "OK";
-                            okButton.onclick = function(event) {
-
-                                var n;
-                                var rButtonStatus;
-
-                                var rButtons = document.getElementsByClassName("rb");
-                                for (n = 0; n < rButtons.length; n++) {
-                                    if (rButtons[n].checked === false) {
-                                        rButtonStatus = false;
-                                    } else {
-                                        CampusEmail.value = myresponse[n].EMAIL;
-                                        FirstName.value = myresponse[n].FIRST_NAME;
-                                        LastName.value = myresponse[n].LAST_NAME;
-                                        DepartmentID.value = myresponse[n].DEPTID;
-                                        DepartmentName.value = myresponse[n].DEPTNAME;
-                                        Division.value = myresponse[n].FUL_DIVISION_NAME;
-                                        //  DivisionID.value = myresponse[n].FUL_DIVISION;
-                                        Title.value = myresponse[n].DESCR;
-                                        //     CampusExtension.value = myresponse[n].PHONE;
-                                        //AppropriateAdministrator.value = myresponse[n].MANAGER;
-                                        var myArr = (myresponse[n].MANAGER).split("|");
-                                        ManagerUserID.value = myArr[1];
-                                        ManagerName.value = myArr[0];
-                                        AppropriateAdministrator.value = myArr[0];
-                                        var empType = myresponse[n].EMP_TYPE;
-                                        EmployeeUserID.value = myresponse[n].USERID;
-                                        if (empType == "Permanent") {
-                                            EmploymentType.value = "1";
-                                        } else {
-                                            EmploymentType.value = "2";
-                                        }
-                                        if (myresponse[n].EXPECTED_END_DATE.trim() !== "N/A") {
-                                            var dateVal = myresponse[n].EXPECTED_END_DATE;
-                                            var d = (dateVal.substring(6, dateVal.length) + "-" + dateVal.substring(0, 2) + "-" + dateVal.substring(3, 5));
-                                            AppointmentEndDate.value = d;
-                                        }
-                                        var empPosition = myresponse[n].POSITION;
-                                        if (empPosition == "Faculty") {
-                                            EmploymentCatagory.value = "1";
-                                        } else if (empPosition == "Staff") {
-                                            EmploymentCatagory.value = "2";
-                                        } else if (empPosition == "Management") {
-                                            EmploymentCatagory.value = "3";
-                                        } else if (empPosition == "Student") {
-                                            EmploymentCatagory.value = "4";
-                                        } else if (empPosition == "Other") {
-                                            EmploymentCatagory.value = "5";
-                                        }
-                                        EmployeeEmail.value = myresponse[n].EMAIL;
-                                        ManagerEmail.value = myresponse[n].MANAGER_EMAIL_ID;
-                                        rButtonStatus = true;
-                                        break;
-                                    }
-                                }
-                                if (rButtonStatus === false) {
-                                    showErrorModal("Alert!", "Please select the department");
-                                    modal.style.display = "block";
-                                } else {
-                                    modal.style.display = "none";
-                                }
-                            };
-                            footerModal.appendChild(okButton);
-                        } else {
-                            gifModal.style.display = "none";
-                            showErrorModal("Alert!", "No matching records found");
-                            CampusEmail.value = "";
-                            FirstName.value = "";
-                            LastName.value = "";
-                            DepartmentID.value = "";
-                            DepartmentName.value = "";
-                            Division.value = "";
-                            // DivisionID.value = "";
-                            Title.value = "";
-                            CampusExtension.value = "";
-                            AppropriateAdministrator.value = "";
-                            ManagerUserID.value = "";
-                            ManagerName.value = "";
-                            EmployeeUserID.value = "";
-                            AppointmentEndDate.value = "";
-                            EmploymentCatagory.value = "";
-                            EmployeeEmail.value = "";
-                            ManagerEmail.value = "";
-
-                        }
-
-                        /*span.onclick = function() {
-
-                            var n;
-                            var rButtonStatus;
-                            //var rButtonStatusFalse;
-                            var rButtons = document.getElementsByClassName("rb");
-                            for (n = 0; n < rButtons.length; n++) {
-                                if (rButtons[n].checked === false) {
-                                    rButtonStatus = false;
-                                } else {
-                                    rButtonStatus = true;
-                                    break;
-                                }
-                            }
-                            if (rButtonStatus === false) {
-                                showErrorModal("Alert!", "Please select the department");
-
-                                modal.style.display = "block";
-                            } else {
-                                showErrorModal("Alert!", "Please select the department");
-
-                                modal.style.display = "block";
-                            }
-
-                        };*/
-
-                    }
-                });
-            }
-            // }
-
-
-        },
-        error: function(error) {
-            alert("error block=" + error);
-        }
-    });
-}
-        }
-	}
-}
-/**
- * @function hr_covid_19_self_certification_hr_covid_19_self_certification.generated_CWID_valueCommit1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-hr_covid_19_self_certification_hr_covid_19_self_certification.generated_CWID_valueCommit1 = function (scope) {
-    with(this) {
-        with(scope) {
-            if(StageIndicator.value === null){
-function ChairDeanInfo(deptId){
-		
-       var dept_id = this.value;
-  $.ajax({
-                                type: 'GET',
-                                url: "/bin/getChairDeanInfo",
-								data:{dept_id:dept_id},
-                                dataType: 'json',
-
-                                success: function(myresponse) {
-                                    
-                                    if (myresponse.length !== 0) {                                       
-                                        
-                                        DeanUserID.value  = myresponse[0].DEAN_USERID;
-										DeanEmail.value  = myresponse[0].DEAN_EMAIL;
-                                        DeanName.value =  myresponse[0].DEAN_NAME;
-                                      	DeanEmail.value = "mamata.hampannavar@thoughtfocus.com";
-                                       
-                                        
-                                    }
-
-                                }
-                            });
-    
-}
-}
-        }
-	}
-}
-/**
- * @function hr_covid_19_self_certification_hr_covid_19_self_certification.generated_CWID_valueCommit2
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-hr_covid_19_self_certification_hr_covid_19_self_certification.generated_CWID_valueCommit2 = function (scope) {
-    with(this) {
-        with(scope) {
-            function ChairDeanInfo(deptId){
-		
-       var dept_id = this.value;
-  $.ajax({
-                                type: 'GET',
-                                url: "/bin/getChairDeanInfo",
-								data:{dept_id:dept_id},
-                                dataType: 'json',
-
-                                success: function(chairInfoResult) {
-                                    
-                                    if (chairInfoResult.length !== 0) {                                       
-                                        
-                                        ChairUserId.value  = chairInfoResult[0].CHAIR_USERID;
-										ChairEmail.value  = chairInfoResult[0].CHAIR_EMAIL;
-                                        ChairName.value =  chairInfoResult[0].CHAIR_NAME;
-                                      	ChairEmail.value = "mamata.hampannavar@thoughtfocus.com";
-                                        DeanUserID.value  = chairInfoResult[0].DEAN_USERID;
-										DeanEmail.value  = chairInfoResult[0].DEAN_EMAIL;
-                                        DeanName.value =  chairInfoResult[0].DEAN_NAME;
-                                      	DeanEmail.value = "mamata.hampannavar@thoughtfocus.com";
-                                        
-                                    }
-
-                                }
-                            });
-    
-}
         }
 	}
 }
@@ -1069,20 +697,6 @@ handleDraftSave(this);
 	}
 }
 /**
- * @function hr_covid_19_self_certification_hr_covid_19_self_certification.generated_submit1600234699256_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-hr_covid_19_self_certification_hr_covid_19_self_certification.generated_submit1600234699256_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.enabled = false;
-
-
-        }
-	}
-}
-/**
  * @function hr_covid_19_self_certification_hr_covid_19_self_certification.generated_submit1600234699256_click0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1093,16 +707,13 @@ hr_covid_19_self_certification_hr_covid_19_self_certification.generated_submit16
             if(CWID.value !== null){
  aftiaDescCWID.value = FirstName.value + " " + LastName.value + " "+CWID.value ;
 }
-EmailSubject.value = "Test - COVID-19 Vaccination/Exemption and Self Certification - "+FirstName.value+", "+LastName.value;
+EmailSubject.value = "COVID-19 Vaccination/Exemption and Self Certification - "+FirstName.value+" "+LastName.value;
 
 /*EmployeeEmail.value = "yjayaram@fullerton.edu";
 ManagerEmail.value = "yjayaram@fullerton.edu";
 RequestorEmail.value = "yjayaram@fullerton.edu";*/
 
 
-EmployeeEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-ManagerEmail.value = "shreyas.manjunatha@thoughtfocus.com";
-RequestorEmail.value = "shreyas.manjunatha@thoughtfocus.com";
 
 var flag = 0;
 if(flag === 0 ){

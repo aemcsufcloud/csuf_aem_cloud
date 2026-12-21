@@ -27,19 +27,11 @@ if ((StageIndicator.value === null)){
 						action: "EMP_DETAILS"
 					},*/
                $.ajax({
-					/*type: 'GET',
+					type: 'GET',
 					url: "/bin/getEvaluationFormDataCHRSID",
 					data: {
 						action: "EMP_DETAILS"
-					},*/
-					
-					url: window.location.origin + "/bin/fullertonProxy",
-					type: 'GET',
-					data: {
-						path: "getEvaluationFormDataCHRSID",
-						action: "EMP_DETAILS"
 					},
-	
 					dataType: 'json',
 					success: function(myresopnse) {
 
@@ -58,8 +50,7 @@ if ((StageIndicator.value === null)){
                             DeptID.value = myresopnse[0].DEPTID;
                            // Department.value = myresopnse[0].DEPTNAME;
                             Division.value = myresopnse[0].DIVSION;                           
-						//	InitiatorEmail.value = myresopnse[0].EMAILID;
-                          InitiatorEmail.value = "csufaemform@gmail.com";
+							InitiatorEmail.value = myresopnse[0].EMAILID;
 							InitiatorUserID.value = myresopnse[0].EMP_USERID;
 							InitiatorName.value = myresopnse[0].FIRST_NAME + " " + myresopnse[0].LAST_NAME;
                         } 
@@ -74,11 +65,12 @@ if ((StageIndicator.value === null)){
                             col.push("LAST_NAME");
                             col.push("FIRST_NAME");
                             col.push("DEPTID");
+                        	col.push("DEPTNAME");
 
                             var table = document.createElement("table");
                             table.id = "tb";
                             var tr = table.insertRow(-1);
-                            var headings = ["", "Emp ID", "Last Name", "First Name", "Dept ID"];
+                            var headings = ["", "Emp ID", "Last Name", "First Name", "Dept ID", "Dept Name"];
                             for (var j = 0; j < headings.length; j++) {
                                 var th = document.createElement("th");
                                 th.innerHTML = headings[j];
@@ -134,8 +126,7 @@ if ((StageIndicator.value === null)){
                             DeptID.value = myresopnse[n].DEPTID;
                            // Department.value = myresopnse[n].DEPTNAME;
                             Division.value = myresopnse[n].DIVSION;                           
-						//	InitiatorEmail.value = myresopnse[n].EMAILID;
-                                        InitiatorEmail.value = "csufaemform@gmail.com";
+							InitiatorEmail.value = myresopnse[n].EMAILID;
 							InitiatorUserID.value = myresopnse[n].EMP_USERID;
 							InitiatorName.value = myresopnse[n].FIRST_NAME + " " + myresopnse[n].LAST_NAME;
 
@@ -410,13 +401,8 @@ authorizartion_to_use_privately_owned_vehicles_authorizartion_to_use_privately_o
             this.enabled = false;
 if (StageIndicator.value === null) {
     $.ajax({
-        /*type: 'GET',
-        url: "/bin/getCaseID",*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
+        type: 'GET',
+        url: "/bin/getCaseID",
         dataType: 'json',
         success: function(myresponse) {
             CaseId.value = myresponse.CASEID;
@@ -878,31 +864,20 @@ var dept1 = DeptID.value;
 var union = unionCD.value;
 
 $.ajax({
-    /*type: 'GET',
+    type: 'GET',
     url: "/bin/getEvaluationFormDataCHRSID",
     data: {
         action: "SPE_MANAGER_DETAILS",
         cwid: cwid1,
         deptID: dept1,
         union_cd: union
-    },*/
-	url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getEvaluationFormDataCHRSID",
-		action: "SPE_MANAGER_DETAILS",
-        cwid: cwid1,
-        deptID: dept1,
-        union_cd: union
-	},
-	
+    },
     dataType: 'json',
     success: function(myresopnse) {
   
          if (myresopnse.length >= 1) {
            	for (var i = 0; i < myresopnse.length; i++) {
-		// SupervisorEmail.value = myresopnse[i].MANAGER_EMAIL_ID;
-              SupervisorEmail.value = "csufaemform@gmail.com";
+		 SupervisorEmail.value = myresopnse[i].MANAGER_EMAIL_ID;
          } 
          }
 
@@ -988,22 +963,13 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
                     var cwid = CWID.value;
 
                     $.ajax({
-                        /*type: 'GET',
+                        type: 'GET',
 
                         url: "/bin/getSubstituteFacultyData",
                         data: {
                             action: "SUB_FACULTY_CWID_LOOKUP",
                             cwid: cwid
-                        },*/
-						
-						url: window.location.origin + "/bin/fullertonProxy",
-						type: 'GET',
-						data: {
-							path: "getSubstituteFacultyData",
-							action: "SUB_FACULTY_CWID_LOOKUP",
-                            cwid: cwid
-						},
-	
+                        },
 
                         dataType: 'json',
                         success: function(myresopnse) {
@@ -1312,7 +1278,7 @@ authorizartion_to_use_privately_owned_vehicles_authorizartion_to_use_privately_o
         with(scope) {
             if (StageIndicator.value === null) {
     aftiaDescCWID.value = InitiatorName.value + " " + cwid_initiator.value;
-    EmailSubject.value = "Test - Authorization To Use Privately Owned Vehicles - " + InitiatorName.value + " " + cwid_initiator.value;
+    EmailSubject.value = "Authorization To Use Privately Owned Vehicles - " + InitiatorName.value + " " + cwid_initiator.value;
 }
 
 

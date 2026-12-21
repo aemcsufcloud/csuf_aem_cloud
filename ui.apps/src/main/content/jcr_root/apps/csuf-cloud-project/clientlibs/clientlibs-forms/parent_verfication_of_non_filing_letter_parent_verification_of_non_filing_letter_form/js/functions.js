@@ -261,8 +261,8 @@ function checkforDuplicateSubmissions(formCodeVal) {
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
-                 //   showErrorModal("Alert!", "Duplicate submissions are not allowed");
-                  //  submit1575264176703.enabled = false;
+                    showErrorModal("Alert!", "Duplicate submissions are not allowed");
+                    submit1575264176703.enabled = false;
                 }
             },
         });
@@ -359,8 +359,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-               // StudentEmailId.value = response[0].PREF_EMAIL;
-              StudentEmailId.value = "yjayaram@fullerton.edu";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentName.value=response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 firstName.enabled = false;
                 lastName.enabled = false;
@@ -572,8 +571,8 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
-                    //showErrorModal("Alert!", "Duplicate submissions are not allowed");
-                    //submit1575264176703.enabled = false;
+                    showErrorModal("Alert!", "Duplicate submissions are not allowed");
+                    submit1575264176703.enabled = false;
                 }
             },
         });
@@ -650,15 +649,15 @@ parent_verfication_of_non_filing_letter_parent_verification_of_non_filing_letter
         with(scope) {
             this.enabled = false;
 if (StageIndicator.value === null) {
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1175,11 +1174,9 @@ parent_verfication_of_non_filing_letter_parent_verification_of_non_filing_letter
 function submitAction() {
     if (StageIndicator.value === null) {
         aftiaDescCWID.value = StudentName.value + " " + cwid.value;
-        EmailSubject.value = "Adobe Sign Test - Parent Verification of Non-Filing Letter - " + cwid.value;
+        EmailSubject.value = "Parent Verification of Non-Filing Letter - " + cwid.value;
     }
-   // StudentEmailId.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-   StudentEmailId.value = "yjayaram@fullerton.edu";
-    documentNameForAdobeSign.value = "Adobe Sign Test - Parent Verification of Non-Filing Letter - " + formCode.value;
+    documentNameForAdobeSign.value = "Parent Verification of Non-Filing Letter - " + formCode.value;
     guideBridge.submit();
 }
         }

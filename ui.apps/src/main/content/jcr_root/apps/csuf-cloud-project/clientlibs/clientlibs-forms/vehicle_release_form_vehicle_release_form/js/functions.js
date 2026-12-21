@@ -271,8 +271,8 @@ if ((StageIndicator.value === null) && (StageIndicator.value !== "ToInitiator"))
                             SchoolDivision.value = myresopnse[0].DIVISION_NAME;
                             Division.value = myresopnse[0].DIVSION;
 
-							//InitiatorEmail.value = myresopnse[0].EMAILID;
-                            InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
+							InitiatorEmail.value = myresopnse[0].EMAILID;
+                           // InitiatorEmail.value = "yjayaram@fullerton.edu";
 							InitiatorUserID.value = myresopnse[0].EMP_USERID;
 							InitiatorName.value = FirstName.value + " " + LastName.value;
 							
@@ -354,8 +354,8 @@ if ((StageIndicator.value === null) && (StageIndicator.value !== "ToInitiator"))
                                         DeptName.value = myresopnse[n].DEPTNAME;
                                         SchoolDivision.value = myresopnse[n].DIVISION_NAME;
 										Division.value = myresopnse[n].DIVSION;
-										//InitiatorEmail.value = myresopnse[n].EMAILID;
-                                        InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
+										InitiatorEmail.value = myresopnse[n].EMAILID;
+                                       // InitiatorEmail.value = "yjayaram@fullerton.edu";
 										InitiatorUserID.value = myresopnse[n].EMP_USERID;
 										InitiatorName.value = FirstName.value + " " + LastName.value;
 										
@@ -519,24 +519,6 @@ this.enabled = false;
 vehicle_release_form_vehicle_release_form.generated_CWID_init0 = function (scope) {
     with(this) {
         with(scope) {
-            /*if (StageIndicator.value === null) {
-  this.enabled=true;
-} else {
-  this.enabled=false;
-}*/
-
-this.enabled=false;
-        }
-	}
-}
-/**
- * @function vehicle_release_form_vehicle_release_form.generated_CWID_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-vehicle_release_form_vehicle_release_form.generated_CWID_init1 = function (scope) {
-    with(this) {
-        with(scope) {
             if(StageIndicator.value === "ToInitiator"){
   RequestorUserID.value = "1";
 }else{
@@ -553,7 +535,7 @@ vehicle_release_form_vehicle_release_form.generated_CWID_init1 = function (scope
 vehicle_release_form_vehicle_release_form.generated_CWID_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToInitiator"  && RequestorUserID.value !== null)) {
 
 	var gifModal = document.getElementById('gifModal');
@@ -592,12 +574,11 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
                                 SchoolDivision.value = myresponse[0].DIVISION_NAME;
                                 
 
-                              //  getAddminData(Division.value); 
-                             //   getAssetCoData(Division.value,DeptID.value);
+                                getAddminData(Division.value); 
+                                getAssetCoData(Division.value,DeptID.value);
 								DepartmentAdministratorApproverName.value = "";
                 				 ApproverName.value = "";
-                  				//assetCoJSONDetails.value = ""; 
-                  				//approverJSONDetails.value = "";
+                  				
                                 InitiatorPanel.visible = true;
                                 RequestorPanel.visible = false;
 
@@ -676,12 +657,11 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
                                             Division.value = myresponse[n].DIVSION;
                           
 
-                                           // getAddminData(Division.value);
-                                           // getAssetCoData(Division.value,DeptID.value);
-                          DepartmentAdministratorApproverName.value = "";
-                 ApproverName.value = "";
-                        //  assetCoJSONDetails.value = ""; 
-                  			//	approverJSONDetails.value = "";
+                                            getAddminData(Division.value);
+                                            getAssetCoData(Division.value,DeptID.value);
+                          					DepartmentAdministratorApproverName.value = "";
+                 							ApproverName.value = "";
+                        
                                             InitiatorFlag.value = true;
 											
                                             InitiatorPanel.visible = true;
@@ -730,7 +710,7 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 }
 
 
-/*
+
 function getAssetCoData(division,deptId){
 	var gifModal = document.getElementById('gifModal');
 	gifModal.style.display = "block";
@@ -762,7 +742,7 @@ function getAssetCoData(division,deptId){
 	});
 }
 
-debugger;
+
 getAddminData(Division.value);
 function getAddminData(division){
 	var gifModal = document.getElementById('gifModal');
@@ -795,204 +775,12 @@ function getAddminData(division){
 }
 
 
-*/
+
 
 
   
 
 
-
-        }
-	}
-}
-/**
- * @function vehicle_release_form_vehicle_release_form.generated_CWID_valueCommit1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-vehicle_release_form_vehicle_release_form.generated_CWID_valueCommit1 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger;
-//if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToInitiator")) {
-if(cwid_initiator.value !==  this.value){
-DepartmentAdministratorApproverName.value = "";
-                 ApproverName.value = "";
-}
-        }
-	}
-}
-/**
- * @function vehicle_release_form_vehicle_release_form.generated_CWID_valueCommit2
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-vehicle_release_form_vehicle_release_form.generated_CWID_valueCommit2 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger;
-if ((StageIndicator.value === null && RequestorPanel.visible === false) || (StageIndicator.value === "ToInitiator" && RequestorUserID.value !== null)) {
-
-	var gifModal = document.getElementById('gifModal');
-    gifModal.style.display = "block";
-
-	var userValue = this.value; 
-  	var userId = hidden_cwid.value; 
-
-  
-
-  	if(cwid_initiator.value !==  this.value){
-
-        $.ajax({
-
-            type: 'GET', 
-            url: '/bin/getSubstituteFacultyData',   
-            data: { action: "SUB_FACULTY_CWID_LOOKUP",
-                    cwid: userValue
-            },
-			dataType: 'json',
-
-			success: function(myresponse) {
-
-				var modal = document.getElementById('myModal');
-				var span = document.getElementsByClassName("close")[0];
-				var gifModal = document.getElementById('gifModal');
-				
-				if (myresponse.length === 1) {
-
-				 
-								
-                                FirstName.value = myresponse[0].FIRST_NAME;
-                                LastName.value = myresponse[0].LAST_NAME;
-                                DeptID.value = myresponse[0].DEPTID;
-                                DeptName.value = myresponse[0].DEPTNAME;
-                                Division.value = myresponse[0].DIVSION;
-                                SchoolDivision.value = myresponse[0].DIVISION_NAME;
-                                
-                              
-
-                                InitiatorPanel.visible = true;
-                                RequestorPanel.visible = false;
-
-								
-                  
-                  gifModal.style.display = "none";
-
-				} else if (myresponse.length > 1) {
-
-					gifModal.style.display = "none";
-					modal.style.display = "block";
-
-					var col = [];
-								col.push("EMPLID");
-								col.push("LAST_NAME");
-								col.push("FIRST_NAME");
-                                col.push("DEPTID");   
-                  			 	col.push("DEPTNAME");               
-
-					var table = document.createElement("table");
-					table.id = "tb";
-					var tr = table.insertRow(-1);
-					var headings = ["", "Emp ID", "Last Name", "First Name", "Dept ID", "Dept Name"];
-                    
-					for (var j = 0; j < headings.length; j++) {
-						var th = document.createElement("th");
-						th.innerHTML = headings[j];
-						tr.appendChild(th);
-					}
-					for (var k = 0; k < myresponse.length; k++) {
-						tr = table.insertRow(-1);
-						// tr.appendChild('<td><input type = "radio"  class = "rb" name="group" value = ""> </td>');
-						var button = document.createElement("input");
-						button.type = "radio";
-						button.setAttribute("class", "rb");
-						button.id = "rbtn";
-						button.name = "group";
-						button.value = "";
-
-
-						var tabCell1 = tr.insertCell(-1);
-						tabCell1.appendChild(button);
-						for (var l = 0; l < col.length; l++) {
-							var tabCell = tr.insertCell(-1);
-							tabCell.innerHTML = myresponse[k][col[l]];
-						}
-					}
-
-					var divContainer = document.getElementById("showData");
-					divContainer.innerHTML = "";
-					divContainer.appendChild(table);
-
-					var footerModal = document.getElementById("modal_footer");
-					var okButton = document.createElement("input");
-					okButton.type = "button";
-					okButton.setAttribute("class", "okBtn");
-					//okButton.id = "okBtn";
-					okButton.value = "Ok";
-					okButton.onclick = function(event) {
-
-					var n;
-					var rButtonStatus;
-					var rButtons = document.getElementsByClassName("rb");
-					for (n = 0; n < rButtons.length; n++) {
-						if (rButtons[n].checked === false) {
-							rButtonStatus = false;
-						} else {
-                        
-
-                                            FirstName.value = myresponse[n].FIRST_NAME;
-                                            LastName.value = myresponse[n].LAST_NAME;
-                                            DeptID.value = myresponse[n].DEPTID;
-                                            DeptName.value = myresponse[n].DEPTNAME;
-                                            SchoolDivision.value = myresponse[n].DIVISION_NAME;
-                                            
-                                            Division.value = myresponse[n].DIVSION;
-                                       
-                                            InitiatorFlag.value = true;
-
-                                            InitiatorPanel.visible = true;
-                                            RequestorPanel.visible = false;
-							
-								  rButtonStatus = true;
-								  modal.style.display = "none";
-						  
-								  break;
-						}
-					}
-					if (rButtonStatus === false) {
-						showErrorModal("Alert!", "Please select the department");
-						modal.style.display = "block";
-					}
-				};
-					var footerModal = document.getElementById("modal_footer");
-
-					footerModal.appendChild(okButton);
-
-				} else {
-				  modal.style.display = "none";
-				  gifModal.style.display = "none";
-				  showErrorModal("Alert!", "No matching records found");
-				  FirstName.value = "";
-				  LastName.value = "";
-				  DeptName.value = "";                       
-				  DeptID.value = "";
-				  Division.value = "";
-				  SchoolDivision.value = "";
-				 
-			}
-			////////////////////////////////////////////
-			span.onclick = function() {
-
-				modal.style.display = "none";
-			};
-
-			}
-		});
-	}else{
-      	gifModal.style.display = "none";
-    }
-		
-}
 
         }
 	}
@@ -1082,52 +870,6 @@ function getAssetCoData(division,deptId){
 	}
 }
 /**
- * @function vehicle_release_form_vehicle_release_form.generated_DeptID_valueCommit1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-vehicle_release_form_vehicle_release_form.generated_DeptID_valueCommit1 = function (scope) {
-    with(this) {
-        with(scope) {
-            
-//if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToInitiator")) {
-debugger;
-    var assetCoDropDownVal = DepartmentAdministratorApproverName.value;
-    assetCoDropDownVal = assetCoDropDownVal.substr(0, assetCoDropDownVal.indexOf(' - '));
-    DeptAssetRecKeeperName.value = assetCoDropDownVal;
-  
-    var chairInfo = DeptAssetRecKeeperName.value;
-    var chairInfoArray = [];
-    var chairActualInfoArray = [];
-    var chairDetailsParsedArray = [];
-    var chairDetailsListObj = {};
-
-    chairDetailsArray = assetCoJSONDetails.value;
-    console.log("chairDetailsArray= " + chairDetailsArray);
-    chairDetailsParsedArray = JSON.parse(chairDetailsArray);
-
-    for (var s = 0; s < chairDetailsParsedArray.length; s++) {
-        chairInfoArray.push(chairDetailsParsedArray[s]);
-    }
-
-    for (var chairDetails = 0; chairDetails < chairInfoArray.length; chairDetails++) {
-        chairDetailsListObj = chairInfoArray[chairDetails];
-        if (chairInfo == chairDetailsListObj["ASSET_COORDINATOR_NAME"]) {
-
-            DeptAssetRecKeeperName.value = chairDetailsListObj["ASSET_COORDINATOR_NAME"];
-            DeptAssetRecUserID.value = chairDetailsListObj["ASSET_COORDINATOR_USERID"];
-            //DeptAssetRecEmail.value = chairDetailsListObj["ASSET_COORDINATOR_NAME"];                        
-            DeptAssetRecEmail.value = "soumya.ravindra@thoughtfocus.com";
- 
-        }
-    }
-//}
-
-            
-        }
-	}
-}
-/**
  * @function vehicle_release_form_vehicle_release_form.generated_DeptName_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1147,7 +889,7 @@ vehicle_release_form_vehicle_release_form.generated_DeptName_init0 = function (s
 vehicle_release_form_vehicle_release_form.generated_DeptName_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
   getAddminData(Division.value);
 
 
@@ -1196,53 +938,6 @@ vehicle_release_form_vehicle_release_form.generated_SchoolDivision_init0 = funct
 	}
 }
 /**
- * @function vehicle_release_form_vehicle_release_form.generated_SchoolDivision_valueCommit0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-vehicle_release_form_vehicle_release_form.generated_SchoolDivision_valueCommit0 = function (scope) {
-    with(this) {
-        with(scope) {
-            
-
-  getAssetCoData(Division.value,DeptID.value);
-
-function getAssetCoData(division,deptId){
-	var gifModal = document.getElementById('gifModal');
-	gifModal.style.display = "block";
-
-	$.ajax({
-		type: 'GET',
-		url: "/bin/propertyManagementServlet",
-
-		data: {
-			action: 'DEPT_ASSET_CO_DATA',
-            division: division,
-			deptId: deptId
-		},
-
-		dataType: 'json',
-
-		success: function(myresponse) {
-			if (myresponse.length >= 1) {
-				var progarray = [];
-				for (var i = 0; i < myresponse.length; i++) {
-					var item = myresponse[i].ASSET_COORDINATOR_NAME + " - " + myresponse[i].ASSET_COORDINATOR_EMAILID;
-					progarray.push(item);
-				}
-				DepartmentAdministratorApproverName.items = progarray.sort();
-				assetCoJSONDetails.value = JSON.stringify(myresponse);
-			}
-			gifModal.style.display = "none";
-		}
-	});
-}
-
-
-        }
-	}
-}
-/**
  * @function vehicle_release_form_vehicle_release_form.generated_DeptDate_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -1269,7 +964,7 @@ vehicle_release_form_vehicle_release_form.generated_DepartmentAdministratorAppro
         with(scope) {
             
 //if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToInitiator")) {
-debugger;
+
     var assetCoDropDownVal = DepartmentAdministratorApproverName.value;
     assetCoDropDownVal = assetCoDropDownVal.substr(0, assetCoDropDownVal.indexOf(' - '));
     DeptAssetRecKeeperName.value = assetCoDropDownVal;
@@ -1294,8 +989,8 @@ debugger;
 
             DeptAssetRecKeeperName.value = chairDetailsListObj["ASSET_COORDINATOR_NAME"];
             DeptAssetRecUserID.value = chairDetailsListObj["ASSET_COORDINATOR_USERID"];
-            //DeptAssetRecEmail.value = chairDetailsListObj["ASSET_COORDINATOR_NAME"];                        
-            DeptAssetRecEmail.value = "soumya.ravindra@thoughtfocus.com";
+            DeptAssetRecEmail.value = chairDetailsListObj["ASSET_COORDINATOR_EMAILID"];                        
+           // DeptAssetRecEmail.value = "yjayaram@fullerton.edu";
  
         }
     }
@@ -1340,8 +1035,8 @@ vehicle_release_form_vehicle_release_form.generated_ApproverName_valueCommit0 = 
 
             DeptAdminAppName.value = chairDetailsListObj["EMP_NAME"];
             DeptAdminUserID.value = chairDetailsListObj["EMP_USERID"];
-            //DeptHeadEmail.value = chairDetailsListObj["EMAILID"];                        
-            DeptAdminEmail.value = "soumya.ravindra@thoughtfocus.com";
+            DeptHeadEmail.value = chairDetailsListObj["EMAILID"];                        
+          //  DeptAdminEmail.value = "yjayaram@fullerton.edu";
  
         }
     }
@@ -1393,7 +1088,7 @@ if (panelCount == "2") {
 vehicle_release_form_vehicle_release_form.generated_PropertyTN_valueCommit0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
+            
 if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToInitiator")) {
 var tagNo = PropertyTN.value; 
 $.ajax({
@@ -1408,14 +1103,11 @@ $.ajax({
     success: function(myresopnse) {
         var modal = document.getElementById('myModal');
         var span = document.getElementsByClassName("close")[0];
-debugger;
+
        if (myresopnse.length === 1 ) {    
                 Model.value = myresopnse[0].DESCR;
          		Make.value = myresopnse[0].MODEL;
-         if (/^\s*$/.test(Make.value)) {  
-  			Make.mandatory = true;
-			}
-
+         
             gifModal.style.display = "none";
             modal.style.display = "none";
         }
@@ -1442,8 +1134,7 @@ debugger;
 vehicle_release_form_vehicle_release_form.generated_Add_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
-if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
+            if ((StageIndicator.value === null) || (StageIndicator.value == "ToInitiator")) {
   this.visible = true;
 }
 else{
@@ -1608,8 +1299,8 @@ vehicle_release_form_vehicle_release_form.generated_DeptAssetRecCB_valueCommit0 
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
-                  recorduserid.value = myresopnse[0].EMPUSERID;
                   DeptAssetRecKeeperSign.value = userValue;
+                  recorduserid.value = myresopnse[0].EMP_USERID;
                   DeptAssetRecKeeperDate.value = myresopnse[0].SERVER_DATE;
                 },
                 error: function(error) {
@@ -1670,9 +1361,8 @@ vehicle_release_form_vehicle_release_form.generated_AckCB_valueCommit0 = functio
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
                   DeptAdminAppSign.value = userValue;
-                  
+                  deptuseridcopy.value = myresopnse[0].EMP_USERID;
                   DeptAdminAppDate.value = myresopnse[0].SERVER_DATE;
-                  deptuseridcopy.value = myresopnse[0].EMPUSERID;
                 },
                 error: function(error) {
                     alert("error block=" + error);
@@ -1869,8 +1559,7 @@ vehicle_release_form_vehicle_release_form.generated_HiddenPanel_init0 = function
 vehicle_release_form_vehicle_release_form.generated_recorduserid_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
-if(StageIndicator.value == "ToRecordKeeper"){
+            if(StageIndicator.value == "ToRecordKeeper"){
     if(this.value !== DeptAssetRecUserID.value){
   DeptAssetRecCB.value = null;
 }
@@ -1886,8 +1575,7 @@ if(StageIndicator.value == "ToRecordKeeper"){
 vehicle_release_form_vehicle_release_form.generated_deptuseridcopy_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger; 
-if(StageIndicator.value == "ToApprover"){
+            if(StageIndicator.value == "ToApprover"){
     if(this.value !== DeptAdminUserID.value){
   AckCB.value = null;
 }
@@ -2065,12 +1753,12 @@ if(flag === 0 ){
 if(flag === 0 ){
 if(StageIndicator.value === null){
   aftiaDescCWID.value = FirstName.value + " " + LastName.value  + " " + CWID.value;
-  EmailSubject.value = "Test - Asset Management Vehicle Release Form - (" + CWID.value + ")";
+  EmailSubject.value = "Asset Management Vehicle Release Form - (" + CWID.value + ")";
 
-  InitiatorEmail.value = "soumya.ravindra@thoughtfocus.com";
-  DeptAssetRecEmail.value = "soumya.ravindra@thoughtfocus.com";
-  DeptAdminEmail.value = "soumya.ravindra@thoughtfocus.com";
- // RequestorEmail.value = "soumya.ravindra@thoughtfocus.com";
+ /* InitiatorEmail.value = "yjayaram@fullerton.edu";
+  DeptAssetRecEmail.value = "yjayaram@fullerton.edu";
+  DeptAdminEmail.value = "yjayaram@fullerton.edu";*/
+
   guideBridge.submit();
 }
 }

@@ -148,19 +148,11 @@ if (this.value !== null) {
   }
     var enteredSsn = this.value;
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getEmpTransferData",
         data: {
             ssn: enteredSsn
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getEmpTransferData",
-			ssn: enteredSsn
-		},
-	
+        },
         dataType: 'json',
         success: function(myresponse) {
             // debugger;
@@ -786,7 +778,7 @@ employee_transfer_data_employee_transfer_data.generated_SignCB_valueCommit0 = fu
         var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-        }).replace(/[^ -~]/g, '');
+        }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;

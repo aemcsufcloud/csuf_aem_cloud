@@ -85,7 +85,7 @@ function getStudentDetails(userValue) {
                 StudentCwid.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].EMPLID;
                 // HiddenStudentEmail.value = response[0].PREF_EMAIL;;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value =  response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 HomePhoneNumber.value = response[0].CELL_PHONE;
                MessgeNumber.value = response[0].WORK_OTR_PHONE;
@@ -416,9 +416,7 @@ function getStudentDetails(userValue) {
                 //    PrintStudentCWID.value = response[0].EMPLID;
                 StudentCwid.value = response[0].EMPLID;
                 //  studentIDNumber.value = response[0].EMPLID;
-                // HiddenStudentEmail.value = response[0].PREF_EMAIL;;
-               // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-               HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 HomePhoneNumber.value = response[0].CELL_PHONE;
                 MessgeNumber.value = response[0].WORK_OTR_PHONE;
@@ -492,7 +490,7 @@ function singleAidYear() {
     var typeOfAidYear = getUrlParameters('aidYear');
     var financialAidYearVal = "";
     var formCodeVal = "";
-debugger;
+
     //var financialAidvalues = getAidYearValuesOnSingleAidYear();
     var financialAidvalues = getAidYearValuesOnSingleAidYearUpdated();
 
@@ -576,7 +574,7 @@ function aidYearPopup() {
     };
 }
 
-debugger;
+
 if (StageIndicator.value !== null) {
 
     aidYearValue = financialAidYear.value;
@@ -607,7 +605,7 @@ function getFAFSAFinancialAidYear(financialAidYear) {
     var textThreeVal = "<p><b>Documentation must be dated between ".concat(ApplicationDateYear1Change).concat(" and ".concat(ApplicationDateYear2Change).concat(" and identify who has incurred the expense. </b> If your financial aid award changes, you will be notified through TITAN-Online.</p>"));
 
     var Year = " Is this your first Student Budget Adjustment Appeal form for ".concat(SummerYearChange).concat("?");
-    
+
     var textInstructions1 = "";
     
     if (aidYear.value === "2024"){
@@ -618,6 +616,7 @@ function getFAFSAFinancialAidYear(financialAidYear) {
       textInstructions1 = "<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Eligibility for grants is based on your “expected family contribution” (EFC) which is, in turn, derived from an analysis of your/your family’s ".concat(taxFilingYear).concat(" income and assets. Similarly, funding for the three “campus-based programs,” Federal Work Study, Federal Perkins Loan and Federal Supplemental Educational Opportunity Grant, is extremely limited. At CSUF, awards in these three programs are based on your EFC and other program-specific criteria. Therefore, a budget adjustment will not generally qualify for additional grants or any of the campus-based programs. <b><u>The primary purpose of requesting a budget adjustment is to increase your overall budget so that you will qualify for additional subsidized or unsubsidized Direct Loans.</u></b></p>");  
       InstructionsText2.visible = false;
     }      
+
 
     var textInstructions2 = "<p>DO NOT COMPLETE THE BUDGET ADJUSTMENT APPEAL FORM TO DOCUMENT <b>PARENTS’ OR SPOUSAL </b>EXPENSES. Instead, ask your parents or spouse to provide a written statement of the specific nature and amount of unusual expenses incurred during ".concat(financialAidYear).concat(" academic year. Documentation such as receipts, doctor and hospital bills, elementary and secondary school tuition charges, etc. must be attached to the itemized statement. Submit the statement and documentation to the Office of Financial Aid, P.O. Box 6804, GH 146, Fullerton, CA 92834-6804.</p>");
 
@@ -731,7 +730,7 @@ student_budget_adjustment_appeal_student_budget_adjustment_appeal.generated_Date
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+      /*var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -739,8 +738,8 @@ student_budget_adjustment_appeal_student_budget_adjustment_appeal.generated_Date
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-  Date_1.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+  Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1345,8 +1344,6 @@ else{
   if(cwid.value !== null){
   aftiaDescCWID.value = HiddenStudentName.value +" "+cwid.value;
   EmailSubject.value = "Student Budget Adjustment Appeal - "+cwid.value;
- // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-    HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
 }
 
 

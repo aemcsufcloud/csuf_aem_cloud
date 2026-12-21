@@ -355,8 +355,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID;
-             //   StudentEmailId.value = response[0].PREF_EMAIL;
-              StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 Name.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 firstName.enabled = false;
                 lastName.enabled = false;
@@ -639,15 +638,15 @@ verification_of_non_filing_verification_of_non_filing.generated_Date_1_init0 = f
         with(scope) {
             this.enabled = false;
 if (StageIndicator.value === null) {
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, ' ');
     var dateObject = new Date(dateString);
     var curyear = dateObject.getFullYear();
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
-    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    this.value = d;
+    var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+    this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -995,7 +994,6 @@ verification_of_non_filing_verification_of_non_filing.generated_submit1575264176
             if (StageIndicator.value === null) {
     aftiaDescCWID.value = Name.value + " " + cwid.value;
     EmailSubject.value = "Verification of Non-Filing Letter - " + cwid.value;
-    StudentEmailId.value="shreyas.manjunatha@thoughtfocus.com";
 }
 if (declarationCB.value == "1") {
     //StudentEmailId.value = "yjayaram@fullerton.edu";

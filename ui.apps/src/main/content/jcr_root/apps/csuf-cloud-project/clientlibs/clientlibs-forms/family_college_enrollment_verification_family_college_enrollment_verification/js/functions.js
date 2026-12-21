@@ -83,9 +83,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCWID.value = studentCWID;
                 cwid.value = studentCWID;
-                StudentEmailId.value = "anupama.dhar@thoughtfocus.com";
-               // StudentEmailId.value = "yjayaram@fullerton.edu";
-                //StudentEmailId.value = response[0].PREF_EMAIL;
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentFullName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -361,13 +359,13 @@ family_college_enrollment_verification_family_college_enrollment_verification.ge
             
 this.enabled = false;
 if(StageIndicator.value === null){	 
-        var dateString = new Date().toLocaleString("en-US", {timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone)}).replace(/[^ -~]/g, '');
+      /*  var dateString = new Date().toLocaleString("en-US", {timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone)}).replace(/[^ -~]/g, '');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -790,10 +788,9 @@ family_college_enrollment_verification_family_college_enrollment_verification.ge
             
 if (StageIndicator.value === null) {
     aftiaDescCWID.value = StudentFullName.value + " " + cwid.value;
-    EmailSubject.value = "Test - Family College Enrollment Verification Form - " + cwid.value;
+    EmailSubject.value = "Family College Enrollment Verification Form - " + cwid.value;
 }
-//StudentEmailId.value = "yjayaram@fullerton.edu";
-StudentEmailId.value = "anupama.dhar@thoughtfocus.com";
+
 var ssnlen = SSN.value; 
 if(ssnlen !== null){
   var ssndigit = ssnlen.toString().length;

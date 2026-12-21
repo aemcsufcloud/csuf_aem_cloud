@@ -18,9 +18,2096 @@ pet_form_payroll_expenditure_transfer_request.generated_guideRootPanel_init0 = f
   table.enabled=false;
   UplaodFile.enabled=false;
   UploadButton.enabled=false;
-   if(FISCALYR.value === null){
-      FISCALYR.value = "2025";
+  /* if(FISCALYR.value === null){
+      FISCALYR.value = "2026";
+    }*/
+   (function () {
+
+    /* =========================================================
+       FISCAL YEAR CONFIGURATION
+       ========================================================= */
+
+    var FY_2025 = "2025";
+    var FY_2026 = "2026";
+
+
+    /* =========================================================
+       DO NOT SHOW POPUP IF FISCAL YEAR IS ALREADY SELECTED
+       ========================================================= */
+
+    if (FISCALYR.value) {
+        return;
     }
+
+
+    /* =========================================================
+       COLORS
+       ========================================================= */
+
+    var COLORS = {
+
+        background: "#101010",
+
+        card: "#191919",
+        cardHover: "#202020",
+
+        border: "#383838",
+        borderLight: "#454545",
+
+        white: "#F5F5F5",
+        text: "#EAEAEA",
+        muted: "#BDBDBD",
+
+        orange: "#FF7900",
+        orangeDark: "#D96A00",
+
+        amber: "#D99A00",
+        amberBackground: "rgba(115, 68, 0, 0.34)",
+        amberBorder: "#684200",
+
+        green: "#4CAF3D",
+        greenBackground: "rgba(25, 120, 30, 0.20)",
+
+        continueBlue: "#244664",
+        continueBlueHover: "#2D577A"
+    };
+
+
+    /* =========================================================
+       FORM CONTROL
+       ========================================================= */
+
+    function disableForm() {
+
+        try {
+            table.enabled = false;
+        } catch (e) {}
+
+        try {
+            UplaodFile.enabled = false;
+        } catch (e) {}
+
+        try {
+            UploadButton.enabled = false;
+        } catch (e) {}
+    }
+
+
+    function enableForm() {
+
+        try {
+            table.enabled = true;
+        } catch (e) {}
+
+        try {
+            UplaodFile.enabled = true;
+        } catch (e) {}
+
+        try {
+            UploadButton.enabled = true;
+        } catch (e) {}
+    }
+
+
+    disableForm();
+
+
+    /* =========================================================
+       REMOVE OLD POPUP / STYLE IF THEY EXIST
+       ========================================================= */
+
+    var existingModal =
+        document.getElementById("csufFiscalModal");
+
+    if (existingModal) {
+        existingModal.remove();
+    }
+
+
+    var existingStyle =
+        document.getElementById("csufFiscalStyles");
+
+    if (existingStyle) {
+        existingStyle.remove();
+    }
+
+
+    /* =========================================================
+       CSS
+       ========================================================= */
+
+    var style = document.createElement("style");
+
+    style.id = "csufFiscalStyles";
+
+    style.innerHTML = `
+
+        /* =====================================================
+           MODAL OVERLAY
+           ===================================================== */
+
+        #csufFiscalModal {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 999999;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 24px;
+
+            box-sizing: border-box;
+
+            background:
+                rgba(0, 0, 0, 0.78);
+
+            backdrop-filter:
+                blur(5px);
+
+            -webkit-backdrop-filter:
+                blur(5px);
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            animation:
+                csufFiscalFadeIn
+                0.25s
+                ease-out;
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+           ===================================================== */
+
+        #csufFiscalContainer {
+
+            width: 520px;
+
+            max-width: 100%;
+
+            max-height:
+                calc(100vh - 48px);
+
+            overflow-y: auto;
+
+            box-sizing: border-box;
+
+            scrollbar-width: thin;
+
+            scrollbar-color:
+                #444
+                transparent;
+
+            animation:
+                csufFiscalSlideUp
+                0.28s
+                ease-out;
+        }
+
+
+        #csufFiscalContainer::-webkit-scrollbar {
+            width: 6px;
+        }
+
+
+        #csufFiscalContainer::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+
+        #csufFiscalContainer::-webkit-scrollbar-thumb {
+
+            background: #444;
+
+            border-radius: 10px;
+        }
+
+
+        /* =====================================================
+           MAIN CARD
+           ===================================================== */
+
+        #csufFiscalHeader {
+
+            width: 100%;
+
+            box-sizing: border-box;
+
+            padding:
+                38px
+                34px
+                32px;
+
+            background:
+                ${COLORS.card};
+
+            border:
+                1px solid
+                ${COLORS.border};
+
+            border-radius: 14px;
+
+            text-align: center;
+
+            box-shadow:
+                0 18px 50px
+                rgba(0, 0, 0, 0.48);
+        }
+
+
+        /* =====================================================
+           TITLE
+           ===================================================== */
+
+        #csufFiscalTitle {
+
+            margin: 0;
+
+            color:
+                ${COLORS.white};
+
+            font-size: 25px;
+
+            line-height: 1.25;
+
+            font-weight: 700;
+
+            letter-spacing:
+                -0.2px;
+        }
+
+
+        /* =====================================================
+           ORANGE TITLE LINE
+           ===================================================== */
+
+        #csufFiscalAccent {
+
+            width: 60px;
+
+            height: 4px;
+
+            margin:
+                16px
+                auto
+                22px;
+
+            background:
+                ${COLORS.orange};
+
+            border-radius: 5px;
+
+            box-shadow:
+                0 0 12px
+                rgba(255, 121, 0, 0.25);
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+           ===================================================== */
+
+        #csufFiscalDescription {
+
+            margin:
+                0 auto;
+
+            max-width: 390px;
+
+            color:
+                ${COLORS.muted};
+
+            font-size: 14px;
+
+            line-height: 1.55;
+        }
+
+
+        /* =====================================================
+           YEAR CONTAINER
+           ===================================================== */
+
+        #csufFiscalYears {
+
+            display: flex;
+
+            flex-direction: row;
+
+            justify-content: center;
+
+            align-items: flex-start;
+
+            gap: 16px;
+
+            width: 100%;
+
+            margin-top: 30px;
+        }
+
+
+        /* =====================================================
+           INDIVIDUAL YEAR WRAPPER
+           ===================================================== */
+
+        .csufFiscalYearWrapper {
+
+            width: 160px;
+
+            flex:
+                0 0 160px;
+
+            text-align: center;
+        }
+
+
+        /* =====================================================
+           YEAR BUTTON
+           ===================================================== */
+
+        .csufFiscalYear {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 160px;
+
+            height: 56px;
+
+            box-sizing: border-box;
+
+            padding: 0;
+
+            border:
+                1px solid
+                ${COLORS.borderLight};
+
+            border-radius: 8px;
+
+            background:
+                ${COLORS.card};
+
+            color:
+                ${COLORS.white};
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            outline: none;
+
+            transition:
+                border-color
+                0.18s
+                ease,
+
+                background
+                0.18s
+                ease,
+
+                box-shadow
+                0.18s
+                ease,
+
+                transform
+                0.18s
+                ease;
+        }
+
+
+        /* =====================================================
+           YEAR BUTTON HOVER
+           ===================================================== */
+
+        .csufFiscalYear:hover {
+
+            background:
+                ${COLORS.cardHover};
+
+            border-color:
+                #666;
+
+            transform:
+                translateY(-1px);
+        }
+
+
+        /* =====================================================
+           SELECTED YEAR
+           ===================================================== */
+
+        .csufFiscalYear.selected {
+
+            border:
+                2px solid
+                ${COLORS.orange};
+
+            background:
+                ${COLORS.card};
+
+            color:
+                #FFFFFF;
+
+            box-shadow:
+                0 0 0 1px
+                rgba(255, 121, 0, 0.08);
+        }
+
+
+        /* =====================================================
+           FOCUS
+           ===================================================== */
+
+        .csufFiscalYear:focus-visible {
+
+            border-color:
+                ${COLORS.orange};
+
+            box-shadow:
+                0 0 0 3px
+                rgba(255, 121, 0, 0.20);
+        }
+
+
+        /* =====================================================
+           ACTIVE
+           ===================================================== */
+
+        .csufFiscalYear:active {
+
+            transform:
+                scale(0.985);
+        }
+
+
+        /* =====================================================
+           STATUS UNDER YEAR BUTTON
+           ===================================================== */
+
+        .csufFiscalStatus {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            height: 28px;
+
+            margin-top: 7px;
+        }
+
+
+        /* =====================================================
+           STATUS BADGE
+           ===================================================== */
+
+        .csufFiscalBadge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            height: 24px;
+
+            padding:
+                0 10px;
+
+            box-sizing: border-box;
+
+            border-radius: 999px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            line-height: 1;
+
+            white-space: nowrap;
+        }
+
+
+        /* =====================================================
+           PRIOR YEAR BADGE
+           ===================================================== */
+
+        .csufFiscalBadge.prior {
+
+            color:
+                ${COLORS.amber};
+
+            background:
+                rgba(143, 91, 0, 0.25);
+        }
+
+
+        /* =====================================================
+           CURRENT BADGE
+           ===================================================== */
+
+        .csufFiscalBadge.current {
+
+            color:
+                ${COLORS.green};
+
+            background:
+                ${COLORS.greenBackground};
+        }
+
+
+        /* =====================================================
+           STATUS ICON
+           ===================================================== */
+
+        .csufFiscalStatusIcon {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 20px;
+
+            height: 20px;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            line-height: 20px;
+
+            user-select: none;
+        }
+
+
+        /* =====================================================
+           PRIOR YEAR CIRCULAR ARROW
+           ===================================================== */
+
+        .csufFiscalStatusIcon.prior {
+
+            position: relative;
+
+            width: 19px;
+
+            height: 19px;
+
+            color:
+                ${COLORS.orange};
+
+            font-size: 19px;
+
+            font-weight: 400;
+
+            line-height: 19px;
+
+            transform:
+                rotate(-8deg);
+
+            opacity: 0.95;
+        }
+
+
+        /* =====================================================
+           CURRENT CHECK
+           ===================================================== */
+
+        .csufFiscalStatusIcon.current {
+
+            color:
+                ${COLORS.green};
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            line-height: 18px;
+        }
+
+
+        /* =====================================================
+           PRIOR YEAR WARNING
+           ===================================================== */
+
+        #csufFiscalWarning {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 14px;
+
+            margin-top: 24px;
+
+            padding:
+                16px
+                18px;
+
+            box-sizing: border-box;
+
+            border:
+                1px solid
+                ${COLORS.amberBorder};
+
+            border-radius: 8px;
+
+            background:
+                ${COLORS.amberBackground};
+
+            color:
+                ${COLORS.amber};
+
+            text-align: left;
+        }
+
+
+        /* =====================================================
+           WARNING ICON
+           ===================================================== */
+
+        #csufFiscalWarningIcon {
+
+            position: relative;
+
+            flex:
+                0 0 auto;
+
+            width: 18px;
+
+            height: 18px;
+
+            margin-top: 1px;
+
+            border:
+                2px solid
+                ${COLORS.amber};
+
+            border-radius: 50%;
+
+            box-sizing: border-box;
+        }
+
+
+        #csufFiscalWarningIcon::after {
+
+            content: "!";
+
+            position: absolute;
+
+            left: 50%;
+
+            top: 50%;
+
+            transform:
+                translate(
+                    -50%,
+                    -53%
+                );
+
+            color:
+                ${COLORS.amber};
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           WARNING CONTENT
+           ===================================================== */
+
+        #csufFiscalWarningContent {
+
+            flex: 1;
+        }
+
+
+        #csufFiscalWarningTitle {
+
+            margin:
+                0
+                0
+                7px;
+
+            color:
+                ${COLORS.amber};
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            line-height: 1.4;
+        }
+
+
+        #csufFiscalWarningText {
+
+            margin: 0;
+
+            color:
+                #D7A83E;
+
+            font-size: 13px;
+
+            line-height: 1.45;
+        }
+
+
+        /* =====================================================
+           DOCUMENTATION
+           ===================================================== */
+
+        #csufFiscalDocumentation {
+
+            display: none;
+
+            margin-top: 14px;
+
+            padding:
+                20px
+                24px;
+
+            box-sizing: border-box;
+
+            background:
+                ${COLORS.card};
+
+            border:
+                1px solid
+                ${COLORS.border};
+
+            border-radius: 8px;
+
+            text-align: left;
+
+            animation:
+                csufFiscalExpand
+                0.22s
+                ease-out;
+        }
+
+
+        #csufFiscalDocumentation.visible {
+
+            display: block;
+        }
+
+
+        /* =====================================================
+           DOCUMENTATION TITLE
+           ===================================================== */
+
+        #csufFiscalDocumentationTitle {
+
+            margin:
+                0
+                0
+                17px;
+
+            color:
+                ${COLORS.white};
+
+            font-size: 14px;
+
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           REQUIREMENT
+           ===================================================== */
+
+        .csufFiscalRequirement {
+
+            display: flex;
+
+            gap: 13px;
+
+            padding:
+                12px
+                0;
+
+            border-bottom:
+                1px solid
+                #333;
+        }
+
+
+        .csufFiscalRequirement:first-of-type {
+
+            padding-top: 0;
+        }
+
+
+        .csufFiscalRequirement:last-child {
+
+            padding-bottom: 0;
+
+            border-bottom:
+                none;
+        }
+
+
+        /* =====================================================
+           REQUIREMENT NUMBER
+           ===================================================== */
+
+        .csufFiscalNumber {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex:
+                0 0 auto;
+
+            width: 20px;
+
+            height: 20px;
+
+            border:
+                1px solid
+                #777;
+
+            border-radius: 50%;
+
+            color:
+                ${COLORS.white};
+
+            font-size: 11px;
+
+            box-sizing: border-box;
+        }
+
+
+        /* =====================================================
+           REQUIREMENT CONTENT
+           ===================================================== */
+
+        .csufFiscalRequirementContent {
+
+            flex: 1;
+        }
+
+
+        .csufFiscalRequirementTitle {
+
+            margin:
+                0
+                0
+                4px;
+
+            color:
+                ${COLORS.white};
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            line-height: 1.35;
+        }
+
+
+        .csufFiscalRequirementText {
+
+            margin: 0;
+
+            color:
+                ${COLORS.muted};
+
+            font-size: 12px;
+
+            line-height: 1.45;
+        }
+
+
+        /* =====================================================
+           CONFIRMATION CHECKBOX
+           ===================================================== */
+
+        #csufFiscalConfirmation {
+
+            display: none;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-top: 14px;
+
+            padding:
+                18px
+                20px;
+
+            box-sizing: border-box;
+
+            background:
+                ${COLORS.card};
+
+            border:
+                1px solid
+                ${COLORS.border};
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            text-align: left;
+
+            transition:
+                border-color
+                0.18s
+                ease,
+
+                background
+                0.18s
+                ease;
+        }
+
+
+        #csufFiscalConfirmation.visible {
+
+            display: flex;
+        }
+
+
+        #csufFiscalConfirmation:hover {
+
+            background:
+                ${COLORS.cardHover};
+
+            border-color:
+                #555;
+        }
+
+
+        /* =====================================================
+           CUSTOM CHECKBOX
+           ===================================================== */
+
+        #csufFiscalCheckbox {
+
+            appearance:
+                none;
+
+            -webkit-appearance:
+                none;
+
+            flex:
+                0 0 auto;
+
+            width: 18px;
+
+            height: 18px;
+
+            margin: 0;
+
+            border:
+                1px solid
+                #777;
+
+            border-radius: 2px;
+
+            background:
+                transparent;
+
+            cursor: pointer;
+
+            position: relative;
+        }
+
+
+        #csufFiscalCheckbox:checked {
+
+            background:
+                ${COLORS.orange};
+
+            border-color:
+                ${COLORS.orange};
+        }
+
+
+        #csufFiscalCheckbox:checked::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 5px;
+
+            top: 2px;
+
+            width: 5px;
+
+            height: 9px;
+
+            border:
+                solid white;
+
+            border-width:
+                0
+                2px
+                2px
+                0;
+
+            transform:
+                rotate(45deg);
+        }
+
+
+        #csufFiscalCheckbox:focus-visible {
+
+            outline: none;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(255, 121, 0, 0.20);
+        }
+
+
+        /* =====================================================
+           CONFIRMATION TEXT
+           ===================================================== */
+
+        #csufFiscalConfirmationText {
+
+            color:
+                ${COLORS.white};
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            line-height: 1.4;
+        }
+
+
+        /* =====================================================
+           CONTINUE BUTTON
+           ===================================================== */
+
+        #csufFiscalContinue {
+
+            display: none;
+
+            width: 100%;
+
+            min-height: 44px;
+
+            margin-top: 24px;
+
+            padding:
+                0
+                20px;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background:
+                ${COLORS.continueBlue};
+
+            color:
+                #FFFFFF;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: not-allowed;
+
+            transition:
+                background
+                0.18s
+                ease,
+
+                transform
+                0.18s
+                ease,
+
+                box-shadow
+                0.18s
+                ease;
+        }
+
+
+        #csufFiscalContinue.visible {
+
+            display: block;
+        }
+
+
+        #csufFiscalContinue.enabled {
+
+            cursor: pointer;
+
+            background:
+                ${COLORS.continueBlue};
+        }
+
+
+        #csufFiscalContinue.enabled:hover {
+
+            background:
+                ${COLORS.continueBlueHover};
+
+            transform:
+                translateY(-1px);
+
+            box-shadow:
+                0 5px 15px
+                rgba(0, 0, 0, 0.30);
+        }
+
+
+        #csufFiscalContinue.enabled:active {
+
+            transform:
+                translateY(0);
+
+            box-shadow: none;
+        }
+
+
+        #csufFiscalContinue:focus-visible {
+
+            outline: none;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(255, 121, 0, 0.25);
+        }
+
+
+        /* =====================================================
+           ERROR
+           ===================================================== */
+
+        #csufFiscalError {
+
+            display: none;
+
+            margin-top: 12px;
+
+            color:
+                #FF6B6B;
+
+            font-size: 12px;
+
+            text-align: center;
+
+            line-height: 1.4;
+        }
+
+
+        /* =====================================================
+           ANIMATIONS
+           ===================================================== */
+
+        @keyframes csufFiscalFadeIn {
+
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+
+        @keyframes csufFiscalSlideUp {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(14px)
+                    scale(0.985);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+        }
+
+
+        @keyframes csufFiscalExpand {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(-5px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* =====================================================
+           MOBILE
+           ===================================================== */
+
+        @media (max-width: 560px) {
+
+            #csufFiscalModal {
+
+                padding: 14px;
+            }
+
+
+            #csufFiscalHeader {
+
+                padding:
+                    30px
+                    20px
+                    24px;
+
+                border-radius: 11px;
+            }
+
+
+            #csufFiscalTitle {
+
+                font-size: 22px;
+            }
+
+
+            #csufFiscalYears {
+
+                gap: 10px;
+
+                margin-top: 24px;
+            }
+
+
+            .csufFiscalYearWrapper {
+
+                width:
+                    calc(50% - 5px);
+
+                flex:
+                    0 0 calc(50% - 5px);
+            }
+
+
+            .csufFiscalYear {
+
+                width: 100%;
+
+                height: 54px;
+
+                font-size: 16px;
+            }
+
+
+            #csufFiscalWarning {
+
+                padding:
+                    14px;
+            }
+
+
+            #csufFiscalDocumentation {
+
+                padding:
+                    18px;
+            }
+
+
+            #csufFiscalConfirmation {
+
+                padding:
+                    16px;
+            }
+
+        }
+
+
+        @media (max-width: 350px) {
+
+            #csufFiscalYears {
+
+                gap: 7px;
+            }
+
+
+            .csufFiscalYear {
+
+                font-size: 15px;
+            }
+
+
+            .csufFiscalBadge {
+
+                padding:
+                    0 7px;
+
+                font-size: 10px;
+            }
+
+
+            .csufFiscalStatus {
+
+                gap: 4px;
+            }
+
+        }
+
+    `;
+
+    document.head.appendChild(style);
+
+
+    /* =========================================================
+       HTML
+       ========================================================= */
+
+    var modal = document.createElement("div");
+
+    modal.id = "csufFiscalModal";
+
+    modal.innerHTML = `
+
+        <div id="csufFiscalContainer">
+
+            <div id="csufFiscalHeader">
+
+
+                <!-- =========================================
+                     TITLE
+                     ========================================= -->
+
+                <h2 id="csufFiscalTitle">
+                    Select Fiscal Year
+                </h2>
+
+
+                <div id="csufFiscalAccent"></div>
+
+
+                <p id="csufFiscalDescription">
+                    Please select the fiscal year for this form
+                    to continue.
+                </p>
+
+
+                <!-- =========================================
+                     YEAR BUTTONS
+                     ========================================= -->
+
+                <div id="csufFiscalYears">
+
+
+                    <!-- 2025 -->
+                    <div class="csufFiscalYearWrapper">
+
+                        <button
+                            type="button"
+                            class="csufFiscalYear"
+                            id="csufFY2025"
+                            aria-label="Select fiscal year 2025">
+
+                            2025
+
+                        </button>
+
+
+                        <div class="csufFiscalStatus">
+
+                            <span class="csufFiscalBadge prior">
+                                Prior Year
+                            </span>
+
+
+                            <span
+                                class="csufFiscalStatusIcon prior"
+                                aria-hidden="true">
+
+                               <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 640 640"
+        width="24"
+        height="24"
+        fill="currentColor">
+
+        <path d="M320 128C426 128 512 214 512 320C512 426 426 512 320 512C254.8 512 197.1 479.5 162.4 429.7C152.3 415.2 132.3 411.7 117.8 421.8C103.3 431.9 99.8 451.9 109.9 466.4C156.1 532.6 233 576 320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C234.3 64 158.5 106.1 112 170.7L112 144C112 126.3 97.7 112 80 112C62.3 112 48 126.3 48 144L48 256C48 273.7 62.3 288 80 288L104.6 288C105.1 288 105.6 288 106.1 288L192.1 288C209.8 288 224.1 273.7 224.1 256C224.1 238.3 209.8 224 192.1 224L153.8 224C186.9 166.6 249 128 320 128zM344 216C344 202.7 333.3 192 320 192C306.7 192 296 202.7 296 216L296 320C296 326.4 298.5 332.5 303 337L375 409C384.4 418.4 399.6 418.4 408.9 409C418.2 399.6 418.3 384.4 408.9 375.1L343.9 310.1L343.9 216z"/>
+
+    </svg>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 2026 -->
+                    <div class="csufFiscalYearWrapper">
+
+                        <button
+                            type="button"
+                            class="csufFiscalYear"
+                            id="csufFY2026"
+                            aria-label="Select fiscal year 2026">
+
+                            2026
+
+                        </button>
+
+
+                        <div class="csufFiscalStatus">
+
+                            <span class="csufFiscalBadge current">
+                                Current
+                            </span>
+
+
+                            <span
+                                class="csufFiscalStatusIcon current"
+                                aria-hidden="true">
+
+                                ✓
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =========================================
+                     WARNING
+                     ========================================= -->
+
+
+                <div id="csufFiscalWarning">
+
+
+                    <div id="csufFiscalWarningIcon"></div>
+
+
+                    <div id="csufFiscalWarningContent">
+
+                        <p id="csufFiscalWarningTitle">
+
+                            Prior year adjustments require
+                            additional documentation and approval
+
+                        </p>
+
+
+                        <p id="csufFiscalWarningText">
+
+                            Review the requirements below
+                            before proceeding.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     DOCUMENTATION
+                     ========================================= -->
+
+                
+<div id="csufFiscalDocumentation">
+
+                    <p id="csufFiscalDocumentationTitle">
+
+                        Required documentation
+
+                    </p>
+
+
+                    <!-- REQUIREMENT 1 -->
+
+                    <div class="csufFiscalRequirement">
+
+
+                        <div class="csufFiscalNumber">
+                            1
+                        </div>
+
+
+                        <div class="csufFiscalRequirementContent">
+
+                            <p class="csufFiscalRequirementTitle">
+
+                                Purpose statement
+
+                            </p>
+
+
+                            <p class="csufFiscalRequirementText">
+
+                                Written statement in the comment
+                                section, email or backup documentation
+                                (invoice, check request, memo,
+                                email approval)
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REQUIREMENT 2 -->
+
+                    <div class="csufFiscalRequirement">
+
+
+                        <div class="csufFiscalNumber">
+                            2
+                        </div>
+
+
+                        <div class="csufFiscalRequirementContent">
+
+                            <p class="csufFiscalRequirementTitle">
+
+                                TitanInsights Actuals Report
+
+                            </p>
+
+
+                            <p class="csufFiscalRequirementText">
+
+                                Attach Actuals Detail
+                                (Between Accounting Periods)
+                                Report for the Department being
+                                Debited
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REQUIREMENT 3 -->
+
+                    <div class="csufFiscalRequirement">
+
+
+                        <div class="csufFiscalNumber">
+                            3
+                        </div>
+
+
+                        <div class="csufFiscalRequirementContent">
+
+                            <p class="csufFiscalRequirementTitle">
+
+                                Budget Balance Available (BBA)
+
+                            </p>
+
+
+                            <p class="csufFiscalRequirementText">
+
+                                Must be positive as of the current
+                                period for the receiving cost center
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- =========================================
+                     CONFIRMATION
+                     ========================================= -->
+
+                <label
+                    id="csufFiscalConfirmation"
+                    for="csufFiscalCheckbox">
+
+
+                    <input
+                        type="checkbox"
+                        id="csufFiscalCheckbox"
+                        aria-label="I have reviewed and understand the requirements listed above">
+
+
+                    <span id="csufFiscalConfirmationText">
+
+                        I have reviewed and understand the
+                        requirements listed above
+
+                    </span>
+
+
+                </label>
+
+
+                <!-- =========================================
+                     CONTINUE
+                     ========================================= -->
+
+                <button
+                    type="button"
+                    id="csufFiscalContinue"
+                    disabled>
+
+                    Continue with prior year
+
+                </button>
+
+
+                <!-- =========================================
+                     ERROR
+                     ========================================= -->
+
+                <div id="csufFiscalError">
+
+                    Please select a fiscal year to continue.
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    `;
+
+    document.body.appendChild(modal);
+
+
+    /* =========================================================
+       ELEMENT REFERENCES
+       ========================================================= */
+
+    var btn2025 =
+        document.getElementById("csufFY2025");
+
+    var btn2026 =
+        document.getElementById("csufFY2026");
+
+    var warning =
+        document.getElementById("csufFiscalWarning");
+
+    var documentation =
+        document.getElementById("csufFiscalDocumentation");
+
+    var confirmation =
+        document.getElementById("csufFiscalConfirmation");
+
+    var checkbox =
+        document.getElementById("csufFiscalCheckbox");
+
+    var continueButton =
+        document.getElementById("csufFiscalContinue");
+
+    var error =
+        document.getElementById("csufFiscalError");
+
+
+    /* =========================================================
+       INITIAL STATE
+       ========================================================= */
+
+    /*
+     * The warning is visible initially because the screenshot
+     * shows the prior-year requirements beneath the buttons.
+     *
+     * Documentation itself remains collapsed until 2025
+     * is selected.
+     */
+
+    warning.style.display = "flex";
+
+
+    /* =========================================================
+       UPDATE CONTINUE BUTTON
+       ========================================================= */
+
+    function updateContinueButton() {
+
+        if (
+            FISCALYR.value === FY_2025 &&
+            checkbox.checked
+        ) {
+
+            continueButton.classList.add("enabled");
+
+            continueButton.disabled = false;
+
+        } else {
+
+            continueButton.classList.remove("enabled");
+
+            continueButton.disabled = true;
+        }
+    }
+
+
+    /* =========================================================
+       SELECT 2025
+       ========================================================= */
+
+    function selectPriorYear() {
+
+        FISCALYR.value = FY_2025;
+
+
+        /* Visual selection */
+
+        btn2025.classList.add("selected");
+
+        btn2026.classList.remove("selected");
+
+
+        /* Show prior-year information */
+
+        warning.style.display = "flex";
+
+        documentation.classList.add("visible");
+
+        confirmation.classList.add("visible");
+
+        continueButton.classList.add("visible");
+
+
+        /* Reset confirmation */
+
+        checkbox.checked = false;
+
+        error.style.display = "none";
+
+
+        updateContinueButton();
+
+
+        /*
+         * Do NOT enable the form yet.
+         *
+         * User must acknowledge the documentation first.
+         */
+
+        disableForm();
+    }
+
+
+    /* =========================================================
+       SELECT 2026
+       ========================================================= */
+
+    function selectCurrentYear() {
+
+        FISCALYR.value = FY_2026;
+
+
+        /* Visual selection */
+
+        btn2026.classList.add("selected");
+
+        btn2025.classList.remove("selected");
+
+
+        /* Enable form immediately */
+
+        enableForm();
+
+
+        /* Close popup */
+
+        closeFiscalPopup();
+    }
+
+
+    /* =========================================================
+       2025 CLICK
+       ========================================================= */
+
+    btn2025.addEventListener(
+        "click",
+        function () {
+
+            selectPriorYear();
+
+        }
+    );
+
+
+    /* =========================================================
+       2026 CLICK
+       ========================================================= */
+
+    btn2026.addEventListener(
+        "click",
+        function () {
+
+            selectCurrentYear();
+
+        }
+    );
+
+
+    /* =========================================================
+       CHECKBOX CHANGE
+       ========================================================= */
+
+    checkbox.addEventListener(
+        "change",
+        function () {
+
+            error.style.display = "none";
+
+            updateContinueButton();
+
+        }
+    );
+
+
+    /* =========================================================
+       CONTINUE WITH PRIOR YEAR
+       ========================================================= */
+
+    continueButton.addEventListener(
+        "click",
+        function () {
+
+
+            /* Make sure year is correct */
+
+            if (
+                FISCALYR.value !== FY_2025
+            ) {
+
+                error.textContent =
+                    "Please select a fiscal year to continue.";
+
+                error.style.display = "block";
+
+                return;
+            }
+
+
+            /* Require checkbox */
+
+            if (
+                !checkbox.checked
+            ) {
+
+                error.textContent =
+                    "Please review and acknowledge the requirements before continuing.";
+
+                error.style.display = "block";
+
+                return;
+            }
+
+
+            /* Everything is valid */
+
+            error.style.display = "none";
+
+
+            /* Enable the AEM form */
+
+            enableForm();
+
+
+            /* Close popup */
+
+            closeFiscalPopup();
+
+        }
+    );
+
+
+    /* =========================================================
+       CLOSE POPUP
+       ========================================================= */
+
+    function closeFiscalPopup() {
+
+        if (
+            FISCALYR.value !== FY_2025 &&
+            FISCALYR.value !== FY_2026
+        ) {
+
+            disableForm();
+
+            error.textContent =
+                "Please select a fiscal year to continue.";
+
+            error.style.display = "block";
+
+            return;
+        }
+
+
+        modal.style.opacity = "0";
+
+        modal.style.transition =
+            "opacity 0.15s ease";
+
+
+        setTimeout(
+            function () {
+
+                if (modal) {
+                    modal.remove();
+                }
+
+                if (style) {
+                    style.remove();
+                }
+
+            },
+            150
+        );
+    }
+
+
+    /* =========================================================
+       PREVENT ESCAPE FROM BYPASSING SELECTION
+       ========================================================= */
+
+    document.addEventListener(
+        "keydown",
+        function (e) {
+
+            if (
+                e.key === "Escape" &&
+                document.getElementById("csufFiscalModal")
+            ) {
+
+                e.preventDefault();
+
+                e.stopPropagation();
+            }
+
+        },
+        true
+    );
+
+
+    /* =========================================================
+       PREVENT CLICKING OUTSIDE
+       ========================================================= */
+
+    modal.addEventListener(
+        "click",
+        function (e) {
+
+            if (
+                e.target === modal
+            ) {
+
+                error.textContent =
+                    "Please select a fiscal year to continue.";
+
+                error.style.display =
+                    "block";
+
+
+                /* Small shake animation */
+
+                var container =
+                    document.getElementById(
+                        "csufFiscalContainer"
+                    );
+
+
+                container.animate(
+                    [
+                        {
+                            transform:
+                                "translateX(0)"
+                        },
+                        {
+                            transform:
+                                "translateX(-5px)"
+                        },
+                        {
+                            transform:
+                                "translateX(5px)"
+                        },
+                        {
+                            transform:
+                                "translateX(-3px)"
+                        },
+                        {
+                            transform:
+                                "translateX(0)"
+                        }
+                    ],
+                    {
+                        duration: 280,
+
+                        easing:
+                            "ease-out"
+                    }
+                );
+            }
+
+        }
+    );
+
+
+})();
 }
 if(StageIndicator.value === "ToInitiator"){
   PayrollChargesPanel.visible=true;
@@ -362,7 +2449,6 @@ var userValue = myresopnse[0].EMP_NAME;
 
 InitiatorUserID.value = myresopnse[0].EMPUSERID;
 InitiatorEmail.value = myresopnse[0].EMAILID;
-  InitiatorEmail.value = "yjayaram@fullerton.edu";
 InitiatorName.value = userValue;
 },
 error: function(error) {
@@ -1353,6 +3439,112 @@ pet_form_payroll_expenditure_transfer_request.generated_TransferPercentage_value
         with(scope) {
             /*Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt.value = (Row1.instanceManager.instances[Row1.instanceIndex].TotalAmtChanged.value * Row1.instanceManager.instances[Row1.instanceIndex].TransferPercentage.value)/100;*/
 debugger;
+if (PercentageFlag.value == "True") {
+    //if (SubmitSectionPanel.visible === true && ToDeptApprovalPanel.visible===false && ProcessPanel.visible===false){
+    if (StageIndicator.value === null || StageIndicator.value == "ToInitiator" || StageIndicator.value == "ToBudgetOffice") {
+
+        var totalAmtChanged = table.Row1.instanceManager.instances[Row1.instanceIndex].TotalAmtChanged.value;
+         var totalBenChanged = table.Row1.instanceManager.instances[Row1.instanceIndex].ComboCode.value;
+        var percentagetoTransfer = table.Row1.instanceManager.instances[Row1.instanceIndex].TransferPercentage.value;
+        if (totalAmtChanged !== null && percentagetoTransfer !== null) {
+            var res = totalAmtChanged * percentagetoTransfer;
+            table.Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt.value = (res) / 100;
+        }
+        if (totalBenChanged !== null && percentagetoTransfer !== null) {
+            var res = totalBenChanged * percentagetoTransfer;
+            table.Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt_Benefits.value = (res) / 100;
+        }
+
+        var rowcount1 = table.Row1.instanceManager.instanceCount;
+        var amount = 0;
+        var credDep = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Dept.value;
+        var depDept = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Dept.value;
+        var empId = table.Row1.instanceManager.instances[Row1.instanceIndex].Emp_ID.value;
+        table.Row1.instanceManager.instances[Row1.instanceIndex].TotalAmtChanged.value;
+        var credFun = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Funds.value;
+        var payCheckNumber = table.Row1.instanceManager.instances[Row1.instanceIndex].PaycheckNo.value;
+        var DredClass = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Class.value;
+        var debitClass = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Class.value;
+        var credPgm = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Program.value;
+        var debitPgm = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Program.value;
+        //var creditProj = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Project.value;
+        //var debitProj = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Project.value;
+        var CredAccnt = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Account.value;
+        var empName = table.Row1.instanceManager.instances[Row1.instanceIndex].Emp_Name.value;
+        var chargePeriod = table.Row1.instanceManager.instances[Row1.instanceIndex].ChargePeriod.value;
+        var posNo = table.Row1.instanceManager.instances[Row1.instanceIndex].PositionNo.value;
+        table.Row1.instanceManager.instances[Row1.instanceIndex].PositionNo.enabled = false;
+        var hrDept = table.Row1.instanceManager.instances[Row1.instanceIndex].HRDeptID.value;
+        table.Row1.instanceManager.instances[Row1.instanceIndex].HRDeptID.enabled = false;
+        var empRec = table.Row1.instanceManager.instances[Row1.instanceIndex].Emp_Record.value;
+        var DebFund = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Funds.value;
+        var DebAcc = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Account.value;
+        var Benefits = table.Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt_Benefits.value; 
+        var ComboCd = table.Row1.instanceManager.instances[Row1.instanceIndex].ComboCode.value;
+        var perc = 0;
+        for (n = 0; n < rowcount1; n++) {
+        /*    if (credDep == table.Row1.instanceManager.instances[n].Credit_Dept.value && depDept == table.Row1.instanceManager.instances[n].Debit_Dept.value && empId == table.Row1.instanceManager.instances[n].Emp_ID.value && payCheckNumber == table.Row1.instanceManager.instances[n].PaycheckNo.value && chargePeriod == table.Row1.instanceManager.instances[n].ChargePeriod.value)*/
+          if (empId == table.Row1.instanceManager.instances[n].Emp_ID.value && payCheckNumber == table.Row1.instanceManager.instances[n].PaycheckNo.value && chargePeriod == table.Row1.instanceManager.instances[n].ChargePeriod.value && totalAmtChanged == table.Row1.instanceManager.instances[n].TotalAmtChanged.value){
+                if (table.Row1.instanceManager.instances[n].TransferPercentage.value !== null) {
+                    perc = perc + parseFloat(table.Row1.instanceManager.instances[n].TransferPercentage.value);
+                }
+                if (table.Row1.instanceManager.instances[n].TransferAmt.value !== null) {
+                    amount = amount + parseFloat(table.Row1.instanceManager.instances[n].TransferAmt.value);
+                }
+            }
+        }
+        if (perc !== 100) {
+            var variablePerc = 100.00 - perc;
+            var variableAmt = totalAmtChanged - amount;
+            table.Row1.instanceManager.addInstance(true);
+            var totalInstances = table.Row1.instanceManager.instanceCount;
+            var lastIndex = totalInstances - 1;
+            table.Row1.instanceManager.instances[lastIndex].Credit_Dept.value = credDep;
+            table.Row1.instanceManager.instances[lastIndex].Debit_Dept.value = depDept;
+            table.Row1.instanceManager.instances[lastIndex].Emp_ID.value = empId;
+            table.Row1.instanceManager.instances[lastIndex].TotalAmtChanged.value = totalAmtChanged;
+            var res = totalAmtChanged * variablePerc;
+            table.Row1.instanceManager.instances[lastIndex].TransferAmt.value = (res) / 100;
+            table.Row1.instanceManager.instances[lastIndex].TransferPercentage.value = variablePerc;
+            table.Row1.instanceManager.instances[lastIndex].Credit_Funds.value = credFun;
+            table.Row1.instanceManager.instances[lastIndex].PaycheckNo.value = payCheckNumber;
+            table.Row1.instanceManager.instances[lastIndex].Credit_Class.value = DredClass;
+            table.Row1.instanceManager.instances[lastIndex].Debit_Class.value = debitClass;
+            //table.Row1.instanceManager.instances[lastIndex].Credit_Project.value = creditProj;
+            //table.Row1.instanceManager.instances[lastIndex].Debit_Project.value = debitProj;
+            table.Row1.instanceManager.instances[lastIndex].Credit_Program.value = credPgm;
+            table.Row1.instanceManager.instances[lastIndex].Debit_Program.value = debitPgm;
+            table.Row1.instanceManager.instances[lastIndex].Credit_Account.value = CredAccnt;
+            table.Row1.instanceManager.instances[lastIndex].Emp_Name.value = empName;
+            table.Row1.instanceManager.instances[lastIndex].ChargePeriod.value = chargePeriod;
+            flag.value = false;
+            table.Row1.instanceManager.instances[lastIndex].PositionNo.value = posNo;
+            table.Row1.instanceManager.instances[lastIndex].PositionNo.enabled = false;
+            table.Row1.instanceManager.instances[lastIndex].HRDeptID.value = hrDept;
+            table.Row1.instanceManager.instances[lastIndex].HRDeptID.enabled = false;
+            table.Row1.instanceManager.instances[lastIndex].Emp_Record.value = empRec;
+            table.Row1.instanceManager.instances[lastIndex].Debit_Funds.value = DebFund;
+            table.Row1.instanceManager.instances[lastIndex].Debit_Account.value = DebAcc;
+          var benRes = totalBenChanged * variablePerc;
+          table.Row1.instanceManager.instances[lastIndex].TransferAmt_Benefits.value = benRes;
+          table.Row1.instanceManager.instances[lastIndex].ComboCode.value = ComboCd;
+
+        }
+    }
+}
+        }
+	}
+}
+/**
+ * @function pet_form_payroll_expenditure_transfer_request.generated_TransferPercentage_valueCommit1
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+pet_form_payroll_expenditure_transfer_request.generated_TransferPercentage_valueCommit1 = function (scope) {
+    with(this) {
+        with(scope) {
+            /*Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt.value = (Row1.instanceManager.instances[Row1.instanceIndex].TotalAmtChanged.value * Row1.instanceManager.instances[Row1.instanceIndex].TransferPercentage.value)/100;*/
+debugger;
 
 var percentageRegex = /^(100(\.0{1,2})?|([1-9]?\d)(\.\d{1,2})?)$/;
 if (PercentageFlag.value == "True") {
@@ -1449,13 +3641,140 @@ if (PercentageFlag.value == "True") {
 
         }
         } else{
-          alert('wrong');
+          showErrorModal("Alert!","Please enter a valid number with up to 2 decimal places.");
     xfa.host.messageBox(
         "Please enter a valid number with up to 2 decimal places.",
         "Validation Error"
     );
         }
     }
+}
+        }
+	}
+}
+/**
+ * @function pet_form_payroll_expenditure_transfer_request.generated_TransferPercentage_valueCommit2
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+pet_form_payroll_expenditure_transfer_request.generated_TransferPercentage_valueCommit2 = function (scope) {
+    with(this) {
+        with(scope) {
+            /*Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt.value = (Row1.instanceManager.instances[Row1.instanceIndex].TotalAmtChanged.value * Row1.instanceManager.instances[Row1.instanceIndex].TransferPercentage.value)/100;*/
+
+var percentageRegex = /^(100(\.0{1,2})?|([1-9]?\d)(\.\d{1,2})?)$/;
+if (PercentageFlag.value == "True") {
+    //if (SubmitSectionPanel.visible === true && ToDeptApprovalPanel.visible===false && ProcessPanel.visible===false){
+    if (StageIndicator.value === null || StageIndicator.value == "ToInitiator" || StageIndicator.value == "ToBudgetOffice") {
+        var percentagetoTransfer = table.Row1.instanceManager.instances[Row1.instanceIndex].TransferPercentage.value;
+
+        if (percentagetoTransfer !== "" && percentageRegex.test(percentagetoTransfer.toString())) {
+        var totalAmtChanged = table.Row1.instanceManager.instances[Row1.instanceIndex].TotalAmtChanged.value;
+         var totalBenChanged = table.Row1.instanceManager.instances[Row1.instanceIndex].ComboCode.value;
+        var percentagetoTransfer = table.Row1.instanceManager.instances[Row1.instanceIndex].TransferPercentage.value;
+        if (totalAmtChanged !== null && percentagetoTransfer !== null) {
+           /* var res = totalAmtChanged * percentagetoTransfer;
+            table.Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt.value = parseFloat(((res) / 100).toFixed(2));*/
+            table.Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt.value = Number(calculateMoney(totalAmtChanged, percentagetoTransfer).toFixed(2));
+        }
+        if (totalBenChanged !== null && percentagetoTransfer !== null) {
+          /*  var res = totalBenChanged * percentagetoTransfer;
+            table.Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt_Benefits.value = parseFloat(((res) / 100).toFixed(2));*/
+            table.Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt_Benefits.value = Number(calculateMoney(totalBenChanged, percentagetoTransfer).toFixed(2));
+        }
+
+        var rowcount1 = table.Row1.instanceManager.instanceCount;
+        var amount = 0;
+        var credDep = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Dept.value;
+        var depDept = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Dept.value;
+        var empId = table.Row1.instanceManager.instances[Row1.instanceIndex].Emp_ID.value;
+        table.Row1.instanceManager.instances[Row1.instanceIndex].TotalAmtChanged.value;
+        var credFun = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Funds.value;
+        var payCheckNumber = table.Row1.instanceManager.instances[Row1.instanceIndex].PaycheckNo.value;
+        var DredClass = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Class.value;
+        var debitClass = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Class.value;
+        var credPgm = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Program.value;
+        var debitPgm = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Program.value;
+        //var creditProj = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Project.value;
+        //var debitProj = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Project.value;
+        var CredAccnt = table.Row1.instanceManager.instances[Row1.instanceIndex].Credit_Account.value;
+        var empName = table.Row1.instanceManager.instances[Row1.instanceIndex].Emp_Name.value;
+        var chargePeriod = table.Row1.instanceManager.instances[Row1.instanceIndex].ChargePeriod.value;
+        var posNo = table.Row1.instanceManager.instances[Row1.instanceIndex].PositionNo.value;
+        table.Row1.instanceManager.instances[Row1.instanceIndex].PositionNo.enabled = false;
+        var hrDept = table.Row1.instanceManager.instances[Row1.instanceIndex].HRDeptID.value;
+        table.Row1.instanceManager.instances[Row1.instanceIndex].HRDeptID.enabled = false;
+        var empRec = table.Row1.instanceManager.instances[Row1.instanceIndex].Emp_Record.value;
+        var DebFund = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Funds.value;
+        var DebAcc = table.Row1.instanceManager.instances[Row1.instanceIndex].Debit_Account.value;
+        var Benefits = table.Row1.instanceManager.instances[Row1.instanceIndex].TransferAmt_Benefits.value; 
+        var ComboCd = table.Row1.instanceManager.instances[Row1.instanceIndex].ComboCode.value;
+        var perc = 0;
+        for (n = 0; n < rowcount1; n++) {
+        /*    if (credDep == table.Row1.instanceManager.instances[n].Credit_Dept.value && depDept == table.Row1.instanceManager.instances[n].Debit_Dept.value && empId == table.Row1.instanceManager.instances[n].Emp_ID.value && payCheckNumber == table.Row1.instanceManager.instances[n].PaycheckNo.value && chargePeriod == table.Row1.instanceManager.instances[n].ChargePeriod.value)*/
+          if (empId == table.Row1.instanceManager.instances[n].Emp_ID.value && payCheckNumber == table.Row1.instanceManager.instances[n].PaycheckNo.value && chargePeriod == table.Row1.instanceManager.instances[n].ChargePeriod.value && totalAmtChanged == table.Row1.instanceManager.instances[n].TotalAmtChanged.value){
+                if (table.Row1.instanceManager.instances[n].TransferPercentage.value !== null) {
+                    perc = perc + parseFloat(table.Row1.instanceManager.instances[n].TransferPercentage.value);
+                }
+                if (table.Row1.instanceManager.instances[n].TransferAmt.value !== null) {
+                    amount = amount + parseFloat(table.Row1.instanceManager.instances[n].TransferAmt.value);
+                }
+            }
+        }
+        if (perc !== 100) {
+            var variablePerc = 100.00 - perc;
+            var variableAmt = totalAmtChanged - amount;
+            table.Row1.instanceManager.addInstance(true);
+            var totalInstances = table.Row1.instanceManager.instanceCount;
+            var lastIndex = totalInstances - 1;
+            table.Row1.instanceManager.instances[lastIndex].Credit_Dept.value = credDep;
+            table.Row1.instanceManager.instances[lastIndex].Debit_Dept.value = depDept;
+            table.Row1.instanceManager.instances[lastIndex].Emp_ID.value = empId;
+            table.Row1.instanceManager.instances[lastIndex].TotalAmtChanged.value = totalAmtChanged;
+          /*  var res = totalAmtChanged * variablePerc;
+            table.Row1.instanceManager.instances[lastIndex].TransferAmt.value = parseFloat(((res) / 100).toFixed(2));*/
+            table.Row1.instanceManager.instances[lastIndex].TransferAmt.value = Number(calculateMoney(totalAmtChanged, variablePerc).toFixed(2));
+            table.Row1.instanceManager.instances[lastIndex].TransferPercentage.value = parseFloat(variablePerc).toFixed(2);
+            table.Row1.instanceManager.instances[lastIndex].Credit_Funds.value = credFun;
+            table.Row1.instanceManager.instances[lastIndex].PaycheckNo.value = payCheckNumber;
+            table.Row1.instanceManager.instances[lastIndex].Credit_Class.value = DredClass;
+            table.Row1.instanceManager.instances[lastIndex].Debit_Class.value = debitClass;
+            //table.Row1.instanceManager.instances[lastIndex].Credit_Project.value = creditProj;
+            //table.Row1.instanceManager.instances[lastIndex].Debit_Project.value = debitProj;
+            table.Row1.instanceManager.instances[lastIndex].Credit_Program.value = credPgm;
+            table.Row1.instanceManager.instances[lastIndex].Debit_Program.value = debitPgm;
+            table.Row1.instanceManager.instances[lastIndex].Credit_Account.value = CredAccnt;
+            table.Row1.instanceManager.instances[lastIndex].Emp_Name.value = empName;
+            table.Row1.instanceManager.instances[lastIndex].ChargePeriod.value = chargePeriod;
+            flag.value = false;
+            table.Row1.instanceManager.instances[lastIndex].PositionNo.value = posNo;
+            table.Row1.instanceManager.instances[lastIndex].PositionNo.enabled = false;
+            table.Row1.instanceManager.instances[lastIndex].HRDeptID.value = hrDept;
+            table.Row1.instanceManager.instances[lastIndex].HRDeptID.enabled = false;
+            table.Row1.instanceManager.instances[lastIndex].Emp_Record.value = empRec;
+            table.Row1.instanceManager.instances[lastIndex].Debit_Funds.value = DebFund;
+            table.Row1.instanceManager.instances[lastIndex].Debit_Account.value = DebAcc;
+          /*  var benRes = totalBenChanged * variablePerc;
+            table.Row1.instanceManager.instances[lastIndex].TransferAmt_Benefits.value = parseFloat((benRes).toFixed(2));*/
+            table.Row1.instanceManager.instances[lastIndex].TransferAmt_Benefits.value = Number(calculateMoney(totalBenChanged, variablePerc).toFixed(2));
+            table.Row1.instanceManager.instances[lastIndex].ComboCode.value = ComboCd;
+
+        }
+        } else{
+          showErrorModal("Alert!","Please enter a valid number with up to 2 decimal places.");
+    xfa.host.messageBox(
+        "Please enter a valid number with up to 2 decimal places.",
+        "Validation Error"
+    );
+        }
+    }
+}
+
+function calculateMoney(total, percentage) {
+    return new Big(String(total))
+        .times(String(percentage))
+        .div(100)
+        .round(2, Big.roundHalfUp);
 }
         }
 	}
@@ -1808,10 +4127,8 @@ pet_form_payroll_expenditure_transfer_request.generated_ToDeptApproval_valueComm
                 if (email.lastIndexOf("exchange.") != -1) {
                     email = email.replace("exchange.", "");
                     ApproverEmail_ToDept.value = email;
-                   ApproverEmail_ToDept.value = "yjayaram@fullerton.edu";
                 } else {
                     ApproverEmail_ToDept.value = emailVal;
-                  ApproverEmail_ToDept.value = "yjayaram@fullerton.edu";
                 }
             }
         }
@@ -3843,15 +6160,15 @@ pet_form_payroll_expenditure_transfer_request.generated_submit1600234699256_clic
         with(scope) {
             if(FISCALYR.value !== null){
 
-  EmailSubject.value = "Test - Payroll Expenditure Transfer "+FISCALYR.value;
+  EmailSubject.value = "Payroll Expenditure Transfer "+FISCALYR.value;
   aftiaDescCWID.value = InitiatorName.value + " - "+FISCALYR.value;
 }
 
 
-var testEmail = "yjayaram@fullerton.edu";
+/*var testEmail = "yjayaram@fullerton.edu";
 ApproverEmail.value= testEmail;
 InitiatorEmail.value= testEmail;
-ApproverEmail_ToDept.value= testEmail;
+ApproverEmail_ToDept.value= testEmail;*/
 
 FinalRowCount.value = table.Row1.instanceManager.instanceCount;
 

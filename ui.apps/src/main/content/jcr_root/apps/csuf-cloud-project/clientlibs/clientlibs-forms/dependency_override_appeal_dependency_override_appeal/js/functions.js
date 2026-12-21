@@ -130,22 +130,14 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
        // url: "/bin/getStudentPeronalInformationWithUserID",
        url: "/bin/getCitizenShipData",
 
         data: {
             action:"CV_USER_DETAILS",
             userID: userValue
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action:"CV_USER_DETAILS",
-            userID: userValue
-		},
+        },
 
         dataType: 'json',
         success: function(response) {
@@ -184,21 +176,12 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(CWID) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
             action: 'STUDENT_DETAILS',
             cwid: CWID
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTaxFilingStatementDetails",
-			action: 'STUDENT_DETAILS',
-            cwid: CWID
-		},
-	
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length > 0) {
@@ -613,21 +596,13 @@ function loggedInDetails() {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         // url: "/bin/getStudentPeronalInformationWithUserID",
         url: "/bin/getCitizenShipData",
         data: {
             action: "CV_USER_DETAILS",
             userID: userValue
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCitizenShipData",
-			action: "CV_USER_DETAILS",
-            userID: userValue
-		},
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length >= 1) {
@@ -647,8 +622,7 @@ function getStudentDetails(userValue) {
                   TelephoneNumber.value = response[0].CELL_PHONE;
                   studentIDNumber.value = response[0].student_ID;
                   HiddenStudentEmail.value = response[0].student_Email;*/
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               HiddenStudentEmail.value = "soumya.ravindra@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
                 //StudentCWID.value = response[0].student_ID;
             } else {
@@ -663,21 +637,12 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(CWID) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
             action: 'STUDENT_DETAILS',
             cwid: CWID
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getTaxFilingStatementDetails",
-			action: 'STUDENT_DETAILS',
-            cwid: CWID
-		},
-	
+        },
         dataType: 'json',
         success: function(response) {
             if (response.length > 0) {
@@ -885,7 +850,7 @@ function textChanger(financialAidYear) {
           
             textOneVal = "<p>Log on to ".concat(" <a href=http://www.studentaid.gov/ target=_blank > www.studentaid.gov </a>").concat(" and complete the ").concat(financialAidYearVal).concat(" FAFSA application by the priority filing deadline of May 2, ").concat(taxFilingYear).concat(" Be sure to answer all questions in the student sections ONLY. Be sure to answer all questions in the student sections ONLY and select the option, <i>“I have a special circumstance and I am unable to provide parental information.</i>” If appeal was approved at another school in year prior, you can attach the same documentation reviewed at that prior school.");
           
-            textTwoVal = " You must complete the ".concat(financialAidYearVal).concat(" FAFSA <i><b>and</b></i> submit your appeal and all supporting documentation to the Office of Financial Aid by the May 2nd deadline. <i>We will accept appeals after May 2, ").concat(taxFilingYear).concat(" <i>however, we cannot guarantee availability of funds for students with a FAFSA filed after the March 2nd priority deadline.</i>");
+            textTwoVal = " You must complete the ".concat(financialAidYearVal).concat(" FAFSA <i><b>and</b></i> submit your appeal and all supporting documentation to the Office of Financial Aid by the May 2nd deadline. <i>We will accept appeals after May 2, ").concat(taxFilingYear).concat(" <i>however, we cannot guarantee availability of funds for students with a FAFSA filed after the May 2nd priority deadline.</i>");
           
             textAppealVal = "<p><b>APPEAL PROCESSING</b><br>The Office of Financial Aid Appeals Committee will review your appeal and documentation. We will notify you of our decision within 4 weeks of the date you submit your appeal. All decisions on dependency overrides are made based on professional judgment by the Office of Financial Aid at CSU Fullerton.</p>";
           
@@ -905,8 +870,8 @@ function textChanger(financialAidYear) {
 
         $("#F0CDOAOne").html(textOneVal);
         $("#F0CDOATwo").html(textTwoVal);
-        $("#F0CDOAThree").html(textAppealVal);
-        $("#F0CDOAFour").html(textAppealTextFourVal);
+        $("#F0DPORThree").html(textAppealVal);
+        $("#F0DPORFour").html(textAppealTextFourVal);
     }
 
 
@@ -923,7 +888,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
     var faDecision = "1";
     if (StageIndicator.value === null) {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
@@ -935,23 +900,7 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
                 faDecision: faDecision,
                 financialAidYear: financialAidYearVal,
                 financialAidYearColumn: financialAidYearColumnName
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getCitizenShipData",
-				action: 'CV_UPDATED_DUPLICATE_CHECK',
-                cwid: cwid.value,
-                faDecisionColumnName: financialAidDecisionColumnName,
-                tableName: tableName,
-                formCodeColumnName: formCodeColumnName,
-                formCode: formCodeVal,
-                faDecision: faDecision,
-                financialAidYear: financialAidYearVal,
-                financialAidYearColumn: financialAidYearColumnName
-			},
-	
+            },
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
@@ -977,15 +926,8 @@ dependency_override_appeal_dependency_override_appeal.generated_caseId_init0 = f
             if(StageIndicator.value === null){
 $.ajax({
 
-/*type: 'GET',
-url:"/bin/getCaseID",*/
-
-url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getCaseID"
-	},
-				
+type: 'GET',
+url:"/bin/getCaseID",
 dataType: 'json',
 
 success: function(myresponse){
@@ -1042,18 +984,9 @@ $.ajax({
      //  logUser.value = userValue;
       
 	   $.ajax({
-		 /*type: 'GET',
+		 type: 'GET',
 		 url: "/bin/getCitizenShipData",
-			 data: {action: "CV_USER_DETAILS",userID:userValue},*/
-			 
-			  url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "getCitizenShipData",
-					action: "CV_USER_DETAILS",
-					userID:userValue
-				},
-			
+			 data: {action: "CV_USER_DETAILS",userID:userValue},
 			 dataType: 'json',
 			success: function(response){
 		  if (response.length >= 1) {
@@ -1114,7 +1047,7 @@ dependency_override_appeal_dependency_override_appeal.generated_Date_1_init0 = f
             
 if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+     /* var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -1122,8 +1055,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);
-        this.value = date;
+        var date = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+        this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1982,11 +1915,11 @@ if (formType.value=="CDA" && (Instruction1.value === null || Instruction2.value 
  } else if (formType.value=="FAFSA" && (FAFSAInstruction1.value === null || FAFSAInstruction2.value === null || FAFSAInstruction3.value === null)){
   	showErrorModal("Alert !", "Please check all the instructions");
   	guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].AppealPanels[0].GuidancePanelFAFSA[0]");
- } else if(Step1CB1.value === null && Step1CB2.value === null && Step1CB3.value === null && Step1CB4.value === null){
-		showErrorModal("Alert !", "Please enter the Step 1");
+ } else if(Step1CB1.value === null || Step1CB2.value === null || Step1CB3.value === null || Step1CB4.value === null){
+		showErrorModal("Alert !", "Please select all checkboxes");
 		guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].AppealPanels[0].InstructionsPanel[0]");
-} else if(Step2CB1.value === null && Step2CB2.value === null && Step2CB3.value === null){
-		showErrorModal("Alert !", "Please enter the Step 2");
+} else if(Step2CB1.value === null || Step2CB2.value === null || Step2CB3.value === null){
+		showErrorModal("Alert !", "Please select all checkboxes");
 		guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].AppealPanels[0].InstructionsPanel[0]");
 }
 else{
@@ -1997,7 +1930,7 @@ else{
 function submitAction(){
   aftiaDescCWID.value = HiddenStudentName.value + " " + cwid.value;
   EmailSubject.value = "Dependency Override Appeal Form - " + cwid.value;
-  HiddenStudentEmail.value = "soumya.ravindra@thoughtfocus.com";
+  //HiddenStudentEmail.value = "yjayaram@fullerton.edu";
 
 guideBridge.submit();
 }

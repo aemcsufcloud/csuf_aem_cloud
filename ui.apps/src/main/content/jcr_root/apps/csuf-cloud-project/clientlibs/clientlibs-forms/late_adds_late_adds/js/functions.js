@@ -265,13 +265,11 @@ debugger;
             //userValue = "testUserID";
             //}
 
-			userValue = "joelmoreno";
             $.ajax({
 
-                url: window.location.origin + "/bin/fullertonProxy",
                 type: 'GET',
+                url: '/bin/lateAddsUserLookUp',
                 data: {
-                    path: "lateAddsUserLookUp",
                     userID: userValue
                 },
 
@@ -302,7 +300,7 @@ debugger;
                             StudentCity.value = myresponse[0].CITY;
                             StudentState.value = myresponse[0].STATE;
                             ZipCode.value = myresponse[0].POSTAL;
-                            //StudentEmail.value = myresponse[0].PREF_EMAIL;
+                            StudentEmail.value = myresponse[0].PREF_EMAIL;
                             DegreeObjective.value = myresponse[0].DEGREE;
                             Major.value = myresponse[0].PROGRAMS;
 
@@ -402,7 +400,7 @@ debugger;
                                         StudentCity.value = myresponse[n].CITY;
                                         StudentState.value = myresponse[n].STATE;
                                         ZipCode.value = myresponse[n].POSTAL;
-                                        //StudentEmail.value = myresponse[n].PREF_EMAIL;
+                                        StudentEmail.value = myresponse[n].PREF_EMAIL;
                                         DegreeObjective.value = myresponse[n].DEGREE;
                                         Major.value = myresponse[n].PROGRAMS;
 
@@ -550,10 +548,9 @@ if(StageIndicator.value === null){
 	 
 		$.ajax({
 
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
+			type: 'GET', 
+			url: '/bin/lateAddsCWIDLookUp', 
 			data: {
-				path: "lateAddsCWIDLookUp",
 				cwid: userValue
 			},
 
@@ -912,10 +909,9 @@ if(StageIndicator.value === null){
 					  gifModal.style.display = "block";
 					  $.ajax({
 
-						  url: window.location.origin + "/bin/fullertonProxy",
-						  type: 'GET',
+						  type: 'GET', 
+						  url:'/bin/lateAddsCourseCatalogLookUp', 
 						  data: {
-							  path: "lateAddsCourseCatalogLookUp",
 							  ClassNumber: classNumberValue,
 							  STRM: semesterTakenValue
 						  },
@@ -929,7 +925,7 @@ if(StageIndicator.value === null){
 
 							  if(myresponse.length === 1 && myresponse[0] != null){                    
 									  //SemesterTaken.value = myresponse[0].STRM; 
-									  SemesterTaken.value = "Spring 2026"; // changed from Fall 2024 to Spring 2025 on 02052025
+									  SemesterTaken.value = "Fall 2026"; // changed from Fall 2024 to Spring 2025 on 02052025
 									  DepartmentCourse.value = myresponse[0].CRSE_NAME;                            	 							 
 									  ScheduleNumber.value = myresponse[0].CRSE_ID;              		
 									  NumberOfUnits.value = myresponse[0].UNITS_MINIMUM;debugger;
@@ -1032,7 +1028,7 @@ if(StageIndicator.value === null){
 											  rButtonStatus = false;
 										  } else {
 												if(myresponse[n] != null){
-													HiddenSemesterTaken.value = "Spring 2026"; // changed from Fall 2024 to Spring 2025 on 02052025
+													HiddenSemesterTaken.value = "Fall 2026"; // changed from Fall 2024 to Spring 2025 on 02052025
 													HiddenDepartmentCourse.value = myresponse[n].CRSE_NAME;
 													//console.log("Course value from nth element" + DepartmentCourse.value);
 													HiddenScheduleNumber.value = myresponse[n].CRSE_ID;                                                 	
@@ -2371,6 +2367,104 @@ alert("error block="+error);
 	}
 }
 /**
+ * @function late_adds_late_adds.generated_generateDOR_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+late_adds_late_adds.generated_generateDOR_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value !== null){
+this.visible = true;
+}else{
+  this.visible = false;
+}
+        }
+	}
+}
+/**
+ * @function late_adds_late_adds.generated_generateDOR_click0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+late_adds_late_adds.generated_generateDOR_click0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(StageIndicator.value !== null){
+getPdf();
+}
+function getPdf() {
+    console.log("in view pdf");
+    window.guideBridge.getDataXML({
+        success: function(result) {
+            var jsonData = new FormData();
+            jsonData.append('data', result.data.replace(/&amp;/g, 'and'));
+            jsonData.append('formPath', '/content/forms/af/late-adds/late-adds');
+            jsonData.append('fileName', StudentFirstName.value + "_" + StudentLastName.value + "(" + StudentCWID.value + ")" + "_Late_Add_Request_Form_" + Date.now());          
+            console.log("jsonData: " + jsonData);
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/bin/getDoR', true);
+            xhr.responseType = 'blob';	
+            xhr.send(jsonData);	
+            xhr.onload  = function () {
+                if (this.status === 200) {
+                    var filename = "";
+                    var disposition = xhr.getResponseHeader('Content-Disposition');
+                    if (disposition && disposition.indexOf('attachment') !== -1) {
+                        var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                        var matches = filenameRegex.exec(disposition);
+                        if (matches !== null && matches[1]) filename = matches[1].replace(/['"]/g, '');
+                    }
+                    var type = xhr.getResponseHeader('Content-Type');
+
+                    var blob;
+                    if (typeof File === 'function') {
+                        try {
+                            blob = new File([this.response], filename, { type: type });
+                        } catch (e) { /* Edge */ }
+                    }
+                    if (typeof blob === 'undefined') {
+                        blob = new Blob([this.response], { type: type });
+                    }
+
+                    if (typeof window.navigator.msSaveBlob !== 'undefined') {
+                        // IE workaround for "HTML7007: One or more blob URLs were revoked by closing the blob for which they were created. These URLs will no longer resolve as the data backing the URL has been freed."
+                        window.navigator.msSaveBlob(blob, filename);
+                    } else {
+                        var URL = window.URL || window.webkitURL;
+                        var downloadUrl = URL.createObjectURL(blob);
+
+                        if (filename) {
+                            // use HTML5 a[download] attribute to specify filename
+                            var a = document.createElement("a");
+                            // safari doesn't support this yet
+                            if (typeof a.download === 'undefined') {
+                                window.location = downloadUrl;
+                            } else {
+                                a.href = downloadUrl;
+                                a.download = filename;
+                                document.body.appendChild(a);								
+                                a.click();
+                            }
+                        } else {
+                            window.location = downloadUrl;
+                        }
+                        setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 100); // cleanup
+                    }
+                }
+            };	      
+        },
+        error: function(guideResultObject) {
+            console.log("got error");
+        },
+        guideState: null,
+        boundData: true
+    });
+}
+        }
+	}
+}
+/**
  * @function late_adds_late_adds.generated_submit1589890835750_click0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -2378,9 +2472,9 @@ alert("error block="+error);
 late_adds_late_adds.generated_submit1589890835750_click0 = function (scope) {
     with(this) {
         with(scope) {
-            aftiaDescCWID.value = StudentFirstName.value +", " + StudentLastName.value + " " + StudentCWID.value;
+            aftiaDescCWID.value = StudentFirstName.value + " " + StudentLastName.value + " " + StudentCWID.value;
 
-HiddenEmailSubject.value = "Test - Petition For Late Addition Of Classes - " + StudentCWID.value;
+HiddenEmailSubject.value = "Petition For Late Addition Of Classes - " + StudentCWID.value;
 
 if(RecordsAction.value =="1" || EIPGroupAction.value == "1"){
 	LateAddsDecision.value = "Approval";   
@@ -2390,8 +2484,8 @@ else if(RecordsAction.value =="0" || EIPGroupAction.value == "0"){
 }
 
 //var testEmail = "ajeet.chhonkar@thoughtfocus.com";
-var testEmail = "yjayaram@fullerton.edu";
-StudentEmail.value = testEmail; 
+//var testEmail = "yjayaram@fullerton.edu";
+//StudentEmail.value = testEmail; 
 
 function modifyJsonArray(){ 
 
@@ -2418,10 +2512,10 @@ function modifyJsonArray(){
                 jsonArray[jsonArrayCount]["COURSE_START_DATE"] = ((courseStartDate === null) ? '' : courseStartDate);  
                 jsonArray[jsonArrayCount]["MINI_OR_SHORT_COURSE"] = ((miniOrShortCourse === null) ? '' : miniOrShortCourse);  
                 jsonArray[jsonArrayCount]["MINI_OR_SHORT_COURSE_DATE"] = ((miniOrShortCourseDate === null) ? '' : miniOrShortCourseDate); 
-              	jsonArray[jsonArrayCount]["STRM"] = "Spring 2026"; //changed from Fall 2024 to Spring 2025 on 02052025
-              	jsonArray[jsonArrayCount]["INSTR_EMAIL"] = testEmail;
+              	jsonArray[jsonArrayCount]["STRM"] = "Fall 2026"; //changed from Fall 2024 to Spring 2025 on 02052025
+              	/*jsonArray[jsonArrayCount]["INSTR_EMAIL"] = testEmail;
                 jsonArray[jsonArrayCount]["CHAIR_EMAIL"] = testEmail;
-                jsonArray[jsonArrayCount]["DEAN_EMAIL"] = testEmail;
+                jsonArray[jsonArrayCount]["DEAN_EMAIL"] = testEmail;*/
 			}
 		}
 	}

@@ -323,9 +323,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID;
-               HiddenStudentEmail.value = "soumya.ravindra@thoughtfocus.com"; 
-               // HiddenStudentEmail.value = "anupama.dhar@thoughtfocus.com";
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -516,8 +514,8 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
             dataType: 'json',
             success: function(myresponse) {
                 if (myresponse.length >= 1) {
-                   // showErrorModal("Alert!", "Duplicate submissions are not allowed");
-                   // submit1575264176703.enabled = false;
+                    showErrorModal("Alert!", "Duplicate submissions are not allowed");
+                    submit1575264176703.enabled = false;
                 }
 
             },
@@ -602,7 +600,7 @@ parent_business_supplement_form_parent_business_supplement_form.generated_Date_1
              this.enabled = false;
 if(StageIndicator.value === null){
 	 
-      var dateString = new Date().toLocaleString("en-US", {
+  /*    var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -610,8 +608,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1384,9 +1382,8 @@ parent_business_supplement_form_parent_business_supplement_form.generated_staffS
 parent_business_supplement_form_parent_business_supplement_form.generated_WorkflowInstanceID_init0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
-if(StageIndicator.value !== null){
-  	debugger;
+            if(StageIndicator.value !== null){
+  	
   	var wId = localStorage.getItem("workItemId");
   	console.log("=workItemID=== " + wId);
 	//if(this.value !== null){
@@ -1394,7 +1391,7 @@ if(StageIndicator.value !== null){
   		var adobeSignDocumentName = 'Parent_Business_Supplement_Form_Adobe_Sign.pdf';		
 		var requestURL = '/bin/getInboxItemDetails?action=ADOBE_SIGN_DOCUMENT_ATTACHMENT&workItemId=' + wId + '&signedDocument=' + adobeSignDocumentName + '&workflowInstanceId=' + encodeURIComponent(instance);  		
 		console.log(requestURL);
-  debugger;
+  
 		$.ajax({
 			type: "GET",
 			contentType: "application/pdf; charset=utf-8",
@@ -1550,11 +1547,10 @@ parent_business_supplement_form_parent_business_supplement_form.generated_submit
 function submitAction() {
 if(StageIndicator.value === null){
   aftiaDescCWID.value = HiddenStudentName.value+" "+cwid.value;
-  EmailSubject.value = "Adobe Sign Test - Parent Business Supplement Form - "+cwid.value;
+  EmailSubject.value = "Parent Business Supplement Form - "+cwid.value;
   
- documentNameForAdobeSign.value = "Adobe Sign Test - Parent Business Supplement Form  - "+formCode.value;
+ documentNameForAdobeSign.value = "Parent Business Supplement Form  - "+formCode.value;
 }
- HiddenStudentEmail.value = "soumya.ravindra@thoughtfocus.com";
  guideBridge.submit();
 }
 

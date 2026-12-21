@@ -83,8 +83,8 @@ function getStudentDetails(userValue) {
                 cwid.value = response[0].EMPLID;
                 //studentIDNumber.value = response[0].student_ID;
                 studentCWID.value = response[0].EMPLID;
-               // HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
+               // HiddenStudentEmail.value = "yjayaram@fullerton.edu";
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -501,9 +501,7 @@ function getStudentDetails(userValue) {
                 cwid.value = response[0].EMPLID;
                 //studentIDNumber.value = response[0].student_ID;
                 studentCWID.value = response[0].EMPLID;
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
-               // HiddenStudentEmail.value = "thamizhvanan.sathiyamoorthy@thoughtfocus.";
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -654,7 +652,7 @@ function getFAFSAFinancialAidYear(aidYearValue) {
    var financialAidYearVal = financialAidYear;
    var taxFilingYear = aidYear.value - 3;
    var taxFilingAidYear = aidYear.value;
-  debugger;
+ 
   var formCodeTextVal = "<p><b>"+formCode.value+"</b></p>";
   var titleTextVal = "<p><b>STUDENT (AND SPOUSE) "+taxFilingYear+" W-2 STATEMENT ("+financialAidYear.value+")</b></p>";
   var textOneVal = "<p>Additional information is needed before we can continue with the processing of the ".concat(aidYearValue).concat(" Free Application for Federal Student Aid (FAFSA).<i> Incomplete documents will not be returned. They will be disposed of in a secure manner, per university policy. This will delay processing.</i></p>");
@@ -755,6 +753,7 @@ function checkforDuplicateSubmissions(formCodeVal,financialAidYearVal) {
         });
     }
 }
+
         }
 	}
 }
@@ -792,7 +791,7 @@ student_w2_statement_student_w2_statement.generated_Date_1_init0 = function (sco
         with(scope) {
             if (StageIndicator.value === null) {
     this.enabled = false;
-    var dateString = new Date().toLocaleString("en-US", {
+   /* var dateString = new Date().toLocaleString("en-US", {
 
         timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
     }).replace(/[^ -~]/g, ' ');
@@ -801,7 +800,8 @@ student_w2_statement_student_w2_statement.generated_Date_1_init0 = function (sco
     var curyearMonth = dateObject.getMonth() + 1;
     var curyearDay = dateObject.getDate();
     var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-    Date_1.value = d;
+    Date_1.value = d;*/
+    Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -1164,7 +1164,7 @@ student_w2_statement_student_w2_statement.generated_supportDoc2_valueCommit0 = f
     var filePath = supportDoc2.fileAttachment.value;
     var extension = filePath.substring(filePath.lastIndexOf(".") + 1, filePath.length);
     extension = extension.toLowerCase();
-    var format = /[`~*+:’'?<>-|.,&{}#!@$%^=;\[\]\s()]/;
+    var format = /[&{}#!@$%^=;\[\]]/;
     if (format.test(supportDoc2.fileAttachment.value) === true) {
         var doc2NewName = ((filePath.replace(/[.](?=.*[.])/g, "_")).replace(/\s+/g, '_')).replace(/`|’|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g, '_');
         supportDoc2.fileAttachment.value = doc2NewName;
@@ -1192,7 +1192,7 @@ student_w2_statement_student_w2_statement.generated_supportDoc3_valueCommit0 = f
     var filePath = supportDoc3.fileAttachment.value;
     var extension = filePath.substring(filePath.lastIndexOf(".") + 1, filePath.length);
     extension = extension.toLowerCase();
-    var format = /[`~*+:’'?<>-|.,&{}#!@$%^=;\[\]\s()]/;
+    var format = /[&{}#!@$%^=;\[\]]/;
     if (format.test(supportDoc3.fileAttachment.value) === true) {
         var doc2NewName = ((filePath.replace(/[.](?=.*[.])/g, "_")).replace(/\s+/g, '_')).replace(/`|’|~|\*|\+|\:|'|\?|<|>|\,|#|\(|\)|-|&|!|@|{|}|\$|%|\^|\;|\[|\]|=/g, '_');
         supportDoc3.fileAttachment.value = doc2NewName;
@@ -1439,9 +1439,8 @@ student_w2_statement_student_w2_statement.generated_submit1608529416101_click0 =
 function submitAction() {
     aftiaDescCWID.value = firstName.value + " " + lastName.value + " " + cwid.value;
     EmailSubject.value = "Student W-2 Statement - (" + cwid.value + ")";
-   // var testEmail = "thamizhvanan.sathiyamoorthy@thoughtfocus.com";
-    var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-    HiddenStudentEmail.value = testEmail;
+    //var testEmail = "yjayaram@fullerton.edu";
+    //HiddenStudentEmail.value = testEmail;
     guideBridge.submit();
 }
         }

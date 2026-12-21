@@ -20,15 +20,9 @@ authorization_for_release_of_driver_record_information_authorizartion_for_releas
 				workflow_initiator.value = userValue;
 
                   $.ajax({
-					/*type: 'GET',
+					type: 'GET',
 					url: "/bin/getEvaluationFormDataCHRSID",
 					data: {
-						action: "EMP_DETAILS"
-					},*/
-					url: window.location.origin + "/bin/fullertonProxy",
-					type: 'GET',
-					data: {
-						path: "getEvaluationFormDataCHRSID",
 						action: "EMP_DETAILS"
 					},
 					dataType: 'json',
@@ -49,8 +43,8 @@ authorization_for_release_of_driver_record_information_authorizartion_for_releas
                             DeptID.value = myresopnse[0].DEPTID;
                            // Department.value = myresopnse[0].DEPTNAME;
                             Division.value = myresopnse[0].DIVSION;                           
-						//	InitiatorEmail.value = myresopnse[0].EMAILID;
-                          InitiatorEmail.value = "csufaemform@gmail.com";
+							InitiatorEmail.value = myresopnse[0].EMAILID;
+                          
 							InitiatorUserID.value = myresopnse[0].EMP_USERID;
 							InitiatorName.value = myresopnse[0].FIRST_NAME + " " + myresopnse[0].LAST_NAME;
                             SSOlogin.value = myresopnse[0].FIRST_NAME + " " + myresopnse[0].LAST_NAME;
@@ -67,11 +61,12 @@ authorization_for_release_of_driver_record_information_authorizartion_for_releas
                             col.push("LAST_NAME");
                             col.push("FIRST_NAME");
                             col.push("DEPTID");
+                        	col.push("DEPTNAME");
 
                             var table = document.createElement("table");
                             table.id = "tb";
                             var tr = table.insertRow(-1);
-                            var headings = ["", "Emp ID", "Last Name", "First Name", "Dept ID"];
+                            var headings = ["", "Emp ID", "Last Name", "First Name", "Dept ID", "Dept Name"];
                             for (var j = 0; j < headings.length; j++) {
                                 var th = document.createElement("th");
                                 th.innerHTML = headings[j];
@@ -127,8 +122,8 @@ authorization_for_release_of_driver_record_information_authorizartion_for_releas
                             DeptID.value = myresopnse[n].DEPTID;
                            // Department.value = myresopnse[n].DEPTNAME;
                             Division.value = myresopnse[n].DIVSION;                           
-						//	InitiatorEmail.value = myresopnse[n].EMAILID;
-                          InitiatorEmail.value = "csufaemform@gmail.com";
+							InitiatorEmail.value = myresopnse[n].EMAILID;
+                          
 							InitiatorUserID.value = myresopnse[n].EMP_USERID;
 							InitiatorName.value = myresopnse[n].FIRST_NAME + " " + myresopnse[n].LAST_NAME;
                             SSOlogin.value = myresopnse[n].FIRST_NAME + " " + myresopnse[n].LAST_NAME;
@@ -405,14 +400,8 @@ authorization_for_release_of_driver_record_information_authorizartion_for_releas
             this.enabled = false;
 if (StageIndicator.value === null) {
     $.ajax({
-        /*type: 'GET',
-        url: "/bin/getCaseID",*/
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
-	
+        type: 'GET',
+        url: "/bin/getCaseID",
         dataType: 'json',
         success: function(myresponse) {
             CaseId.value = myresponse.CASEID;
@@ -532,20 +521,14 @@ debugger;
 		if((this.value !== "Please select the city") && (this.value !== null)){
            $.ajax({
 
-                /*type: 'GET', 
+                type: 'GET', 
+
                 url:"/bin/authorizationServlet",
+
                data:  {           
                  action: "CITY_DETAILS",
                  county:this.value
-                  },*/
-				  
-				  url: window.location.origin + "/bin/fullertonProxy",
-					type: 'GET',
-					data: {
-						path: "authorizationServlet",
-						action: "CITY_DETAILS",
-						county:this.value
-					},
+                  },
 
                 dataType: 'json',
 
@@ -592,21 +575,12 @@ authorization_for_release_of_driver_record_information_authorizartion_for_releas
 if (StageIndicator.value === null) {
     if (this.value && this.value !== "Please select the county") {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/authorizationServlet",
             data: {
                 action: "CITY_DETAILS",
                 county: this.value // county selected
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "authorizationServlet",
-				 action: "CITY_DETAILS",
-                county: this.value
-			},
-	
+            },
             dataType: 'json',
             success: function (myresponse) {
                 
@@ -723,20 +697,14 @@ debugger;
 		if((this.value !== "Please select the city") && (this.value !== null)){
            $.ajax({
 
-                /*type: 'GET', 
+                type: 'GET', 
+
                 url:"/bin/authorizationServlet",
+
                data:  {           
                  action: "CITY_DETAILS",
                  county:this.value
-                  },*/
-				  
-				  url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "authorizationServlet",
-					action: "CITY_DETAILS",
-					 county:this.value
-				},
+                  },
 
                 dataType: 'json',
 
@@ -781,19 +749,12 @@ authorization_for_release_of_driver_record_information_authorizartion_for_releas
             if(StageIndicator.value === "ToUPDOne") {
     if (this.value !=="" && this.value !== "Please select the county") {
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/authorizationServlet",
             data: {
                 action: "CITY_DETAILS",
                 county: this.value // selected county
-            },*/
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "authorizationServlet",
-				action: "CITY_DETAILS"
-				county: this.value
-			},
+            },
             dataType: 'json',
             success: function (myresponse) {
                 if (myresponse && myresponse.length > 0) {
@@ -1170,21 +1131,14 @@ debugger;
 		if((this.value !== "Please select the county") && (this.value !== null)){
            $.ajax({
 
-                /*type: 'GET', 
+                type: 'GET', 
 
                 url:"/bin/authorizationServlet",
 
                data:  {           
                  action: "COUNTY_DETAILS"
                 //deptName: this.value
-                  },*/
-				  
-				  url: window.location.origin + "/bin/fullertonProxy",
-					type: 'GET',
-					data: {
-						path: "authorizationServlet",
-						action: "COUNTY_DETAILS"
-					},
+                  },
 
                 dataType: 'json',
 
@@ -1235,21 +1189,15 @@ debugger;
     var appResult = [];
 		if((this.value !== "Please select the county") && (this.value !== null)){
            $.ajax({
-                /*type: 'GET', 
+
+                type: 'GET', 
 
                 url:"/bin/authorizationServlet",
 
                data:  {           
                  action: "COUNTY_DETAILS"
                 //deptName: this.value
-                  },*/
-				  
-				  url: window.location.origin + "/bin/fullertonProxy",
-					type: 'GET',
-					data: {
-						path: "authorizationServlet",
-						action: "COUNTY_DETAILS"
-					},
+                  },
 
                 dataType: 'json',
 
@@ -1299,17 +1247,11 @@ if (StageIndicator.value === null || StageIndicator.value === "ToInitiator") {
 
         if (this.value !== "Please select the county" && this.value !== null) {
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url: "/bin/authorizationServlet",
                 data: {
                     action: "COUNTY_DETAILS"
-                },*/
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "authorizationServlet",
-					action: "COUNTY_DETAILS"
-				},
+                },
                 dataType: 'json',
                 success: function (myresponse) {
                   
@@ -1357,18 +1299,12 @@ if(StageIndicator.value === "ToUPDOne") {
 
         if (this.value !== "Please select the county" && this.value !== null) {
             $.ajax({
-                /*type: 'GET',
+                type: 'GET',
                 url: "/bin/authorizationServlet",
                 data: {
                     action: "COUNTY_DETAILS"
                     // deptName: this.value (commented out)
-                },*/
-				url: window.location.origin + "/bin/fullertonProxy",
-				type: 'GET',
-				data: {
-					path: "authorizationServlet",
-					action: "COUNTY_DETAILS"
-				},
+                },
                 dataType: 'json',
                 success: function (myresponse) {
                    
@@ -1419,23 +1355,14 @@ var dept1 = DeptID.value;
 var union = unionCD.value;
 debugger;
 $.ajax({
-    /*type: 'GET',
+    type: 'GET',
     url: "/bin/getEvaluationFormDataCHRSID",
     data: {
         action: "SPE_MANAGER_DETAILS",
         cwid: cwid1,
         deptID: dept1,
         union_cd: union
-    },*/
-	url: window.location.origin + "/bin/fullertonProxy",
-	type: 'GET',
-	data: {
-		path: "getEvaluationFormDataCHRSID",
-		action: "SPE_MANAGER_DETAILS",
-        cwid: cwid1,
-        deptID: dept1,
-        union_cd: union
-	},
+    },
     dataType: 'json',
     success: function(myresopnse) {
 
@@ -1474,31 +1401,21 @@ var dept1 = DeptID.value;
 var union = unionCD.value;
 
 $.ajax({
-    /*type: 'GET',
+    type: 'GET',
     url: "/bin/getEvaluationFormDataCHRSID",
     data: {
         action: "SPE_MANAGER_DETAILS",
         cwid: cwid1,
         deptID: dept1,
         union_cd: union
-    },*/
-	url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getEvaluationFormDataCHRSID",
-			action: "SPE_MANAGER_DETAILS",
-			cwid: cwid1,
-			deptID: dept1,
-			union_cd: union
-		},
-						
+    },
     dataType: 'json',
     success: function(myresopnse) {
  
          if (myresopnse.length >= 1) {
            	for (var i = 0; i < myresopnse.length; i++) {
-		//SupervisorEmail.value = myresopnse[i].MANAGER_EMAIL_ID;
-             SupervisorEmail.value = "csufaemform@gmail.com";
+		SupervisorEmail.value = myresopnse[i].MANAGER_EMAIL_ID;
+             
          } 
          }
 
@@ -1598,20 +1515,13 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
                     var cwid = CWID.value;
 
                     $.ajax({
-                        /*type: 'GET',
+                        type: 'GET',
+
                         url: "/bin/getSubstituteFacultyData",
                         data: {
                             action: "SUB_FACULTY_CWID_LOOKUP",
                             cwid: cwid
-                        },*/
-						
-						url: window.location.origin + "/bin/fullertonProxy",
-						type: 'GET',
-						data: {
-							path: "getSubstituteFacultyData",
-							action: "SUB_FACULTY_CWID_LOOKUP",
-                            cwid: cwid
-						},
+                        },
 
                         dataType: 'json',
                         success: function(myresopnse) {
@@ -1905,7 +1815,7 @@ authorization_for_release_of_driver_record_information_authorizartion_for_releas
             
 if (StageIndicator.value === null) {
     aftiaDescCWID.value = InitiatorName.value + " " + cwid_initiator.value;
-    EmailSubject.value = "Test - Authorization For Release of Driver Record Information - " +  InitiatorName.value + " " + cwid_initiator.value;
+    EmailSubject.value = "Authorization For Release of Driver Record Information - " +  InitiatorName.value + " " + cwid_initiator.value;
 }
 
 

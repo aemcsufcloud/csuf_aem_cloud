@@ -323,10 +323,7 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 studentIDNumber.value = studentCWID;
                 cwid.value = studentCWID; 
-              HiddenStudentEmail.value = "soumya.ravindra@thoughtfocus.com"; 
-              //HiddenStudentEmail.value = "yjayaram@fullerton.edu";
-                //HiddenStudentEmail.value = "anupama.dhar@thoughtfocus.com";
-                //HiddenStudentEmail.value = response[0].PREF_EMAIL;
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -602,7 +599,7 @@ student_business_supplement_form_student_business_supplement_form.generated_Date
              this.enabled = false;
 if(StageIndicator.value === null){
 	 
-      var dateString = new Date().toLocaleString("en-US", {
+   /*   var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -610,25 +607,8 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
-}
-        }
-	}
-}
-/**
- * @function student_business_supplement_form_student_business_supplement_form.generated_Date_1_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-student_business_supplement_form_student_business_supplement_form.generated_Date_1_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger; 
-if(StageIndicator.value === null){
-	  this.enabled = false;
-
-  Date_1.value = getDateforAdaptiveForm();
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();;
 }
         }
 	}
@@ -1504,11 +1484,9 @@ student_business_supplement_form_student_business_supplement_form.generated_subm
 function submitAction() {
 if(StageIndicator.value === null){
   aftiaDescCWID.value = HiddenStudentName.value+" "+cwid.value;
-  EmailSubject.value = "Test - Student Business Supplement Form - "+cwid.value;
+  EmailSubject.value = "Student Business Supplement Form - "+cwid.value;
 
 }
-
- HiddenStudentEmail.value = "soumya.ravindra@thoughtfocus.com";
  guideBridge.submit();
 }
 

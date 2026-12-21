@@ -1000,8 +1000,8 @@ function getStudentDetails(userValue) {
                 HiddenStudentUserID.value = response[0].USERID;
                 cwid.value = response[0].EMPLID;
                 studentIDNumber.value = response[0].EMPLID;
-              //  HiddenStudentEmail.value = response[0].PREF_EMAIL;
-                HiddenStudentEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                HiddenStudentEmail.value = response[0].PREF_EMAIL;
+                //HiddenStudentEmail.value = "yjayaram@fullerton.edu";
                 HiddenStudentName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
 
                 if (cdaStudentName.value === null || cdaStudentName.value !== undefined) {
@@ -1369,7 +1369,7 @@ student_familysize_certification_student_family_size_certification.generated_Dat
         with(scope) {
             if(StageIndicator.value === null){
 	  this.enabled = false;
-      var dateString = new Date().toLocaleString("en-US", {
+   /*   var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, ' ');
@@ -1377,8 +1377,8 @@ student_familysize_certification_student_family_size_certification.generated_Dat
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
-  Date_1.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+  Date_1.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -2277,11 +2277,10 @@ function withRemoveValidation(){
 
 function submitAction(){
   aftiaDescCWID.value = firstName.value+ " " + lastName.value + " " + cwid.value;
-  EmailSubject.value = "Test - Student Family Size Certification - (" + cwid.value+")";
+  EmailSubject.value = "Student Family Size Certification - (" + cwid.value+")";
   
    //var testEmail = "daduong@fullerton.edu";
-  var testEmail = "shreyas.manjunatha@thoughtfocus.com";
-  HiddenStudentEmail.value = testEmail;  
+  //HiddenStudentEmail.value = testEmail;  
 
   guideBridge.submit();
 }

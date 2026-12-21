@@ -73,8 +73,7 @@ function populateStudentData() {
                 var graduateStatus = myresponse[0].ACAD_CAREER;
                 CampusID.value = myresponse[0].STUDENT_ID;
                 Name.value = firstName + " " + lastName;
-              //  Email.value = myresponse[0].STUDENT_EMAIL;
-                Email.value = "shreyas.manjunatha@thoughtfocus.com";
+                Email.value = myresponse[0].STUDENT_EMAIL;
                 //Email.value = "yjayaram@fullerton.edu";
                 Address.value = myresponse[0].ADDRESS1;
                 Phone.value = myresponse[0].STUDENT_PHONE;
@@ -159,8 +158,7 @@ function populateStudentData() {
                             var graduateStatus = myresponse[n].ACAD_CAREER;
                             CampusID.value = myresponse[n].STUDENT_ID;
                             Name.value = firstName + " " + lastName;
-                            Email.value = "shreyas.manjunatha@thoughtfocus.com";
-                           // Email.value = myresponse[n].STUDENT_EMAIL;
+                            Email.value = myresponse[n].STUDENT_EMAIL;
                            // Email.value = "yjayaram@fullerton.edu";
                             Address.value = myresponse[n].ADDRESS1;
                             Phone.value = myresponse[n].STUDENT_PHONE;
@@ -783,8 +781,18 @@ petition_for_retroactive_withdrawal_petition_for_retroactive_withdrawal.generate
     termCode = '2245';
 } else if (this.value == "Spring 2025") {
     termCode = '2253';
-} else if (this.value === null) {
+} else if (this.value == "Summer 2025") {
+    termCode = '2255';
+}  else if (this.value == "Fall 2025") {
+    termCode = '2257';
+}  else if (this.value === null) {
     termCode = null;
+} else if (this.value == "Winter 2026") {
+    termCode = '2261';
+} else if (this.value == "Spring 2026") {
+    termCode = '2263';
+} else if (this.value == "Summer 2026") {
+    termCode = '2265';
 }
 debugger;
 TermCode.value = termCode;
@@ -834,8 +842,8 @@ if (StageIndicator.value === null) {
                     CourseRow.instanceManager.instances[i].Grade.value = myresponse.COURSES[i].CURRENT_GRADE;
                     // CourseRow.instanceManager.instances[i].Grade.value = "WU";
                     CourseRow.instanceManager.instances[i].AssociateDeanName.value = myresponse.COURSES[i].DEAN_NAME;
-                   // CourseRow.instanceManager.instances[i].AssociateDeanEmailId.value = myresponse.COURSES[i].DEAN_EMAIL;
-                   CourseRow.instanceManager.instances[i].AssociateDeanEmailId.value = "shreyas.manjunatha@thoughtfocus.com"; 
+                    CourseRow.instanceManager.instances[i].AssociateDeanEmailId.value = myresponse.COURSES[i].DEAN_EMAIL;
+                   //CourseRow.instanceManager.instances[i].AssociateDeanEmailId.value = "soumya.ravindra@thoughtfocus.com"; 
                  //CourseRow.instanceManager.instances[i].AssociateDeanEmailId.value =  "yjayaram@fullerton.edu";
                     CourseRow.instanceManager.instances[i].AssociateDeanUserId.value = myresponse.COURSES[i].DEAN_USERID;
                   if(withdrawalType.value === "2"){
@@ -960,8 +968,8 @@ petition_for_retroactive_withdrawal_petition_for_retroactive_withdrawal.generate
             DeanUserID.value = myresponse[0].DEAN_USERID;
             DeanName.value = myresponse[0].DEAN_NAME;
             //DeanEmail.value = myresponse[0].DEAN_EMAIL;
-          // DeanEmail.value = "yjayaram@fullerton.edu";
-           DeanEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+           DeanEmail.value = "yjayaram@fullerton.edu";
+          // DeanEmail.value = "soumya.ravindra@thoughtfocus.com";
            DeanEmplID.value = myresponse[0].DEAN_EMPLID;
         }
     });
@@ -2105,7 +2113,7 @@ if (validationFlag === true) {
 if (validationFlag === true) {
     if (StageIndicator.value === null) {
         aftiaDescCWID.value = Name.value + " " + CampusID.value;
-        EmailSubject.value = "Test - Petition for Retroactive Withdrawal - " + CampusID.value;
+        EmailSubject.value = "Petition for Retroactive Withdrawal - " + CampusID.value;
     }
 
     //Set Course list, class number,class section
@@ -2137,19 +2145,19 @@ if (validationFlag === true) {
         }
     }
     //Set email address
-   // Email.value = "yjayaram@fullerton.edu";
-  //  var testEmail = "yjayaram@fullerton.edu";
+   /* Email.value = "yjayaram@fullerton.edu";
+    var testEmail = "yjayaram@fullerton.edu";
     
-   Email.value = "shreyas.manjunatha@thoughtfocus.com";
-    var testEmail = "shreyas.manjunatha@thoughtfocus.com";
+   Email.value = "soumya.ravindra@thoughtfocus.com";
+    var testEmail = "soumya.ravindra@thoughtfocus.com";
 
      var resultArray = JSON.parse(LookupResult.value);
     for (j = 0; j < resultArray.COURSES.length; j++) {
         resultArray.COURSES[j].DEAN_EMAIL = testEmail;
     }
-  CourseRow.AssociateDeanEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+  CourseRow.AssociateDeanEmailId.value = "yjayaram@fullerton.edu";
     LookupResult.value = JSON.stringify(resultArray);
-    console.log(LookupResult.value);
+    console.log(LookupResult.value);*/
 
 
     guideBridge.submit();

@@ -488,16 +488,15 @@ $.ajax({
                     EmpIDInitiator.value = myresopnse[0].EMPLID;
 					Empl_ID.value = myresopnse[0].EMPLID;
                   	EmpUserId.value = userID;
-                 //   EmpEmail.value = myresopnse[0].EMP_EMAIL_ID;
-                //    EmpEmail.value ="yjayaram@fullerton.edu";
-                    EmpEmail.value ="shreyas.manjunatha@thoughtfocus.com";
+                    EmpEmail.value = myresopnse[0].EMP_EMAIL_ID;
+                 //   EmpEmail.value ="yjayaram@fullerton.edu";
                     CSU_Agency_Unit.value = myresopnse[0].CSU_SCO_AGENCY;
                   	Ful_Division.value = myresopnse[0].FUL_DIVISION;
                     CHRSID.value = myresopnse[0].CSU_CHRS_ID;
                     CHRSID_Initiator.value = myresopnse[0].CSU_CHRS_ID;
                   	getManager(CHRSID.value,Dept_ID.value,EmpUnionCD.value);
-                    getPayrollTimekeeperData(Dept_ID.value,Ful_Division.value,Field_Value_1.value);
-                  	//getTimekeeperData(Dept_ID.value,Ful_Division.value,Unit.value,Field_Value_1.value);
+                  	getPayrollTimekeeperData(Dept_ID.value,Ful_Division.value,Field_Value_1.value);
+                    //getTimekeeperData(Dept_ID.value,Ful_Division.value,Unit.value,Field_Value_1.value);
                     //getAuthApproverData(Dept_ID.value,Ful_Division.value,CSU_Agency_Unit.value,Field_Value_2.value);
                     gifModal.style.display = "none";
 
@@ -579,9 +578,8 @@ $.ajax({
                               	EmpIDInitiator.value = myresopnse[n].EMPLID;
                               	Empl_ID.value = myresopnse[n].EMPLID;
                               	EmpUserId.value = userID;
-                    			//EmpEmail.value = myresopnse[n].EMP_EMAIL_ID;
-                              //  EmpEmail.value = "yjayaram@fullerton.edu";
-                               EmpEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                    			EmpEmail.value = myresopnse[n].EMP_EMAIL_ID;
+                             //   EmpEmail.value = "yjayaram@fullerton.edu";
                              	CSU_Agency_Unit.value = myresopnse[n].CSU_SCO_AGENCY;
                   				Ful_Division.value = myresopnse[n].FUL_DIVISION;
                                 CHRSID.value = myresopnse[n].CSU_CHRS_ID;
@@ -648,13 +646,11 @@ function getManager(chrsId,deptId,union_cd){
                   
                   
                    AuthApproverUserId.value = myresponse[0].MANAGER_USERID;
-        		 //  AuthApproverEmailId.value = myresponse[0].MANAGER_EMAIL_ID;
-                  // AuthApproverEmailId.value = "yjayaram@fullerton.edu";
-                   AuthApproverEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+        		   AuthApproverEmailId.value = myresponse[0].MANAGER_EMAIL_ID;
+                 //  AuthApproverEmailId.value = "yjayaram@fullerton.edu";
         		   AuthApproverName.value = myresponse[0].SupervisorName;
-				 //  SupEmail.value = myresponse[0].MANAGER_EMAIL_ID;
+				   SupEmail.value = myresponse[0].MANAGER_EMAIL_ID;
                  //  SupEmail.value = "yjayaram@fullerton.edu";
-                    SupEmail.value = "shreyas.manjunatha@thoughtfocus.com";
                 } 
                 
             }
@@ -679,12 +675,11 @@ function getPayrollTimekeeperData(deptId,division,fieldVal){
             success: function(myresponse) {
 
 
-                if (myresponse.length === 1) {
+                if (myresponse.length >= 1) {
                   
                     TimekeeperName.value = myresponse[0].NAME;
-                  //  TimekeeperEmailId.value = myresponse[0].EMAILID;
-                   // TimekeeperEmailId.value = "yjayaram@fullerton.edu";
-                     TimekeeperEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                    TimekeeperEmailId.value = myresponse[0].EMAILID;
+                  //  TimekeeperEmailId.value = "yjayaram@fullerton.edu";
                     TimekeeperUserId.value = myresponse[0].USERID;
 
                 } 
@@ -714,9 +709,8 @@ function getTimekeeperData(deptId,division,agencyUnit,fieldVal){
                 if (myresponse.length === 1) {
                   
                     TimekeeperName.value = myresponse[0].NAME;
-                  //  TimekeeperEmailId.value = myresponse[0].EMAILID;
-                   // TimekeeperEmailId.value = "yjayaram@fullerton.edu";
-                     TimekeeperEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                    TimekeeperEmailId.value = myresponse[0].EMAILID;
+                  //  TimekeeperEmailId.value = "yjayaram@fullerton.edu";
                     TimekeeperUserId.value = myresponse[0].USERID;
 
                 } 
@@ -770,10 +764,10 @@ special_consultant_timesheets_special_consultant_timesheet_2020.generated_MonthS
   monthSelected = MonthSelected.value;
   var resultArray = [];
   debugger;
-  if(YearSelected.value == "2025"){
+  if(YearSelected.value == "2026"){
   resultArray = getSelectedMonthDates(monthSelected,YearSelected.value);  
   }
-  if(YearSelected.value == "2024"){
+  if(YearSelected.value == "2025"){
   resultArray = getSelectedMonthDatesForLastYear(monthSelected,YearSelected.value);  
   }
   Day1.value = (resultArray[0][0]).trim();  
@@ -914,10 +908,10 @@ special_consultant_timesheets_special_consultant_timesheet_2020.generated_YearSe
   debugger;
   monthSelected = MonthSelected.value;
   var resultArray = [];
-  if(YearSelected.value == "2025"){
+  if(YearSelected.value == "2026"){
   resultArray = getSelectedMonthDates(monthSelected,YearSelected.value);  
   }
-  if(YearSelected.value == "2024"){
+  if(YearSelected.value == "2025"){
   resultArray = getSelectedMonthDatesForLastYear(monthSelected,YearSelected.value);  
   }
   debugger;
@@ -1036,6 +1030,7 @@ special_consultant_timesheets_special_consultant_timesheet_2020.generated_CHRSID
             if (StageIndicator.value === null && this.value === null) {
   this.mandatory=true;
 }
+
         }
 	}
 }
@@ -1095,8 +1090,7 @@ special_consultant_timesheets_special_consultant_timesheet_2020.generated_CHRSID
                             //Extension.value = myresopnse[0].Extenstion;
                             Class.value = myresopnse[0].Jobcode;
                             EmpUserId.value = myresopnse[0].EMP_USERID;
-                          //  EmpEmail.value = myresopnse[0].EMP_EMAIL_ID;
-                            EmpEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                            EmpEmail.value = myresopnse[0].EMP_EMAIL_ID;
                             CSU_Agency_Unit.value = myresopnse[0].CSU_SCO_AGENCY;
                             Ful_Division.value = myresopnse[0].FUL_DIVISION;
                             CHRSID.value = myresopnse[0].CSU_CHRS_ID;
@@ -1186,8 +1180,7 @@ special_consultant_timesheets_special_consultant_timesheet_2020.generated_CHRSID
                                         //Extension.value = myresopnse[n].Extenstion;
                                         Class.value = myresopnse[n].Jobcode;
                                         EmpUserId.value = myresopnse[n].EMP_USERID;
-                                       // EmpEmail.value = myresopnse[n].EMP_EMAIL_ID;
-                                        EmpEmail.value = "shreyas.manjunatha@thoughtfocus.com";
+                                        EmpEmail.value = myresopnse[n].EMP_EMAIL_ID;
                                         CSU_Agency_Unit.value = myresopnse[0].CSU_SCO_AGENCY;
                                         Ful_Division.value = myresopnse[0].FUL_DIVISION;
                                         CHRSID.value = myresopnse[n].CSU_CHRS_ID;
@@ -1268,13 +1261,11 @@ function getManager(chrsId, deptId, union_cd) {
 
 
                 AuthApproverUserId.value = myresponse[0].MANAGER_USERID;
-              //  AuthApproverEmailId.value = myresponse[0].MANAGER_EMAIL_ID;
-               // AuthApproverEmailId.value = "yjayaram@fullerton.edu";
-                AuthApproverEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                AuthApproverEmailId.value = myresponse[0].MANAGER_EMAIL_ID;
+              //  AuthApproverEmailId.value = "yjayaram@fullerton.edu";
                 AuthApproverName.value = myresponse[0].SupervisorName;
-              //  SupEmail.value = myresponse[0].MANAGER_EMAIL_ID;
+                SupEmail.value = myresponse[0].MANAGER_EMAIL_ID;
               //  SupEmail.value =  "yjayaram@fullerton.edu";
-               SupEmail.value =  "shreyas.manjunatha@thoughtfocus.com";
             }
 
         }
@@ -1297,18 +1288,12 @@ function getPayrollTimekeeperData(deptId, division, fieldVal) {
             },
             dataType: 'json',
             success: function(myresponse) {
-
-
-                if (myresponse.length === 1) {
-
+                if (myresponse.length >= 1) {
                     TimekeeperName.value = myresponse[0].NAME;
-                   // TimekeeperEmailId.value = myresponse[0].EMAILID;
-                   // TimekeeperEmailId.value = "yjayaram@fullerton.edu";
-                     TimekeeperEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                    TimekeeperEmailId.value = myresponse[0].EMAILID;
+                    // TimekeeperEmailId.value = "yjayaram@fullerton.edu";
                     TimekeeperUserId.value = myresponse[0].USERID;
-
                 }
-
             }
         });
     }
@@ -1335,9 +1320,8 @@ function getTimekeeperData(deptId, division, agencyUnit, fieldVal) {
                 if (myresponse.length === 1) {
 
                     TimekeeperName.value = myresponse[0].NAME;
-                   // TimekeeperEmailId.value = myresponse[0].EMAILID;
+                    TimekeeperEmailId.value = myresponse[0].EMAILID;
                    // TimekeeperEmailId.value = "yjayaram@fullerton.edu";
-                     TimekeeperEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
                     TimekeeperUserId.value = myresponse[0].USERID;
 
                 }
@@ -1720,8 +1704,8 @@ if (this.value == 1) {
         }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
-        var curyearMonth = dateObject.getMonth() + 1;
-        var curyearDay = dateObject.getDate();
+        var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+        var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
         DateEmpSign.value = d;
 
@@ -1793,8 +1777,8 @@ if (this.value == 1) {
         }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
-        var curyearMonth = dateObject.getMonth() + 1;
-        var curyearDay = dateObject.getDate();
+        var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+        var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
         DateTimekeeperSign.value = d;
 
@@ -1842,8 +1826,8 @@ if (this.value == 1) {
         }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
-        var curyearMonth = dateObject.getMonth() + 1;
-        var curyearDay = dateObject.getDate();
+        var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+        var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
         DateSupSign.value = d;
 
@@ -1915,8 +1899,8 @@ if (this.value == 1) {
         }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
-        var curyearMonth = dateObject.getMonth() + 1;
-        var curyearDay = dateObject.getDate();
+        var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+        var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
         DatePayrollSign.value = d;
 
@@ -2083,18 +2067,18 @@ handleDraftSave(this);
 special_consultant_timesheets_special_consultant_timesheet_2020.generated_submit1594880817645_click0 = function (scope) {
     with(this) {
         with(scope) {
-            EmailSubject.value = "Test - Special Consultant Timesheet - " + Last_Name.value + ", " + First_Name.value + " ("+Empl_ID.value+" "+CHRSID.value+")";
+            EmailSubject.value = "Special Consultant Timesheet - " + Last_Name.value + ", " + First_Name.value + " ("+Empl_ID.value+" "+CHRSID.value+")";
 
-
-
-//var testEmail = "Chaitanya.sai@thoughtfocus.com";
-var testEmail = "shreyas.manjunatha@thoughtfocus.com";
+/*
+//var testEmail = "ajeet.chhonkar@thoughtfocus.com";
+//var testEmail = "ram.singh@thoughtfocus.com";
+var testEmail = "yjayaram@fullerton.edu";
 
 EmpEmail.value =testEmail;
 SupEmail.value = testEmail;
 TimekeeperEmailId.value = testEmail;
 AuthApproverEmailId.value = testEmail;
-
+*/
 
 var dateString = new Date().toLocaleString("en-US", {
 		
@@ -2102,8 +2086,8 @@ var dateString = new Date().toLocaleString("en-US", {
         }).replace(/[^ -~]/g, ' ');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
-        var curyearMonth = dateObject.getMonth() + 1;
-        var curyearDay = dateObject.getDate();
+        var curyearMonth = (dateObject.getMonth() + 1 < 10 ? '0' : '') + (dateObject.getMonth() + 1);
+        var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
         var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
 InitiatedDate.value  =  d;
 aftiaDescCWID.value = Empl_ID.value +" " + First_Name.value +" "+Last_Name.value;

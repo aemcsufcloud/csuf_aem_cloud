@@ -8,12 +8,12 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_gui
         with(scope) {
             if (StageIndicator.value === null) {
   // added below lines on 5/1/2024 to disable form 
-   /* showErrorModal("Alert!","The submission deadline has passed!");
+    showErrorModal("Alert!","The submission deadline has passed!");
     generateDOR.visible = false;
     reset1600234675625.visible = false;
     saveguidedraft1629881233615.visible = false;
     submit1600234699256.visible = false;
-    this.enabled = false;*/
+    this.enabled = false;
     
     AgreementDetails.enabled = true;
     AgreementDetails.visible = true;
@@ -91,22 +91,6 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_gui
         type: 'GET',
         url: "/bin/getLoggedInUserDetails",
         dataType: 'json',
-		
-		/*type: 'GET',
-			data: {
-				path: "getPilotSummerWorkSchedule",
-				action: "EMPLOYEE_CWID_LOOKUP",
-				cwid: cwid
-			},*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getPilotSummerWorkSchedule",
-				action: "EMPLOYEE_CWID_LOOKUP",
-				cwid: cwid
-			},
-			
         success: function(myresopnse) {
             var userValue = myresopnse.userId;
             workflow_initiator.value = userValue;
@@ -129,18 +113,11 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_gui
         with(scope) {
             if (StageIndicator.value === null) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getEvaluationFormData",
         data: {
             action: "EMP_DETAILS"
-        },*/
-		
-		type: 'GET',
-			data: {
-				path: "getEvaluationFormData",
-				action: "EMP_DETAILS"
-			},
-
+        },
         dataType: 'json',
         success: function(myresopnse) {
             if (myresopnse.length == 1) {
@@ -200,22 +177,12 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
     var cwid = "";
   var chrsID = this.value;
       $.ajax({
-		  
-		url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "chrsIDUpdateServlet",
-				action: "STUDENT_TIMESHEET_EMP_DETAILS_CHRSID",
-				chrsId: chrsID
-				
-			},
-
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/chrsIDUpdateServlet",
         data: {
             action: "STUDENT_TIMESHEET_EMP_DETAILS_CHRSID",
             chrsId: chrsID
-        },*/
+        },
         dataType: 'json',
         success: function(myresopnse) {
           if(myresopnse.length >= 1){
@@ -239,19 +206,12 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
 
 function getData(cwid){
    $.ajax({
-       /* type: 'GET',
+        type: 'GET',
         url: "/bin/getPilotSummerWorkSchedule",
         data: {
             action: "EMPLOYEE_CWID_LOOKUP",
             cwid: cwid
-        },*/
-			type: 'GET',
-			data: {
-				path: "getPilotSummerWorkSchedule",
-				action: "EMPLOYEE_CWID_LOOKUP",
-				cwid: cwid
-			},
-			
+        },
         dataType: 'json',
         success: function(myresopnse) {
             var modal = document.getElementById('myModal');
@@ -513,21 +473,12 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
     var cwid = this.value;
 
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getPilotSummerWorkSchedule",
         data: {
             action: "EMPLOYEE_CWID_LOOKUP_CHRSID_UPDATED",
             cwid: cwid
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getPilotSummerWorkSchedule",
-			action: "EMPLOYEE_CWID_LOOKUP_CHRSID_UPDATED",
-			cwid: cwid
-		},
-		
+        },
         dataType: 'json',
         success: function(myresopnseData) {
             var modal = document.getElementById('myModal');
@@ -554,8 +505,8 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
                 Cwid.value = myresopnse[0].EMPLID;
                 EmployeeDivision.value = divname + "(" + divid + ")";
                 EmployeeUserId.value = myresopnse[0].EMP_USERID;
-               // EmployeeEmailId.value = myresopnse[0].EMAILID;
-                EmployeeEmailId.value = "mepacheco@FULLERTON.EDU";
+                EmployeeEmailId.value = myresopnse[0].EMAILID;
+               // EmployeeEmailId.value = "mepacheco@FULLERTON.EDU";
                 EmplId.value = myresopnse[0].CSU_CHRS_ID;
                 EmployeeFirstName.value = fname;
                 EmployeeLastName.value = lname;
@@ -669,8 +620,8 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
                                 Cwid.value = myresopnse[n].EMPLID;
                                 EmployeeDivision.value = divname + "(" + divid + ")";
                                 EmployeeUserId.value = myresopnse[n].EMP_USERID;
-                             //   EmployeeEmailId.value = myresopnse[n].EMAILID;
-                                 EmployeeEmailId.value = "mepacheco@FULLERTON.EDU";
+                                EmployeeEmailId.value = myresopnse[n].EMAILID;
+                                // EmployeeEmailId.value = "mepacheco@FULLERTON.EDU";
                                 EmplId.value = myresopnse[n].CSU_CHRS_ID;
                                 EmployeeFirstName.value = fname;
                                 EmployeeLastName.value = lname;
@@ -1444,19 +1395,11 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Man
     if (this.value == 1) {
         var uservalue;
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
                 action: "EMP_DETAILS"
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				path: "getEvaluationFormData",
-				action: "EMP_DETAILS"
-			},
-			
+            },
             dataType: 'json',
             success: function(myresopnse) {
                 var userValue = myresopnse[0].EMP_NAME;
@@ -1476,8 +1419,8 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Man
                 ManagerSignature.value = userValue;
                 ManagerSignDate.value = myresopnse[0].SERVER_DATE;
                 ManagerUserId.value = myresopnse[0].EMPUSERID;
-               // ManagerEmailId.value = myresopnse[0].EMAILID;
-                ManagerEmailId.value = "mepacheco@FULLERTON.EDU";
+                ManagerEmailId.value = myresopnse[0].EMAILID;
+               // ManagerEmailId.value = "mepacheco@FULLERTON.EDU";
                 ManagersName.value = userValue;
             },
             error: function(error) {
@@ -1532,19 +1475,11 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
     if (this.value == 1) {
         var uservalue;
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
                 action: "EMP_DETAILS"
-            },*/
-			
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				division: getEvaluationFormData,
-                action: "EMP_DETAILS"
-			},
-			
+            },
             dataType: 'json',
             success: function(myresopnse) {
                 var userValue = myresopnse[0].EMP_NAME;
@@ -1606,19 +1541,12 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
     if (this.value !== null) {
         var divisionVal = this.value;
         $.ajax({
-            /*type: 'GET',
+            type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
                 division: divisionVal,
                 action: "HR_COO_DATA"
-            },*/
-			url: window.location.origin + "/bin/fullertonProxy",
-			type: 'GET',
-			data: {
-				division: divisionVal,
-                action: "HR_COO_DATA"
-			},
-			
+            },
             dataType: 'json',
             success: function(myresopnse) {
                 HRCoordinatorUserId.value = myresopnse[0].USERID;
@@ -1676,14 +1604,14 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
            HRCoordinatorUserId.value = "mabadal";
            HRCoordinatorFirstName.value = "Matthew";
            HRCoordinatorLastName.value = "Badal";
-        //   HRCoordinatorEmailId.value = "mabadal@FULLERTON.EDU";
-           HRCoordinatorEmailId.value = "mepacheco@FULLERTON.EDU";
+           HRCoordinatorEmailId.value = "mabadal@FULLERTON.EDU";
+          // HRCoordinatorEmailId.value = "mepacheco@FULLERTON.EDU";
         }else if(divisionVal == "10239"){
            HRCoordinatorUserId.value = "jvarreola";
            HRCoordinatorFirstName.value = "Juanita";
            HRCoordinatorLastName.value = "Arreola";
-          // HRCoordinatorEmailId.value = "jvarreola@FULLERTON.EDU";
-           HRCoordinatorEmailId.value = "mepacheco@FULLERTON.EDU";
+           HRCoordinatorEmailId.value = "jvarreola@FULLERTON.EDU";
+          // HRCoordinatorEmailId.value = "mepacheco@FULLERTON.EDU";
         }
                
     } else {
@@ -1837,12 +1765,13 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_sub
             debugger;
 if (Cwid.value !== null) {
     aftiaDescCWID.value = Name.value + " " + Cwid.value;
-    EmailSubject.value = "Test - Summer 9/80 Work Schedule Request - " + Name.value + ", " + EmplId.value + ", " + EmplRcd.value + ", "+ Unit.value;
+    EmailSubject.value = "Summer 9/80 Work Schedule Request - " + Name.value + ", " + EmplId.value + ", " + EmplRcd.value + ", "+ Unit.value;
 }
-var email = "mepacheco@FULLERTON.EDU";
+/*var email = "mepacheco@FULLERTON.EDU";
+var email = "yjayaram@fullerton.edu";
 EmployeeEmailId.value = email;
 ManagerEmailId.value = email;
-HRCoordinatorEmailId.value = email;
+HRCoordinatorEmailId.value = email;*/
 
 guideBridge.submit();
 

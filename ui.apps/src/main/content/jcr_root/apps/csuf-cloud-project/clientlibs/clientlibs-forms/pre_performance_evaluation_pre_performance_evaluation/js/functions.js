@@ -300,7 +300,7 @@ $.ajax({
                       chrsId.value = myresopnse[0].CSU_CHRS_ID;
                       empEmailId.value = myresopnse[0].EMP_EMAIL_ID;
                      //empEmailId.value = "jaharmon@fullerton.edu";
-                empEmailId.value = "yjayaram@fullerton.edu";
+               // empEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
                       Supervisor.value=  myresopnse[0].SupervisorName;
 
                        
@@ -413,7 +413,7 @@ $.ajax({
                                     EmpRCD.value = myresopnse[n].EMPL_RCD;
                                     empEmailId.value = myresopnse[n].EMP_EMAIL_ID;
                                     //empEmailId.value = "jaharmon@fullerton.edu";
-                                    empEmailId.value = "yjayaram@fullerton.edu";
+                                    //empEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
                                    generateDOR.visible = true;
                                   getReviewPeriodDates();
                                     rButtonStatus = true;
@@ -529,7 +529,7 @@ success: function(myresopnse){
 ManagerUserID.value=myresopnse[0].MANAGER_EMP_USERID;
 ManagerEmailID.value=myresopnse[0].MANAGER_EMAIL_ID;  
  //  ManagerEmailID.value="jaharmon@fullerton.edu";
-ManagerEmailID.value="yjayaram@fullerton.edu"; 
+//ManagerEmailID.value="shreyas.manjunatha@thoughtfocus.com"; 
   }
  
 
@@ -1249,8 +1249,8 @@ noButton.onclick = function(event) {
 footerModal.appendChild(noButton);
 
 
-ManagerEmailID.value = "yjayaram@fullerton.edu";
-empEmailId.value = "yjayaram@fullerton.edu";
+/*ManagerEmailID.value = "yjayaram@fullerton.edu";
+empEmailId.value = "yjayaram@fullerton.edu";*/
 
 if (checkDataExist.value == "true") {
     confirmationModal.style.display = "block";

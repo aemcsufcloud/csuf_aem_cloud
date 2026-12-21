@@ -325,8 +325,7 @@ function getStudentDetails(userValue) {
                 StudentUserId.value = response[0].USERID;
                 SCwid.value = studentCWID;
                 cwid.value = studentCWID; 
-               // StudentEmailId.value = response[0].PREF_EMAIL;
-               StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentFullName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -637,7 +636,7 @@ student_pension_roll_over_student_pension_roll_over.generated_Date_1_init0 = fun
              this.enabled = false;
 if(StageIndicator.value === null){
 	 
-      var dateString = new Date().toLocaleString("en-US", {
+   /*   var dateString = new Date().toLocaleString("en-US", {
 		
             timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
         }).replace(/[^ -~]/g, '');
@@ -645,27 +644,9 @@ if(StageIndicator.value === null){
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);*/
+ this.value = getDateforAdaptiveForm();
 }
-        }
-	}
-}
-/**
- * @function student_pension_roll_over_student_pension_roll_over.generated_Date_1_init1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-student_pension_roll_over_student_pension_roll_over.generated_Date_1_init1 = function (scope) {
-    with(this) {
-        with(scope) {
-            debugger; 
-if(StageIndicator.value === null){
-	  this.enabled = false;
-
-  Date_1.value = getDateforAdaptiveForm();
-}
-
         }
 	}
 }
@@ -1035,14 +1016,14 @@ student_pension_roll_over_student_pension_roll_over.generated_submit157526417670
             if(StageIndicator.value === null){
   aftiaDescCWID.value = StudentFullName.value+" "+cwid.value;
   EmailSubject.value = "Student Pension Roll Over - "+cwid.value;
-  StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+  //StudentEmailId.value = "yjayaram@fullerton.edu";
 }
 
 if (InstructionsCb.value === null){
-   //  showErrorModal("Alert!", "Please check the checkbox in Instructions section");
+     showErrorModal("Alert!", "Please check the checkbox in Instructions section");
   	guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].InstructionsPanel[0].InstructionsCb[0]");
 }else if (IRSSignedCopyCB.value === null){
-    // showErrorModal("Alert!", "Please check the checkbox in Action to Complete section");
+     showErrorModal("Alert!", "Please check the checkbox in Action to Complete section");
   	guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].MainPanel[0].ActionToCompletePanel[0].IRSSignedCopyCB[0]");
 }else{
   guideBridge.submit();

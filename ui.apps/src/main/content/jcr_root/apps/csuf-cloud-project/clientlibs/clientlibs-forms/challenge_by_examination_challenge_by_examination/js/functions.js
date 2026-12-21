@@ -14,9 +14,9 @@ if (StageIndicator.value === null) {
         url: "/bin/getLoggedUserId",
         dataType: 'json',
         success: function(response) {
-            //var userValue = response.userId;
+            var userValue = response.userId;
           //var userValue = "leahcourtney";
-            var userValue = "lreyes21";
+           // var userValue = "lreyes21";
             WorkflowInitiator.value = userValue;
           getStudentDetails(userValue);
         },
@@ -29,21 +29,12 @@ if (StageIndicator.value === null) {
 //debugger;
 function getStudentDetails(userValue) {
     $.ajax({
-        /*type: 'GET',
+        type: 'GET',
         url: "/bin/getUniversityWithdrawalData",
         data: {
             action: "UNIVERSITY_WITHDRAWAL_DETAILS",
             userID: userValue
-        },*/
-		
-		url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getUniversityWithdrawalData",
-			action: "UNIVERSITY_WITHDRAWAL_DETAILS",
-            userID: userValue
-		},
-	
+        },
         dataType: 'json',
         success: function(response) {
   //        debugger;
@@ -54,8 +45,9 @@ function getStudentDetails(userValue) {
                 StudentLastName.value = response[0].STUDENT_LNAME;
                 StudentUserId.value = response[0].STUDENT_USERID;
                 StudentPhone.value = response[0].STUDENT_PHONE;                
-               // StudentEmail.value = "yjayaram@fullerton.edu";    
-                StudentEmail.value = "larthur@FULLERTON.EDU";
+              	StudentEmail.value = response[0].STUDENT_EMAIL;                
+              //StudentEmail.value = "yjayaram@fullerton.edu";    
+                //StudentEmail.value = "sharan.deep@thoughtfocus.com";
               	//StudentEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
                 
                 StudentFullName.value = StudentFirstName.value.trim() + " " + StudentLastName.value.trim();
@@ -108,10 +100,10 @@ challenge_by_examination_challenge_by_examination.generated_guideRootPanel_init1
                     if (StageIndicator.value === null) {
                       //  alert("1");
                       //var  userId = 'Nataliemiramontes';
-                       //var userId = userValue; 
-                       var userId = 'lreyes21';
+                       var userId = userValue; 
+                       //var userId = 'lreyes21';
                        // var typeOfWithdrawal = typeOfForm.value;
-                        var term = "2263";                
+                        var term = "2267";                
 						var lastTermChar = term.slice(-1);
 
                      	 var tblName = "";
@@ -124,22 +116,13 @@ challenge_by_examination_challenge_by_examination.generated_guideRootPanel_init1
                       
                         $.ajax({
 
-                            /*type: 'GET',
+                            type: 'GET',
                             url: "/bin/getChallengeByExamination",
                             data: {
                                 userId: userId,
                                 term: term,
                               	tblName: tblName
-                            },*/
-							
-							url: window.location.origin + "/bin/fullertonProxy",
-							type: 'GET',
-							data: {
-								path: "getChallengeByExamination",
-								userId: userId,
-                                term: term,
-                              	tblName: tblName
-							},
+                            },
 
                             dataType: 'json',
 
@@ -298,8 +281,8 @@ challenge_by_examination_challenge_by_examination.generated_guideRootPanel_init3
         with(scope) {
             if(StageIndicator.value === null){
   alert("Alert: The submission deadline has passed!");
-  //showErrorModal("Alert!","The submission deadline has passed!");
   debugger;
+  //showErrorModal("Alert!","The submission deadline has passed!");
   submit1607673526985.visible = false;
   var elements = document.getElementsByClassName('guideTopNavIcon');
     for (var i = 0; i < elements.length; i++) {
@@ -322,15 +305,8 @@ challenge_by_examination_challenge_by_examination.generated_CaseID_init0 = funct
 if(StageIndicator.value === null){
     $.ajax({
 
-      /*type: 'GET', 
-      url:"/bin/getCaseID",*/
-	  
-	  url: window.location.origin + "/bin/fullertonProxy",
-		type: 'GET',
-		data: {
-			path: "getCaseID"
-		},
-		
+      type: 'GET', 
+      url:"/bin/getCaseID",
       dataType: 'json',
 
       success: function(myresponse){            
@@ -992,103 +968,6 @@ guideBridge.setFocus(null,'nextItemDeep',true);
 challenge_by_examination_challenge_by_examination.generated_submit1607673526985_click0 = function (scope) {
     with(this) {
         with(scope) {
-            debugger;
-aftiaDescCWID.value = StudentFullName.value + " " + CWID.value;
-EmailSubject.value = " Test - Challenge by Examination Form - " + StudentFullName.value + " - " + CWID.value;
-
-var validationFlag = true;
-//Check atleast one course is selected or not
-if (validationFlag === true) {
-    var rowsCount = CourseRow.instanceManager.instanceCount;
-    var flag;
-    for (n = 0; n < rowsCount; n++) {
-        if (CourseRow.instanceManager.instances[n].SelectCB.value != "Yes") {
-            flag = 0;
-        } else {
-            flag = 1;
-            break;
-        }
-    }
-    if (flag === 0) {
-        validationFlag = false;
-        guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].ChallengePanels[0].courseDetailsPanel[0]");
-       showErrorModal("Alert!", "Please select the course(s) to challenge.");
-     
-   // }// else if(Instructions_CheckBox.value !== 1) {
-     //   validationFlag = false;
-      // guideBridge.setFocus("guide[0].guide1[0].guideRootPanel[0].ChallengePanels[0].InstructionsPanel[0].Instructions_CheckBox[0]");
-		//showErrorModal("Alert!", "Please check and understand policy for the course(s) to challenge.");
-    } else {
-        validationFlag = true;
-    }  
- }
-
-if (validationFlag === true) {
-//Set Course list, class number,class section
-var rowCount5 = CourseRow.instanceManager.instanceCount;
-if(rowCount5 > 0){
-  CourseNumberList.value = "";
-  ClassSectionList.value = "";
-  ClassNumberList.value = "";
-    for ( n = 0; n < rowsCount; n++) {
-     
-        if (CourseRow.instanceManager.instances[n].SelectCB.value == "Yes") {
-            if(CourseNumberList.value === null)
-             { 
-              CourseNumberList.value = CourseRow.instanceManager.instances[n].CourseNo.value;
-             }else{
-               CourseNumberList.value = (CourseNumberList.value+", ".concat(CourseRow.instanceManager.instances[n].CourseNo.value));
-             }
-            if(ClassSectionList.value === null)
-             { 
-              ClassSectionList.value = CourseRow.instanceManager.instances[n].SectionNo.value;
-             }else{
-               ClassSectionList.value = (ClassSectionList.value+", ".concat(CourseRow.instanceManager.instances[n].SectionNo.value));
-            }   
-          if(ClassNumberList.value === null)
-             { 
-              ClassNumberList.value = CourseRow.instanceManager.instances[n].ScheduleNo.value;
-             }else{
-              ClassNumberList.value = (ClassNumberList.value+", ".concat(CourseRow.instanceManager.instances[n].ScheduleNo.value));
-            } 
-        } 
-    }
-}
-//Set email address
-//StudentEmail.value = "yjayaram@fullerton.edu";
-//var testEmail = "yjayaram@fullerton.edu";
-
-StudentEmail.value = "larthur@FULLERTON.EDU";
-var testEmail = "larthur@FULLERTON.EDU";
-
-
-//StudentEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
-//var testEmail = "poornavivekraj.nagarajan@thoughtfocus.com";
-   
-  
-var resultArray = JSON.parse(LookupResult.value);
-for(j=0;j<resultArray.COURSES.length;j++){
-  resultArray.COURSES[j].CHAIR_EMAIL = testEmail;
-  resultArray.COURSES[j].INSTR_EMAIL = testEmail;
-}
-LookupResult.value = JSON.stringify(resultArray);
-console.log(LookupResult.value);
-
-
-}
-guideBridge.submit();
-
-        }
-	}
-}
-/**
- * @function challenge_by_examination_challenge_by_examination.generated_submit1607673526985_click1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-challenge_by_examination_challenge_by_examination.generated_submit1607673526985_click1 = function (scope) {
-    with(this) {
-        with(scope) {
             //debugger;
 aftiaDescCWID.value = StudentFullName.value + " " + CWID.value;
 EmailSubject.value = " Challenge by Examination Form - " + StudentFullName.value + " - " + CWID.value;
@@ -1162,7 +1041,7 @@ if(rowCount5 > 0){
 //StudentEmail.value = "poornavivekraj.nagarajan@thoughtfocus.com";
 //var testEmail = "poornavivekraj.nagarajan@thoughtfocus.com";
    
-  
+/*  
 var resultArray = JSON.parse(LookupResult.value);
 for(j=0;j<resultArray.COURSES.length;j++){
   resultArray.COURSES[j].CHAIR_EMAIL = testEmail;
@@ -1170,6 +1049,7 @@ for(j=0;j<resultArray.COURSES.length;j++){
 }
 LookupResult.value = JSON.stringify(resultArray);
 console.log(LookupResult.value);
+*/
 
 
 }

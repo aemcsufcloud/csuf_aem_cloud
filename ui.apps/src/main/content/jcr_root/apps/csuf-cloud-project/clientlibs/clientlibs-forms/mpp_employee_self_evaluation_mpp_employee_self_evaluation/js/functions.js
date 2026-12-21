@@ -304,7 +304,7 @@ if (formSaveStatus.value !== "1") {
                         EmpEmailID.value = empEmail;
                     }*/
                            EmpEmailID.value = myresopnse[0].EMAILID;
-                          EmpEmailID.value = "yjayaram@fullerton.edu";
+                          //EmpEmailID.value = "yjayaram@fullerton.edu";
                             empFullName.value = (EmpFirstNAme.value).concat(" " + EmpLastName.value);
                         } else {
                             saveguidedraft1563885586963.enabled = false;
@@ -406,7 +406,7 @@ if (formSaveStatus.value !== "1") {
                                     Range.value = myresopnse[n].GRADE;
                                     EmpRCD.value = myresopnse[n].EMPL_RCD;
                                     EmpEmailID.value = myresopnse[n].EMAILID; 
-                                 EmpEmailID.value = "yjayaram@fullerton.edu";                                   
+                               //  EmpEmailID.value = "yjayaram@fullerton.edu";                                   
                                     rButtonStatus = true;
                                     break;
                                 }
@@ -1230,8 +1230,8 @@ footerModal.appendChild(noButton);
 
 
 //comment this line for UAT/Prod release
-EmpEmailID.value = "yjayaram@fullerton.edu";
-SupervisorEmailID.value = "yjayaram@fullerton.edu";
+//EmpEmailID.value = "yjayaram@fullerton.edu";
+//SupervisorEmailID.value = "yjayaram@fullerton.edu";
 //Uncomment from 34-40 for UAT release 
 /*
 if(SupervisorUserID.value == "dforgues"){

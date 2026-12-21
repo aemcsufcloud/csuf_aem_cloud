@@ -619,6 +619,18 @@ special_consultant_pay_request_faculty_special_consultant_pay_request_faculty.ge
 	}
 }
 /**
+ * @function special_consultant_pay_request_faculty_special_consultant_pay_request_faculty.generated_panel1586757279924_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+special_consultant_pay_request_faculty_special_consultant_pay_request_faculty.generated_panel1586757279924_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            this.visible = false;
+        }
+	}
+}
+/**
  * @function special_consultant_pay_request_faculty_special_consultant_pay_request_faculty.generated_FundingCMSPos_valueCommit0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -681,7 +693,7 @@ if(this.value == 1){
         if (EmpDate.value === null) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -736,7 +748,7 @@ if(this.value == 1){
         if (ManagerSignDate.value === null) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -791,7 +803,7 @@ if(this.value == 1){
         if (PayRollSignDate.value === null) {
             var dateString = new Date().toLocaleString("en-US", {
                 timeZone: (Intl.DateTimeFormat().resolvedOptions().timeZone)
-            }).replace(/[^ -~]/g, '');
+            }).replace(/[^ -~]/g, ' ');
             var dateObject = new Date(dateString);
             var curyear = dateObject.getFullYear();
             var curyearMonth = dateObject.getMonth() + 1;
@@ -826,18 +838,6 @@ if(this.value == 1){
 }
 
 
-        }
-	}
-}
-/**
- * @function special_consultant_pay_request_faculty_special_consultant_pay_request_faculty.generated_HiddenPanel_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-special_consultant_pay_request_faculty_special_consultant_pay_request_faculty.generated_HiddenPanel_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            this.visible = false;
         }
 	}
 }
@@ -976,12 +976,9 @@ if(EmpStatusRB.value === "Other(e.g split Appointment)"){
 
 if(submitFlag === 0){
    aftiaDescCWID.value = (EmpFname.value + " " + EmpLname.value + " " + EmpID.value);
-   var testEmail = "yjayaram@fullerton.edu";
-   var testEmail = "ajeet.chhonkar@thoughtfocus.com";
-   employeeEmail.value = testEmail;
-   ManagerEmailId.value = testEmail;
-  
-   guideBridge.submit();
+  employeeEmail.value = "yjayaram@fullerton.edu";
+   ManagerEmailId.value = "yjayaram@fullerton.edu";
+  guideBridge.submit();
 }
 
 

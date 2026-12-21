@@ -41,10 +41,11 @@ letter_of_recommendation_lor_letter_of_recommendation.generated_LORDueDate_init0
 debugger;
 var dateObject = new Date(dateString);
 var curyear = dateObject.getFullYear();
-var curyearMonth = dateObject.getMonth() + 2;
-var curyearDay = dateObject.getDate();
+var curyearMonth = (dateObject.getMonth() + 2 < 10 ? '0' : '') + (dateObject.getMonth() + 2);
+var curyearDay = (dateObject.getDate() < 10 ? '0' : '') + dateObject.getDate();
 var d = (curyear + "-"+curyearMonth+"-"+ curyearDay);
 LORDueDate.value = d;
+
         }
 	}
 }

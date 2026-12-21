@@ -86,8 +86,7 @@ function getStudentDetails(userValue) {
                // SCwid.value = studentCWID;
                 cwid.value = studentCWID;
                 //StudentEmailId.value = "yjayaram@fullerton.edu";
-                StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
-              //  //StudentEmailId.value = response[0].PREF_EMAIL;
+                StudentEmailId.value = response[0].PREF_EMAIL;
                 StudentFullName.value = response[0].FIRST_NAME + " " + response[0].LAST_NAME;
             } else {
                 showErrorModal("Alert!", "No matching records found");
@@ -358,13 +357,13 @@ teach_grant_supplement_form_teach_grant_supplement_form.generated_InitiatedDate_
             
 this.enabled = false;
 if(StageIndicator.value === null){	 
-        var dateString = new Date().toLocaleString("en-US", {timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone)}).replace(/[^ -~]/g, '');
+   /*     var dateString = new Date().toLocaleString("en-US", {timeZone:(Intl.DateTimeFormat().resolvedOptions().timeZone)}).replace(/[^ -~]/g, '');
         var dateObject = new Date(dateString);
         var curyear = dateObject.getFullYear();
         var curyearMonth = dateObject.getMonth() + 1;
         var curyearDay = dateObject.getDate();
-        var d = (curyear + "-" + curyearMonth + "-" + curyearDay);
- this.value = d;
+        var d = (curyear + "-" + curyearMonth + "-" + curyearDay); */
+ this.value = getDateforAdaptiveForm();
 }
         }
 	}
@@ -900,13 +899,11 @@ teach_grant_supplement_form_teach_grant_supplement_form.generated_submit15752641
     with(this) {
         with(scope) {
             
-
 if (StageIndicator.value === null) {
     aftiaDescCWID.value = StudentFullName.value + " " + cwid.value;
-    EmailSubject.value = "Test - Teach Grant Supplement Form - " + cwid.value;
+    EmailSubject.value = "Teach Grant Supplement Form - " + cwid.value;
     documentNameForAdobeSign.value = "Teach Grant Supplement Form " + formCode.value;
- //  // StudentEmailId.value = "yjayaram@fullerton.edu"; 
-   StudentEmailId.value = "shreyas.manjunatha@thoughtfocus.com";
+   // StudentEmailId.value = "yjayaram@fullerton.edu"; 
 }
 
 if(CertificationRB.value === null){
