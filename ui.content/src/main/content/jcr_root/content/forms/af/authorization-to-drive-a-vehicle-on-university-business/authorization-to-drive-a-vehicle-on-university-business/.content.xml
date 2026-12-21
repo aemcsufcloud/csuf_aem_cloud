@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:deviceGroups="[/etc/mobile/groups/responsive]"
-        cq:lastModified="{Date}2026-05-08T04:57:55.779-07:00"
+        cq:lastModified="{Date}2026-09-03T06:44:31.737-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-05-08T04:58:14.337-07:00"
+        cq:lastReplicated="{Date}2026-09-03T06:44:34.936-07:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/conf/ReferenceEditableTemplates/settings/wcm/templates/print_only_form_template"
@@ -43,7 +43,7 @@
             textIsRich="true"
             thankYouMessage="Thank you for submitting the form."
             thankYouOption="page"
-            themeRef="/content/dam/formsanddocuments-themes/csuf-cloud-project/csufAdvancedEnrollmentTheme"
+            themeRef="/content/dam/formsanddocuments-themes/themeLibrary/advancedEnrollmentTheme"
             useExistingAF="false"
             workflowModel="/var/workflow/models/AuthorizationtoDriveaVehicleonUniversityBusiness"
             xsdRef="/content/dam/formsanddocuments/authorization-to-drive-a-vehicle-on-university-business/Authorization_to_Drive_a_Vehicle_on_University_Business.xsd"
@@ -54,7 +54,7 @@
                 mobileLayout="fd/af/layouts/mobile/step"
                 toolbarPosition="Bottom"/>
             <rootPanel
-                jcr:lastModified="{Date}2026-05-08T00:26:18.614-07:00"
+                jcr:lastModified="{Date}2026-05-08T00:23:05.142-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Root Panel"
@@ -62,7 +62,7 @@
                 dorExcludeDescription="true"
                 dorExcludeTitle="true"
                 guideNodeClass="rootPanelNode"
-                name="RootPanel"
+                name="guideRootPanel"
                 panelSetType="Navigable"
                 validateOnStepCompletion="{Boolean}false">
                 <layout
@@ -189,7 +189,7 @@
                                         cq:cssClass="guide-1751548317853"
                                         jcr:created="{Date}2025-06-30T03:40:21.349-07:00"
                                         jcr:createdBy="admin"
-                                        jcr:lastModified="{Date}2025-08-20T07:25:51.039-07:00"
+                                        jcr:lastModified="{Date}2026-05-07T22:55:30.109-07:00"
                                         jcr:lastModifiedBy="admin"
                                         jcr:primaryType="nt:unstructured"
                                         jcr:title="* Last Name"
@@ -1073,12 +1073,13 @@
                                             <guidecheckbox_171350_1130921938
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T02:12:53.366-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:38:30.003-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="PersonalVehicleCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/PersonalVehicleCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1086,6 +1087,7 @@
                                                 options="[1=Auto / SUV / Truck]"
                                                 textIsRich="[true,true,true,true]">
                                                 <fd:rules
+                                                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignaturePanel.panel_supervisor.PersonalVehicleCB&quot;\,&quot;type&quot;:&quot;CHECK BOX|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;PersonalVehicleCB&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_PersonalVehicleCB_init0&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_PersonalVehicleCB_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                                     fd:valueCommit="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignaturePanel.panel_supervisor.PersonalVehicleCB&quot;\,&quot;type&quot;:&quot;CHECK BOX|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;PersonalVehicleCB&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_PersonalVehicleCB_valueCommit0&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_PersonalVehicleCB_valueCommit0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                                     jcr:primaryType="nt:unstructured"/>
                                             </guidecheckbox_171350_1130921938>
@@ -1104,12 +1106,13 @@
                                             <guidecheckbox_171350_762717895
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T02:13:59.028-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:38:49.965-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="UniversityVehicleCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/UniversityVehicleCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1123,12 +1126,13 @@
                                             <guidecheckbox_171350_1562127624
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T06:37:29.453-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:39:01.999-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="CartCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/CartCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1142,12 +1146,13 @@
                                             <guidecheckbox_171350_1887878006
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T06:38:14.170-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:39:17.037-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="VanCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/VanCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1173,12 +1178,13 @@
                                             <guidecheckbox_1713509482
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T01:41:35.199-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:39:32.850-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="Aerial CB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/AerialCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1192,12 +1198,13 @@
                                             <guidecheckbox_171350
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T01:42:47.281-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:39:48.380-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="Bucket CB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/BoomTruckCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1211,12 +1218,13 @@
                                             <guidecheckbox_171350_416390355
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T01:43:47.577-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:40:19.472-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="ExcavatorsCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/ExcavatorsCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1230,12 +1238,13 @@
                                             <guidecheckbox_171350_780532532
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2025-08-07T03:24:49.435-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:40:32.823-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="Fork CB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/ForkCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1249,12 +1258,13 @@
                                             <guidecheckbox_171350_1615351124
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T01:46:26.895-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:40:48.110-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="SkidCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/SkidCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1268,12 +1278,13 @@
                                             <guidecheckbox_171350_1502962726
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2025-08-07T03:25:04.444-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:41:14.235-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="Scissor CB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/ScissorCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1287,12 +1298,13 @@
                                             <guidecheckbox_171350_1377272350
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T01:47:12.055-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:41:27.399-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="LoadCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/LoadCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1306,12 +1318,13 @@
                                             <guidecheckbox_171350_933844575
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T01:49:49.435-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:41:45.897-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="TractorCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/TractorCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1325,12 +1338,13 @@
                                             <guidecheckbox_171350_2141328765
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T01:50:34.228-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:42:01.897-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="ElectricCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/ElectricCB"
                                                 colspan="1"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1344,12 +1358,13 @@
                                             <guidecheckbox_171350_1520139545
                                                 jcr:created="{Date}2025-08-06T02:15:22.296-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2026-03-10T01:51:28.506-07:00"
+                                                jcr:lastModified="{Date}2026-03-19T23:42:16.216-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="BackhoesCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
+                                                bindRef="/VehicleDrivingAuthorization/BackhoesCB"
                                                 colspan="3"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
@@ -1834,7 +1849,7 @@
                                 name="Division"
                                 textIsRich="[true,true,true,true]">
                                 <fd:rules
-                                    fd:valueCommit="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.RootPanel.HiddenPanel.Division&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;Division&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_Division_valueCommit0&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_Division_valueCommit0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;},{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.RootPanel.HiddenPanel.Division&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;Division&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_Division_valueCommit1&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_Division_valueCommit1&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                                    fd:valueCommit="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.HiddenPanel.Division&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;Division&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_Division_valueCommit0&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_Division_valueCommit0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;},{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.HiddenPanel.Division&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;Division&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_Division_valueCommit1&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_Division_valueCommit1&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                     jcr:primaryType="nt:unstructured"/>
                             </guidetextbox_2044021399>
                             <guidetextbox_1644795
@@ -1932,7 +1947,7 @@
                     </panel>
                 </items>
                 <fd:rules
-                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.RootPanel&quot;\,&quot;type&quot;:&quot;ROOTPANEL|PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;RootPanel&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init0&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;},{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.RootPanel&quot;\,&quot;type&quot;:&quot;ROOTPANEL|PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;RootPanel&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init1&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init1&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;},{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.RootPanel&quot;\,&quot;type&quot;:&quot;ROOTPANEL|PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;RootPanel&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init2&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_RootPanel_init2&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel&quot;\,&quot;type&quot;:&quot;ROOTPANEL|PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;guideRootPanel&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init0&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;},{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel&quot;\,&quot;type&quot;:&quot;ROOTPANEL|PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;guideRootPanel&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init1&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init1&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;},{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel&quot;\,&quot;type&quot;:&quot;ROOTPANEL|PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;guideRootPanel&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init2&quot;\,&quot;displayName&quot;:&quot;authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a_vehicle_on_university_business.generated_guideRootPanel_init2&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                     jcr:primaryType="nt:unstructured"/>
             </rootPanel>
             <autoSaveInfo

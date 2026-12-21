@@ -1,5 +1,5 @@
 <xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:element name="MajorMinorChange">
+  <xs:element name="Blended_Program">
     <xs:complexType>
       <xs:sequence> 
 		<xs:element type="xs:string" name="caseId"/>	  
@@ -11,6 +11,7 @@
         <xs:element type="xs:string" name="StudentDate"/>
         <xs:element type="xs:string" name="StudentSignature"/>
 		<xs:element type="xs:string" name="StudentEmail"/>
+		<xs:element type="xs:string" name="StudentComment"/>
 		<xs:element type="xs:string" name="StudentInformationTabCurrentMajor"/>
 		<xs:element type="xs:string" name="CatalogYear"/>
 		<xs:element type="xs:string" name="CurrentMajorToNewMajorCHK"/>
@@ -34,9 +35,13 @@
 		<xs:element type="xs:string" name="ChangeAdditionalCurrentMajorAcadCode"/>
 		<xs:element type="xs:string" name="ChangeAdditionalNewMajor"/>
 		<xs:element type="xs:string" name="ChangeAdditionalNewMajorAcadCode"/>
-		<xs:element type="xs:string" name="DropSecondMajorCHK"/>
-		<xs:element type="xs:string" name="MajorToDropAcadPlanCode"/>
-		<xs:element type="xs:string" name="MajorToDrop"/>
+		<xs:element type="xs:string" name="DeptAdvisorSignatureCHK"/>
+		<xs:element type="xs:string" name="DeptAdvisorName"/>
+		<xs:element type="xs:string" name="DeptAdvisorSign"/>
+		<xs:element type="xs:string" name="DeptAdvisorSignDate"/>
+		<xs:element type="xs:string" name="DeptAdvisorComment"/>
+		<xs:element type="xs:string" name="DeptAdvisorAction"/>
+		<xs:element type="xs:string" name="DeptAdvisorEmail"/>
 		<xs:element type="xs:string" name="DepartmentSignatureNewMajorCHK"/>
 		<xs:element type="xs:string" name="DepartmentSignatureNewMajorAction"/>
 		<xs:element type="xs:string" name="DepartmentSignNewMajor"/> 
@@ -82,12 +87,19 @@
 		<xs:element type="xs:string" name="HiddenChairUserIDSecondMajor"/>
 		<xs:element type="xs:string" name="HiddenChairNameSecondMajor"/>
 		<xs:element type="xs:string" name="HiddenDepartmentNameSecondMajor"/>
-		<xs:element type="xs:string" name="HiddenDepartmentIDSecondMajor"/>
-		<xs:element type="xs:string" name="HiddenChairEmailDropMajor"/>		
-		<xs:element type="xs:string" name="HiddenChairUserIDDropMajor"/>
-		<xs:element type="xs:string" name="HiddenChairNameDropMajor"/>
-		<xs:element type="xs:string" name="HiddenDepartmentNameDropMajor"/>
-		<xs:element type="xs:string" name="HiddenDepartmentIDDropMajor"/>
+		<xs:element type="xs:string" name="HiddenAcadCareer"/>
+		<xs:element type="xs:string" name="HiddenAcadPLan"/>
+		<xs:element type="xs:string" name="HiddenAcadPlanType"/>
+		<xs:element type="xs:string" name="PeopleSoftUpdateSelection"/>
+		<xs:element type="xs:string" name="ISSFlag"/>
+		<xs:element type="xs:string" name="IssName"/>
+		<xs:element type="xs:string" name="IssSignature"/>
+		<xs:element type="xs:string" name="IssSignDate"/>
+		<xs:element type="xs:string" name="IssDecision"/>
+		<xs:element type="xs:string" name="ISSComment"/>
+		<xs:element type="xs:string" name="AcadCarNumber"/>
+		<xs:element type="xs:string" name="strmHidden"/>
+		<xs:element type="xs:string" name="HiddenCurrentMajorAcadCode"/>
       </xs:sequence>
     </xs:complexType>
   </xs:element> 
