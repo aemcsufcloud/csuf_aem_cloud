@@ -58,12 +58,6 @@
 				<xs:element type="xs:string" name="StageIndicator"/>
 				<xs:element type="xs:string" name="aftiaDescCWID"/>
 				<xs:element type="xs:string" name="EmailSubject"/>
-				<xs:element type="xs:string" name="ConsolidatedCancel"/>
-				<xs:element type="xs:string" name="ConsolidatedAdd"/>
-				<xs:element type="xs:string" name="ConsolidatedEdit"/>
-				<xs:element type="xs:string" name="ConsolidatedCancelandAdd"/>
-				<xs:element type="xs:string" name="AddNewSectionAdditionalComment"/>
-				<xs:element type="xs:string" name="EditSectionAdditionalComment"/>
 				<xs:element name="CancelSectionMainContentPanel">
 					<xs:complexType>
 						<xs:sequence>
@@ -76,13 +70,11 @@
 							<xs:element type="xs:string" name="CS_CombinedWith"/>
 							<xs:element type="xs:string" name="CS_DeleteAllClassRB"/>
 							<xs:element type="xs:string" name="CS_CombinationSectionNumber"/>
-							<xs:element type="xs:string" name="CS_AdditionalComments"/>
 							<xs:element name="CancelMeetingPatternRow" maxOccurs="unbounded" minOccurs="0">
 								<xs:complexType>
 									<xs:sequence>
 										<xs:element type="xs:string" name="CS_Room"/>
 										<xs:element type="xs:string" name="CS_MeetingDays"/>
-										<xs:element type="xs:string" name="CS_MeetingPat"/>
 										<xs:element type="xs:string" name="CS_MeetingStartTime"/>
 										<xs:element type="xs:string" name="CS_MeetingEndTime"/>
 									</xs:sequence>
@@ -100,27 +92,18 @@
 							<xs:element type="xs:string" name="AN_SectionNumber"/>
 							<xs:element type="xs:string" name="AN_Session"/>
 							<xs:element type="xs:string" name="AN_ClassStatus"/>
-							<xs:element type="xs:string" name="AN_SessionStartDate"/>
-							<xs:element type="xs:string" name="AN_SessionEndDate"/>
-							<xs:element name="AddNewRepetitiveSectionMeetingPatternPanel">
-								<xs:complexType>
-									<xs:sequence>
-										<xs:element type="xs:string" name="AN_Room"/>
-										<xs:element type="xs:string" name="AN_MondayCB"/>
-										<xs:element type="xs:string" name="AN_TuesdayCB"/>
-										<xs:element type="xs:string" name="AN_WednesdayCB"/>
-										<xs:element type="xs:string" name="AN_ThursdayCB"/>
-										<xs:element type="xs:string" name="AN_FridayCB"/>
-										<xs:element type="xs:string" name="AN_SaturdayCB"/>
-										<xs:element type="xs:string" name="AN_SundayCB"/>
-										<xs:element type="xs:string" name="AN_StartTime"/>
-										<xs:element type="xs:string" name="AN_EndTime"/>
-										<xs:element type="xs:string" name="AN_StartDate"/>
-										<xs:element type="xs:string" name="AN_EndDate"/>
-										<xs:element type="xs:string" name="AN_Pat"/>
-									</xs:sequence>
-								</xs:complexType>
-							</xs:element>
+							<xs:element type="xs:string" name="AN_Room"/>
+							<xs:element type="xs:string" name="AN_MondayCB"/>
+							<xs:element type="xs:string" name="AN_TuesdayCB"/>
+							<xs:element type="xs:string" name="AN_WednesdayCB"/>
+							<xs:element type="xs:string" name="AN_ThursdayCB"/>
+							<xs:element type="xs:string" name="AN_FridayCB"/>
+							<xs:element type="xs:string" name="AN_SaturdayCB"/>
+							<xs:element type="xs:string" name="AN_SundayCB"/>
+							<xs:element type="xs:string" name="AN_StartTime"/>
+							<xs:element type="xs:string" name="AN_EndTime"/>
+							<xs:element type="xs:string" name="AN_StartDate"/>
+							<xs:element type="xs:string" name="AN_EndDate"/>
 							<xs:element type="xs:string" name="AN_EnrollmentCap"/>
 							<xs:element type="xs:string" name="AN_WaitlistCap"/>
 							<xs:element type="xs:string" name="AN_DepartmentConsentRB"/>
@@ -131,19 +114,10 @@
 							<xs:element type="xs:string" name="AN_AdditionalOptionCB"/>
 							<xs:element type="xs:string" name="AN_Topic"/>
 							<xs:element type="xs:string" name="AN_ClassNote"/>
-							<xs:element name="AddNewRepetitiveSectionClassNotePanel">
-								<xs:complexType>
-									<xs:sequence>
-										<xs:element type="xs:string" name="AN_ClassNoteNbr"/>
-										<xs:element type="xs:string" name="AN_ClassNoteDescription"/>
-									</xs:sequence>
-								</xs:complexType>
-							</xs:element>
 							<xs:element type="xs:string" name="AN_CombinedWithClassNumbers"/>
 							<xs:element type="xs:string" name="AN_ComponentType"/>
 							<xs:element type="xs:string" name="AN_ComponentTypeAssociatedClassNumber"/>
 							<xs:element type="xs:string" name="AN_ComponentTypeAutoEnroll"/>
-							<xs:element type="xs:string" name="AN_ComponentTypeAutoEnroll2"/>
 							<xs:element name="AddNewRepetitiveSectionBottomUpdateInstructorPanel">
 								<xs:complexType>
 									<xs:sequence>
@@ -151,7 +125,6 @@
 										<xs:element type="xs:string" name="AN_InstructorName"/>
 										<xs:element type="xs:string" name="AN_InstructorRole"/>
 										<xs:element type="xs:string" name="AN_PrintInstructorRB"/>
-										<xs:element type="xs:string" name="AN_GradeAccess"/>
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
@@ -167,6 +140,9 @@
 							<xs:element type="xs:string" name="ES_CatalogNumber"/>
 							<xs:element type="xs:string" name="ES_SectionNumber"/>
 							<xs:element type="xs:string" name="ES_CombinedRB"/>
+							<xs:element type="xs:string" name="ES_CombinedWith"/>
+							<xs:element type="xs:string" name="ES_DeleteAllClassRB"/>
+							<xs:element type="xs:string" name="ES_CombinationSectionNumber"/>
 							<xs:element name="EditMeetingPatternRow" maxOccurs="unbounded" minOccurs="0">
 								<xs:complexType>
 									<xs:sequence>
@@ -174,59 +150,9 @@
 										<xs:element type="xs:string" name="ES_MeetingDays"/>
 										<xs:element type="xs:string" name="ES_MeetingStartTime"/>
 										<xs:element type="xs:string" name="ES_MeetingEndTime"/>
-										<xs:element type="xs:string" name="ES_Pat"/>
 									</xs:sequence>
 								</xs:complexType>
 							</xs:element>
-							<xs:element name="EditSectionCombinedRow" maxOccurs="unbounded" minOccurs="0">
-								<xs:complexType>
-									<xs:sequence>
-										<xs:element type="xs:string" name="ES_TClassNumber"/>
-										<xs:element type="xs:string" name="ES_TClass"/>
-										<xs:element type="xs:string" name="ES_TEnrollmentCap"/>
-										<xs:element type="xs:string" name="ES_TWaitlistCap"/>
-									</xs:sequence>
-								</xs:complexType>
-							</xs:element>
-							<xs:element type="xs:string" name="ES_TConsolidatedEnrollmentCap"/>
-							<xs:element type="xs:string" name="ES_TConsolidatedWaitlistCap"/>
-							<xs:element name="EditRepetitiveSectionClassNotePanel">
-								<xs:complexType>
-									<xs:sequence>
-										<xs:element type="xs:string" name="ES_ClassNoteNbr"/>
-										<xs:element type="xs:string" name="ES_ClassNoteDescription"/>
-									</xs:sequence>
-								</xs:complexType>
-							</xs:element>
-							<xs:element name="EditRepetitiveSectionBottomUpdateInstructorPanel">
-								<xs:complexType>
-									<xs:sequence>
-										<xs:element type="xs:string" name="ES_Cwid"/>
-										<xs:element type="xs:string" name="ES_InstructorName"/>
-										<xs:element type="xs:string" name="ES_InstructorRole"/>
-										<xs:element type="xs:string" name="ES_PrintInstructorRB"/>
-									</xs:sequence>
-								</xs:complexType>
-							</xs:element>
-							<xs:element type="xs:string" name="ES_MinimumUnits"/>
-							<xs:element type="xs:string" name="ES_MaximumUnits"/>
-							<xs:element name="EditSectionClassRequisiteRow" maxOccurs="unbounded" minOccurs="0">
-								<xs:complexType>
-									<xs:sequence>
-										<xs:element type="xs:string" name="ES_ClassRequisite"/>
-									</xs:sequence>
-								</xs:complexType>
-							</xs:element>
-							<xs:element name="EditSectionCatalogRequisiteRow" maxOccurs="unbounded" minOccurs="0">
-								<xs:complexType>
-									<xs:sequence>
-										<xs:element type="xs:string" name="ES_CatalogRequisite"/>
-									</xs:sequence>
-								</xs:complexType>
-							</xs:element>
-							<xs:element type="xs:string" name="ES_DATA_HOLD"/>
-							<xs:element type="xs:string" name="ES_INSTRUCTOR_DATA_HOLD"/>
-							<xs:element type="xs:string" name="displaytext"/>
 						</xs:sequence>
 					</xs:complexType>
 				</xs:element>
