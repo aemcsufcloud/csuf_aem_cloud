@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xfa generator="Designer_V6.4.0.20180228.1.932123" APIVersion="3.6.18045.0"?>
-<xdp:xdp xmlns:xdp="http://ns.adobe.com/xdp/" timeStamp="2026-07-09T13:57:11Z" uuid="0c932a93-609d-4fd2-89e9-117032a53c19">
+<xdp:xdp xmlns:xdp="http://ns.adobe.com/xdp/" timeStamp="2026-08-14T08:03:00Z" uuid="12cb4552-0b67-449a-895d-11ee3be26a81">
 <template xmlns="http://www.xfa.org/schema/xfa-template/3.6/">
    <?formServer defaultPDFRenderFormat acrobat11.0dynamic?>
    <?formServer allowRenderCaching 0?>
@@ -1383,18 +1383,19 @@
                <line/>
             </value>
          </draw>
-         <draw name="Text5" w="106.895mm" h="8.058mm">
+         <draw name="Text5" w="111.125mm" h="14.194mm">
             <ui>
                <textEdit/>
             </ui>
             <value>
-               <text>Budget Transfers (Baseline Funding) (Division Designee Only)</text>
+               <exData contentType="text/html">
+                  <body xmlns="http://www.w3.org/1999/xhtml" xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/"><p style="text-decoration:none;letter-spacing:0in">Budget Transfers (Baseline Funding)<span style="xfa-spacerun:yes"> </span></p><p style="font-weight:normal;font-style:italic;text-decoration:none;letter-spacing:0in">The designated approver must have division-level approval authority.</p></body>
+               </exData>
             </value>
             <font typeface="Myriad Pro" weight="bold" baselineShift="0pt" size="11pt"/>
             <margin topInset="0.5mm" bottomInset="0.5mm" leftInset="0.5mm" rightInset="0.5mm"/>
             <para spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt" vAlign="middle"/>
-            <?renderCache.bounds 300175 20008 0 0 1417 1417 0 0?>
-            <?renderCache.textRun 60 Budget Transfers (Baseline Funding) (Division Designee Only) 0 1417 14171 0 0 0 "Myriad Pro" 1 0 11000 ISO-8859-1?></draw>
+         </draw>
          <field name="BudgetTransferBaselineAdd" w="15.875mm" h="8.058mm">
             <ui>
                <checkButton>
@@ -1611,13 +1612,13 @@
                <textEdit/>
             </ui>
             <value>
-               <text>Financial Transactions (CSUBUY P2P, Hospitality, Procurement Cards, Travel, and Other Expenditures)</text>
+               <text>CSUBUY P2P</text>
             </value>
             <font typeface="Myriad Pro" weight="bold" baselineShift="0pt" size="11pt"/>
             <margin topInset="0.5mm" bottomInset="0.5mm" leftInset="0.5mm" rightInset="0.5mm"/>
             <para spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt" vAlign="middle"/>
             <?renderCache.bounds 564166 24200 0 0 1417 1417 0 0?>
-            <?renderCache.textRun 99 Financial Transactions (CSUBUY P2P, Hospitality, Procurement Cards, Travel, and Other Expenditures) 0 1417 16267 0 0 0 "Myriad Pro" 1 0 11000 ISO-8859-1?></draw>
+            <?renderCache.textRun 10 CSUBUY P2P 0 1417 16267 0 0 0 "Myriad Pro" 1 0 11000 ISO-8859-1?></draw>
          <field name="P2P_Add" w="15.875mm" h="8.058mm">
             <ui>
                <checkButton>
@@ -1755,18 +1756,18 @@
                <line/>
             </value>
          </draw>
-         <draw name="Text5" w="64.629mm" h="8.058mm">
+         <draw name="Text5" w="34.925mm" h="8.058mm">
             <ui>
                <textEdit/>
             </ui>
             <value>
-               <text>Travel Request Cost Object Approver</text>
+               <text>Concur Request</text>
             </value>
             <font typeface="Myriad Pro" weight="bold" baselineShift="0pt" size="11pt"/>
             <margin topInset="0.5mm" bottomInset="0.5mm" leftInset="0.5mm" rightInset="0.5mm"/>
             <para spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt" vAlign="middle"/>
-            <?renderCache.bounds 180366 20008 0 0 1417 1417 0 0?>
-            <?renderCache.textRun 35 Travel Request Cost Object Approver 0 1417 14171 0 0 0 "Myriad Pro" 1 0 11000 ISO-8859-1?></draw>
+            <?renderCache.bounds 96166 20008 0 0 1417 1417 0 0?>
+            <?renderCache.textRun 14 Concur Request 0 1417 14171 0 0 0 "Myriad Pro" 1 0 11000 ISO-8859-1?></draw>
          <field name="TravelExpAdd" w="15.875mm" h="8.058mm">
             <ui>
                <checkButton>
@@ -1794,7 +1795,7 @@
                </value>
             </caption>
          </field>
-         <field name="TravelExpRemove" w="19.05mm" h="8.058mm">
+         <field name="TravelExpRemove" w="25.4mm" h="8.058mm">
             <ui>
                <checkButton>
                   <border>
@@ -1814,12 +1815,35 @@
                <integer>0</integer>
                <integer>2</integer>
             </items>
-            <caption placement="right" reserve="12.446mm">
+            <caption placement="right" reserve="18.796mm">
                <para vAlign="middle"/>
                <value>
                   <text>Remove</text>
                </value>
             </caption>
+         </field>
+         <field name="TravelReqSelect" w="71.668mm" h="9mm">
+            <ui>
+               <choiceList>
+                  <border>
+                     <edge stroke="lowered"/>
+                  </border>
+                  <margin/>
+               </choiceList>
+            </ui>
+            <font typeface="Myriad Pro"/>
+            <margin topInset="1mm" bottomInset="1mm" leftInset="1mm" rightInset="1mm"/>
+            <para vAlign="middle"/>
+            <items>
+               <text>Primary</text>
+               <text>Secondary</text>
+               <text>Tertiary</text>
+            </items>
+            <items save="1" presence="hidden">
+               <text>1</text>
+               <text>2</text>
+               <text>3</text>
+            </items>
          </field>
          <draw name="Line10" w="203.2mm" h="=0mm">
             <value>
@@ -1876,18 +1900,18 @@
                <line/>
             </value>
          </draw>
-         <draw name="Text6" w="65.013mm" h="8.057mm">
+         <draw name="Text6" w="34.925mm" h="8.057mm">
             <ui>
                <textEdit/>
             </ui>
             <value>
-               <text>Travel Expense Cost Object Approver</text>
+               <text>Concur Expense</text>
             </value>
             <font typeface="Myriad Pro" weight="bold" baselineShift="0pt" size="11pt"/>
             <margin topInset="0.5mm" bottomInset="0.5mm" leftInset="0.5mm" rightInset="0.5mm"/>
             <para spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt" vAlign="middle"/>
-            <?renderCache.bounds 181455 20005 0 0 1417 1417 0 0?>
-            <?renderCache.textRun 35 Travel Expense Cost Object Approver 0 1417 14169 0 0 0 "Myriad Pro" 1 0 11000 ISO-8859-1?></draw>
+            <?renderCache.bounds 96166 20005 0 0 1417 1417 0 0?>
+            <?renderCache.textRun 14 Concur Expense 0 1417 14169 0 0 0 "Myriad Pro" 1 0 11000 ISO-8859-1?></draw>
          <field name="TravelReqAdd" w="15.875mm" h="8.058mm">
             <ui>
                <checkButton>
@@ -1915,7 +1939,7 @@
                </value>
             </caption>
          </field>
-         <field name="TravelReqRemove" w="52.69mm" h="8.058mm">
+         <field name="TravelReqRemove" w="25.4mm" h="8.058mm">
             <ui>
                <checkButton>
                   <border>
@@ -1935,12 +1959,35 @@
                <integer>0</integer>
                <integer>2</integer>
             </items>
-            <caption placement="right" reserve="46.086mm">
+            <caption placement="right" reserve="18.796mm">
                <para vAlign="middle"/>
                <value>
                   <text>Remove</text>
                </value>
             </caption>
+         </field>
+         <field name="TravelExpSelect" w="73.025mm" h="9mm">
+            <ui>
+               <choiceList>
+                  <border>
+                     <edge stroke="lowered"/>
+                  </border>
+                  <margin/>
+               </choiceList>
+            </ui>
+            <font typeface="Myriad Pro"/>
+            <margin topInset="1mm" bottomInset="1mm" leftInset="1mm" rightInset="1mm"/>
+            <para vAlign="middle"/>
+            <items>
+               <text>Primary</text>
+               <text>Secondary</text>
+               <text>Tertiary</text>
+            </items>
+            <items save="1" presence="hidden">
+               <text>1</text>
+               <text>2</text>
+               <text>3</text>
+            </items>
          </field>
          <field w="107.95mm" h="8.057mm" presence="hidden">
             <ui>
@@ -2141,7 +2188,8 @@
       <?renderCache.subset "Arial" 0 0 ISO-8859-1 4 204 51 0003000B000C000F001000110012001400150016001D002400250026002700280029002B002C002F00300031003200330035003600370038003A004400450046004700480049004A004B004C004F005000510052005300550056005700580059005A005B005C (),-./123:ABCDEFHILMNOPRSTUWabcdefghilmnoprstuvwxy?>
       <?renderCache.subset "Arial" 1 0 ISO-8859-1 4 120 30 0003001D00270028002C0033003500360038004400450046004700480049004A004B004C004F005000510052005300550056005700580059005A005C :DEIPRSUabcdefghilmnoprstuvwy?>
       <?renderCache.subset "Myriad Pro" 0 0 ISO-8859-1 4 156 39 0001000D000E000F0010001B0022002400250026002A002D0030003100330034003500420043004400450046004700480049004A004D004E004F00500051005300540055005600570058005A0068 ,-./:ACDEILOPRSTabcdefghilmnoprstuvwy'?>
-      <?renderCache.subset "Myriad Pro" 1 0 ISO-8859-1 4 188 47 000100050009000A000D000E001000130022002300240025002600270029002E003000310033003400350036003A00420043004400450046004700480049004A004B004D004E004F005000510052005300540055005600570059005A005B $(),-/2ABCDEFHMOPRSTUYabcdefghijlmnopqrstuvxyz?>
+      <?renderCache.subset "Myriad Pro" 1 0 ISO-8859-1 4 192 48 000100050009000A000D000E000F001000130022002300240025002600270029002E003000310033003400350036003A00420043004400450046004700480049004A004B004D004E004F005000510052005300540055005600570059005A005B $(),-./2ABCDEFHMOPRSTUYabcdefghijlmnopqrstuvxyz?>
+      <?renderCache.subset "Myriad Pro" 0 1 ISO-8859-1 4 84 21 0001000E000F003500420045004600480049004A004D004E004F0050005100530054005500560057005A -.Tadeghilmnoprstuvy?>
       <?renderCache.subset "Times New Roman" 1 0 ISO-8859-1 4 96 24 0003000F002400260027002900360038004400480049004A004B004C004F00500051005200550056005700580059005C ,ACDFSUaefghilmnorstuvy?></subform>
    <?templateDesigner DefaultPreviewDynamic 1?>
    <?templateDesigner WidowOrphanControl 0?>
@@ -2306,11 +2354,11 @@
 <x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 5.4-c005 78.150055, 2013/08/07-22:58:47        ">
    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
       <rdf:Description xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/" xmlns:pdf="http://ns.adobe.com/pdf/1.3/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:desc="http://ns.adobe.com/xfa/promoted-desc/" rdf:about="">
-         <xmp:MetadataDate>2026-07-09T13:57:11Z</xmp:MetadataDate>
+         <xmp:MetadataDate>2026-08-14T08:03Z</xmp:MetadataDate>
          <xmp:CreatorTool>Designer 6.4</xmp:CreatorTool>
          <pdfuaid:part>1</pdfuaid:part>
          <pdf:Producer>Designer 6.4</pdf:Producer>
-         <xmpMM:DocumentID>uuid:0c932a93-609d-4fd2-89e9-117032a53c19</xmpMM:DocumentID>
+         <xmpMM:DocumentID>uuid:12cb4552-0b67-449a-895d-11ee3be26a81</xmpMM:DocumentID>
          <desc:version rdf:parseType="Resource">
             <rdf:value>6.4.0.20180228.1.932123.929382</rdf:value>
             <desc:ref>/template/subform[1]</desc:ref>

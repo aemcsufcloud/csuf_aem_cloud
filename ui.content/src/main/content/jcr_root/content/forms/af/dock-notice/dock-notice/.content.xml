@@ -3,10 +3,10 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:deviceGroups="[/etc/mobile/groups/responsive]"
-        cq:lastModified="{Date}2026-03-06T04:59:10.156-08:00"
+        cq:lastModified="{Date}2026-11-05T22:13:47.678-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-03-06T04:59:33.525-08:00"
-        cq:lastReplicatedBy="admin"
+        cq:lastReplicated="{Date}2026-11-05T22:13:50.469-08:00"
+        cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/conf/ReferenceEditableTemplates/settings/wcm/templates/type-a-template"
         jcr:isCheckedOut="{Boolean}true"
@@ -42,7 +42,7 @@
             textIsRich="true"
             thankYouMessage="&lt;p style=&quot;text-align: center;&quot;>Thank you for submitting the Dock Notice form&lt;/p>&#xd;&#xa;"
             thankYouOption="message"
-            themeRef="/content/dam/formsanddocuments-themes/csuf-cloud-project/csufAdvancedEnrollmentTheme"
+            themeRef="/content/dam/formsanddocuments-themes/themeLibrary/advancedEnrollmentTheme"
             useExistingAF="false"
             workflowModel="/var/workflow/models/dock-notice"
             xsdRef="/content/dam/formsanddocuments/dock-notice/DockNotice.xsd"
@@ -590,6 +590,9 @@
                             columns="4"
                             nonNavigable="{Boolean}true"
                             toolbarPosition="Bottom"/>
+                        <fd:rules
+                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.basicInformation&quot;\,&quot;type&quot;:&quot;PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;basicInformation&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;dock_notice_dock_notice.generated_basicInformation_init0&quot;\,&quot;displayName&quot;:&quot;dock_notice_dock_notice.generated_basicInformation_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                            jcr:primaryType="nt:unstructured"/>
                     </basicinformation>
                     <panel_789828386
                         jcr:created="{Date}2020-11-10T22:27:55.701-08:00"

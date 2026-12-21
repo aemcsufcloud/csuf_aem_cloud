@@ -3,10 +3,10 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:deviceGroups="[/etc/mobile/groups/responsive]"
-        cq:lastModified="{Date}2024-08-14T09:14:44.639-07:00"
+        cq:lastModified="{Date}2024-10-06T03:43:14.548-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-08-14T09:15:25.608-07:00"
-        cq:lastReplicatedBy="admin"
+        cq:lastReplicated="{Date}2024-10-06T03:43:17.479-07:00"
+        cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/conf/ReferenceEditableTemplates/settings/wcm/templates/type-a-template"
         jcr:isCheckedOut="{Boolean}true"
@@ -1585,7 +1585,7 @@
                             <panel_2139615338
                                 jcr:created="{Date}2022-04-12T03:07:15.000-07:00"
                                 jcr:createdBy="admin"
-                                jcr:lastModified="{Date}2024-08-13T00:18:20.907-07:00"
+                                jcr:lastModified="{Date}2024-08-15T22:33:30.110-07:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Hidden Panel"
@@ -1594,7 +1594,7 @@
                                 name="HiddenPanel"
                                 textIsRich="true"
                                 validateOnStepCompletion="{Boolean}false"
-                                visible="{Boolean}true">
+                                visible="{Boolean}false">
                                 <layout
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="fd/af/layouts/gridFluidLayout"
@@ -1795,7 +1795,7 @@
                         <guidebutton
                             jcr:created="{Date}2020-04-16T06:37:12.313-07:00"
                             jcr:createdBy="admin"
-                            jcr:lastModified="{Date}2024-08-12T23:30:02.438-07:00"
+                            jcr:lastModified="{Date}2024-08-15T22:33:19.317-07:00"
                             jcr:lastModifiedBy="admin"
                             jcr:primaryType="nt:unstructured"
                             jcr:title="Generate PDF"
@@ -1805,7 +1805,7 @@
                             name="generateDOR"
                             textIsRich="[true,true]"
                             type="Button"
-                            visible="{Boolean}true">
+                            visible="{Boolean}false">
                             <fd:rules
                                 fd:click="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.toolbar.generateDOR&quot;\,&quot;type&quot;:&quot;BUTTON|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;generateDOR&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is clicked&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;golden_state_teacher_grant_certification_request_form_golden_state_teacher_grant_certification_request_form.generated_generateDOR_click0&quot;\,&quot;displayName&quot;:&quot;golden_state_teacher_grant_certification_request_form_golden_state_teacher_grant_certification_request_form.generated_generateDOR_click0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Click&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                 jcr:primaryType="nt:unstructured"/>
@@ -1874,7 +1874,8 @@
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Adaptive Form Header"
                 sling:resourceType="fd/af/components/guideheader"
-                cssStyle=".guide-1575273991809 .afHeader{&#xa;background:#00274C;&#xa;height: 65px;&#xa;margin: 0 auto;&#xa;}&#xa;">
+                cssStyle=".guide-1575273991809 .afHeader{&#xa;background:#00274C;&#xa;height: 65px;&#xa;margin: 0 auto;&#xa;}&#xa;"
+                name="header1728211281274">
                 <guideimage
                     cq:cssClass="guide-1575277586848"
                     jcr:lastModified="{Date}2020-04-20T04:03:09.634-07:00"
@@ -1942,7 +1943,8 @@
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Adaptive Form Footer"
                 sling:resourceType="fd/af/components/guidefooter"
-                cssStyle=".guide-1575279758917 .afFooter{&#xa;background-image: linear-gradient(to right top, #00203e, #002140, #002243, #002445, #002548, #00294e, #012c55, #01305b, #023766, #033d72, #05447e, #084b8a);&#xa;opacity:1;&#xa;&#xa;}&#xa;">
+                cssStyle=".guide-1575279758917 .afFooter{&#xa;background-image: linear-gradient(to right top, #00203e, #002140, #002243, #002445, #002548, #00294e, #012c55, #01305b, #023766, #033d72, #05447e, #084b8a);&#xa;opacity:1;&#xa;&#xa;}&#xa;"
+                name="footer1728211282962">
                 <guidetextdraw1
                     jcr:lastModified="{Date}2023-01-17T00:33:12.625-08:00"
                     jcr:lastModifiedBy="admin"

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xfa generator="Designer_V6.4.0.20180228.1.932123" APIVersion="3.6.18045.0"?>
-<xdp:xdp xmlns:xdp="http://ns.adobe.com/xdp/" timeStamp="2020-11-16T05:30:22Z" uuid="54f440a5-4ac2-4e4d-81b9-223f717e5dc0">
+<xdp:xdp xmlns:xdp="http://ns.adobe.com/xdp/" timeStamp="2026-08-26T09:52:12Z" uuid="0d38004e-78aa-4b2d-8f8c-22a64ce366fe">
 <template xmlns="http://www.xfa.org/schema/xfa-template/3.6/">
    <?formServer defaultPDFRenderFormat acrobat11.0dynamic?>
    <?formServer allowRenderCaching 0?>
@@ -230,7 +230,6 @@
                   <line slope="/"/>
                </value>
             </draw>
-            <?templateDesigner expand 0?>
             <field name="StudentInformationTabCurrentMajor" w="133.35mm" h="18.349mm" y="45.567mm">
                <ui>
                   <textEdit>
@@ -267,7 +266,7 @@
                   <font typeface="Myriad Pro" baselineShift="0pt" weight="bold"/>
                </caption>
             </field>
-         </subform>
+            <?templateDesigner expand 1?></subform>
          <subform w="203.2mm" name="StudentSignaturePanel" layout="lr-tb">
             <draw name="Text10" w="29.2864mm" h="7.051mm">
                <ui>
@@ -372,6 +371,184 @@
                </value>
             </draw>
             <?templateDesigner expand 0?></subform>
+         <subform w="203.2mm" name="ISSSignaturePanel" layout="lr-tb">
+            <draw name="Text10" w="29.2864mm" h="7.051mm">
+               <ui>
+                  <textEdit/>
+               </ui>
+               <font typeface="Myriad Pro"/>
+               <margin topInset="0.5mm" bottomInset="0.5mm" leftInset="0.5mm" rightInset="0.5mm"/>
+               <?renderCache.bounds 80183 17153 0 0 1417 1417 0 0?></draw>
+            <draw name="Line1" w="203.2mm" h="0in">
+               <value>
+                  <line slope="/"/>
+               </value>
+            </draw>
+            <draw name="Text8" w="69.543mm" h="6.644mm">
+               <ui>
+                  <textEdit/>
+               </ui>
+               <value>
+                  <text>ISS OFFICE SIGNATURE</text>
+               </value>
+               <font size="12pt" typeface="Myriad Pro" baselineShift="0pt" weight="bold">
+                  <fill>
+                     <color value="54,95,145"/>
+                  </fill>
+               </font>
+               <margin topInset="1.27mm" bottomInset="0.5mm" leftInset="0.5mm" rightInset="0.5mm"/>
+               <para spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt"/>
+               <?renderCache.bounds 194296 13816 0 0 1417 3600 0 0?>
+               <?renderCache.textRun 20 ISS OFFICE SIGNATURE 0 1417 12600 54 95 145 "Myriad Pro" 1 0 12000 ISO-8859-1?></draw>
+            <draw name="Line1" w="203.2mm" h="0in">
+               <value>
+                  <line slope="/"/>
+               </value>
+            </draw>
+            <draw name="Text9" w="28.575mm" h="6.828mm">
+               <ui>
+                  <textEdit/>
+               </ui>
+               <value>
+                  <text> Recommend</text>
+               </value>
+               <font typeface="Myriad Pro" weight="bold" baselineShift="0pt" size="11pt"/>
+               <margin topInset="1.27mm" bottomInset="0.5mm" leftInset="0.5mm" rightInset="0.5mm"/>
+               <para spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt"/>
+               <?renderCache.bounds 78166 14338 0 0 1417 3600 0 0?>
+               <?renderCache.textRun 10  Recommend 0 1417 11850 0 0 0 "Myriad Pro" 1 0 11000 ISO-8859-1?></draw>
+            <exclGroup name="ISSReviewAction" layout="lr-tb">
+               <?templateDesigner itemValuesSpecified 1?>
+               <field w="28mm" h="6mm">
+                  <ui>
+                     <checkButton shape="round">
+                        <border>
+                           <edge stroke="lowered"/>
+                           <fill/>
+                        </border>
+                     </checkButton>
+                  </ui>
+                  <font typeface="Myriad Pro"/>
+                  <margin leftInset="1mm" rightInset="1mm"/>
+                  <para vAlign="middle"/>
+                  <caption placement="right" reserve="22mm">
+                     <para vAlign="middle"/>
+                     <value>
+                        <text> Approval</text>
+                     </value>
+                  </caption>
+                  <items>
+                     <text>1</text>
+                  </items>
+               </field>
+               <field w="137.1mm" h="6.35mm">
+                  <ui>
+                     <checkButton shape="round">
+                        <border>
+                           <edge stroke="lowered"/>
+                           <fill/>
+                        </border>
+                     </checkButton>
+                  </ui>
+                  <font typeface="Myriad Pro"/>
+                  <margin leftInset="1mm" rightInset="1mm"/>
+                  <para vAlign="middle"/>
+                  <caption placement="right" reserve="131.1mm">
+                     <para vAlign="middle"/>
+                     <value>
+                        <text> Denial</text>
+                     </value>
+                  </caption>
+                  <items>
+                     <text>0</text>
+                  </items>
+               </field>
+               <?templateDesigner expand 0?></exclGroup>
+            <draw name="Line1" w="203.2mm" h="0in">
+               <value>
+                  <line slope="/"/>
+               </value>
+            </draw>
+            <field name="ISSReviewSignature" w="101.6mm" h="19.05mm">
+               <ui>
+                  <textEdit>
+                     <border presence="hidden"/>
+                     <margin/>
+                  </textEdit>
+               </ui>
+               <font typeface="Myriad Pro"/>
+               <margin topInset="1mm" bottomInset="1mm" leftInset="1mm" rightInset="1mm"/>
+               <para vAlign="middle"/>
+               <caption reserve="3.9982mm" placement="top">
+                  <para vAlign="middle" spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt"/>
+                  <value>
+                     <text> Signature:</text>
+                  </value>
+                  <font typeface="Myriad Pro" weight="bold" baselineShift="0pt"/>
+               </caption>
+            </field>
+            <draw name="Line7" w="0in" h="19.689mm">
+               <value>
+                  <line slope="/"/>
+               </value>
+            </draw>
+            <field name="ISSReviewDate" w="101.6mm" h="19.05mm">
+               <ui>
+                  <textEdit>
+                     <border presence="hidden"/>
+                     <margin/>
+                  </textEdit>
+               </ui>
+               <font typeface="Myriad Pro"/>
+               <margin topInset="1mm" bottomInset="1mm" leftInset="1mm" rightInset="1mm"/>
+               <para vAlign="middle"/>
+               <caption reserve="3.8683mm" placement="top">
+                  <para vAlign="middle" spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt"/>
+                  <value>
+                     <text>Date:</text>
+                  </value>
+                  <font typeface="Myriad Pro" weight="bold" baselineShift="0pt"/>
+               </caption>
+            </field>
+            <draw name="Line1" w="203.2mm" h="0in">
+               <value>
+                  <line slope="/"/>
+               </value>
+            </draw>
+            <field name="ISSReviewComment" w="203.2mm" minH="23.535mm">
+               <ui>
+                  <textEdit multiLine="1">
+                     <border presence="hidden"/>
+                     <margin/>
+                  </textEdit>
+               </ui>
+               <font typeface="Myriad Pro"/>
+               <margin topInset="1mm" bottomInset="1mm" leftInset="1mm" rightInset="1mm"/>
+               <para vAlign="middle"/>
+               <caption reserve="3.6929mm" placement="top">
+                  <para vAlign="middle" spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt"/>
+                  <value>
+                     <text>Comments:</text>
+                  </value>
+                  <font typeface="Myriad Pro" weight="bold" baselineShift="0pt"/>
+               </caption>
+            </field>
+            <draw name="Line1" w="203.2mm" h="0in">
+               <value>
+                  <line slope="/"/>
+               </value>
+            </draw>
+            <?templateDesigner expand 0?>
+            <event activity="initialize" name="event__initialize">
+               <script contentType="application/x-javascript">if(ISSReviewSignature.rawValue === null){
+this.presence = "hidden";
+} else {
+this.presence = "visible";
+}
+
+</script>
+            </event>
+         </subform>
          <subform w="203.548mm" name="ChangeCurrentMajorToNewMajorPanel" layout="lr-tb">
             <draw name="Text10" w="203.2mm" h="7.051mm">
                <ui>
@@ -559,8 +736,7 @@ this.presence = "visible";
                      <text>0</text>
                   </items>
                </field>
-               <?templateDesigner expand 0?>
-            </exclGroup>
+               <?templateDesigner expand 0?></exclGroup>
             <draw name="Line1" w="203.2mm" h="0in" y="18.705mm">
                <value>
                   <line slope="/"/>
@@ -4642,7 +4818,7 @@ this.presence = "visible";
    <?templateDesigner DefaultCaptionFontSettings face:Myriad Pro;size:10;weight:normal;style:normal?>
    <?templateDesigner DefaultValueFontSettings face:Myriad Pro;size:10;weight:normal;style:normal?>
    <?templateDesigner FormTargetVersion 36?>
-   <?templateDesigner Zoom 67?>
+   <?templateDesigner Zoom 84?>
    <?templateDesigner SaveTaggedPDF 0?>
    <?templateDesigner SavePDFWithEmbeddedFonts 0?>
    <?templateDesigner Rulers horizontal:1, vertical:1, guidelines:1, crosshairs:0?></template>
@@ -4782,11 +4958,11 @@ this.presence = "visible";
 <x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 5.4-c005 78.150055, 2013/08/07-22:58:47        ">
    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
       <rdf:Description xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/" xmlns:pdf="http://ns.adobe.com/pdf/1.3/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:desc="http://ns.adobe.com/xfa/promoted-desc/" rdf:about="">
-         <xmp:MetadataDate>2020-11-16T05:30:22Z</xmp:MetadataDate>
+         <xmp:MetadataDate>2026-08-26T09:52:12Z</xmp:MetadataDate>
          <xmp:CreatorTool>Designer 6.4</xmp:CreatorTool>
          <pdfuaid:part>1</pdfuaid:part>
          <pdf:Producer>Designer 6.4</pdf:Producer>
-         <xmpMM:DocumentID>uuid:54f440a5-4ac2-4e4d-81b9-223f717e5dc0</xmpMM:DocumentID>
+         <xmpMM:DocumentID>uuid:0d38004e-78aa-4b2d-8f8c-22a64ce366fe</xmpMM:DocumentID>
          <desc:version rdf:parseType="Resource">
             <rdf:value>6.4.0.20180228.1.932123.929382</rdf:value>
             <desc:ref>/template/subform[1]</desc:ref>

@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:deviceGroups="[/etc/mobile/groups/responsive]"
-        cq:lastModified="{Date}2025-05-22T08:04:11.861-07:00"
+        cq:lastModified="{Date}2026-09-16T04:35:38.287-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2025-05-22T08:04:55.794-07:00"
+        cq:lastReplicated="{Date}2026-09-16T04:35:41.086-07:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/conf/ReferenceEditableTemplates/settings/wcm/templates/print_only_form_template"
@@ -18,7 +18,7 @@
         sling:resourceType="fd/af/components/page2/aftemplatedpage">
         <guideContainer
             fd:version="1.1"
-            jcr:lastModified="{Date}2025-01-07T00:12:44.602-08:00"
+            jcr:lastModified="{Date}2025-01-07T01:38:17.468-08:00"
             jcr:lastModifiedBy="admin"
             jcr:primaryType="nt:unstructured"
             sling:resourceType="fd/af/components/guideContainer"
@@ -31,6 +31,7 @@
             dataXMLType="FOLDER_PAYLOAD"
             disableSwipeGesture="{Boolean}false"
             dorTemplateRef="/content/dam/formsanddocuments/petitions/Petition.xdp"
+            dorType="select"
             enableFocusOnFirstField="{Boolean}true"
             enableLayoutLayer="false"
             enablePortalSubmit="true"
@@ -160,7 +161,9 @@
                                     columns="4"
                                     nonNavigable="{Boolean}true"
                                     toolbarPosition="Bottom"/>
-                                <items jcr:primaryType="nt:unstructured">
+                                <items
+                                    jcr:primaryType="nt:unstructured"
+                                    sling:resourceType="fd/af/layouts/gridFluidLayout">
                                     <FName1608528551624
                                         cq:cssClass="guide-1608532599958"
                                         jcr:lastModified="{Date}2021-01-29T00:05:23.756-08:00"
@@ -229,14 +232,14 @@
                                         guideNodeClass="guideDatePicker"
                                         mandatory="true"
                                         name="Date_1">
-                                        <fd:rules
-                                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.StudentInformation.Date_1&quot;\,&quot;type&quot;:&quot;DATE FIELD|FIELD|AFCOMPONENT|DATE&quot;\,&quot;name&quot;:&quot;Date_1&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_Date_1_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_Date_1_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
-                                            jcr:primaryType="nt:unstructured"/>
                                         <style jcr:primaryType="nt:unstructured">
                                             <af_fielderrormessage
                                                 jcr:primaryType="nt:unstructured"
                                                 default_x0023_default="[color:#FF4136]"/>
                                         </style>
+                                        <fd:rules
+                                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.StudentInformation.Date_1&quot;\,&quot;type&quot;:&quot;DATE FIELD|FIELD|AFCOMPONENT|DATE&quot;\,&quot;name&quot;:&quot;Date_1&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_Date_1_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_Date_1_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                                            jcr:primaryType="nt:unstructured"/>
                                     </Date_11611907440915>
                                     <PhoneNumber1608528576942
                                         cq:cssClass="guide-1608532617043"
@@ -294,16 +297,18 @@
                                     </City1608528582499>
                                     <State1608528585404
                                         cq:cssClass="guide-1608532623220"
-                                        jcr:lastModified="{Date}2020-12-20T21:39:45.116-08:00"
+                                        jcr:lastModified="{Date}2023-04-06T23:07:31.282-07:00"
                                         jcr:lastModifiedBy="admin"
                                         jcr:primaryType="nt:unstructured"
                                         jcr:title="* State"
                                         sling:resourceType="fd/af/components/guidetextbox"
+                                        autofillFieldKeyword="name"
                                         bindRef="/Petition/State"
                                         cssStyle=".guide-1608532623220 .guideFieldError{&#xa;border-color:#FF4136;&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
                                         guideNodeClass="guideTextBox"
                                         mandatory="true"
-                                        name="State">
+                                        name="State"
+                                        textIsRich="[true,true,true]">
                                         <style jcr:primaryType="nt:unstructured">
                                             <af_fielderrormessage
                                                 jcr:primaryType="nt:unstructured"
@@ -355,6 +360,24 @@
                                             fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.StudentInformation.EmailAddress&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;EmailAddress&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_EmailAddress_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_EmailAddress_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                             jcr:primaryType="nt:unstructured"/>
                                     </EmailAddress1608528590253>
+                                    <guidetextdraw_115828
+                                        jcr:created="{Date}2020-12-21T02:37:27.610-08:00"
+                                        jcr:createdBy="admin"
+                                        jcr:lastModified="{Date}2023-07-20T23:00:15.988-07:00"
+                                        jcr:lastModifiedBy="admin"
+                                        jcr:primaryType="nt:unstructured"
+                                        sling:resourceType="fd/af/components/guidetextdraw"
+                                        _value="&lt;p>&lt;span style=&quot;font-size: 9.75pt;&quot;>&lt;b>&lt;u>PETITION FEES:&lt;/u>&amp;nbsp;TO SUBMIT PETITION:&amp;nbsp;$20 per petition type and per semester (Please check the ‘Make a Payment’ tab in your account sometime in the next week or two for a &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &amp;nbsp; &amp;nbsp;charge labeled ‘petition fee’.&lt;br>&#xa; AFTER PETITION DECISION –&amp;nbsp;FOR 'GRANTED' PETITIONS ONLY:&amp;nbsp;$20.00 Late-Add Fee (in addition to the $20.00 filing fee that you paid in order to submit your petition), plus &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &amp;nbsp; &amp;nbsp;any additional related course fees, as determined by Student Business Services. Please check your CSUF &amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp; &amp;nbsp; &amp;nbsp;student portal for payment.&lt;br>&#xa; NOTE: These fees will be due two weeks from the day that the fee gets posted to your account. Failure to pay any university-issued fee can result in a diploma/enrollment hold.&lt;/b>&lt;/span>&lt;/p>&#xa;"
+                                        colspan="4"
+                                        guideNodeClass="guideTextDraw"
+                                        name="PetitionAFeesTextStudentTab"
+                                        text="&lt;div style=&quot;border: 5px solid black;&quot;>&lt;p style=&quot;padding: 6px; overflow: hidden;&quot;>&lt;b>&lt;u>PETITION FEES&lt;/u> To submit petition(s): One petition: $20&lt;/b>&lt;/p>&#xa;&lt;p style=&quot;padding: 6px; float: right;&quot;>&lt;b>More than one petition: AND all petitions are for classes in same semester: $20&lt;br>&#xa; OR petitions are for classes in different semesters: $20/semester&lt;/b>&lt;/p>&#xa;&lt;/div>&#xa;"
+                                        textIsRich="true"
+                                        visible="{Boolean}true">
+                                        <fd:rules
+                                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.StudentInformation.PetitionAFeesTextStudentTab&quot;\,&quot;type&quot;:&quot;STATIC TEXT|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;PetitionAFeesTextStudentTab&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_PetitionAFeesTextStudentTab_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_PetitionAFeesTextStudentTab_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                                            jcr:primaryType="nt:unstructured"/>
+                                    </guidetextdraw_115828>
                                 </items>
                             </panel>
                             <panel_1977568565
@@ -405,7 +428,7 @@
                                             <guidetextdraw_115828
                                                 jcr:created="{Date}2020-12-21T02:37:27.610-08:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2021-09-02T22:29:18.496-07:00"
+                                                jcr:lastModified="{Date}2023-07-20T22:59:22.215-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="fd/af/components/guidetextdraw"
@@ -414,51 +437,17 @@
                                                 guideNodeClass="guideTextDraw"
                                                 name="PetitionAFeesText"
                                                 text="&lt;div style=&quot;border: 5px solid black;&quot;>&lt;p style=&quot;padding: 6px; overflow: hidden;&quot;>&lt;b>&lt;u>PETITION FEES&lt;/u> To submit petition(s): One petition: $20&lt;/b>&lt;/p>&#xa;&lt;p style=&quot;padding: 6px; float: right;&quot;>&lt;b>More than one petition: AND all petitions are for classes in same semester: $20&lt;br>&#xa; OR petitions are for classes in different semesters: $20/semester&lt;/b>&lt;/p>&#xa;&lt;/div>&#xa;"
-                                                textIsRich="true"/>
-                                            <panel_1957950599
-                                                jcr:created="{Date}2022-11-16T04:56:04.154-08:00"
-                                                jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2022-11-16T05:02:12.235-08:00"
-                                                jcr:lastModifiedBy="admin"
-                                                jcr:primaryType="nt:unstructured"
-                                                jcr:title="PDF_Change_of_Grade_Panel"
-                                                sling:resourceType="fd/af/components/panel"
-                                                guideNodeClass="guidePanel"
-                                                name="PDF_Change_of_Grade_Panel"
                                                 textIsRich="true"
-                                                validateOnStepCompletion="{Boolean}false"
-                                                visible="{Boolean}false">
-                                                <layout
-                                                    jcr:primaryType="nt:unstructured"
-                                                    sling:resourceType="fd/af/layouts/gridFluidLayout"
-                                                    columns="1"
-                                                    nonNavigable="{Boolean}true"
-                                                    toolbarPosition="Bottom"/>
-                                                <items
-                                                    jcr:primaryType="nt:unstructured"
-                                                    sling:resourceType="fd/af/layouts/gridFluidLayout">
-                                                    <guidetextdraw
-                                                        jcr:created="{Date}2022-11-16T04:57:08.683-08:00"
-                                                        jcr:createdBy="admin"
-                                                        jcr:lastModified="{Date}2022-11-16T04:59:12.979-08:00"
-                                                        jcr:lastModifiedBy="admin"
-                                                        jcr:primaryType="nt:unstructured"
-                                                        sling:resourceType="fd/af/components/guidetextdraw"
-                                                        _value="&lt;p>Here is the PDF for change of grade: &lt;a href=&quot;/content/dam/CSUF%20Assets/pettitions_attchments/Fillable%20Change%20of%20Grade%20Form%20.pdf&quot; data-clickable-id=&quot;clickable-19&quot;>Click Here&lt;/a>&lt;/p>&#xa;"
-                                                        guideNodeClass="guideTextDraw"
-                                                        name="textdraw1668603428973"
-                                                        textIsRich="true"/>
-                                                </items>
-                                            </panel_1957950599>
+                                                visible="{Boolean}false"/>
                                             <guidetextdraw_copy_1739919412
                                                 cq:cssClass="guide-1625068061803"
                                                 jcr:created="{Date}2021-01-03T20:41:20.885-08:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2022-01-09T22:03:37.993-08:00"
+                                                jcr:lastModified="{Date}2023-02-02T22:27:46.791-08:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="fd/af/components/guidetextdraw"
-                                                _value="&lt;p style=&quot;text-align: center;&quot;>&lt;b>To know the correct Class Number: &lt;a href=&quot;https://mycsuf.fullerton.edu/psp/pfulprd/EMPLOYEE/CFULPRD/c/SA_LEARNER_SERVICES.CLASS_SEARCH.GBL?PORTALPARAM_PTCNAV=FUL_POC_SA_COURSE_CATALOG_SRCH&amp;amp;EOPP.SCNode=EMPL&amp;amp;EOPP.SCPortal=EMPLOYEE&amp;amp;EOPP.SCName=PFUL_COURSE&amp;amp;EOPP.SCLabel=Catalog/Schedule%20of%20Classes&amp;amp;EOPP.SCPTcname=&amp;amp;FolderPath=PORTAL_ROOT_OBJECT.PORTAL_BASE_DATA.CO_NAVIGATION_COLLECTIONS.PFUL_COURSE.PFUL_S200708300709594181035798&amp;amp;IsFolder=false&quot; data-clickable-id=&quot;clickable-15&quot; target=&quot;_blank&quot;>Click Here&lt;/a>&lt;/b>&lt;/p>&#xa;"
+                                                _value="&lt;p style=&quot;text-align: center;&quot;>&lt;b>To know the correct Class Number: &lt;a href=&quot;https://mycsuf.fullerton.edu/psp/pfulprd/EMPLOYEE/CFULPRD/c/SA_LEARNER_SERVICES.CLASS_SEARCH.GBL?PORTALPARAM_PTCNAV=FUL_POC_SA_COURSE_CATALOG_SRCH&amp;amp;amp;EOPP.SCNode=EMPL&amp;amp;amp;EOPP.SCPortal=EMPLOYEE&amp;amp;amp;EOPP.SCName=PFUL_COURSE&amp;amp;amp;EOPP.SCLabel=Catalog/Schedule%20of%20Classes&amp;amp;amp;EOPP.SCPTcname=&amp;amp;amp;FolderPath=PORTAL_ROOT_OBJECT.PORTAL_BASE_DATA.CO_NAVIGATION_COLLECTIONS.PFUL_COURSE.PFUL_S200708300709594181035798&amp;amp;amp;IsFolder=false&quot; target=&quot;_blank&quot; data-clickable-id=&quot;clickable-15&quot;>Click Here&lt;/a>&lt;/b>&lt;/p>&#xa;"
                                                 colspan="4"
                                                 cssStyle=".guide-1625068061803 .guideTextDraw.guideStaticText{&#xa;background:rgb(247,228,209);&#xa;&#xa;}&#xa;"
                                                 guideNodeClass="guideTextDraw"
@@ -492,6 +481,27 @@
                                                         default_x0023_default_x0023_ui="[backgroundColor:rgb(247\,228\,209)]"/>
                                                 </style>
                                             </guidetextdraw_copy_1_590335471>
+                                            <guidetextdraw_copy_1_1098950206
+                                                cq:cssClass="guide-1625068061803"
+                                                jcr:created="{Date}2021-01-03T20:41:20.885-08:00"
+                                                jcr:createdBy="admin"
+                                                jcr:lastModified="{Date}2023-07-20T23:02:46.745-07:00"
+                                                jcr:lastModifiedBy="admin"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="fd/af/components/guidetextdraw"
+                                                _value="&lt;p style=&quot;text-align: center;&quot;>&lt;b>Please use the drop down option to assign the grade in the Section 1 after Instructor’s Name.&lt;/b>&lt;/p>&#xa;"
+                                                colspan="4"
+                                                cssStyle=".guide-1625068061803 .guideTextDraw.guideStaticText{&#xa;background:rgb(247,228,209);&#xa;&#xa;}&#xa;"
+                                                guideNodeClass="guideTextDraw"
+                                                name="textdraw1609735280988_copy_1"
+                                                textIsRich="true">
+                                                <style jcr:primaryType="nt:unstructured">
+                                                    <af_textdraw
+                                                        jcr:primaryType="nt:unstructured"
+                                                        default_x0023_default="[background:rgb(247\,228\,209)]"
+                                                        default_x0023_default_x0023_ui="[backgroundColor:rgb(247\,228\,209)]"/>
+                                                </style>
+                                            </guidetextdraw_copy_1_1098950206>
                                             <sectionAPanel
                                                 jcr:lastModified="{Date}2021-03-26T03:55:45.020-07:00"
                                                 jcr:lastModifiedBy="admin"
@@ -519,7 +529,7 @@
                                                         textIsRich="true"/>
                                                     <termtaken16085265168
                                                         cq:cssClass="guide-1608532634077"
-                                                        jcr:lastModified="{Date}2025-05-22T08:04:11.784-07:00"
+                                                        jcr:lastModified="{Date}2026-08-10T01:25:01.697-07:00"
                                                         jcr:lastModifiedBy="admin"
                                                         jcr:primaryType="nt:unstructured"
                                                         jcr:title="* Term Taken"
@@ -530,7 +540,7 @@
                                                         guideNodeClass="guideDropDownList"
                                                         mandatory="true"
                                                         name="petitionA_term"
-                                                        options="[Fall 2018,Spring 2019,Summer 2019,Fall 2019,Winter 2019,Spring 2020,Summer 2020,Fall 2020,Winter 2020,Spring 2021,Summer 2021,Winter 2021,Fall 2021,Spring 2022,Winter 2025,Fall 2024]"
+                                                        options="[Fall 2018,Spring 2019,Summer 2019,Fall 2019,Winter 2019,Spring 2020,Summer 2020,Fall 2020,Winter 2020,Spring 2021,Summer 2021,Winter 2021,Fall 2021,Winter 2022,Spring 2022,Summer 2022,Fall 2022,Winter 2023,Spring 2023,Summer 2023,Fall 2023,Winter 2024,Spring 2024,Summer 2024,Fall 2024,Winter 2025,Spring 2025,Summer 2025,Fall 2025,Winter 2026,Spring 2026,Summer 2026]"
                                                         placeholderText="Select Term Taken"
                                                         textIsRich="[true,true,true]">
                                                         <style jcr:primaryType="nt:unstructured">
@@ -619,25 +629,25 @@
                                                                         guideNodeClass="guideTextDraw"
                                                                         name="headerItem16167558018901616755802457"
                                                                         textIsRich="true"/>
-                                                                    <headerItem1678703737146
-                                                                        jcr:lastModified="{Date}2023-03-13T03:37:42.313-07:00"
+                                                                    <headerItem1680839922773
+                                                                        jcr:lastModified="{Date}2023-04-06T20:58:53.550-07:00"
                                                                         jcr:lastModifiedBy="admin"
                                                                         jcr:primaryType="nt:unstructured"
                                                                         sling:resourceType="fd/af/components/guidetextdraw"
                                                                         _value="&lt;p>Grade&lt;/p>&#xa;"
                                                                         guideComponentType="true"
                                                                         guideNodeClass="guideTextDraw"
-                                                                        name="headerItem16787037371461678703739313"
+                                                                        name="headerItem16808399227731680839924213"
                                                                         textIsRich="true"/>
-                                                                    <headerItem1713373877044
-                                                                        jcr:lastModified="{Date}2024-04-17T10:11:31.986-07:00"
+                                                                    <headerItem1713506119890
+                                                                        jcr:lastModified="{Date}2026-01-07T14:35:01.946-08:00"
                                                                         jcr:lastModifiedBy="admin"
                                                                         jcr:primaryType="nt:unstructured"
                                                                         sling:resourceType="fd/af/components/guidetextdraw"
-                                                                        _value="&lt;p>&lt;b>Unit&lt;/b>&lt;/p>&#xa;"
+                                                                        _value="&lt;p>&lt;b>Units&lt;/b>&lt;/p>&#xa;"
                                                                         guideComponentType="true"
                                                                         guideNodeClass="guideTextDraw"
-                                                                        name="headerItem17133738770441713373878223"
+                                                                        name="headerItem17135061198901713506120547"
                                                                         textIsRich="true"/>
                                                                 </items>
                                                             </HeaderRow>
@@ -757,46 +767,39 @@
                                                                                 default_x0023_default="[text-align:center]"/>
                                                                         </style>
                                                                     </headerItem1616755802095>
-                                                                    <headerItem1678703738745
-                                                                        cq:cssClass="guide-1678703801774"
-                                                                        jcr:lastModified="{Date}2023-03-13T23:12:23.057-07:00"
+                                                                    <headerItem1680839923291
+                                                                        cq:cssClass="guide-1680840454070"
+                                                                        jcr:lastModified="{Date}2023-04-06T20:59:34.373-07:00"
                                                                         jcr:lastModifiedBy="admin"
                                                                         jcr:primaryType="nt:unstructured"
-                                                                        jcr:title="Text box"
+                                                                        jcr:title="petitionA_Grade"
                                                                         sling:resourceType="fd/af/components/guidedropdownlist"
-                                                                        autofillFieldKeyword="name"
                                                                         bindRef="/Petition/petitionA_Row1/petitionA_Grade"
-                                                                        cssStyle=".guide-1678703801774 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;.guide-1678703801774 .dropDownList  select{&#xa;text-align: center;&#xa;}&#xa;"
+                                                                        cssStyle=".guide-1680840454070 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
                                                                         guideComponentType="true"
                                                                         guideNodeClass="guideDropDownList"
                                                                         hideTitle="true"
                                                                         name="petitionA_Grade"
                                                                         textIsRich="[true,true]">
                                                                         <style jcr:primaryType="nt:unstructured">
-                                                                            <af_textboxwidgetandtext
-                                                                                jcr:primaryType="nt:unstructured"
-                                                                                default_x0023_default="[text-align:center]"/>
                                                                             <af_fielderrormessage
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 default_x0023_default="[color:#FF4136]"/>
-                                                                            <af_dropdownlistwidgetandtext
-                                                                                jcr:primaryType="nt:unstructured"
-                                                                                default_x0023_default="[cssOverride:text-align: center;]"/>
                                                                         </style>
                                                                         <fd:rules
                                                                             fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.PetitionInfo.PetitionAPanel.sectionAPanel.PetitionATable.petitionA_Row1.petitionA_Grade&quot;\,&quot;type&quot;:&quot;DROPDOWN|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;petitionA_Grade&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_petitionA_Grade_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_petitionA_Grade_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;},{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.PetitionInfo.PetitionAPanel.sectionAPanel.PetitionATable.petitionA_Row1.petitionA_Grade&quot;\,&quot;type&quot;:&quot;DROPDOWN|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;petitionA_Grade&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_petitionA_Grade_init1&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_petitionA_Grade_init1&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                                                             jcr:primaryType="nt:unstructured"/>
-                                                                    </headerItem1678703738745>
-                                                                    <headerItem1713373877433
-                                                                        cq:cssClass="guide-1713445174345"
-                                                                        jcr:lastModified="{Date}2024-04-18T01:54:27.923-07:00"
+                                                                    </headerItem1680839923291>
+                                                                    <headerItem1713506120048
+                                                                        cq:cssClass="guide-1713508375681"
+                                                                        jcr:lastModified="{Date}2024-04-18T22:55:58.547-07:00"
                                                                         jcr:lastModifiedBy="admin"
                                                                         jcr:primaryType="nt:unstructured"
                                                                         jcr:title="petitionA_Unit"
                                                                         sling:resourceType="fd/af/components/guidetextbox"
                                                                         autofillFieldKeyword="name"
                                                                         bindRef="/Petition/petitionA_Row1/petitionA_Unit"
-                                                                        cssStyle=".guide-1713445174345 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
+                                                                        cssStyle=".guide-1713508375681 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
                                                                         guideComponentType="true"
                                                                         guideNodeClass="guideTextBox"
                                                                         hideTitle="true"
@@ -810,7 +813,7 @@
                                                                                 jcr:primaryType="nt:unstructured"
                                                                                 default_x0023_default="[color:#FF4136]"/>
                                                                         </style>
-                                                                    </headerItem1713373877433>
+                                                                    </headerItem1713506120048>
                                                                 </items>
                                                             </Row1>
                                                         </items>
@@ -1193,7 +1196,7 @@
                                                         textIsRich="true"/>
                                                     <TermTaken1608526516833
                                                         cq:cssClass="guide-1608532634077"
-                                                        jcr:lastModified="{Date}2022-05-31T23:20:44.207-07:00"
+                                                        jcr:lastModified="{Date}2026-08-10T01:25:15.447-07:00"
                                                         jcr:lastModifiedBy="admin"
                                                         jcr:primaryType="nt:unstructured"
                                                         jcr:title="* Term Taken"
@@ -1203,9 +1206,9 @@
                                                         guideNodeClass="guideDropDownList"
                                                         mandatory="true"
                                                         name="petitionB_underGrad_term"
-                                                        options="[Fall 2018,Spring 2019,Summer 2019,Fall 2019,Winter 2019,Spring 2020,Summer 2020,Fall 2020,Winter 2020,Spring 2021,Summer 2021,Winter 2021,Fall 2021,Spring 2022]"
+                                                        options="[Fall 2018,Spring 2019,Summer 2019,Fall 2019,Winter 2019,Spring 2020,Summer 2020,Fall 2020,Winter 2020,Spring 2021,Summer 2021,Winter 2021,Fall 2021,Winter 2022,Spring 2022,Summer 2022,Fall 2022,Winter 2023,Spring 2023,Summer 2023,Fall 2023,Winter 2024,Spring 2024,Summer 2024,Fall 2024,Winter 2025,Spring 2025,Summer 2025,Fall 2025,Winter 2026,Spring 2026,Summer 2026]"
                                                         placeholderText="Select Term Taken"
-                                                        textIsRich="[true,true]">
+                                                        textIsRich="[true,true,true]">
                                                         <style jcr:primaryType="nt:unstructured">
                                                             <af_fielderrormessage
                                                                 jcr:primaryType="nt:unstructured"
@@ -1724,7 +1727,7 @@
                                                         textIsRich="true"/>
                                                     <termtaken16081104079
                                                         cq:cssClass="guide-1608532660964"
-                                                        jcr:lastModified="{Date}2022-05-31T23:22:46.229-07:00"
+                                                        jcr:lastModified="{Date}2026-08-10T01:25:26.575-07:00"
                                                         jcr:lastModifiedBy="admin"
                                                         jcr:primaryType="nt:unstructured"
                                                         jcr:title="* Term Taken"
@@ -1735,9 +1738,9 @@
                                                         guideNodeClass="guideDropDownList"
                                                         mandatory="true"
                                                         name="petitionB_grad_term"
-                                                        options="[Fall 2018,Spring 2019,Summer 2019,Fall 2019,Winter 2019,Spring 2020,Summer 2020,Fall 2020,Winter 2020,Summer 2021,Spring 2021,Winter 2021,Fall 2021,Spring 2022]"
+                                                        options="[Fall 2018,Spring 2019,Summer 2019,Fall 2019,Winter 2019,Spring 2020,Summer 2020,Fall 2020,Winter 2020,Summer 2021,Spring 2021,Winter 2021,Fall 2021,Winter 2022,Spring 2022,Summer 2022,Fall 2022,Winter 2023,Spring 2023,Summer 2023,Fall 2023,Winter 2024,Spring 2024,Summer 2024,Fall 2024,Winter 2025,Spring 2025,Summer 2025,Fall 2025,Winter 2026,Spring 2026,Summer 2026]"
                                                         placeholderText="Select Term Taken"
-                                                        textIsRich="[true,true]">
+                                                        textIsRich="[true,true,true]">
                                                         <style jcr:primaryType="nt:unstructured">
                                                             <af_fielderrormessage
                                                                 jcr:primaryType="nt:unstructured"
@@ -2221,7 +2224,7 @@
                                                         textIsRich="true"/>
                                                     <termtaken16085265168
                                                         cq:cssClass="guide-1608532634077"
-                                                        jcr:lastModified="{Date}2022-05-31T23:38:20.813-07:00"
+                                                        jcr:lastModified="{Date}2026-08-10T01:25:42.635-07:00"
                                                         jcr:lastModifiedBy="admin"
                                                         jcr:primaryType="nt:unstructured"
                                                         jcr:title="* Term Taken"
@@ -2232,9 +2235,9 @@
                                                         guideNodeClass="guideDropDownList"
                                                         mandatory="true"
                                                         name="petitionC_term_taken"
-                                                        options="[Fall 2018,Spring 2019,Summer 2019,Fall 2019,Winter 2019,Spring 2020,Summer 2020,Fall 2020,Winter 2020,Spring 2021,Summer 2021,Winter 2021,Fall 2021,Spring 2022]"
+                                                        options="[Fall 2018,Spring 2019,Summer 2019,Fall 2019,Winter 2019,Spring 2020,Summer 2020,Fall 2020,Winter 2020,Spring 2021,Summer 2021,Winter 2021,Fall 2021,Winter 2022,Spring 2022,Summer 2022,Fall 2022,Winter 2023,Spring 2023,Summer 2023,Fall 2023,Winter 2024,Spring 2024,Summer 2024,Fall 2024,Winter 2025,Spring 2025,Summer 2025,Fall 2025,Winter 2026,Spring 2026,Summer 2026]"
                                                         placeholderText="Select Term Taken"
-                                                        textIsRich="[true,true]">
+                                                        textIsRich="[true,true,true]">
                                                         <style jcr:primaryType="nt:unstructured">
                                                             <af_fielderrormessage
                                                                 jcr:primaryType="nt:unstructured"
@@ -3019,7 +3022,7 @@
                                                 cq:cssClass="guide-1625068061803"
                                                 jcr:created="{Date}2021-01-03T20:41:20.885-08:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2023-06-20T22:33:21.375-07:00"
+                                                jcr:lastModified="{Date}2023-06-21T03:10:50.125-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="fd/af/components/guidetextdraw"
@@ -3036,13 +3039,26 @@
                                                         default_x0023_default="[background:rgb(247\,228\,209)]"
                                                         default_x0023_default_x0023_ui="[backgroundColor:rgb(247\,228\,209)]"/>
                                                 </style>
-                                                <fd:rules
-                                                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.InstructorSignaturePanel.InstructorAttachmentMessageText&quot;\,&quot;type&quot;:&quot;STATIC TEXT|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;InstructorAttachmentMessageText&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_InstructorAttachmentMessageText_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_InstructorAttachmentMessageText_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
-                                                    jcr:primaryType="nt:unstructured"/>
                                             </guidetextdraw_copy_1>
+                                            <guidetextdraw_1921757992
+                                                jcr:created="{Date}2023-07-20T23:03:37.074-07:00"
+                                                jcr:createdBy="admin"
+                                                jcr:lastModified="{Date}2023-07-20T23:04:02.657-07:00"
+                                                jcr:lastModifiedBy="admin"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="fd/af/components/guidetextdraw"
+                                                _value="&lt;p>&lt;b>&lt;i>Please click on Petition Information, Section 1, use drop-down option to assign the appropriate grade to the student if you have not already done so.&amp;nbsp; Then following By checking this box&lt;/i>&lt;/b>&lt;/p>&#xa;"
+                                                colspan="4"
+                                                guideNodeClass="guideTextDraw"
+                                                name="textdraw_19217579921689919417198"
+                                                textIsRich="true">
+                                                <fd:rules
+                                                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.InstructorSignaturePanel.textdraw_19217579921689919417198&quot;\,&quot;type&quot;:&quot;STATIC TEXT|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;textdraw_19217579921689919417198&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_textdraw_19217579921689919417198_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_textdraw_19217579921689919417198_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                                                    jcr:primaryType="nt:unstructured"/>
+                                            </guidetextdraw_1921757992>
                                             <gradstdofficecb16097
                                                 cq:cssClass="guide-1611922305460"
-                                                jcr:lastModified="{Date}2024-04-08T23:48:26.686-07:00"
+                                                jcr:lastModified="{Date}2024-04-09T00:14:00.954-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="petitionC_instructor_signChk"
@@ -3055,7 +3071,7 @@
                                                 hideTitle="true"
                                                 mandatory="true"
                                                 name="petitionC_instructor_signChk"
-                                                options="[1=Your signature confirms that the student’s petitioned change in unit value is correct and that the student’s current grade remains applicable to the new unit value,2=Your signature confirms that the student’s petitioned change in unit value is NOT correct.]"
+                                                options="[1=Your signature confirms that the student’s petitioned change in unit value is correct and that the student’s current grade remains applicable to the new unit value.,2=Your signature confirms that the student's petitioned change in unit value  is NOT correct.]"
                                                 textIsRich="[true,true]">
                                                 <style jcr:primaryType="nt:unstructured">
                                                     <af_fielderrormessage
@@ -3063,12 +3079,13 @@
                                                         default_x0023_default="[color:#FF4136]"/>
                                                 </style>
                                                 <fd:rules
+                                                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.InstructorSignaturePanel.petitionC_instructor_signChk&quot;\,&quot;type&quot;:&quot;RADIO BUTTON|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;petitionC_instructor_signChk&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_petitionC_instructor_signChk_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_petitionC_instructor_signChk_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                                     fd:valueCommit="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.InstructorSignaturePanel.petitionC_instructor_signChk&quot;\,&quot;type&quot;:&quot;RADIO BUTTON|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;petitionC_instructor_signChk&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_petitionC_instructor_signChk_valueCommit0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_petitionC_instructor_signChk_valueCommit0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                                     jcr:primaryType="nt:unstructured"/>
                                             </gradstdofficecb16097>
-                                            <InstructorSignatureCB1680149952123
-                                                cq:cssClass="guide-1680150019648"
-                                                jcr:lastModified="{Date}2023-03-29T21:20:02.313-07:00"
+                                            <InstructorSignatureCB1680840016720
+                                                cq:cssClass="guide-1680847777530"
+                                                jcr:lastModified="{Date}2024-04-09T09:51:15.485-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="Instructor Signature CB"
@@ -3076,25 +3093,25 @@
                                                 alignment="guideFieldHorizontalAlignment"
                                                 bindRef="/Petition/InstructorSignatureCB"
                                                 colspan="4"
-                                                cssStyle=".guide-1680150019648 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
+                                                cssStyle=".guide-1680847777530 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
-                                                mandatory="true"
                                                 name="InstructorSignatureCB"
                                                 options="[1=By checking this box\, I am approving this grade change request\, and my signature confirms that this grade change meets the stipulations stated in the University Grade Change Policy]"
-                                                textIsRich="[true,true]">
+                                                textIsRich="[true,true]"
+                                                visible="{Boolean}false">
                                                 <style jcr:primaryType="nt:unstructured">
                                                     <af_fielderrormessage
                                                         jcr:primaryType="nt:unstructured"
                                                         default_x0023_default="[color:#FF4136]"/>
                                                 </style>
                                                 <fd:rules
-                                                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.InstructorSignaturePanel.InstructorSignatureCB&quot;\,&quot;type&quot;:&quot;CHECK BOX|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;InstructorSignatureCB&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_InstructorSignatureCB_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_InstructorSignatureCB_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                                                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.InstructorSignaturePanel.InstructorSignatureCB&quot;\,&quot;type&quot;:&quot;CHECK BOX|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;InstructorSignatureCB&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_InstructorSignatureCB_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_InstructorSignatureCB_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;},{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.InstructorSignaturePanel.InstructorSignatureCB&quot;\,&quot;type&quot;:&quot;CHECK BOX|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;InstructorSignatureCB&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_InstructorSignatureCB_init1&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_InstructorSignatureCB_init1&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                                     jcr:primaryType="nt:unstructured"/>
-                                            </InstructorSignatureCB1680149952123>
+                                            </InstructorSignatureCB1680840016720>
                                             <GradStdOfficeCB1609735246041
                                                 cq:cssClass="guide-1611922305460"
-                                                jcr:lastModified="{Date}2023-06-20T22:33:55.654-07:00"
+                                                jcr:lastModified="{Date}2023-06-21T03:11:28.925-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="instructor_signChk"
@@ -3107,7 +3124,7 @@
                                                 hideTitle="true"
                                                 mandatory="true"
                                                 name="instructor_signChk"
-                                                options="[1=Please indicate that you have completed the review]"
+                                                options="[1=Please indicate that you have completed the review ]"
                                                 textIsRich="[true,true]">
                                                 <style jcr:primaryType="nt:unstructured">
                                                     <af_fielderrormessage
@@ -3209,14 +3226,15 @@
                                             </GradStdOfficeComment1609735256025>
                                         </items>
                                     </panel_1622562935_cop_2074719598>
-                                    <panel_2142001977
-                                        jcr:created="{Date}2023-03-29T21:10:42.908-07:00"
+                                    <panel_2057965794
+                                        jcr:created="{Date}2023-04-06T21:02:00.889-07:00"
                                         jcr:createdBy="admin"
-                                        jcr:lastModified="{Date}2023-03-29T21:10:59.934-07:00"
+                                        jcr:lastModified="{Date}2023-04-06T22:59:49.075-07:00"
                                         jcr:lastModifiedBy="admin"
                                         jcr:primaryType="nt:unstructured"
-                                        jcr:title="Section"
+                                        jcr:title="ChairSignaturePanel"
                                         sling:resourceType="fd/af/components/panel"
+                                        colspan="4"
                                         guideNodeClass="guidePanel"
                                         name="ChairSignaturePanel"
                                         textIsRich="true"
@@ -3227,113 +3245,97 @@
                                             columns="4"
                                             nonNavigable="{Boolean}true"
                                             toolbarPosition="Bottom"/>
-                                        <items
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="fd/af/layouts/gridFluidLayout">
-                                            <guidetextdraw
-                                                jcr:created="{Date}2023-03-29T21:11:33.793-07:00"
+                                        <items jcr:primaryType="nt:unstructured">
+                                            <guidetextdraw_copy
+                                                jcr:created="{Date}2021-01-03T20:41:20.885-08:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2023-03-29T21:12:15.030-07:00"
+                                                jcr:lastModified="{Date}2023-04-06T21:04:09.722-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="fd/af/components/guidetextdraw"
                                                 _value="&lt;p>&lt;b>Chair Signature and Acknowledgement&lt;/b>&lt;/p>&#xa;"
                                                 colspan="4"
                                                 guideNodeClass="guideTextDraw"
-                                                name="textdraw1680149494060"
+                                                name="textdraw1609735280988"
                                                 textIsRich="true"/>
-                                            <guidecheckbox
-                                                cq:cssClass="guide-1680150023185"
-                                                jcr:created="{Date}2023-03-29T21:11:11.608-07:00"
-                                                jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2023-03-29T21:12:41.077-07:00"
+                                            <gradstdofficecb16097
+                                                cq:cssClass="guide-1611922305460"
+                                                jcr:lastModified="{Date}2023-07-20T22:58:37.461-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="ChairCB"
                                                 sling:resourceType="fd/af/components/guidecheckbox"
                                                 alignment="guideFieldHorizontalAlignment"
                                                 colspan="4"
-                                                cssStyle=".guide-1680150023185 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
+                                                cssStyle=".guide-1611922305460 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
                                                 guideNodeClass="guideCheckBox"
                                                 hideTitle="true"
+                                                mandatory="true"
                                                 name="ChairCB"
-                                                options="[1=Please indicate that you have completed the review]"
+                                                options="[1=Please indicate that you have completed the review\, and my signature confirms that this grade change meets the stipulations stated in the University Grade Change Policy]"
                                                 textIsRich="[true,true]">
-                                                <fd:rules
-                                                    fd:valueCommit="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.ChairSignaturePanel.ChairCB&quot;\,&quot;type&quot;:&quot;CHECK BOX|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;ChairCB&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_ChairCB_valueCommit0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_ChairCB_valueCommit0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
-                                                    jcr:primaryType="nt:unstructured"/>
                                                 <style jcr:primaryType="nt:unstructured">
                                                     <af_fielderrormessage
                                                         jcr:primaryType="nt:unstructured"
                                                         default_x0023_default="[color:#FF4136]"/>
                                                 </style>
-                                            </guidecheckbox>
-                                            <ChairSignature1680149575313
-                                                cq:cssClass="guide-1680150054411"
-                                                jcr:lastModified="{Date}2023-03-29T21:13:18.363-07:00"
+                                                <fd:rules
+                                                    fd:valueCommit="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.instructor_signChk&quot;\,&quot;type&quot;:&quot;CHECK BOX|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;ChairCB&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_ChairCB_valueCommit0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_ChairCB_valueCommit0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                                                    jcr:primaryType="nt:unstructured"/>
+                                            </gradstdofficecb16097>
+                                            <chairsignature168084
+                                                cq:cssClass="guide-1680840487898"
+                                                jcr:lastModified="{Date}2023-04-06T21:05:08.839-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
-                                                jcr:title="* Chair Signature"
+                                                jcr:title="* Signature"
                                                 sling:resourceType="fd/af/components/guidetextbox"
                                                 autofillFieldKeyword="name"
                                                 bindRef="/Petition/ChairSignature"
                                                 colspan="2"
-                                                cssStyle=".guide-1680150054411 .guideFieldError{&#xa;border-color:#FF4136;&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
+                                                cssStyle=".guide-1680840487898 .guideFieldError{&#xa;border-color:#FF4136;&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
                                                 guideNodeClass="guideTextBox"
                                                 mandatory="true"
                                                 name="ChairSignature"
                                                 textIsRich="[true,true,true]">
-                                                <fd:rules
-                                                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.ChairSignaturePanel.ChairSignature&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;ChairSignature&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_ChairSignature_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_ChairSignature_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
-                                                    jcr:primaryType="nt:unstructured"/>
                                                 <style jcr:primaryType="nt:unstructured">
                                                     <af_fielderrormessage
                                                         jcr:primaryType="nt:unstructured"
                                                         default_x0023_default="[border-color:#FF4136,color:#FF4136]"/>
                                                 </style>
-                                            </ChairSignature1680149575313>
-                                            <ChairSignatureDate1680149622257
-                                                cq:cssClass="guide-1680150063358"
-                                                jcr:lastModified="{Date}2023-03-29T21:14:02.752-07:00"
+                                                <layout
+                                                    jcr:primaryType="nt:unstructured"
+                                                    sling:resourceType="/libs/fd/af/layouts/gridFluidLayout2"
+                                                    nonNavigable="{Boolean}true"/>
+                                            </chairsignature168084>
+                                            <chairsignaturedate16
+                                                cq:cssClass="guide-1680840500499"
+                                                jcr:lastModified="{Date}2023-04-06T21:05:28.198-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="* Date"
                                                 sling:resourceType="fd/af/components/guidedatepicker"
                                                 bindRef="/Petition/ChairSignatureDate"
-                                                cssStyle=".guide-1680150063358 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
+                                                cssStyle=".guide-1680840500499 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
                                                 guideNodeClass="guideDatePicker"
                                                 mandatory="true"
-                                                name="ChairSignatureDate"
-                                                textIsRich="[true,true]">
-                                                <fd:rules
-                                                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.formContainer.SignatureSection.ChairSignaturePanel.ChairSignatureDate&quot;\,&quot;type&quot;:&quot;DATE FIELD|FIELD|AFCOMPONENT|DATE&quot;\,&quot;name&quot;:&quot;ChairSignatureDate&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_ChairSignatureDate_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_ChairSignatureDate_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
-                                                    jcr:primaryType="nt:unstructured"/>
+                                                name="ChairSignatureDate">
                                                 <style jcr:primaryType="nt:unstructured">
                                                     <af_fielderrormessage
                                                         jcr:primaryType="nt:unstructured"
                                                         default_x0023_default="[color:#FF4136]"/>
                                                 </style>
-                                            </ChairSignatureDate1680149622257>
-                                            <guidetextdraw_1908773831
-                                                jcr:created="{Date}2023-03-29T21:14:36.446-07:00"
-                                                jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2023-03-29T21:14:43.487-07:00"
-                                                jcr:lastModifiedBy="admin"
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="fd/af/components/guidetextdraw"
-                                                guideNodeClass="guideTextDraw"
-                                                name="textdraw_19087738311680149676752"
-                                                textIsRich="true"/>
-                                            <ChairRecommend1680149667495
-                                                cq:cssClass="guide-1680150033547"
-                                                jcr:lastModified="{Date}2023-03-29T21:15:39.839-07:00"
+                                            </chairsignaturedate16>
+                                            <chairrecommend168084
+                                                cq:cssClass="guide-1680840513183"
+                                                jcr:lastModified="{Date}2023-04-06T21:06:06.944-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="* Recommend"
                                                 sling:resourceType="fd/af/components/guideradiobutton"
                                                 alignment="guideFieldHorizontalAlignment"
                                                 bindRef="/Petition/ChairRecommend"
-                                                cssStyle=".guide-1680150033547 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
+                                                cssStyle=".guide-1680840513183 .guideFieldError{&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
                                                 guideNodeClass="guideRadioButton"
                                                 mandatory="true"
                                                 name="ChairRecommend"
@@ -3344,9 +3346,9 @@
                                                         jcr:primaryType="nt:unstructured"
                                                         default_x0023_default="[color:#FF4136]"/>
                                                 </style>
-                                            </ChairRecommend1680149667495>
-                                            <ChairComments1680149756364
-                                                jcr:lastModified="{Date}2023-04-06T21:06:32.357-07:00"
+                                            </chairrecommend168084>
+                                            <chaircomments1680840
+                                                jcr:lastModified="{Date}2023-04-06T21:06:43.151-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="Comments (optional)"
@@ -3359,7 +3361,7 @@
                                                 name="ChairComments"
                                                 textIsRich="[true,true,true]"/>
                                         </items>
-                                    </panel_2142001977>
+                                    </panel_2057965794>
                                     <panel_1622562935_cop_24668338
                                         jcr:created="{Date}2021-01-03T20:35:14.347-08:00"
                                         jcr:createdBy="admin"
@@ -3384,7 +3386,7 @@
                                             <guidetextdraw
                                                 jcr:created="{Date}2021-01-03T20:41:20.885-08:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2023-03-29T21:11:45.692-07:00"
+                                                jcr:lastModified="{Date}2021-11-10T04:56:03.143-08:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="fd/af/components/guidetextdraw"
@@ -3395,7 +3397,7 @@
                                                 textIsRich="true"/>
                                             <GradStdOfficeCB1609735246041
                                                 cq:cssClass="guide-1611922305460"
-                                                jcr:lastModified="{Date}2021-11-12T03:26:23.171-08:00"
+                                                jcr:lastModified="{Date}2023-07-20T22:59:03.016-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="dean_SignChk"
@@ -3408,7 +3410,7 @@
                                                 hideTitle="true"
                                                 mandatory="true"
                                                 name="dean_SignChk"
-                                                options="[1=Please indicate that you have completed the review]"
+                                                options="[1=Please indicate that you have completed the review\, and my signature confirms that this grade change meets the stipulations stated in the University Grade Change Policy]"
                                                 textIsRich="[true,true]">
                                                 <style jcr:primaryType="nt:unstructured">
                                                     <af_fielderrormessage
@@ -4390,7 +4392,7 @@
                     <panel_1945917121
                         jcr:created="{Date}2020-12-20T21:43:22.167-08:00"
                         jcr:createdBy="admin"
-                        jcr:lastModified="{Date}2024-07-04T07:57:41.032-07:00"
+                        jcr:lastModified="{Date}2020-12-20T21:44:03.763-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Hidden Field Section"
@@ -4398,8 +4400,7 @@
                         guideNodeClass="guidePanel"
                         name="HiddenPanel"
                         textIsRich="true"
-                        validateOnStepCompletion="{Boolean}false"
-                        visible="{Boolean}true">
+                        validateOnStepCompletion="{Boolean}false">
                         <layout
                             jcr:primaryType="nt:unstructured"
                             sling:resourceType="fd/af/layouts/gridFluidLayout"
@@ -4661,33 +4662,9 @@
                                 guideNodeClass="guideTextBox"
                                 mandatory="true"
                                 name="DeanEmail"/>
-                            <ChairName1680084878747
-                                jcr:primaryType="nt:unstructured"
-                                jcr:title="Chair Name"
-                                sling:resourceType="fd/af/components/guidetextbox"
-                                bindRef="/Petition/ChairName"
-                                guideNodeClass="guideTextBox"
-                                mandatory="true"
-                                name="ChairName"/>
-                            <ChairEmail1680084886485
-                                jcr:primaryType="nt:unstructured"
-                                jcr:title="Chair Email"
-                                sling:resourceType="fd/af/components/guidetextbox"
-                                bindRef="/Petition/ChairEmail"
-                                guideNodeClass="guideTextBox"
-                                mandatory="true"
-                                name="ChairEmail"/>
-                            <ChairUserId1680085131136
-                                jcr:primaryType="nt:unstructured"
-                                jcr:title="Chair User Id"
-                                sling:resourceType="fd/af/components/guidetextbox"
-                                bindRef="/Petition/ChairUserId"
-                                guideNodeClass="guideTextBox"
-                                mandatory="true"
-                                name="ChairUserId"/>
                         </items>
                         <fd:rules
-                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.HiddenPanel&quot;\,&quot;type&quot;:&quot;PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;HiddenPanel&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_HiddenPanel_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_HiddenPanel_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.HiddenPanel&quot;\,&quot;type&quot;:&quot;PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;HiddenPanel&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_HiddenPanel_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_HiddenPanel_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                             jcr:primaryType="nt:unstructured"/>
                     </panel_1945917121>
                 </items>
@@ -4724,6 +4701,24 @@
                 <items
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="fd/af/layouts/toolbar/defaultToolbarLayout">
+                    <guidebutton
+                        jcr:created="{Date}2026-09-16T04:33:33.782-07:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-09-16T04:33:52.854-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Generate PDF"
+                        sling:resourceType="fd/af/components/guidebutton"
+                        dorExclusion="true"
+                        guideNodeClass="guideButton"
+                        name="generateDOR"
+                        textIsRich="[true,true,true]"
+                        type="Button">
+                        <fd:rules
+                            fd:click="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.toolbar.generateDOR&quot;\,&quot;type&quot;:&quot;BUTTON|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;generateDOR&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is clicked&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_generateDOR_click0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_generateDOR_click0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Click&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.toolbar.generateDOR&quot;\,&quot;type&quot;:&quot;BUTTON|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;generateDOR&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;petitions_petitions.generated_generateDOR_init0&quot;\,&quot;displayName&quot;:&quot;petitions_petitions.generated_generateDOR_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                            jcr:primaryType="nt:unstructured"/>
+                    </guidebutton>
                     <submit
                         jcr:created="{Date}2020-12-20T21:43:36.043-08:00"
                         jcr:createdBy="admin"
@@ -4759,13 +4754,13 @@
                 jcr:title="Adaptive Form Footer"
                 sling:resourceType="fd/af/components/guidefooter"
                 cssStyle=".guide-1608103985312 .afFooter{&#xa;background-image: linear-gradient(to right top, #00203e, #002140, #002243, #002445, #002548, #00294e, #012c55, #01305b, #023766, #033d72, #05447e, #084b8a);&#xa;opacity:1;&#xa;}&#xa;"
-                name="footer1728021016739">
+                name="footer1728213804785">
                 <guidetextdraw1
-                    jcr:lastModified="{Date}2021-01-29T04:15:16.291-08:00"
+                    jcr:lastModified="{Date}2023-02-14T01:15:07.866-08:00"
                     jcr:lastModifiedBy="admin"
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="fd/af/components/guidetextdraw"
-                    _value="&lt;p>© 2021 CSUF | All rights reserved&lt;/p>&#xa;"
+                    _value="&lt;p id=&quot;FooterText&quot;>© 2021 CSUF | All rights reserved&lt;/p>&#xa;"
                     css="footerText"
                     guideNodeClass="guideTextDraw"
                     name="footerText"
@@ -4793,7 +4788,7 @@
                 jcr:title="Adaptive Form Header"
                 sling:resourceType="fd/af/components/guideheader"
                 cssStyle=".guide-1608103936290 .afHeader{&#xa;background:#00274c;&#xa;height: 65px;&#xa;&#xa;margin: 0 auto;&#xa;}&#xa;"
-                name="header1728021008339">
+                name="header1728213801074">
                 <guideimage
                     cq:cssClass="guide-1608104012074"
                     jcr:lastModified="{Date}2020-05-26T00:42:21.922-07:00"
@@ -4817,11 +4812,11 @@
                     </style>
                 </guideimage>
                 <guidetextdraw
-                    jcr:lastModified="{Date}2025-01-30T01:31:52.581-08:00"
+                    jcr:lastModified="{Date}2025-01-30T03:52:47.576-08:00"
                     jcr:lastModifiedBy="admin"
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="fd/af/components/guidetextdraw"
-                    _value="&lt;div id=&quot;headerTextPetition&quot; style=&quot;padding-left: 350.0px;&quot;>&lt;b>University Petition&lt;/b>&lt;p>&amp;nbsp;&lt;/p>&#xa;&lt;/div>&#xa;&lt;div id=&quot;gifModal&quot; class=&quot;gif-modal&quot; style=&quot;display: none;&quot;>&lt;img src=&quot;/content/dam/loading_img.gif&quot; class=&quot;gif-img&quot;>&lt;/div>&#xa;&lt;div id=&quot;myModal&quot; class=&quot;modal&quot;>&lt;div class=&quot;modal-content&quot;>&lt;div class=&quot;modal-header&quot; style=&quot;background-color: rgb(0,39,76);&quot;>&lt;span class=&quot;close&quot;>×&lt;/span>&lt;p style=&quot;font-size: 24.0px;&quot;>Please select the type of petition&lt;/p>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;input type=&quot;radio&quot; class=&quot;rb1&quot; name=&quot;withdrawal&quot; value=&quot;type1&quot; id=&quot;button1&quot; style=&quot;top: 13.0px;&quot;>&lt;label for=&quot;type1&quot; class=&quot;lb&quot;>&lt;b>UNIV PETN A – RETROACTIVE ADD&lt;/b> &lt;/label>&lt;br>&#xa;&lt;input type=&quot;radio&quot; class=&quot;rb2&quot; name=&quot;withdrawal&quot; value=&quot;type2&quot; id=&quot;button2&quot; style=&quot;top: 13.0px;&quot;>&lt;label for=&quot;type2&quot; class=&quot;lb&quot;>&lt;b>UNIV PETN B – RETROACTIVE CHANGE OF GRADING BASIS&lt;/b>&lt;/label>&lt;br>&#xa;&lt;input type=&quot;radio&quot; class=&quot;rb3&quot; name=&quot;withdrawal&quot; value=&quot;type3&quot; id=&quot;button3&quot; style=&quot;top: 13.0px;&quot;>&lt;label for=&quot;type3&quot; class=&quot;lb&quot;>&lt;b>UNIV PETN C – RETROACTIVE CHANGE OF UNIT VALUE&lt;/b>&lt;/label>&lt;br>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div id=&quot;errorPopup&quot; class=&quot;modal&quot;>&lt;div class=&quot;error-modal-content&quot;>&lt;div class=&quot;modal-header&quot;>&lt;p id=&quot;modal-text&quot;>Alert !&lt;/p>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;div id=&quot;errorData&quot;>&lt;p id=&quot;para&quot; style=&quot;color: black; padding-top: 6.0px; font-size: 18.0px;&quot;>hello&lt;/p>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-footer&quot; id=&quot;errorPopup-footer&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div id=&quot;myModal1&quot; class=&quot;modal&quot;>&lt;div class=&quot;modal-content&quot;>&lt;div class=&quot;modal-header&quot;>&lt;p class=&quot;modal-text&quot;>Please select the department&lt;/p>&#xa;&lt;span class=&quot;close1&quot;>×&lt;/span>&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;div id=&quot;showData1&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-footer&quot; id=&quot;modal_footer1&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div id=&quot;myModal2&quot; class=&quot;modal&quot;>&lt;div class=&quot;modal-content&quot;>&lt;div class=&quot;modal-header&quot;>&lt;p class=&quot;modal-text&quot;>Please select the correct entry&lt;/p>&#xa;&lt;span class=&quot;close2&quot;>×&lt;/span>&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;div id=&quot;showData2&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-footer&quot; id=&quot;modal_footer2&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;"
+                    _value="&lt;div id=&quot;headerTextPetition&quot; style=&quot;padding-left: 350.0px;&quot;>&lt;b>University Petition&lt;/b>&lt;p>&amp;nbsp;&lt;/p>&#xa;&lt;/div>&#xa;&lt;div id=&quot;gifModal&quot; class=&quot;gif-modal&quot; style=&quot;display: none;&quot;>&lt;img src=&quot;/content/dam/loading_img.gif&quot; class=&quot;gif-img&quot;>&lt;/div>&#xa;&lt;div id=&quot;myModal&quot; class=&quot;modal&quot;>&lt;div class=&quot;modal-content&quot;>&lt;div class=&quot;modal-header&quot; style=&quot;background-color: rgb(0,39,76);&quot;>&lt;span class=&quot;close&quot;>×&lt;/span>&lt;p style=&quot;font-size: 24.0px;&quot;>Please select the type of petition&lt;/p>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;input type=&quot;radio&quot; class=&quot;rb1&quot; name=&quot;withdrawal&quot; value=&quot;type1&quot; id=&quot;button1&quot;>&lt;label for=&quot;type1&quot; class=&quot;lb&quot;>&lt;b>UNIV PETN A – RETROACTIVE ADD&lt;/b> &lt;/label>&lt;br>&#xa;&lt;input type=&quot;radio&quot; class=&quot;rb2&quot; name=&quot;withdrawal&quot; value=&quot;type2&quot; id=&quot;button2&quot;>&lt;label for=&quot;type2&quot; class=&quot;lb&quot;>&lt;b>UNIV PETN B – RETROACTIVE CHANGE OF GRADING BASIS&lt;/b>&lt;/label>&lt;br>&#xa;&lt;input type=&quot;radio&quot; class=&quot;rb3&quot; name=&quot;withdrawal&quot; value=&quot;type3&quot; id=&quot;button3&quot;>&lt;label for=&quot;type3&quot; class=&quot;lb&quot;>&lt;b>UNIV PETN C – RETROACTIVE CHANGE OF UNIT VALUE&lt;/b>&lt;/label>&lt;br>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div id=&quot;errorPopup&quot; class=&quot;modal&quot;>&lt;div class=&quot;error-modal-content&quot;>&lt;div class=&quot;modal-header&quot;>&lt;p id=&quot;modal-text&quot;>Alert !&lt;/p>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;div id=&quot;errorData&quot;>&lt;p id=&quot;para&quot; style=&quot;color: black; padding-top: 6.0px; font-size: 18.0px;&quot;>hello&lt;/p>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-footer&quot; id=&quot;errorPopup-footer&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div id=&quot;myModal1&quot; class=&quot;modal&quot;>&lt;div class=&quot;modal-content&quot;>&lt;div class=&quot;modal-header&quot;>&lt;p class=&quot;modal-text&quot;>Please select the department&lt;/p>&#xa;&lt;span class=&quot;close1&quot;>×&lt;/span>&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;div id=&quot;showData1&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-footer&quot; id=&quot;modal_footer1&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div id=&quot;myModal2&quot; class=&quot;modal&quot;>&lt;div class=&quot;modal-content&quot;>&lt;div class=&quot;modal-header&quot;>&lt;p class=&quot;modal-text&quot;>Please select the correct entry&lt;/p>&#xa;&lt;span class=&quot;close2&quot;>×&lt;/span>&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;div id=&quot;showData2&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-footer&quot; id=&quot;modal_footer2&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;"
                     css="headerText"
                     guideNodeClass="guideTextDraw"
                     name="headerText"

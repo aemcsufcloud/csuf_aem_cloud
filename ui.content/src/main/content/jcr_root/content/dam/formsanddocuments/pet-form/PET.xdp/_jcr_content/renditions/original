@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xfa generator="Designer_V6.4.0.20180228.1.932123" APIVersion="3.6.18045.0"?>
-<xdp:xdp xmlns:xdp="http://ns.adobe.com/xdp/" timeStamp="2025-05-22T05:21:05Z" uuid="528a4703-088d-477f-9ea9-011b7627254d">
+<xdp:xdp xmlns:xdp="http://ns.adobe.com/xdp/" timeStamp="2026-11-13T12:01:17Z" uuid="14116178-0fcf-4292-aca2-145324d0011e">
 <template xmlns="http://www.xfa.org/schema/xfa-template/3.6/">
    <?formServer defaultPDFRenderFormat acrobat11.0dynamic?>
    <?formServer allowRenderCaching 0?>
@@ -13,35 +13,57 @@
             <?templateDesigner expand 1?></pageArea>
          <?templateDesigner expand 1?></pageSet>
       <subform w="307.975mm" layout="lr-tb">
-         <draw name="Image1" w="73.025mm" h="19.05mm">
-            <value>
-               <image href=".\California_State_University_Fullerton_Logo_full.png" contentType="image/png"/>
-            </value>
-            <ui>
-               <imageEdit/>
-            </ui>
-         </draw>
-         <draw name="Heading" w="234.95mm" h="30.21mm">
-            <ui>
-               <textEdit/>
-            </ui>
-            <value>
-               <exData contentType="text/html">
-                  <body xmlns="http://www.w3.org/1999/xhtml" xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/"><p style="text-decoration:none;letter-spacing:0in"><br/></p><p style="font-family:Calibri;color:#ff0000;text-decoration:none;letter-spacing:0in">Payroll Expenditure Transfer Form</p><p style="font-family:Calibri;font-weight:bold;text-decoration:none;letter-spacing:0in">Budget Operations</p></body>
-               </exData>
-            </value>
-            <font typeface="Myriad Pro" size="18pt" baselineShift="0pt"/>
-            <margin topInset="0.5mm" bottomInset="0.5mm" leftInset="0.5mm" rightInset="0.5mm"/>
-            <border>
-               <edge presence="hidden">
-                  <color value="255,0,0"/>
-               </edge>
-               <corner presence="hidden" thickness="0.175mm">
-                  <color value="255,0,0"/>
-               </corner>
-            </border>
-            <para hAlign="center" spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt"/>
-         </draw>
+         <subform name="Subform2" w="311.075mm" h="31.578mm">
+            <draw name="Image1" w="73.025mm" h="19.05mm" y="0mm">
+               <value>
+                  <image href=".\California_State_University_Fullerton_Logo_full.png" contentType="image/png"/>
+               </value>
+               <ui>
+                  <imageEdit/>
+               </ui>
+            </draw>
+            <?templateDesigner expand 1?>
+            <draw name="Heading" w="200.025mm" h="30.21mm" x="73.025mm">
+               <ui>
+                  <textEdit/>
+               </ui>
+               <value>
+                  <exData contentType="text/html">
+                     <body xmlns="http://www.w3.org/1999/xhtml" xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/"><p style="text-decoration:none;letter-spacing:0in"><br/></p><p style="font-family:Calibri;color:#ff0000;text-decoration:none;letter-spacing:0in">Payroll Expenditure Transfer Form</p><p style="font-family:Calibri;font-weight:bold;text-decoration:none;letter-spacing:0in">Budget Operations</p></body>
+                  </exData>
+               </value>
+               <font typeface="Myriad Pro" size="18pt" baselineShift="0pt"/>
+               <margin topInset="0.5mm" bottomInset="0.5mm" leftInset="0.5mm" rightInset="0.5mm"/>
+               <border>
+                  <edge presence="hidden">
+                     <color value="255,0,0"/>
+                  </edge>
+                  <corner presence="hidden" thickness="0.175mm">
+                     <color value="255,0,0"/>
+                  </corner>
+               </border>
+               <para hAlign="center" spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt"/>
+            </draw>
+            <field name="Case_ID" y="12.7mm" x="260.35mm" w="44.45mm" h="12.054mm">
+               <ui>
+                  <textEdit>
+                     <border>
+                        <edge stroke="lowered"/>
+                     </border>
+                     <margin/>
+                  </textEdit>
+               </ui>
+               <font typeface="Calibri"/>
+               <margin topInset="1mm" bottomInset="1mm" leftInset="1mm" rightInset="1mm"/>
+               <para vAlign="middle"/>
+               <caption reserve="12.5854mm">
+                  <para vAlign="middle"/>
+                  <value>
+                     <text>Case ID</text>
+                  </value>
+               </caption>
+            </field>
+         </subform>
          <draw name="Instructions" w="266.7mm" h="6.35mm">
             <ui>
                <textEdit/>
@@ -88,7 +110,7 @@
                </value>
             </caption>
          </field>
-         <draw name="Version" w="266.7mm" h="12.994mm">
+         <draw name="Version" w="266.7mm" h="12.994mm" presence="invisible">
             <ui>
                <textEdit/>
             </ui>
@@ -1128,7 +1150,7 @@
                <?templateDesigner expand 0?></subform>
             <?templateDesigner rowpattern first:1, next:1, firstcolor:f0f0f0, nextcolor:ffffff, apply:0?>
             <overflow leader="HeaderRow_1"/>
-            <?templateDesigner expand 1?></subform>
+            <?templateDesigner expand 0?></subform>
          <draw name="Text8" w="266.7mm" h="7.337mm">
             <ui>
                <textEdit/>
@@ -1425,7 +1447,7 @@
                   <picture>date{MM/DD/YYYY}</picture>
                </format>
             </field>
-            <?templateDesigner expand 1?></subform>
+            <?templateDesigner expand 0?></subform>
          <field name="Comments_Process" w="206.375mm" minH="12.803mm">
             <ui>
                <textEdit multiLine="1">
@@ -1528,7 +1550,7 @@
       <?templateDesigner expand 1?>
       <?renderCache.subset "Calibri" 0 0 ISO-8859-1 4 236 59 00030004001100120018001C00260027002C002F003A003E00440045004B0057005A005E00640073007A0102010F0110011A011E01280150015A015D0169016C016F01750176017D0189018B018C0190019A01B501C001C101C601C7035503570358036C0372037E037F03EC03ED03EE03EF03F40439 ABCDEFGHIJLMNOPRSTVYabcdefghijklmnopqrstuvwxy,:./-()01238%?>
       <?renderCache.subset "Calibri" 1 0 ISO-8859-1 4 60 15 00030011004B0102011A011E0150015D0176017D0189018C0190019A01B5 BOadeginoprstu?>
-      <?renderCache.subset "Myriad Pro" 0 0 ISO-8859-1 4 76 19 00010009000A00240025003500420043004500460047004A004E004F00500053005400550059 ()CDTabdefimnorstx?></subform>
+      <?renderCache.subset "Myriad Pro" 0 0 ISO-8859-1 4 72 18 00010009000A00240025003500420043004500460047004A004E004F0050005300540055 ()CDTabdefimnorst?></subform>
    <?templateDesigner DefaultPreviewDynamic 1?>
    <?templateDesigner Grid show:1, snap:1, units:0, color:ff8080, origin:(0,0), interval:(125000,125000)?>
    <?templateDesigner WidowOrphanControl 0?>
@@ -1549,11 +1571,11 @@
    <?templateDesigner DefaultPreviewDataFileName .\PET.xml?>
    <?templateDesigner DefaultCaptionFontSettings face:Myriad Pro;size:10;weight:normal;style:normal?>
    <?templateDesigner DefaultValueFontSettings face:Myriad Pro;size:10;weight:normal;style:normal?>
-   <?templateDesigner FormTargetVersion 36?>
    <?templateDesigner SaveTaggedPDF 0?>
    <?templateDesigner SavePDFWithEmbeddedFonts 0?>
-   <?templateDesigner Zoom 75?>
-   <?templateDesigner Rulers horizontal:1, vertical:1, guidelines:1, crosshairs:0?></template>
+   <?templateDesigner FormTargetVersion 36?>
+   <?templateDesigner Rulers horizontal:1, vertical:1, guidelines:1, crosshairs:0?>
+   <?templateDesigner Zoom 56?></template>
 <config xmlns="http://www.xfa.org/schema/xci/3.0/">
    <agent name="designer">
       <!--  [0..n]  -->
@@ -1565,6 +1587,7 @@
    </agent>
    <present>
       <!--  [0..n]  -->
+      <destination>pdf</destination>
       <pdf>
          <!--  [0..n]  -->
          <fontInfo>
@@ -1691,11 +1714,11 @@
 <x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 5.4-c005 78.150055, 2013/08/07-22:58:47        ">
    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
       <rdf:Description xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/" xmlns:pdf="http://ns.adobe.com/pdf/1.3/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:desc="http://ns.adobe.com/xfa/promoted-desc/" rdf:about="">
-         <xmp:MetadataDate>2025-05-22T05:21:05Z</xmp:MetadataDate>
+         <xmp:MetadataDate>2026-11-13T12:01:17Z</xmp:MetadataDate>
          <xmp:CreatorTool>Designer 6.4</xmp:CreatorTool>
          <pdfuaid:part>1</pdfuaid:part>
          <pdf:Producer>Designer 6.4</pdf:Producer>
-         <xmpMM:DocumentID>uuid:528a4703-088d-477f-9ea9-011b7627254d</xmpMM:DocumentID>
+         <xmpMM:DocumentID>uuid:14116178-0fcf-4292-aca2-145324d0011e</xmpMM:DocumentID>
          <desc:version rdf:parseType="Resource">
             <rdf:value>6.4.0.20180228.1.932123.929382</rdf:value>
             <desc:ref>/template/subform[1]</desc:ref>

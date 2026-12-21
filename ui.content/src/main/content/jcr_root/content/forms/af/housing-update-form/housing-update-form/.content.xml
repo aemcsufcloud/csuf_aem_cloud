@@ -3,10 +3,10 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:deviceGroups="[/etc/mobile/groups/responsive]"
-        cq:lastModified="{Date}2024-09-18T10:57:48.194-07:00"
+        cq:lastModified="{Date}2024-10-06T03:47:04.429-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-09-18T10:58:38.132-07:00"
-        cq:lastReplicatedBy="admin"
+        cq:lastReplicated="{Date}2024-10-06T03:47:06.899-07:00"
+        cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/conf/ReferenceEditableTemplates/settings/wcm/templates/print_only_form_template"
         jcr:isCheckedOut="{Boolean}true"
@@ -18,7 +18,7 @@
         sling:resourceType="fd/af/components/page2/aftemplatedpage">
         <guideContainer
             fd:version="1.1"
-            jcr:lastModified="{Date}2023-04-05T06:16:27.514-07:00"
+            jcr:lastModified="{Date}2023-04-06T22:22:14.206-07:00"
             jcr:lastModifiedBy="admin"
             jcr:primaryType="nt:unstructured"
             sling:resourceType="fd/af/components/guideContainer"
@@ -856,7 +856,7 @@
                                             </LandlordPhone1666095882524>
                                             <city1608528582499_co
                                                 cq:cssClass="guide-1608532621363"
-                                                jcr:lastModified="{Date}2023-01-16T06:59:19.879-08:00"
+                                                jcr:lastModified="{Date}2024-07-05T00:27:23.145-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="* Landlord's Email"
@@ -864,6 +864,9 @@
                                                 autofillFieldKeyword="name"
                                                 bindRef="/HousingUpdateForm/LandlordEmail"
                                                 cssStyle=".guide-1608532621363 .guideFieldError{&#xa;border-color:#FF4136;&#xa;color:#FF4136;&#xa;&#xa;}&#xa;"
+                                                displayIsSameAsValidate="true"
+                                                displayPatternType="custom"
+                                                displayPictureClause="\[a-z0-9]+@[a-z]+\\.[a-z]{2,3}"
                                                 guideNodeClass="guideTextBox"
                                                 mandatory="true"
                                                 name="LandlordEmail"
@@ -1394,7 +1397,7 @@
                                                 cq:cssClass="guide-1666084027297"
                                                 jcr:created="{Date}2022-05-06T02:10:25.000-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2024-06-19T01:29:05.692-07:00"
+                                                jcr:lastModified="{Date}2022-10-18T05:38:56.637-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="* Recommend"
@@ -1406,7 +1409,7 @@
                                                 guideNodeClass="guideRadioButton"
                                                 mandatory="true"
                                                 name="staffDecision"
-                                                options="[1=Approve,2=Reject,3=Comment,4=Scan &amp; Mail,5=Scan Only]"
+                                                options="[1=Approve,2=Reject]"
                                                 textIsRich="[true,true]">
                                                 <style jcr:primaryType="nt:unstructured">
                                                     <af_fielderrormessage
@@ -1436,7 +1439,7 @@
                             <panel_1386355722
                                 jcr:created="{Date}2022-02-03T22:23:44.798-08:00"
                                 jcr:createdBy="admin"
-                                jcr:lastModified="{Date}2023-04-05T06:07:41.395-07:00"
+                                jcr:lastModified="{Date}2023-01-18T22:26:49.689-08:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="HiddenPanel"
@@ -1445,7 +1448,7 @@
                                 name="HiddenPanel"
                                 textIsRich="true"
                                 validateOnStepCompletion="{Boolean}false"
-                                visible="{Boolean}true">
+                                visible="{Boolean}false">
                                 <layout
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="fd/af/layouts/gridFluidLayout"
@@ -1700,7 +1703,7 @@
                                                 default_x0023_default="[color:#FF4136]"/>
                                         </style>
                                     </staffinitials1666181>
-                                    <Year21680700761412
+                                    <Year21680845093721
                                         jcr:primaryType="nt:unstructured"
                                         jcr:title="Year 2"
                                         sling:resourceType="fd/af/components/guidetextbox"
@@ -1772,7 +1775,7 @@
                     <guidebutton_copy_cop
                         jcr:created="{Date}2020-04-16T06:37:12.000-07:00"
                         jcr:createdBy="admin"
-                        jcr:lastModified="{Date}2023-04-05T06:07:30.344-07:00"
+                        jcr:lastModified="{Date}2023-01-19T06:29:39.630-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Generate PDF"
@@ -1782,7 +1785,7 @@
                         name="generateDOR"
                         textIsRich="[true,true]"
                         type="Button"
-                        visible="{Boolean}true">
+                        visible="{Boolean}false">
                         <fd:rules
                             fd:click="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.toolbar.generateDOR&quot;\,&quot;type&quot;:&quot;BUTTON|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;generateDOR&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is clicked&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;housing_update_form_housing_update_form.generated_generateDOR_click0&quot;\,&quot;displayName&quot;:&quot;housing_update_form_housing_update_form.generated_generateDOR_click0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Click&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                             jcr:primaryType="nt:unstructured"/>
@@ -1859,7 +1862,7 @@
                 name="header1673959356338">
                 <guideimage
                     cq:cssClass="guide-1608104012074"
-                    jcr:lastModified="{Date}2024-09-18T10:57:47.075-07:00"
+                    jcr:lastModified="{Date}2024-09-20T03:34:29.188-07:00"
                     jcr:lastModifiedBy="admin"
                     jcr:primaryType="nt:unstructured"
                     jcr:title="Logo"
@@ -1886,7 +1889,7 @@
                         default_x0023_default_x0023_ui="[backgroundColor:#00274c]"/>
                 </style>
                 <Copy_x0020_of_x0020_guidetextdraw
-                    jcr:lastModified="{Date}2023-04-05T06:16:55.822-07:00"
+                    jcr:lastModified="{Date}2023-04-06T22:22:46.738-07:00"
                     jcr:lastModifiedBy="admin"
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="fd/af/components/guidetextdraw"

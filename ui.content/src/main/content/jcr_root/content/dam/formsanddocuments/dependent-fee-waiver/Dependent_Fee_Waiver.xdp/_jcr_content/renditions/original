@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xfa generator="Designer_V6.4.0.20180228.1.932123" APIVersion="3.6.18045.0"?>
-<xdp:xdp xmlns:xdp="http://ns.adobe.com/xdp/" timeStamp="2024-02-16T10:55:06Z" uuid="713d3ecf-2dba-4984-ae30-62ff3b4b40aa">
+<xdp:xdp xmlns:xdp="http://ns.adobe.com/xdp/" timeStamp="2026-10-16T07:19:43Z" uuid="39f400aa-1429-4237-a017-294a546a314d">
 <template xmlns="http://www.xfa.org/schema/xfa-template/3.6/">
    <?formServer defaultPDFRenderFormat acrobat11.0dynamic?>
    <subform name="form1" layout="tb" locale="en_US" restoreState="auto">
@@ -17,7 +17,7 @@
          </border>
          <draw name="Image1" w="53.975mm" h="12.7mm" x="3.175mm" y="3.175mm">
             <value>
-               <image href=".\CSUF_LOGO_1.jpg" contentType="image/jpeg"/>
+               <image href=".\CSUF_HRIE_Logo.png" contentType="image/png"/>
             </value>
             <ui>
                <imageEdit/>
@@ -417,7 +417,7 @@ else				// Otherwise,
          </field>
          <field h="12.7mm" name="applicantPhone" w="34.925mm" x="133.35mm" y="73.025mm">
             <ui>
-               <textEdit>
+               <textEdit multiLine="1">
                   <border presence="hidden"/>
                   <margin/>
                </textEdit>
@@ -425,16 +425,13 @@ else				// Otherwise,
             <font typeface="Myriad Pro"/>
             <margin bottomInset="0.9906mm" leftInset="0.9906mm" rightInset="0.9906mm" topInset="0.9906mm"/>
             <para hAlign="center" marginLeft="0pt" vAlign="middle"/>
-            <caption reserve="5.2947mm" placement="top">
+            <caption reserve="5.3684mm" placement="top">
                <para vAlign="middle" spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt"/>
                <value>
                   <text>Home Phone #</text>
                </value>
                <font typeface="Times New Roman" baselineShift="0pt"/>
             </caption>
-            <value>
-               <text maxChars="10"/>
-            </value>
             <validate>
                <message>
                   <text name="formatTest">Please enter area code + phone number using numerical characters only, e.g., enter (222) 333-4444 as 2223334444</text>
@@ -444,7 +441,7 @@ else				// Otherwise,
          </field>
          <field h="12.7mm" name="alternatePhone" w="32.15mm" x="167.875mm" y="73.025mm">
             <ui>
-               <textEdit>
+               <textEdit multiLine="1">
                   <border presence="hidden"/>
                   <margin/>
                </textEdit>
@@ -459,9 +456,6 @@ else				// Otherwise,
                </value>
                <font typeface="Times New Roman" baselineShift="0pt"/>
             </caption>
-            <value>
-               <text maxChars="10"/>
-            </value>
             <validate>
                <message>
                   <text name="formatTest">Please enter area code + phone number using numerical characters only, e.g., enter (222) 333-4444 as 2223334444</text>
@@ -1076,29 +1070,6 @@ else				// Otherwise,
                </caption>
                <items>
                   <text>3</text>
-               </items>
-            </field>
-            <field w="92.075mm" h="9.525mm" name="FullTime" y="20.32mm">
-               <ui>
-                  <checkButton>
-                     <border>
-                        <edge/>
-                        <fill/>
-                     </border>
-                  </checkButton>
-               </ui>
-               <font typeface="Myriad Pro"/>
-               <margin leftInset="1mm" rightInset="1mm"/>
-               <para vAlign="middle"/>
-               <caption placement="right" reserve="86.075mm">
-                  <para vAlign="middle" spaceAbove="0pt" spaceBelow="0pt" textIndent="0pt" marginLeft="0pt" marginRight="0pt"/>
-                  <value>
-                     <text>Child or stepchild up to age 25 or above who is incapable of self-support due to a disability that existed prior to age 25</text>
-                  </value>
-                  <font typeface="Times New Roman" baselineShift="0pt"/>
-               </caption>
-               <items>
-                  <text>4</text>
                </items>
             </field>
             <?templateDesigner itemValuesSpecified 1?>
@@ -1826,7 +1797,7 @@ else				// Otherwise,
             </ui>
             <value>
                <exData contentType="text/html">
-                  <body xmlns="http://www.w3.org/1999/xhtml" xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/"><p style="font-weight:bold;letter-spacing:0in">Note:<span style="font-weight:normal"><span style="xfa-spacerun:yes">  </span>Dependent child is defined as (1) your child or stepchild up to 25 who has never been married; (2) a child living with you in a<span style="xfa-spacerun:yes">  </span>parent-child relationship who is economically dependent upon you, under age 25, and has never been married; (3) your child or stepchild age 25 or above who is incapable of self-support due to a disability which existed prior to age 25.</span></p></body>
+                  <body xmlns="http://www.w3.org/1999/xhtml" xmlns:xfa="http://www.xfa.org/schema/xfa-data/1.0/"><p style="font-weight:bold;letter-spacing:0in">Note:<span style="font-weight:normal"><span style="xfa-spacerun:yes">  </span>Dependent child is defined as (1) your child or stepchild up to 25 who has never been married; (2) a child living with you in a<span style="xfa-spacerun:yes">  </span>parent-child relationship who is economically dependent upon you, under age 25, and has never been married.</span></p></body>
                </exData>
             </value>
             <font typeface="Times New Roman" baselineShift="0pt" size="8pt"/>
@@ -2108,7 +2079,7 @@ this.presence = "hidden";
       </desc>
       <?templateDesigner expand 1?>
       <?renderCache.subset "Myriad Pro" 0 0 ISO-8859-1 4 4 1 0001 ?>
-      <?renderCache.subset "Times New Roman" 0 0 ISO-8859-1 4 268 67 000300060007000A000B000C000F00100011001200130014001500160018001A001D001E0022002400250026002700280029002A002B002C002D002F0030003100320033003400350036003700380039003A003C004400450046004700480049004A004B004C004E004F0050005100520053005400550056005700580059005A005B005C005D #$'(),-./012357:;?ABCDEFGHIJLMNOPQRSTUVWYabcdefghiklmnopqrstuvwxyz?>
+      <?renderCache.subset "Times New Roman" 0 0 ISO-8859-1 4 264 66 000300060007000A000B000C000F0010001100120013001400150018001A001D001E0022002400250026002700280029002A002B002C002D002F0030003100320033003400350036003700380039003A003C004400450046004700480049004A004B004C004E004F0050005100520053005400550056005700580059005A005B005C005D #$'(),-./01257:;?ABCDEFGHIJLMNOPQRSTUVWYabcdefghiklmnopqrstuvwxyz?>
       <?renderCache.subset "Times New Roman" 1 0 ISO-8859-1 4 172 43 0003000B000C0011001400150016001D00240026002700280029002C002F0031003200330035003700380039003A004400450046004700480049004A004B004C004F00500051005200530055005600570058005B005C ().123:ACDEFILNOPRTUVWabcdefghilmnoprstuxy?></subform>
    <?templateDesigner DefaultPreviewDynamic 1?>
    <?templateDesigner DefaultRunAt client?>
@@ -2119,10 +2090,10 @@ this.presence = "hidden";
    <?templateDesigner WidowOrphanControl 0?>
    <?templateDesigner SavePDFWithLog 0?>
    <?templateDesigner Grid show:1, snap:1, units:0, color:ff8080, origin:(0,0), interval:(125000,125000), objsnap:0, guidesnap:0, pagecentersnap:0?>
-   <?templateDesigner FormTargetVersion 36?>
-   <?templateDesigner Zoom 118?>
    <?templateDesigner SaveTaggedPDF 0?>
    <?templateDesigner SavePDFWithEmbeddedFonts 0?>
+   <?templateDesigner FormTargetVersion 36?>
+   <?templateDesigner Zoom 83?>
    <?templateDesigner Rulers horizontal:1, vertical:1, guidelines:1, crosshairs:0?></template>
 <config xmlns="http://www.xfa.org/schema/xci/3.0/">
    <agent name="designer">
@@ -2135,6 +2106,7 @@ this.presence = "hidden";
    </agent>
    <present>
       <!--  [0..n]  -->
+      <destination>pdf</destination>
       <pdf>
          <!--  [0..n]  -->
          <fontInfo>
@@ -2260,11 +2232,11 @@ this.presence = "hidden";
 <x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Adobe XMP Core 5.4-c005 78.150055, 2013/08/07-22:58:47        ">
    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
       <rdf:Description xmlns:xmp="http://ns.adobe.com/xap/1.0/" xmlns:pdfuaid="http://www.aiim.org/pdfua/ns/id/" xmlns:pdf="http://ns.adobe.com/pdf/1.3/" xmlns:xmpMM="http://ns.adobe.com/xap/1.0/mm/" xmlns:desc="http://ns.adobe.com/xfa/promoted-desc/" rdf:about="">
-         <xmp:MetadataDate>2024-02-16T10:55:06Z</xmp:MetadataDate>
+         <xmp:MetadataDate>2026-10-16T07:19:43Z</xmp:MetadataDate>
          <xmp:CreatorTool>Designer 6.4</xmp:CreatorTool>
          <pdfuaid:part>1</pdfuaid:part>
          <pdf:Producer>Designer 6.4</pdf:Producer>
-         <xmpMM:DocumentID>uuid:713d3ecf-2dba-4984-ae30-62ff3b4b40aa</xmpMM:DocumentID>
+         <xmpMM:DocumentID>uuid:39f400aa-1429-4237-a017-294a546a314d</xmpMM:DocumentID>
          <desc:version rdf:parseType="Resource">
             <rdf:value>6.4.0.20180228.1.932123.929382</rdf:value>
             <desc:ref>/template/subform[1]</desc:ref>
