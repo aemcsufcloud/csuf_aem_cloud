@@ -3,10 +3,10 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:deviceGroups="[/etc/mobile/groups/responsive]"
-        cq:lastModified="{Date}2026-04-21T08:01:43.972-07:00"
+        cq:lastModified="{Date}2026-09-20T22:16:52.756-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-04-21T08:02:01.005-07:00"
-        cq:lastReplicatedBy="admin"
+        cq:lastReplicated="{Date}2026-09-20T22:16:56.070-07:00"
+        cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/conf/ReferenceEditableTemplates/settings/wcm/templates/type-a-template"
         jcr:isCheckedOut="{Boolean}true"
@@ -124,11 +124,11 @@
                             <guidetextdraw_138529
                                 jcr:created="{Date}2022-04-18T02:42:23.136-07:00"
                                 jcr:createdBy="admin"
-                                jcr:lastModified="{Date}2022-07-11T22:01:07.349-07:00"
+                                jcr:lastModified="{Date}2026-09-20T22:16:52.745-07:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 sling:resourceType="fd/af/components/guidetextdraw"
-                                _value="&lt;h2 style=&quot;text-align: center;&quot;>&lt;b>REQUEST FOR SECTION CHANGE&lt;/b>&lt;/h2>&#xa;&lt;p style=&quot;text-align: center;&quot;>This form may only be used after the deadline to add/drop via TITAN online.&lt;/p>&#xa;&lt;p style=&quot;text-align: center;&quot;>Students: You may use the form only if you have officially enrolled in one section of a course but have been attending another, due to registration error. &lt;b>You &lt;u>must have not attended&lt;/u> the course you need to drop, and must have continuously attended the course you want to enroll.&lt;/b>&lt;/p>&#xa;"
+                                _value="&lt;h2 style=&quot;text-align: center;&quot;>&lt;b>REQUEST FOR SECTION CHANGE&lt;/b>&lt;/h2>&#xa;&lt;p style=&quot;text-align: center;&quot;>This form may only be used after the deadline to add/drop via TITAN online.&lt;/p>&#xa;&lt;p style=&quot;text-align: center;&quot;>&lt;b>Students&lt;/b>: You must be currently enrolled in an incorrect section of the course. You must not have attended any sessions of the section you are seeking to drop. You must have continuous attendance in the section you are seeking to add.&lt;/p>&#xa;"
                                 colspan="4"
                                 guideNodeClass="guideTextDraw"
                                 name="Form_Name"
@@ -766,7 +766,7 @@
                                             <guidecheckbox_1438704744
                                                 jcr:created="{Date}2021-07-14T01:37:56.339-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2022-05-23T07:05:30.596-07:00"
+                                                jcr:lastModified="{Date}2026-09-18T02:53:26.758-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="InstructorDropCB"
@@ -777,8 +777,8 @@
                                                 hideTitle="true"
                                                 mandatory="true"
                                                 name="InstructorDropCB"
-                                                options="[1=   By signing below\, you are verifying that this student has never attended your course and has your permission to drop.]"
-                                                textIsRich="[true,true]">
+                                                options="[1=   By signing below\, you acknowledge that you have reviewed the Section Change Requirements.]"
+                                                textIsRich="[true,true,true,true]">
                                                 <fd:rules
                                                     fd:valueCommit="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.SignaturePanel.DropCourseInstructor_Panel.InstructorDropCB&quot;\,&quot;type&quot;:&quot;CHECK BOX|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;InstructorDropCB&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;section_change_request_for_section_change.generated_InstructorDropCB_valueCommit0&quot;\,&quot;displayName&quot;:&quot;section_change_request_for_section_change.generated_InstructorDropCB_valueCommit0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                                     jcr:primaryType="nt:unstructured"/>
@@ -1411,11 +1411,11 @@
                 </guideimage>
                 <guidetextdraw
                     cq:cssClass="guide-1575273661724"
-                    jcr:lastModified="{Date}2022-05-16T02:09:11.131-07:00"
+                    jcr:lastModified="{Date}2026-09-18T03:07:07.581-07:00"
                     jcr:lastModifiedBy="admin"
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="fd/af/components/guidetextdraw"
-                    _value="&lt;div>&lt;p class=&quot;headerTextCertificate&quot; style=&quot;height: 90px; padding-left: 352px; font-size: 21px;&quot;>&lt;b>Request for Section Change&lt;/b>&lt;/p>&#xa;&lt;/div>&#xa;&lt;div id=&quot;myModal&quot; class=&quot;modal&quot;>&lt;div class=&quot;modal-content&quot;>&lt;div class=&quot;modal-header&quot;>&lt;p class=&quot;modal-text&quot;>Please select the department&lt;/p>&#xa;&lt;span class=&quot;close&quot;>×&lt;/span>&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;p id=&quot;showData&quot;>&amp;nbsp;&lt;/p>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-footer&quot; id=&quot;modal_footer&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div id=&quot;errorPopup&quot; class=&quot;modal&quot;>&lt;div class=&quot;error-modal-content&quot;>&lt;div class=&quot;modal-header&quot;>&lt;p id=&quot;modal-text&quot;>Alert !&lt;/p>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;div id=&quot;errorData&quot;>&lt;p id=&quot;para&quot;>hello&lt;/p>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-footer&quot; id=&quot;errorPopup-footer&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div id=&quot;gifModal&quot; class=&quot;gif-modal&quot; style=&quot;display: none;&quot;>&lt;img src=&quot;/content/dam/loading_img.gif&quot; class=&quot;gif-img&quot;>&lt;/div>&#xa;"
+                    _value="&lt;div>&lt;p class=&quot;headerTextCertificate&quot; style=&quot;height: 90.0px; padding-left: 305.0px; font-size: 29.0px; padding-top: 8px;&quot;>&lt;b>Request for Section Change&lt;/b>&lt;/p>&#xa;&lt;/div>&#xa;&lt;div id=&quot;myModal&quot; class=&quot;modal&quot;>&lt;div class=&quot;modal-content&quot;>&lt;div class=&quot;modal-header&quot;>&lt;p class=&quot;modal-text&quot;>Please select the department&lt;/p>&#xa;&lt;span class=&quot;close&quot;>×&lt;/span>&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;p id=&quot;showData&quot;>&amp;nbsp;&lt;/p>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-footer&quot; id=&quot;modal_footer&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div id=&quot;errorPopup&quot; class=&quot;modal&quot;>&lt;div class=&quot;error-modal-content&quot;>&lt;div class=&quot;modal-header&quot;>&lt;p id=&quot;modal-text&quot;>Alert !&lt;/p>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-body&quot;>&lt;div id=&quot;errorData&quot;>&lt;p id=&quot;para&quot;>hello&lt;/p>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div class=&quot;modal-footer&quot; id=&quot;errorPopup-footer&quot;>&amp;nbsp;&lt;/div>&#xa;&lt;/div>&#xa;&lt;/div>&#xa;&lt;div id=&quot;gifModal&quot; class=&quot;gif-modal&quot; style=&quot;display: none;&quot;>&lt;img src=&quot;/content/dam/loading_img.gif&quot; class=&quot;gif-img&quot;>&lt;/div>&#xa;"
                     css="headerText"
                     cssStyle=""
                     guideNodeClass="guideTextDraw"

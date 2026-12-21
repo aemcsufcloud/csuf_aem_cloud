@@ -3,10 +3,10 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:deviceGroups="[/etc/mobile/groups/responsive]"
-        cq:lastModified="{Date}2026-03-02T23:35:23.379-08:00"
+        cq:lastModified="{Date}2026-11-05T22:12:58.726-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-03-02T23:35:43.406-08:00"
-        cq:lastReplicatedBy="admin"
+        cq:lastReplicated="{Date}2026-11-05T22:13:02.202-08:00"
+        cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/conf/ReferenceEditableTemplates/settings/wcm/templates/type-b-template"
         jcr:isCheckedOut="{Boolean}true"
@@ -14,7 +14,7 @@
         jcr:mixinTypes="[mix:versionable]"
         jcr:primaryType="cq:PageContent"
         jcr:title="STD 682 Overtime Distributed"
-        jcr:uuid="ed8e714d-428e-4c21-b0ee-9cc4486818f0"
+        jcr:uuid="98805408-f6d8-4e40-a1ff-44ba163025c7"
         sling:resourceType="fd/af/components/page2/aftemplatedpage">
         <guideContainer
             fd:version="1.1"
@@ -118,6 +118,9 @@
                             columns="6"
                             nonNavigable="{Boolean}true"
                             toolbarPosition="Bottom"/>
+                        <fd:rules
+                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.StudentInformation&quot;\,&quot;type&quot;:&quot;PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;StudentInformation&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;std_682_overtime_distributed_std_682_overtime_distributed.generated_StudentInformation_init0&quot;\,&quot;displayName&quot;:&quot;std_682_overtime_distributed_std_682_overtime_distributed.generated_StudentInformation_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                            jcr:primaryType="nt:unstructured"/>
                     </qualityquantityoralc>
                     <employeeinformation
                         cq:cssClass="guide-1586946354853"

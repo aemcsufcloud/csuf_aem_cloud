@@ -3,10 +3,10 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:deviceGroups="[/etc/mobile/groups/responsive]"
-        cq:lastModified="{Date}2024-09-18T22:53:16.171-07:00"
+        cq:lastModified="{Date}2024-12-08T22:21:57.162-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-09-18T22:53:49.393-07:00"
-        cq:lastReplicatedBy="admin"
+        cq:lastReplicated="{Date}2024-12-08T22:22:01.897-08:00"
+        cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/conf/ReferenceEditableTemplates/settings/wcm/templates/type-a-template"
         jcr:isCheckedOut="{Boolean}true"
@@ -118,12 +118,12 @@
                                     jcr:primaryType="nt:unstructured"
                                     sling:resourceType="fd/af/layouts/gridFluidLayout">
                                     <guidetextbox
-                                        jcr:created="{Date}2024-01-10T20:56:25.272-08:00"
+                                        jcr:created="{Date}2024-01-11T22:13:17.579-08:00"
                                         jcr:createdBy="admin"
-                                        jcr:lastModified="{Date}2024-01-10T20:57:00.930-08:00"
+                                        jcr:lastModified="{Date}2024-01-12T17:42:54.328-08:00"
                                         jcr:lastModifiedBy="admin"
                                         jcr:primaryType="nt:unstructured"
-                                        jcr:title="* Employee Id"
+                                        jcr:title="* EMPL ID"
                                         sling:resourceType="fd/af/components/guidetextbox"
                                         autofillFieldKeyword="name"
                                         bindRef="/SFTS/CHRSID"
@@ -136,19 +136,17 @@
                                             jcr:primaryType="nt:unstructured"/>
                                     </guidetextbox>
                                     <emplid1632396633076
-                                        jcr:lastModified="{Date}2024-01-10T21:29:24.107-08:00"
+                                        jcr:lastModified="{Date}2024-01-11T22:13:42.749-08:00"
                                         jcr:lastModifiedBy="admin"
                                         jcr:primaryType="nt:unstructured"
                                         jcr:title="* CWID"
                                         sling:resourceType="fd/af/components/guidetextbox"
-                                        autofillFieldKeyword="name"
                                         bindRef="/SFTS/EmplId"
                                         guideNodeClass="guideTextBox"
                                         mandatory="true"
-                                        name="EmplId"
-                                        textIsRich="[true,true,true]">
+                                        name="EmplId">
                                         <fd:rules
-                                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.BasicDetails.EmplId&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;EmplId&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_EmplId_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_EmplId_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.BasicDetails.EmplId&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;EmplId&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_EmplId_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_EmplId_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                             fd:valueCommit="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.BasicDetails.EmplId&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;EmplId&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_EmplId_valueCommit0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_EmplId_valueCommit0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                             jcr:primaryType="nt:unstructured"/>
                                     </emplid1632396633076>
@@ -179,7 +177,7 @@
                                         mandatory="true"
                                         name="FirstName">
                                         <fd:rules
-                                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.BasicDetails.FirstName&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;FirstName&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_FirstName_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_FirstName_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.BasicDetails.FirstName&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;FirstName&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_FirstName_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_FirstName_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                             jcr:primaryType="nt:unstructured"/>
                                     </FirstName1632294889577>
                                     <LastName1632294879158
@@ -193,7 +191,7 @@
                                         mandatory="true"
                                         name="LastName">
                                         <fd:rules
-                                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.BasicDetails.LastName&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;LastName&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_LastName_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_LastName_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.BasicDetails.LastName&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;LastName&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_LastName_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_LastName_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                             jcr:primaryType="nt:unstructured"/>
                                     </LastName1632294879158>
                                     <MiddleInitial1632294919571
@@ -255,9 +253,9 @@
                                             jcr:primaryType="nt:unstructured"/>
                                     </ReportingUnit1632295278324>
                                     <panel
-                                        jcr:created="{Date}2023-07-31T03:10:07.003-07:00"
+                                        jcr:created="{Date}2023-08-11T01:04:13.126-07:00"
                                         jcr:createdBy="admin"
-                                        jcr:lastModified="{Date}2023-07-31T03:11:51.710-07:00"
+                                        jcr:lastModified="{Date}2023-08-11T01:06:52.961-07:00"
                                         jcr:lastModifiedBy="admin"
                                         jcr:primaryType="nt:unstructured"
                                         jcr:title="Optional Reviewer Panel"
@@ -277,21 +275,21 @@
                                             jcr:primaryType="nt:unstructured"
                                             sling:resourceType="fd/af/layouts/gridFluidLayout">
                                             <guidetextdraw
-                                                jcr:created="{Date}2023-07-31T04:05:56.591-07:00"
+                                                jcr:created="{Date}2023-08-11T01:07:53.799-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2023-07-31T04:09:31.173-07:00"
+                                                jcr:lastModified="{Date}2023-08-11T01:08:10.033-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 sling:resourceType="fd/af/components/guidetextdraw"
                                                 _value="&lt;p>&lt;b>Please select Optional Reviewer&lt;/b>&lt;/p>&#xa;"
                                                 colspan="4"
                                                 guideNodeClass="guideTextDraw"
-                                                name="textdraw1690801556819"
+                                                name="textdraw1691741273874"
                                                 textIsRich="true"/>
                                             <guidetextbox
-                                                jcr:created="{Date}2023-07-31T03:12:04.849-07:00"
+                                                jcr:created="{Date}2023-08-11T01:06:37.766-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2023-07-31T04:12:19.217-07:00"
+                                                jcr:lastModified="{Date}2023-08-11T01:07:29.456-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="Enter Last Name"
@@ -305,9 +303,9 @@
                                                     jcr:primaryType="nt:unstructured"/>
                                             </guidetextbox>
                                             <guidedropdownlist
-                                                jcr:created="{Date}2023-07-31T03:13:12.324-07:00"
+                                                jcr:created="{Date}2023-08-11T01:08:40.463-07:00"
                                                 jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2023-07-31T03:16:51.875-07:00"
+                                                jcr:lastModified="{Date}2023-08-11T01:09:07.391-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="Optional Reviewer Name"
@@ -761,15 +759,15 @@
                                                                 guideNodeClass="guideTextDraw"
                                                                 name="headerItem15906719441311590671945292"
                                                                 textIsRich="true"/>
-                                                            <headerItem1690783990608
-                                                                jcr:lastModified="{Date}2023-07-30T23:46:31.916-07:00"
+                                                            <headerItem1691740664834
+                                                                jcr:lastModified="{Date}2023-08-11T00:58:57.205-07:00"
                                                                 jcr:lastModifiedBy="admin"
                                                                 jcr:primaryType="nt:unstructured"
                                                                 sling:resourceType="fd/af/components/guidetextdraw"
                                                                 _value="&lt;p>1&lt;/p>&#xa;"
                                                                 guideComponentType="true"
                                                                 guideNodeClass="guideTextDraw"
-                                                                name="headerItem16907839906081690783991634"
+                                                                name="headerItem16917406648341691740665874"
                                                                 textIsRich="true"/>
                                                         </items>
                                                     </HeaderRow>
@@ -1214,16 +1212,16 @@
                                                                 hideTitle="true"
                                                                 name="Lecture31"
                                                                 textIsRich="[true,true,true]"/>
-                                                            <headerItem1690783990755
-                                                                jcr:lastModified="{Date}2023-07-30T23:45:32.557-07:00"
+                                                            <headerItem1691740664960
+                                                                jcr:lastModified="{Date}2023-08-11T01:00:01.824-07:00"
                                                                 jcr:lastModifiedBy="admin"
                                                                 jcr:primaryType="nt:unstructured"
                                                                 jcr:title="LectureN_1"
-                                                                sling:resourceType="fd/af/components/guidenumericbox"
+                                                                sling:resourceType="fd/af/components/guidetextbox"
                                                                 autofillFieldKeyword="name"
                                                                 bindRef="/SFTS/EstimatedHoursWS/LectureN_1"
                                                                 guideComponentType="true"
-                                                                guideNodeClass="guideNumericBox"
+                                                                guideNodeClass="guideTextBox"
                                                                 hideTitle="true"
                                                                 name="LectureN_1"
                                                                 textIsRich="[true,true,true]"/>
@@ -1672,16 +1670,16 @@
                                                                 hideTitle="true"
                                                                 name="Lab31"
                                                                 textIsRich="[true,true,true]"/>
-                                                            <headerItem1690783990886
-                                                                jcr:lastModified="{Date}2023-07-30T23:46:16.585-07:00"
+                                                            <headerItem1691740665070
+                                                                jcr:lastModified="{Date}2023-08-11T01:00:49.503-07:00"
                                                                 jcr:lastModifiedBy="admin"
                                                                 jcr:primaryType="nt:unstructured"
                                                                 jcr:title="LabN_1"
-                                                                sling:resourceType="fd/af/components/guidenumericbox"
+                                                                sling:resourceType="fd/af/components/guidetextbox"
                                                                 autofillFieldKeyword="name"
                                                                 bindRef="/SFTS/EstimatedHoursWS/LabN_1"
                                                                 guideComponentType="true"
-                                                                guideNodeClass="guideNumericBox"
+                                                                guideNodeClass="guideTextBox"
                                                                 hideTitle="true"
                                                                 name="LabN_1"
                                                                 textIsRich="[true,true,true]"/>
@@ -2139,18 +2137,15 @@
                                                     jcr:primaryType="nt:unstructured"/>
                                             </guidecheckbox_1438704744>
                                             <PayrollSignature1632399120942
-                                                jcr:lastModified="{Date}2023-08-02T01:19:33.113-07:00"
+                                                jcr:lastModified="{Date}2021-09-23T05:12:13.646-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="* Signature"
                                                 sling:resourceType="fd/af/components/guidetextbox"
-                                                autofillFieldKeyword="name"
                                                 bindRef="/SFTS/PayrollSignature"
-                                                colspan="2"
                                                 guideNodeClass="guideTextBox"
                                                 mandatory="true"
-                                                name="PayrollSignature"
-                                                textIsRich="[true,true,true]">
+                                                name="PayrollSignature">
                                                 <fd:rules
                                                     fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.SignatureACK.PayrollPanel.PayrollSignature&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;PayrollSignature&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_PayrollSignature_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_PayrollSignature_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                                     jcr:primaryType="nt:unstructured"/>
@@ -2246,18 +2241,15 @@
                                                     jcr:primaryType="nt:unstructured"/>
                                             </guidecheckbox_copy>
                                             <DeptChairSign1632398936195
-                                                jcr:lastModified="{Date}2023-08-02T01:19:45.486-07:00"
+                                                jcr:lastModified="{Date}2021-09-23T05:09:20.355-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="* Signature"
                                                 sling:resourceType="fd/af/components/guidetextbox"
-                                                autofillFieldKeyword="name"
                                                 bindRef="/SFTS/DeptChairSign"
-                                                colspan="2"
                                                 guideNodeClass="guideTextBox"
                                                 mandatory="true"
-                                                name="DeptChairSign"
-                                                textIsRich="[true,true,true]">
+                                                name="DeptChairSign">
                                                 <fd:rules
                                                     fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.SignatureACK.DeptChairSignPanel.DeptChairSign&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;DeptChairSign&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_DeptChairSign_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_DeptChairSign_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                                     jcr:primaryType="nt:unstructured"/>
@@ -2353,18 +2345,15 @@
                                                     jcr:primaryType="nt:unstructured"/>
                                             </guidecheckbox_143870>
                                             <EmployeeSignature1632398269449
-                                                jcr:lastModified="{Date}2023-08-02T01:19:57.774-07:00"
+                                                jcr:lastModified="{Date}2021-09-23T04:58:23.918-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="* Signature"
                                                 sling:resourceType="fd/af/components/guidetextbox"
-                                                autofillFieldKeyword="name"
                                                 bindRef="/SFTS/EmployeeSignature"
-                                                colspan="2"
                                                 guideNodeClass="guideTextBox"
                                                 mandatory="true"
-                                                name="EmployeeSignature"
-                                                textIsRich="[true,true,true]">
+                                                name="EmployeeSignature">
                                                 <fd:rules
                                                     fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.SignatureACK.FacultySignPanel.EmployeeSignature&quot;\,&quot;type&quot;:&quot;TEXT FIELD|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;EmployeeSignature&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_EmployeeSignature_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_EmployeeSignature_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                                                     jcr:primaryType="nt:unstructured"/>
@@ -2403,6 +2392,99 @@
                                                 default_x0023_default="[border-color:#ffffff]"/>
                                         </style>
                                     </panel>
+                                    <panel_1122129221
+                                        jcr:created="{Date}2023-08-11T01:18:43.034-07:00"
+                                        jcr:createdBy="admin"
+                                        jcr:lastModified="{Date}2023-08-11T01:20:27.499-07:00"
+                                        jcr:lastModifiedBy="admin"
+                                        jcr:primaryType="nt:unstructured"
+                                        jcr:title="Optional Reviewer Sign Panel"
+                                        sling:resourceType="fd/af/components/panel"
+                                        colspan="2"
+                                        guideNodeClass="guidePanel"
+                                        name="OptionalReviewerSignPanel"
+                                        textIsRich="true"
+                                        validateOnStepCompletion="{Boolean}false">
+                                        <layout
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="fd/af/layouts/gridFluidLayout"
+                                            columns="4"
+                                            nonNavigable="{Boolean}true"
+                                            toolbarPosition="Bottom"/>
+                                        <items
+                                            jcr:primaryType="nt:unstructured"
+                                            sling:resourceType="fd/af/layouts/gridFluidLayout">
+                                            <guidetextdraw
+                                                jcr:created="{Date}2023-08-11T01:21:48.288-07:00"
+                                                jcr:createdBy="admin"
+                                                jcr:lastModified="{Date}2023-08-11T01:22:04.029-07:00"
+                                                jcr:lastModifiedBy="admin"
+                                                jcr:primaryType="nt:unstructured"
+                                                sling:resourceType="fd/af/components/guidetextdraw"
+                                                _value="&lt;p>&lt;b>Optional Reviewer Signature&lt;/b>&lt;/p>&#xa;"
+                                                colspan="4"
+                                                guideNodeClass="guideTextDraw"
+                                                name="textdraw1691742108375"
+                                                textIsRich="true"/>
+                                            <guidecheckbox
+                                                jcr:created="{Date}2023-08-11T01:22:15.168-07:00"
+                                                jcr:createdBy="admin"
+                                                jcr:lastModified="{Date}2023-08-11T01:23:23.874-07:00"
+                                                jcr:lastModifiedBy="admin"
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="OptionalCB"
+                                                sling:resourceType="fd/af/components/guidecheckbox"
+                                                alignment="guideFieldHorizontalAlignment"
+                                                colspan="4"
+                                                guideNodeClass="guideCheckBox"
+                                                hideTitle="true"
+                                                mandatory="true"
+                                                name="OptionalCB"
+                                                options="[1=Please check the box to indicate that you have completed the review]"
+                                                textIsRich="[true,true]">
+                                                <fd:rules
+                                                    fd:valueCommit="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.SignatureACK.OptionalReviewerSignPanel.OptionalCB&quot;\,&quot;type&quot;:&quot;CHECK BOX|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;OptionalCB&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_OptionalCB_valueCommit0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_OptionalCB_valueCommit0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                                                    jcr:primaryType="nt:unstructured"/>
+                                            </guidecheckbox>
+                                            <OptionalReviewerSignature1691742066171
+                                                jcr:lastModified="{Date}2023-08-11T01:25:10.121-07:00"
+                                                jcr:lastModifiedBy="admin"
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="* Signature"
+                                                sling:resourceType="fd/af/components/guidetextbox"
+                                                autofillFieldKeyword="name"
+                                                bindRef="/SFTS/OptionalReviewerSignature"
+                                                colspan="1"
+                                                guideNodeClass="guideTextBox"
+                                                mandatory="true"
+                                                name="OptionalReviewerSignature"
+                                                textIsRich="[true,true,true]"/>
+                                            <OptionalReviewerSignatureDate1691742075069
+                                                jcr:lastModified="{Date}2023-08-11T01:25:43.803-07:00"
+                                                jcr:lastModifiedBy="admin"
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="* Date"
+                                                sling:resourceType="fd/af/components/guidedatepicker"
+                                                bindRef="/SFTS/OptionalReviewerSignatureDate"
+                                                guideNodeClass="guideDatePicker"
+                                                mandatory="true"
+                                                name="OptionalReviewerSignatureDate"
+                                                textIsRich="[true,true]"/>
+                                            <OptionalReviewerComments1691742081797
+                                                jcr:lastModified="{Date}2023-08-11T01:26:11.873-07:00"
+                                                jcr:lastModifiedBy="admin"
+                                                jcr:primaryType="nt:unstructured"
+                                                jcr:title="Comments"
+                                                sling:resourceType="fd/af/components/guidetextbox"
+                                                autofillFieldKeyword="name"
+                                                bindRef="/SFTS/OptionalReviewerComments"
+                                                colspan="4"
+                                                guideNodeClass="guideTextBox"
+                                                multiLine="true"
+                                                name="OptionalReviewerComments"
+                                                textIsRich="[true,true,true]"/>
+                                        </items>
+                                    </panel_1122129221>
                                     <panel_506105245
                                         cq:cssClass="guide-1632394564396"
                                         jcr:created="{Date}2021-08-25T22:08:06.468-07:00"
@@ -2459,14 +2541,13 @@
                                                     jcr:primaryType="nt:unstructured"/>
                                             </DeptCooCB1632116373646>
                                             <DeptCooSignature1632398909249
-                                                jcr:lastModified="{Date}2023-08-02T01:20:10.108-07:00"
+                                                jcr:lastModified="{Date}2021-09-23T05:08:39.507-07:00"
                                                 jcr:lastModifiedBy="admin"
                                                 jcr:primaryType="nt:unstructured"
                                                 jcr:title="* Signature"
                                                 sling:resourceType="fd/af/components/guidetextbox"
                                                 autofillFieldKeyword="name"
                                                 bindRef="/SFTS/DeptCooSignature"
-                                                colspan="2"
                                                 guideNodeClass="guideTextBox"
                                                 mandatory="true"
                                                 name="DeptCooSignature"
@@ -2509,101 +2590,6 @@
                                                 default_x0023_default="[border-color:#ffffff]"/>
                                         </style>
                                     </panel_506105245>
-                                    <panel_524700900
-                                        jcr:created="{Date}2023-08-01T23:04:26.875-07:00"
-                                        jcr:createdBy="admin"
-                                        jcr:lastModified="{Date}2023-08-02T03:18:36.625-07:00"
-                                        jcr:lastModifiedBy="admin"
-                                        jcr:primaryType="nt:unstructured"
-                                        jcr:title="Optional Reviewer Sign Panel"
-                                        sling:resourceType="fd/af/components/panel"
-                                        colspan="2"
-                                        guideNodeClass="guidePanel"
-                                        name="OptionalReviewerSignPanel"
-                                        textIsRich="true"
-                                        validateOnStepCompletion="{Boolean}false">
-                                        <layout
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="fd/af/layouts/gridFluidLayout"
-                                            columns="4"
-                                            nonNavigable="{Boolean}true"
-                                            toolbarPosition="Bottom"/>
-                                        <items
-                                            jcr:primaryType="nt:unstructured"
-                                            sling:resourceType="fd/af/layouts/gridFluidLayout">
-                                            <guidetextdraw_copy
-                                                jcr:created="{Date}2021-08-25T22:12:03.649-07:00"
-                                                jcr:createdBy="admin"
-                                                jcr:lastModified="{Date}2023-08-11T01:22:24.496-07:00"
-                                                jcr:lastModifiedBy="admin"
-                                                jcr:primaryType="nt:unstructured"
-                                                sling:resourceType="fd/af/components/guidetextdraw"
-                                                _value="&lt;p>&lt;b>Optional Reviewer Signature&lt;/b>&lt;/p>&#xa;"
-                                                colspan="2"
-                                                guideNodeClass="guideTextDraw"
-                                                name="textdraw1629954723807"
-                                                textIsRich="true"/>
-                                            <deptcoocb16321163736
-                                                jcr:lastModified="{Date}2023-08-01T23:14:08.737-07:00"
-                                                jcr:lastModifiedBy="admin"
-                                                jcr:primaryType="nt:unstructured"
-                                                jcr:title="OptionalCB"
-                                                sling:resourceType="fd/af/components/guidecheckbox"
-                                                alignment="guideFieldHorizontalAlignment"
-                                                colspan="4"
-                                                guideNodeClass="guideCheckBox"
-                                                hideTitle="true"
-                                                mandatory="true"
-                                                name="OptionalCB"
-                                                options="[1=Please check the box to indicate that you have completed the review]"
-                                                textIsRich="[true,true]">
-                                                <fd:rules
-                                                    fd:valueCommit="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.SignatureACK.OptionalReviewerSignPanel.OptionalCB&quot;\,&quot;type&quot;:&quot;CHECK BOX|FIELD|AFCOMPONENT|STRING&quot;\,&quot;name&quot;:&quot;OptionalCB&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is changed&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_OptionalCB_valueCommit0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_OptionalCB_valueCommit0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Value Commit&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
-                                                    jcr:primaryType="nt:unstructured"/>
-                                            </deptcoocb16321163736>
-                                            <OptionalReviewerSignature1690956397249
-                                                jcr:lastModified="{Date}2023-08-02T01:20:23.980-07:00"
-                                                jcr:lastModifiedBy="admin"
-                                                jcr:primaryType="nt:unstructured"
-                                                jcr:title="Signature"
-                                                sling:resourceType="fd/af/components/guidetextbox"
-                                                autofillFieldKeyword="name"
-                                                bindRef="/SFTS/OptionalReviewerSignature"
-                                                colspan="2"
-                                                guideNodeClass="guideTextBox"
-                                                mandatory="true"
-                                                name="OptionalReviewerSignature"
-                                                textIsRich="[true,true,true]"/>
-                                            <OptionalReviewerSignatureDate1690956405794
-                                                jcr:lastModified="{Date}2023-08-01T23:11:34.489-07:00"
-                                                jcr:lastModifiedBy="admin"
-                                                jcr:primaryType="nt:unstructured"
-                                                jcr:title="Date"
-                                                sling:resourceType="fd/af/components/guidedatepicker"
-                                                bindRef="/SFTS/OptionalReviewerSignatureDate"
-                                                guideNodeClass="guideDatePicker"
-                                                mandatory="true"
-                                                name="OptionalReviewerSignatureDate"
-                                                textIsRich="[true,true]">
-                                                <fd:rules
-                                                    fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.MainPanel.SignatureACK.OptionalReviewerSignPanel.OptionalReviewerSignatureDate&quot;\,&quot;type&quot;:&quot;DATE FIELD|FIELD|AFCOMPONENT|DATE&quot;\,&quot;name&quot;:&quot;OptionalReviewerSignatureDate&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_OptionalReviewerSignatureDate_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_OptionalReviewerSignatureDate_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
-                                                    jcr:primaryType="nt:unstructured"/>
-                                            </OptionalReviewerSignatureDate1690956405794>
-                                            <OptionalReviewerComments1690956413235
-                                                jcr:lastModified="{Date}2023-08-08T02:53:25.343-07:00"
-                                                jcr:lastModifiedBy="admin"
-                                                jcr:primaryType="nt:unstructured"
-                                                jcr:title="Comments"
-                                                sling:resourceType="fd/af/components/guidetextbox"
-                                                autofillFieldKeyword="name"
-                                                bindRef="/SFTS/OptionalReviewerComments"
-                                                colspan="4"
-                                                guideNodeClass="guideTextBox"
-                                                multiLine="true"
-                                                name="OptionalReviewerComments"
-                                                textIsRich="[true,true,true]"/>
-                                        </items>
-                                    </panel_524700900>
                                 </items>
                                 <style jcr:primaryType="nt:unstructured">
                                     <af_responsivepanel
@@ -2692,16 +2678,13 @@
                                 mandatory="true"
                                 name="aftiaDescCWID"/>
                             <StageIndicator1632396148950
-                                jcr:lastModified="{Date}2023-08-16T04:54:15.175-07:00"
-                                jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Stage Indicator"
                                 sling:resourceType="fd/af/components/guidetextbox"
-                                autofillFieldKeyword="name"
                                 bindRef="/SFTS/StageIndicator"
                                 guideNodeClass="guideTextBox"
-                                name="StageIndicator"
-                                textIsRich="[true,true,true]"/>
+                                mandatory="true"
+                                name="StageIndicator"/>
                             <DeptId1632396637078
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Dept Id"
@@ -2830,40 +2813,23 @@
                                 guideNodeClass="guideTextBox"
                                 mandatory="true"
                                 name="Department"/>
-                            <OptionalReviewerName1690804336855
-                                jcr:lastModified="{Date}2023-08-16T05:02:03.267-07:00"
-                                jcr:lastModifiedBy="admin"
+                            <OptionalReviewerName1691741794653
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Optional Reviewer Name"
                                 sling:resourceType="fd/af/components/guidetextbox"
-                                autofillFieldKeyword="name"
                                 bindRef="/SFTS/OptionalReviewerName"
                                 guideNodeClass="guideTextBox"
-                                name="OptionalReviewerName"
-                                textIsRich="[true,true,true]"/>
-                            <OptionalReviewerUserId1690804351196
-                                jcr:lastModified="{Date}2023-08-16T05:02:12.341-07:00"
-                                jcr:lastModifiedBy="admin"
+                                mandatory="true"
+                                name="OptionalReviewerName"/>
+                            <OptionalReviewerUserId1691741801570
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Optional Reviewer User Id"
                                 sling:resourceType="fd/af/components/guidetextbox"
-                                autofillFieldKeyword="name"
                                 bindRef="/SFTS/OptionalReviewerUserId"
                                 guideNodeClass="guideTextBox"
-                                name="OptionalReviewerUserId"
-                                textIsRich="[true,true,true]"/>
-                            <ApprovalDecision1690804473922
-                                jcr:lastModified="{Date}2023-08-16T05:02:22.859-07:00"
-                                jcr:lastModifiedBy="admin"
-                                jcr:primaryType="nt:unstructured"
-                                jcr:title="Approval Decision"
-                                sling:resourceType="fd/af/components/guidetextbox"
-                                autofillFieldKeyword="name"
-                                bindRef="/SFTS/ApprovalDecision"
-                                guideNodeClass="guideTextBox"
-                                name="ApprovalDecision"
-                                textIsRich="[true,true,true]"/>
-                            <OptionalReviewerEmailId1690804489728
+                                mandatory="true"
+                                name="OptionalReviewerUserId"/>
+                            <OptionalReviewerEmailId1691741805682
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Optional Reviewer Email Id"
                                 sling:resourceType="fd/af/components/guidetextbox"
@@ -2873,7 +2839,7 @@
                                 name="OptionalReviewerEmailId"/>
                         </items>
                         <fd:rules
-                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.HiddenPanel&quot;\,&quot;type&quot;:&quot;PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;HiddenPanel&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_HiddenPanel_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_HiddenPanel_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:false\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
+                            fd:init="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.guideRootPanel.HiddenPanel&quot;\,&quot;type&quot;:&quot;PANEL|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;HiddenPanel&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is initialized&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_HiddenPanel_init0&quot;\,&quot;displayName&quot;:&quot;substitute_faculty_time_sheet_substitute_faculty_time_sheet.generated_HiddenPanel_init0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Initialize&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                             jcr:primaryType="nt:unstructured"/>
                     </panel_771681587>
                 </items>
@@ -3001,7 +2967,7 @@
                 jcr:title="Adaptive Form Header"
                 sling:resourceType="fd/af/components/guideheader"
                 cssStyle=".guide-1575273991809 .afHeader{&#xa;background:#00274C;&#xa;height: 65px;&#xa;margin: 0 auto;&#xa;}&#xa;"
-                name="header1690782113242">
+                name="header1728279618448">
                 <guideimage
                     cq:cssClass="guide-1575277586848"
                     jcr:lastModified="{Date}2020-04-23T05:57:55.252-07:00"
@@ -3070,7 +3036,7 @@
                 jcr:title="Adaptive Form Footer"
                 sling:resourceType="fd/af/components/guidefooter"
                 cssStyle=".guide-1575279758917 .afFooter{&#xa;background-image: linear-gradient(to right top, #00203e, #002140, #002243, #002445, #002548, #00294e, #012c55, #01305b, #023766, #033d72, #05447e, #084b8a);&#xa;opacity:1;&#xa;&#xa;}&#xa;"
-                name="footer1690782122248">
+                name="footer1728279621467">
                 <guidetextdraw1
                     jcr:lastModified="{Date}2023-02-09T20:16:29.645-08:00"
                     jcr:lastModifiedBy="admin"

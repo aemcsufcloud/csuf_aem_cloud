@@ -3,10 +3,10 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:deviceGroups="[/etc/mobile/groups/responsive]"
-        cq:lastModified="{Date}2024-06-16T02:34:40.203-07:00"
+        cq:lastModified="{Date}2024-10-06T02:32:16.672-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-06-16T02:36:57.324-07:00"
-        cq:lastReplicatedBy="admin"
+        cq:lastReplicated="{Date}2024-10-06T02:32:19.580-07:00"
+        cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/conf/ReferenceEditableTemplates/settings/wcm/templates/print_only_form_template"
         jcr:isCheckedOut="{Boolean}true"
@@ -2264,7 +2264,7 @@
                     <panel
                         jcr:created="{Date}2022-02-03T22:23:44.798-08:00"
                         jcr:createdBy="admin"
-                        jcr:lastModified="{Date}2024-05-16T06:31:42.406-07:00"
+                        jcr:lastModified="{Date}2024-05-17T07:14:26.073-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="HiddenPanel"
@@ -2273,7 +2273,7 @@
                         name="HiddenPanel"
                         textIsRich="true"
                         validateOnStepCompletion="{Boolean}false"
-                        visible="{Boolean}true">
+                        visible="{Boolean}false">
                         <layout
                             jcr:primaryType="nt:unstructured"
                             sling:resourceType="fd/af/layouts/gridFluidLayout"
@@ -2472,7 +2472,7 @@
                     <guidebutton_copy
                         jcr:created="{Date}2021-05-05T00:00:39.000-07:00"
                         jcr:createdBy="admin"
-                        jcr:lastModified="{Date}2024-05-16T06:12:49.267-07:00"
+                        jcr:lastModified="{Date}2024-05-17T07:18:18.313-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Generate PDF"
@@ -2482,7 +2482,7 @@
                         name="generateDOR"
                         textIsRich="[true,true]"
                         type="Button"
-                        visible="{Boolean}true">
+                        visible="{Boolean}false">
                         <fd:rules
                             fd:click="[{&quot;nodeName&quot;:&quot;ROOT&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_SCRIPTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EVENT_CONDITION&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;COMPONENT&quot;\,&quot;value&quot;:{&quot;id&quot;:&quot;guide.toolbar.generateDOR&quot;\,&quot;type&quot;:&quot;BUTTON|AFCOMPONENT&quot;\,&quot;name&quot;:&quot;generateDOR&quot;}}\,{&quot;nodeName&quot;:&quot;EVENT_AND_COMPARISON_OPERATOR&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;is clicked&quot;\,&quot;value&quot;:null}}\,{&quot;nodeName&quot;:&quot;PRIMITIVE_EXPRESSION&quot;\,&quot;choice&quot;:null}]}\,&quot;nested&quot;:false}\,{&quot;nodeName&quot;:&quot;Then&quot;\,&quot;value&quot;:null}\,{&quot;nodeName&quot;:&quot;BLOCK_STATEMENTS&quot;\,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;BLOCK_STATEMENT&quot;\,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;FUNCTION_CALL&quot;\,&quot;functionName&quot;:{&quot;id&quot;:&quot;student_familysize_certification_student_family_size_certification.generated_generateDOR_click0&quot;\,&quot;displayName&quot;:&quot;student_familysize_certification_student_family_size_certification.generated_generateDOR_click0&quot;\,&quot;type&quot;:&quot;STRING&quot;\,&quot;isDuplicate&quot;:false\,&quot;displayPath&quot;:&quot;&quot;\,&quot;args&quot;:[]\,&quot;impl&quot;:&quot;$0.apply(this\, [guidelib.model.util.CommonUtils._getScope(this)])&quot;}\,&quot;params&quot;:[]}}]}]}}]\,&quot;isValid&quot;:true\,&quot;enabled&quot;:true\,&quot;version&quot;:1\,&quot;script&quot;:&quot;&quot;\,&quot;eventName&quot;:&quot;Click&quot;\,&quot;ruleType&quot;:&quot;&quot;\,&quot;description&quot;:&quot;&quot;}]"
                             jcr:primaryType="nt:unstructured"/>
@@ -2522,7 +2522,7 @@
                 jcr:title="Adaptive Form Footer"
                 sling:resourceType="fd/af/components/guidefooter"
                 cssStyle=".guide-1608103985312 .afFooter{&#xa;background-image: linear-gradient(to right top, #00203e, #002140, #002243, #002445, #002548, #00294e, #012c55, #01305b, #023766, #033d72, #05447e, #084b8a);&#xa;opacity:1;&#xa;}&#xa;"
-                name="footer1745324566766">
+                name="footer1728207060211">
                 <guidetextdraw1
                     jcr:lastModified="{Date}2023-01-16T23:36:18.954-08:00"
                     jcr:lastModifiedBy="admin"
@@ -2556,7 +2556,7 @@
                 jcr:title="Adaptive Form Header"
                 sling:resourceType="fd/af/components/guideheader"
                 cssStyle=".guide-1608103936290 .afHeader{&#xa;background:#00274c;&#xa;height: 65px;&#xa;&#xa;margin: 0 auto;&#xa;}&#xa;"
-                name="header1745324562128">
+                name="header1728207058109">
                 <guideimage
                     cq:cssClass="guide-1608104012074"
                     jcr:lastModified="{Date}2020-05-26T00:42:21.922-07:00"
