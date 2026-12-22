@@ -195,7 +195,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                 PROCESS_ARGS="Start of the Workflow Instance"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node1>
@@ -205,7 +205,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalDB"
+                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalDB"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node2>
         <node3
@@ -231,7 +231,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CourseWithdrawalDORFilenet"
+                PROCESS="com.csuf.cloud.core.filenet.CourseWithdrawalDORFilenet"
                 PROCESS_ARGS="StudentDOR"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node4>
@@ -241,7 +241,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CourseWithdrawalSupDocFilenet"
+                PROCESS="com.csuf.cloud.core.filenet.CourseWithdrawalSupDocFilenet"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node5>
         <node6
@@ -400,7 +400,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.workflow.ProgramaticallyStartSCWWorkflowProcess"
+                PROCESS="com.csuf.cloud.core.workflow.ProgramaticallyStartSCWWorkflowProcess"
                 PROCESS_ARGS="/var/workflow/models/Student-Course-Withdrawal=Student Course Withdrawal"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node18>
@@ -421,7 +421,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToMedical"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node20>
@@ -457,7 +457,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="Before Medical Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node22>
@@ -518,7 +518,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="After Medical Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node24>
@@ -551,7 +551,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToISS"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node28>
@@ -587,7 +587,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="Before Non Medical ISS Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node30>
@@ -649,7 +649,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="After Non Medical ISS Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node32>
@@ -692,7 +692,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToAthletic"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node37>
@@ -728,7 +728,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="Before Non Medical Athletic Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node39>
@@ -790,7 +790,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="After Non Medical Athletic Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node41>
@@ -821,7 +821,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToMedicalARSC"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node44>
@@ -857,7 +857,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="Before Medical Admin Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node46>
@@ -919,7 +919,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="After Medical Admin Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node48>
@@ -946,7 +946,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CourseWithdrawalDORFilenet"
+                PROCESS="com.csuf.cloud.core.filenet.CourseWithdrawalDORFilenet"
                 PROCESS_ARGS="MedicalFinalDOR"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node50>
@@ -979,7 +979,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.workflow.CourseWithdrawalApproveEmail"
+                PROCESS="com.csuf.cloud.core.workflow.CourseWithdrawalApproveEmail"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node54>
         <node55
@@ -1050,7 +1050,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CourseWithdrawalSupDocFilenet"
+                PROCESS="com.csuf.cloud.core.filenet.CourseWithdrawalSupDocFilenet"
                 PROCESS_ARGS="StaffTaskAttachments"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node57>
@@ -1086,7 +1086,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                 PROCESS_ARGS="End of the Workflow Instance"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node59>

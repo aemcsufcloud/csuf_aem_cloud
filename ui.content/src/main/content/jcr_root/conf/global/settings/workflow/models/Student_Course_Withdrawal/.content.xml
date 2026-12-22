@@ -28,7 +28,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c>
@@ -42,7 +42,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalDB"
+                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process>
             <aftodorstep_12162336
@@ -76,7 +76,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.CourseWithdrawalDORFilenet"
+                    PROCESS="com.csuf.cloud.core.filenet.CourseWithdrawalDORFilenet"
                     PROCESS_ARGS="StudentDOR"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_78854771>
@@ -90,7 +90,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.CourseWithdrawalSupDocFilenet"
+                    PROCESS="com.csuf.cloud.core.filenet.CourseWithdrawalSupDocFilenet"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_78854771_cop>
             <set_variable
@@ -307,7 +307,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.workflow.ProgramaticallyStartSCWWorkflowProcess"
+                            PROCESS="com.csuf.cloud.core.workflow.ProgramaticallyStartSCWWorkflowProcess"
                             PROCESS_ARGS="/var/workflow/models/Student-Course-Withdrawal=Student Course Withdrawal"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process>
@@ -341,7 +341,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToMedical"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_2130259_600093718>
@@ -385,7 +385,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="Before Medical Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_529854674_co>
@@ -454,7 +454,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="After Medical Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_529854674_co_1069504734>
@@ -501,7 +501,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                                     PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToISS"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_copy_2130259>
@@ -545,7 +545,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                     PROCESS_ARGS="Before Non Medical ISS Review"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_529854674_co>
@@ -615,7 +615,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                     PROCESS_ARGS="After Non Medical ISS Review"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_529854674_co_911919995>
@@ -682,7 +682,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                                     PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToAthletic"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_copy_2130259>
@@ -726,7 +726,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                     PROCESS_ARGS="Before Non Medical Athletic Review"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_529854674_co>
@@ -796,7 +796,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                     PROCESS_ARGS="After Non Medical Athletic Review"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_529854674_co_911919995>
@@ -846,7 +846,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToMedicalARSC"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_2130259>
@@ -890,7 +890,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="Before Medical Admin Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_529854674_co_326128954>
@@ -960,7 +960,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="After Medical Admin Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_529854674_co_1127063588>
@@ -995,7 +995,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.filenet.CourseWithdrawalDORFilenet"
+                            PROCESS="com.csuf.cloud.core.filenet.CourseWithdrawalDORFilenet"
                             PROCESS_ARGS="MedicalFinalDOR"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_78854771_cop>
@@ -1042,7 +1042,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.thoughtfocus.aem.csu.core.workflow.CourseWithdrawalApproveEmail"
+                                    PROCESS="com.csuf.cloud.core.workflow.CourseWithdrawalApproveEmail"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process>
                             <sendemail
@@ -1131,7 +1131,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.filenet.CourseWithdrawalSupDocFilenet"
+                            PROCESS="com.csuf.cloud.core.filenet.CourseWithdrawalSupDocFilenet"
                             PROCESS_ARGS="StaffTaskAttachments"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_78854771_cop_226296941>
@@ -1177,7 +1177,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="End of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c_1267285151>
