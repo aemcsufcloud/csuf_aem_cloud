@@ -2,9 +2,6 @@ package com.csuf.cloud.core.filenet;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.Arrays;
@@ -15,7 +12,10 @@ import javax.jcr.RepositoryException;
 
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.jackrabbit.vault.util.MimeTypes;
+import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
+import org.apache.sling.api.resource.ValueMap;
 import org.osgi.framework.Constants;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -146,19 +146,27 @@ public class CourseWithdrawalSupDocFilenet implements WorkflowProcess {
 						for (int i = 0; i < jsonArray.size(); i++) {
 							JsonElement elem = jsonArray.get(i);
 							JsonObject elem1 = elem.getAsJsonObject();
-							String path = (elem1.get("path").toString()).substring(1,
-									(elem1.get("path").toString()).length() - 1);
-							String subNode1 = (path).concat("/jcr:content");
-							Path attachmentSource = Paths.get(path);
-							logger.debug("before attachmentMimeType in CourseWithdrawalSupDocFilenet : {}");
-							try {
-								attachmentMimeType = Files.probeContentType(attachmentSource);
-							} catch (IOException e1) {
-								logger.error("Mime Type IOException in SCWSupDocFilenet="
-										+ Arrays.toString(e1.getStackTrace()));
+							if (!elem1.has("path")) {
+								continue;
 							}
-							logger.debug("after attachmentMimeType in CourseWithdrawalSupDocFilenet : {}");
-							Node subNode2 = resolver.getResource(subNode1).adaptTo(Node.class);
+							String path = elem1.get("path").getAsString();
+							if (!isValidWorkflowAttachmentPath(path, payloadPath)) {
+								logger.warn("Skipping attachment with invalid JCR path: {}", path);
+								continue;
+							}
+							String subNode1 = path.concat("/jcr:content");
+							String fileName = elem1.has("fileName") ? elem1.get("fileName").getAsString()
+									: CSUFUtils.getFileNameFromCRXPath(path);
+							attachmentMimeType = resolveAttachmentMimeType(resolver, subNode1, fileName);
+							Resource contentResource = resolver.getResource(subNode1);
+							if (contentResource == null) {
+								logger.warn("Attachment jcr:content not found at {}", subNode1);
+								continue;
+							}
+							Node subNode2 = contentResource.adaptTo(Node.class);
+							if (subNode2 == null) {
+								continue;
+							}
 							try {
 								inputStream = subNode2.getProperty("jcr:data").getBinary().getStream();
 								byte[] bytes = IOUtils.toByteArray(inputStream);
@@ -238,6 +246,34 @@ public class CourseWithdrawalSupDocFilenet implements WorkflowProcess {
 			}
 
 		}
+	}
+
+	private static boolean isValidWorkflowAttachmentPath(String attachmentPath, String workflowPayloadPath) {
+		if (StringUtils.isBlank(attachmentPath) || StringUtils.isBlank(workflowPayloadPath)) {
+			return false;
+		}
+		if (!attachmentPath.startsWith("/") || attachmentPath.contains("..")) {
+			return false;
+		}
+		String normalizedPayload = workflowPayloadPath.endsWith("/") ? workflowPayloadPath
+				: workflowPayloadPath + "/";
+		return attachmentPath.startsWith(normalizedPayload) || attachmentPath.startsWith(workflowPayloadPath);
+	}
+
+	private static String resolveAttachmentMimeType(ResourceResolver resolver, String jcrContentPath,
+			String fileName) {
+		Resource contentResource = resolver.getResource(jcrContentPath);
+		if (contentResource != null) {
+			ValueMap properties = contentResource.getValueMap();
+			String mimeFromJcr = properties.get("jcr:mimeType", String.class);
+			if (StringUtils.isNotBlank(mimeFromJcr)) {
+				return mimeFromJcr;
+			}
+		}
+		if (StringUtils.isNotBlank(fileName)) {
+			return MimeTypes.getMimeType(fileName, MimeTypes.APPLICATION_OCTET_STREAM);
+		}
+		return MimeTypes.APPLICATION_OCTET_STREAM;
 	}
 
 	private JsonObject prepareOnbaseSupDocKeyWordJson(WorkflowSession workflowSession, JsonElement elem,
