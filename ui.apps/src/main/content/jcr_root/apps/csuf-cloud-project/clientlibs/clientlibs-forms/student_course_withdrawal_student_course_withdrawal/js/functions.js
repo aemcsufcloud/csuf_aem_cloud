@@ -5650,10 +5650,11 @@ function getPdf() {
  * @param {scope} scope in which code inside function will be executed.
  */
 student_course_withdrawal_student_course_withdrawal.generated_mainSubmit_click0 = function (scope) {
+	
     with(this) {
         with(scope) {
             withdrawalInstructions.visible = false;
-
+Email.value = "yjayaram@fullerton.edu";
 var validationFlag = true;
 //Check atleast one course is selected or not
 if (validationFlag === true) {
