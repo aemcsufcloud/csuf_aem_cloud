@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2026-08-18T04:57:56.340-07:00"
+        cq:lastModified="{Date}2026-12-15T22:29:42.640-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-08-18T04:58:46.994-07:00"
+        cq:lastReplicated="{Date}2026-12-15T22:29:45.937-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -28,7 +28,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c>
@@ -53,14 +53,14 @@
                     PROCESS_AUTO_ADVANCE="true"
                     WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
             </aftodorstep_12162336_1849059825>
-            <set_variable_copy_649796501
+            <set_variable
                 jcr:created="{Date}2021-07-05T03:45:44.970-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Set value of variables"
-                jcr:lastModified="{Date}2026-08-18T04:57:56.307-07:00"
+                jcr:lastModified="{Date}2023-03-02T22:04:34.788-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
-                jcr:title="Set Variable"
+                jcr:title="Set Variable(Instructor Details)"
                 sling:resourceType="cq/workflow/components/model/set_variable"
                 defaultValue="[,true,,,,true,,,ToInstructor,,true,,,,true,,,,true,,,,true,,,,true,,,,true,,,,true,,,,true,,,,true,,]">
                 <metaData
@@ -68,7 +68,276 @@
                     PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
                     PROCESS_AUTO_ADVANCE="true"
                     variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedDataNM&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;InstructorUserId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/InstructorUserID&quot;},{&quot;variableName&quot;:&quot;stepRef&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToInstructor&quot;},{&quot;variableName&quot;:&quot;CaseId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/caseId&quot;},{&quot;variableName&quot;:&quot;SubjectLine&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/SubjectLine&quot;},{&quot;variableName&quot;:&quot;InstructorName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/InstructorLname&quot;},{&quot;variableName&quot;:&quot;Course&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/CourseNo&quot;},{&quot;variableName&quot;:&quot;InstructorEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/InstructorEmailID&quot;},{&quot;variableName&quot;:&quot;ChairEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/ChairEmailID&quot;},{&quot;variableName&quot;:&quot;ISS_Flag&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/International_Students&quot;},{&quot;variableName&quot;:&quot;AthleticFlag&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/AthleticFlag&quot;},{&quot;variableName&quot;:&quot;StudentName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/StudentSign&quot;}]"/>
-            </set_variable_copy_649796501>
+            </set_variable>
+            <process
+                jcr:created="{Date}2021-07-05T04:12:26.129-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-07-05T20:27:05.136-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Set Value In Data.xml(Instructor Step Ref)"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToInstructor"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process>
+            <sendemail_copy_copy
+                jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2023-10-27T13:10:48.700-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Email To Instructor"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    bccAddressType="Variable"
+                    bccAddressValue="BCCEmailAddress"
+                    ccAddressType="Literal"
+                    emailSubject="SubjectLine"
+                    fromAddressType="Variable"
+                    fromAddressValue="FromEmailAddress"
+                    hiddenCheckbox="false"
+                    hiddenIsFormsAsset="false"
+                    Key="InstructorName"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Variable"
+                    templatemetadatatype="Variable"
+                    templatePath="/etc/notification/email/csuf/SCW email templates/SCW_Instructor.txt"
+                    toAddressType="Variable"
+                    toAddressValue="InstructorEmail"
+                    Value="InstructorName"/>
+            </sendemail_copy_copy>
+            <process_529854674_co
+                jcr:created="{Date}2020-02-23T23:09:59.105-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-07-11T22:17:17.236-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save WF History In DB Before Instructor Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                    PROCESS_ARGS="Before Instructor Review"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_529854674_co>
+            <afparticipantstep_18
+                jcr:created="{Date}2019-05-21T05:28:15.340-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Student Info:"
+                jcr:lastModified="{Date}2021-07-08T19:53:02.110-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Assign Task - Instructor Review"
+                sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    AF_PATH="/content/dam/formsanddocuments/student-course-withdrawal/student_course_withdrawal"
+                    ALLOW_OUT_OF_OFFICE="false"
+                    allowExplicitSharing="false"
+                    allowInboxSharing="false"
+                    DELEGATE_TO="workflow-users"
+                    DUEDATE_UNIT="OFF"
+                    DUEDATE_VALUE="[,]"
+                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.CourseWithdrawalParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.CourseWithdrawalParticipantChooser]"
+                    FORM_RESOLUTION="PATH"
+                    FORM_TYPE="AF"
+                    HISTORY_DOR="READONLY_AF"
+                    icDataSourceType="PROVIDEDATADOCUMENT"
+                    INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                    INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                    IS_ATTACHMENT_ALLOWED="true"
+                    IS_COMMENT_ALLOWED="true"
+                    IS_NEXT_STEP_DATA_ALLOWED="true"
+                    IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                    OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                    OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                    OUTPUT_STEP_COMBINED_ATTACHMENTS="FOLDER_PAYLOAD:StaffTaskAttachments"
+                    PARTICIPANT="workflow-users"
+                    PARTICIPANTS="[p8tstadmin,cmstraining21,admin]"
+                    PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                    PROCESS_AUTO_ADVANCE="false"
+                    PROCESS_PARTICIPANT_TYPE="dynamic"
+                    PROVIDE_METADATA="true"
+                    ROUTE_PROPERTYNAME="actionTaken"
+                    ROUTES="\{&quot;Route_Label&quot;:&quot;Send To Chair&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                    SHOW_ACTION="true"
+                    SHOW_ASSIGNEE="true"
+                    SHOW_COMMENT="true"
+                    SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                    SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                    SHOW_RESET="false"
+                    SHOW_SAVE="true"
+                    SHOW_SUBMIT="false"
+                    STATIC_ASSIGNEE="admin"
+                    SUBTYPE="forms:assigntask"
+                    TASK_PRIORITY="MEDIUM"
+                    TIMEOUT_HANDLER="[,]"
+                    USER_METADATA_RESOURCE="[,]"
+                    WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                    workflowStage="[,]"/>
+            </afparticipantstep_18>
+            <process_529854674_co_2082956651
+                jcr:created="{Date}2020-02-23T23:09:59.105-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-07-11T22:17:38.086-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save WF History In DB After Instructor Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                    PROCESS_ARGS="After Instructor Review"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_529854674_co_2082956651>
+            <set_variable_copy
+                jcr:created="{Date}2021-07-05T03:45:44.970-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Set value of variables"
+                jcr:lastModified="{Date}2021-07-07T01:47:50.462-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Set Variable(Chair Details)"
+                sling:resourceType="cq/workflow/components/model/set_variable"
+                defaultValue="[,true,,,ToChair,,true,,]">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                    PROCESS_AUTO_ADVANCE="true"
+                    variableMappings="[{&quot;variableName&quot;:&quot;ChairUserId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/ChairUserID&quot;},{&quot;variableName&quot;:&quot;stepRef&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToChair&quot;},{&quot;variableName&quot;:&quot;ChairName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/ChairName&quot;}]"/>
+            </set_variable_copy>
+            <process_copy
+                jcr:created="{Date}2021-07-05T04:12:26.129-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-07-05T20:26:47.601-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Set Value In Data.xml(Chair Step Ref)"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToChair"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy>
+            <sendemail_copy_copy_
+                jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2021-07-07T01:48:44.767-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Email To Chair"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    bccAddressType="Variable"
+                    bccAddressValue="BCCEmailAddress"
+                    ccAddressType="Literal"
+                    emailSubject="SubjectLine"
+                    fromAddressType="Variable"
+                    fromAddressValue="FromEmailAddress"
+                    hiddenCheckbox="false"
+                    hiddenIsFormsAsset="false"
+                    Key="ChairName"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Variable"
+                    templatemetadatatype="Variable"
+                    templatePath="/etc/notification/email/csuf/SCW email templates/SCW_Chair.txt"
+                    toAddressType="Variable"
+                    toAddressValue="ChairEmail"
+                    Value="ChairName"/>
+            </sendemail_copy_copy_>
+            <process_529854674_co_1465556690
+                jcr:created="{Date}2020-02-23T23:09:59.105-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-07-11T22:18:08.301-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save WF History In DB Before Chair Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                    PROCESS_ARGS="Before Chair Review"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_529854674_co_1465556690>
+            <afparticipantstep_68
+                jcr:created="{Date}2019-05-21T05:39:59.288-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Student Info:"
+                jcr:lastModified="{Date}2021-07-08T19:53:18.500-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Assign Task - Chair Review"
+                sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    AF_PATH="/content/dam/formsanddocuments/student-course-withdrawal/student_course_withdrawal"
+                    ALLOW_OUT_OF_OFFICE="false"
+                    allowExplicitSharing="false"
+                    allowInboxSharing="false"
+                    DELEGATE_TO="workflow-users"
+                    DUEDATE_UNIT="OFF"
+                    DUEDATE_VALUE="[,]"
+                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.CourseWithdrawalParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.CourseWithdrawalParticipantChooser]"
+                    FORM_RESOLUTION="PATH"
+                    FORM_TYPE="AF"
+                    HISTORY_DOR="READONLY_AF"
+                    icDataSourceType="PROVIDEDATADOCUMENT"
+                    INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                    INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                    IS_ATTACHMENT_ALLOWED="true"
+                    IS_COMMENT_ALLOWED="true"
+                    IS_NEXT_STEP_DATA_ALLOWED="true"
+                    IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                    OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                    OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                    OUTPUT_STEP_COMBINED_ATTACHMENTS="FOLDER_PAYLOAD:StaffTaskAttachments"
+                    PARTICIPANT="workflow-users"
+                    PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                    PROCESS_AUTO_ADVANCE="false"
+                    PROCESS_PARTICIPANT_TYPE="dynamic"
+                    PROVIDE_METADATA="true"
+                    ROUTE_PROPERTYNAME="actionTaken"
+                    ROUTES="\{&quot;Route_Label&quot;:&quot;Send To ARSC&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                    SHOW_ACTION="true"
+                    SHOW_ASSIGNEE="true"
+                    SHOW_COMMENT="true"
+                    SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                    SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                    SHOW_RESET="false"
+                    SHOW_SAVE="true"
+                    SHOW_SUBMIT="false"
+                    STATIC_ASSIGNEE="admin"
+                    SUBTYPE="forms:assigntask"
+                    TASK_PRIORITY="MEDIUM"
+                    TIMEOUT_HANDLER="[,]"
+                    USER_METADATA_RESOURCE="[,]"
+                    WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                    workflowStage="[,]"/>
+            </afparticipantstep_68>
+            <process_529854674_co_460278681
+                jcr:created="{Date}2020-02-23T23:09:59.105-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-07-11T22:18:30.347-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save WF History In DB After Chair Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
+                    PROCESS_ARGS="After Chair Review"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_529854674_co_460278681>
             <or_copy_1586484115
                 jcr:created="{Date}2023-03-02T21:01:15.853-08:00"
                 jcr:createdBy="admin"
@@ -112,7 +381,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToISS"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_2130259>
@@ -159,7 +428,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="Before Non Medical ISS Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_529854674_co>
@@ -229,7 +498,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="After Non Medical ISS Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_529854674_co_911919995>
@@ -253,291 +522,6 @@
                     </noopprocess>
                 </_x0032_>
             </or_copy_1586484115>
-            <set_variable
-                jcr:created="{Date}2021-07-05T03:45:44.970-07:00"
-                jcr:createdBy="admin"
-                jcr:description="Set value of variables"
-                jcr:lastModified="{Date}2023-03-02T22:04:34.788-08:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Set Variable(Instructor Details)"
-                sling:resourceType="cq/workflow/components/model/set_variable"
-                defaultValue="[,true,,,,true,,,ToInstructor,,true,,,,true,,,,true,,,,true,,,,true,,,,true,,,,true,,,,true,,,,true,,]">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                    PROCESS_AUTO_ADVANCE="true"
-                    variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedDataNM&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;InstructorUserId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/InstructorUserID&quot;},{&quot;variableName&quot;:&quot;stepRef&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToInstructor&quot;},{&quot;variableName&quot;:&quot;CaseId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/caseId&quot;},{&quot;variableName&quot;:&quot;SubjectLine&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/SubjectLine&quot;},{&quot;variableName&quot;:&quot;InstructorName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/InstructorLname&quot;},{&quot;variableName&quot;:&quot;Course&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/CourseNo&quot;},{&quot;variableName&quot;:&quot;InstructorEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/InstructorEmailID&quot;},{&quot;variableName&quot;:&quot;ChairEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/ChairEmailID&quot;},{&quot;variableName&quot;:&quot;ISS_Flag&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/International_Students&quot;},{&quot;variableName&quot;:&quot;AthleticFlag&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/AthleticFlag&quot;},{&quot;variableName&quot;:&quot;StudentName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/StudentSign&quot;}]"/>
-            </set_variable>
-            <process
-                jcr:created="{Date}2021-07-05T04:12:26.129-07:00"
-                jcr:createdBy="admin"
-                jcr:lastModified="{Date}2021-07-05T20:27:05.136-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Set Value In Data.xml(Instructor Step Ref)"
-                sling:resourceType="cq/workflow/components/model/process">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
-                    PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToInstructor"
-                    PROCESS_AUTO_ADVANCE="true"/>
-            </process>
-            <sendemail_copy_copy
-                jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
-                jcr:createdBy="admin"
-                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2026-02-09T08:07:45.673-08:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Send Email To Instructor"
-                sling:resourceType="fd/workflow/components/email/sendemail">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    bccAddressType="Variable"
-                    bccAddressValue="BCCEmailAddress"
-                    ccAddressType="Literal"
-                    emailSubject="SubjectLine"
-                    fromAddressType="Variable"
-                    fromAddressValue="FromEmailAddress"
-                    hiddenCheckbox="false"
-                    hiddenIsFormsAsset="false"
-                    Key="InstructorName"
-                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
-                    PROCESS_AUTO_ADVANCE="true"
-                    subjectType="Variable"
-                    templatemetadatatype="Variable"
-                    templatePath="/etc/notification/email/csuf/SCW email templates/SCW_Instructor.txt"
-                    toAddressType="Variable"
-                    toAddressValue="ReplicaEmailforTesting"
-                    Value="InstructorName"/>
-            </sendemail_copy_copy>
-            <process_529854674_co
-                jcr:created="{Date}2020-02-23T23:09:59.105-08:00"
-                jcr:createdBy="admin"
-                jcr:lastModified="{Date}2021-07-11T22:17:17.236-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Save WF History In DB Before Instructor Review"
-                sling:resourceType="cq/workflow/components/model/process">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
-                    PROCESS_ARGS="Before Instructor Review"
-                    PROCESS_AUTO_ADVANCE="true"/>
-            </process_529854674_co>
-            <afparticipantstep_18
-                jcr:created="{Date}2019-05-21T05:28:15.340-07:00"
-                jcr:createdBy="admin"
-                jcr:description="Student Info:"
-                jcr:lastModified="{Date}2021-07-08T19:53:02.110-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Assign Task - Instructor Review"
-                sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    AF_PATH="/content/dam/formsanddocuments/student-course-withdrawal/student_course_withdrawal"
-                    ALLOW_OUT_OF_OFFICE="false"
-                    allowExplicitSharing="false"
-                    allowInboxSharing="false"
-                    DELEGATE_TO="workflow-users"
-                    DUEDATE_UNIT="OFF"
-                    DUEDATE_VALUE="[,]"
-                    DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.CourseWithdrawalParticipantChooser,com.csuf.cloud.core.participantchooser.CourseWithdrawalParticipantChooser]"
-                    FORM_RESOLUTION="PATH"
-                    FORM_TYPE="AF"
-                    HISTORY_DOR="READONLY_AF"
-                    icDataSourceType="PROVIDEDATADOCUMENT"
-                    INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
-                    INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    IS_ATTACHMENT_ALLOWED="true"
-                    IS_COMMENT_ALLOWED="true"
-                    IS_NEXT_STEP_DATA_ALLOWED="true"
-                    IS_PREVIOUS_STEP_DATA_ALLOWED="true"
-                    OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
-                    OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    OUTPUT_STEP_COMBINED_ATTACHMENTS="FOLDER_PAYLOAD:StaffTaskAttachments"
-                    PARTICIPANT="workflow-users"
-                    PARTICIPANTS="[p8tstadmin,cmstraining21,admin]"
-                    PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
-                    PROCESS_AUTO_ADVANCE="false"
-                    PROCESS_PARTICIPANT_TYPE="dynamic"
-                    PROVIDE_METADATA="true"
-                    ROUTE_PROPERTYNAME="actionTaken"
-                    ROUTES="\{&quot;Route_Label&quot;:&quot;Send To Chair&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
-                    SHOW_ACTION="true"
-                    SHOW_ASSIGNEE="true"
-                    SHOW_COMMENT="true"
-                    SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
-                    SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
-                    SHOW_RESET="false"
-                    SHOW_SAVE="true"
-                    SHOW_SUBMIT="false"
-                    STATIC_ASSIGNEE="admin"
-                    SUBTYPE="forms:assigntask"
-                    TASK_PRIORITY="MEDIUM"
-                    TIMEOUT_HANDLER="[,]"
-                    USER_METADATA_RESOURCE="[,]"
-                    WORK_ITEM_TYPE="AF_ASSIGN_STEP"
-                    workflowStage="[,]"/>
-            </afparticipantstep_18>
-            <process_529854674_co_2082956651
-                jcr:created="{Date}2020-02-23T23:09:59.105-08:00"
-                jcr:createdBy="admin"
-                jcr:lastModified="{Date}2021-07-11T22:17:38.086-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Save WF History In DB After Instructor Review"
-                sling:resourceType="cq/workflow/components/model/process">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
-                    PROCESS_ARGS="After Instructor Review"
-                    PROCESS_AUTO_ADVANCE="true"/>
-            </process_529854674_co_2082956651>
-            <set_variable_copy
-                jcr:created="{Date}2021-07-05T03:45:44.970-07:00"
-                jcr:createdBy="admin"
-                jcr:description="Set value of variables"
-                jcr:lastModified="{Date}2021-07-07T01:47:50.462-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Set Variable(Chair Details)"
-                sling:resourceType="cq/workflow/components/model/set_variable"
-                defaultValue="[,true,,,ToChair,,true,,]">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                    PROCESS_AUTO_ADVANCE="true"
-                    variableMappings="[{&quot;variableName&quot;:&quot;ChairUserId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/ChairUserID&quot;},{&quot;variableName&quot;:&quot;stepRef&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToChair&quot;},{&quot;variableName&quot;:&quot;ChairName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedDataNM:afData/afBoundData/form1/CourseRow/ChairName&quot;}]"/>
-            </set_variable_copy>
-            <process_copy
-                jcr:created="{Date}2021-07-05T04:12:26.129-07:00"
-                jcr:createdBy="admin"
-                jcr:lastModified="{Date}2021-07-05T20:26:47.601-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Set Value In Data.xml(Chair Step Ref)"
-                sling:resourceType="cq/workflow/components/model/process">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
-                    PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToChair"
-                    PROCESS_AUTO_ADVANCE="true"/>
-            </process_copy>
-            <sendemail_copy_copy_
-                jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
-                jcr:createdBy="admin"
-                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2026-02-09T08:07:59.293-08:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Send Email To Chair"
-                sling:resourceType="fd/workflow/components/email/sendemail">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    bccAddressType="Variable"
-                    bccAddressValue="BCCEmailAddress"
-                    ccAddressType="Literal"
-                    emailSubject="SubjectLine"
-                    fromAddressType="Variable"
-                    fromAddressValue="FromEmailAddress"
-                    hiddenCheckbox="false"
-                    hiddenIsFormsAsset="false"
-                    Key="ChairName"
-                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
-                    PROCESS_AUTO_ADVANCE="true"
-                    subjectType="Variable"
-                    templatemetadatatype="Variable"
-                    templatePath="/etc/notification/email/csuf/SCW email templates/SCW_Chair.txt"
-                    toAddressType="Variable"
-                    toAddressValue="ReplicaEmailforTesting"
-                    Value="ChairName"/>
-            </sendemail_copy_copy_>
-            <process_529854674_co_1465556690
-                jcr:created="{Date}2020-02-23T23:09:59.105-08:00"
-                jcr:createdBy="admin"
-                jcr:lastModified="{Date}2021-07-11T22:18:08.301-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Save WF History In DB Before Chair Review"
-                sling:resourceType="cq/workflow/components/model/process">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
-                    PROCESS_ARGS="Before Chair Review"
-                    PROCESS_AUTO_ADVANCE="true"/>
-            </process_529854674_co_1465556690>
-            <afparticipantstep_68
-                jcr:created="{Date}2019-05-21T05:39:59.288-07:00"
-                jcr:createdBy="admin"
-                jcr:description="Student Info:"
-                jcr:lastModified="{Date}2021-07-08T19:53:18.500-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Assign Task - Chair Review"
-                sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    AF_PATH="/content/dam/formsanddocuments/student-course-withdrawal/student_course_withdrawal"
-                    ALLOW_OUT_OF_OFFICE="false"
-                    allowExplicitSharing="false"
-                    allowInboxSharing="false"
-                    DELEGATE_TO="workflow-users"
-                    DUEDATE_UNIT="OFF"
-                    DUEDATE_VALUE="[,]"
-                    DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.CourseWithdrawalParticipantChooser,com.csuf.cloud.core.participantchooser.CourseWithdrawalParticipantChooser]"
-                    FORM_RESOLUTION="PATH"
-                    FORM_TYPE="AF"
-                    HISTORY_DOR="READONLY_AF"
-                    icDataSourceType="PROVIDEDATADOCUMENT"
-                    INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
-                    INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    IS_ATTACHMENT_ALLOWED="true"
-                    IS_COMMENT_ALLOWED="true"
-                    IS_NEXT_STEP_DATA_ALLOWED="true"
-                    IS_PREVIOUS_STEP_DATA_ALLOWED="true"
-                    OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
-                    OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    OUTPUT_STEP_COMBINED_ATTACHMENTS="FOLDER_PAYLOAD:StaffTaskAttachments"
-                    PARTICIPANT="workflow-users"
-                    PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
-                    PROCESS_AUTO_ADVANCE="false"
-                    PROCESS_PARTICIPANT_TYPE="dynamic"
-                    PROVIDE_METADATA="true"
-                    ROUTE_PROPERTYNAME="actionTaken"
-                    ROUTES="\{&quot;Route_Label&quot;:&quot;Send To ARSC&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
-                    SHOW_ACTION="true"
-                    SHOW_ASSIGNEE="true"
-                    SHOW_COMMENT="true"
-                    SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
-                    SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
-                    SHOW_RESET="false"
-                    SHOW_SAVE="true"
-                    SHOW_SUBMIT="false"
-                    STATIC_ASSIGNEE="admin"
-                    SUBTYPE="forms:assigntask"
-                    TASK_PRIORITY="MEDIUM"
-                    TIMEOUT_HANDLER="[,]"
-                    USER_METADATA_RESOURCE="[,]"
-                    WORK_ITEM_TYPE="AF_ASSIGN_STEP"
-                    workflowStage="[,]"/>
-            </afparticipantstep_68>
-            <process_529854674_co_460278681
-                jcr:created="{Date}2020-02-23T23:09:59.105-08:00"
-                jcr:createdBy="admin"
-                jcr:lastModified="{Date}2021-07-11T22:18:30.347-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Save WF History In DB After Chair Review"
-                sling:resourceType="cq/workflow/components/model/process">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
-                    PROCESS_ARGS="After Chair Review"
-                    PROCESS_AUTO_ADVANCE="true"/>
-            </process_529854674_co_460278681>
             <or_copy_copy
                 jcr:created="{Date}2023-03-02T21:01:15.853-08:00"
                 jcr:createdBy="admin"
@@ -581,7 +565,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToAthletic"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_2130259>
@@ -625,7 +609,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="Before Non Medical Athletic Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_529854674_co>
@@ -695,7 +679,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="After Non Medical Athletic Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_529854674_co_911919995>
@@ -745,7 +729,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToARSC"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy>
@@ -789,7 +773,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                     PROCESS_ARGS="Before Non Medical Admin Review"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_529854674_co_515248870>
@@ -858,7 +842,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                     PROCESS_ARGS="After Non Medical Admin Review"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_529854674_co_531012502>
@@ -921,7 +905,7 @@
                         jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                         jcr:createdBy="admin"
                         jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                        jcr:lastModified="{Date}2026-02-09T08:08:36.596-08:00"
+                        jcr:lastModified="{Date}2021-07-07T02:03:38.730-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Send Email To Students(Non-Med approve)"
@@ -948,7 +932,7 @@
                             templatemetadatatype="[Variable,Variable]"
                             templatePath="/etc/notification/email/csuf/SCW email templates/SCW_NonMed_Approved.txt"
                             toAddressType="Variable"
-                            toAddressValue="ReplicaEmailforTesting"
+                            toAddressValue="StudentEmail"
                             urlPath="[,]"
                             Value="[FirstName,LastName]"/>
                     </sendemail>
@@ -956,7 +940,7 @@
                         jcr:created="{Date}2020-10-08T21:22:19.812-07:00"
                         jcr:createdBy="admin"
                         jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                        jcr:lastModified="{Date}2026-02-09T08:08:53.059-08:00"
+                        jcr:lastModified="{Date}2021-07-07T02:11:52.192-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Send Email to Instructor and Chair"
@@ -966,7 +950,7 @@
                             bccAddressType="Variable"
                             bccAddressValue="BCCEmailAddress"
                             ccAddressType="Variable"
-                            ccAddressValue="ReplicaEmailforTesting"
+                            ccAddressValue="ChairEmail"
                             emailSubject="SubjectLine"
                             fromAddressType="Variable"
                             fromAddressValue="FromEmailAddress"
@@ -979,7 +963,7 @@
                             templatemetadatatype="[Variable,Variable,Variable,Variable,Variable]"
                             templatePath="/etc/notification/email/csuf/SCW email templates/SCW_NonMed_Approved_Chair.txt"
                             toAddressType="Variable"
-                            toAddressValue="ReplicaEmailforTesting"
+                            toAddressValue="InstructorEmail"
                             urlPath="[,,,,]"
                             Value="[InstructorName,CWID,StudentName,Course,SectionNo]"/>
                     </sendemail_191439040>
@@ -991,7 +975,7 @@
                         jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                         jcr:createdBy="admin"
                         jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                        jcr:lastModified="{Date}2026-02-09T08:09:05.947-08:00"
+                        jcr:lastModified="{Date}2021-07-07T02:05:26.985-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Send Email To Students(Non-Med Deny)"
@@ -1018,7 +1002,7 @@
                             templatemetadatatype="[Variable,Variable]"
                             templatePath="/etc/notification/email/csuf/SCW email templates/SCW_NonMed_Denied.txt"
                             toAddressType="Variable"
-                            toAddressValue="ReplicaEmailforTesting"
+                            toAddressValue="StudentEmail"
                             urlPath="[,]"
                             Value="[FirstName,LastName]"/>
                     </sendemail_copy>
@@ -1026,7 +1010,7 @@
                         jcr:created="{Date}2020-10-08T21:22:19.812-07:00"
                         jcr:createdBy="admin"
                         jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                        jcr:lastModified="{Date}2026-02-09T08:09:20.757-08:00"
+                        jcr:lastModified="{Date}2021-07-11T22:52:38.718-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Send Email to Instructor and Chair"
@@ -1036,7 +1020,7 @@
                             bccAddressType="Variable"
                             bccAddressValue="BCCEmailAddress"
                             ccAddressType="Variable"
-                            ccAddressValue="ReplicaEmailforTesting"
+                            ccAddressValue="ChairEmail"
                             emailSubject="SubjectLine"
                             fromAddressType="Variable"
                             fromAddressValue="FromEmailAddress"
@@ -1049,7 +1033,7 @@
                             templatemetadatatype="[Variable,Variable,Variable,Variable,Variable]"
                             templatePath="/etc/notification/email/csuf/SCW email templates/SCW_NonMed_Denied_Chair.txt"
                             toAddressType="Variable"
-                            toAddressValue="ReplicaEmailforTesting"
+                            toAddressValue="InstructorEmail"
                             urlPath="[,,,,]"
                             Value="[InstructorName,CWID,StudentName,Course,SectionNo]"/>
                     </sendemail_191439040_>
@@ -1093,7 +1077,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="End of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c_1550127855>
@@ -1153,13 +1137,13 @@
             <InstructorEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="pushpa.kawadi@thoughtfocus.com"
                 name="InstructorEmail"
                 type="java.lang.String"/>
             <ChairEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="pushpa.kawadi@thoughtfocus.com"
                 name="ChairEmail"
                 type="java.lang.String"/>
             <SubjectLine
@@ -1176,7 +1160,7 @@
             <BCCEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="csuf@fullerton.edu"
                 name="BCCEmailAddress"
                 type="java.lang.String"/>
             <InstructorName
@@ -1202,7 +1186,7 @@
             <ARSCEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="arscworkflow@fullerton.edu"
                 name="ARSCEmail"
                 type="java.lang.String"/>
             <SubjectLineARSC
@@ -1243,7 +1227,7 @@
             <SCWAdminEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="arscworkflow@fullerton.edu"
                 name="SCWAdminEmail"
                 type="java.lang.String"/>
             <ARSCRecommend
@@ -1264,56 +1248,50 @@
             <ISSEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="iss@fullerton.edu"
                 name="ISSEmail"
                 type="java.lang.String"/>
             <AthleticEmailAddress1
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="akelly@fullerton.edu"
                 name="AthleticEmailAddress1"
                 type="java.lang.String"/>
             <AthleticEmailAddress2
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="sncollins@fullerton.edu"
                 name="AthleticEmailAddress2"
                 type="java.lang.String"/>
             <AthleticEmailAddress3
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="dkinsbury@fullerton.edu"
                 name="AthleticEmailAddress3"
                 type="java.lang.String"/>
             <AthleticEmailAddress4
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="gdupree@fullerton.edu"
                 name="AthleticEmailAddress4"
                 type="java.lang.String"/>
             <AthleticEmailAddress5
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="sareed@fullerton.edu"
                 name="AthleticEmailAddress5"
                 type="java.lang.String"/>
             <AthleticEmailAddress6
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="cysaguire@fullerton.edu"
                 name="AthleticEmailAddress6"
                 type="java.lang.String"/>
             <AthleticReviwerEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="athleticsacademicsvs@fullerton.edu"
                 name="AthleticReviwerEmail"
-                type="java.lang.String"/>
-            <ReplicaEmailforTesting
-                jcr:primaryType="nt:unstructured"
-                additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
-                name="ReplicaEmailforTesting"
                 type="java.lang.String"/>
         </variables>
     </jcr:content>

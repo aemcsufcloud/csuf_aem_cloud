@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <workspaceFilter version="1.0">
-	<!--<filter root="/conf/global/settings/workflow/models/Student-Course-Withdrawal" mode="replace"/>
-	<filter root="/var/workflow/models/Student-Course-Withdrawal" mode="replace"/>-->
+	<filter root="/conf/global/settings/workflow/models/Student-Course-Withdrawal" mode="replace"/>
+	<filter root="/var/workflow/models/Student-Course-Withdrawal" mode="replace"/>
+	<filter root="/conf/global/settings/workflow/models/Student_Course_Withdrawal" mode="replace"/>
+	<filter root="/var/workflow/models/Student_Course_Withdrawal" mode="replace"/>
+	
 	<!--<filter root="/conf/global/settings/workflow/models" mode="update"/>
 	<filter root="/var/workflow/models" mode="update"/>-->
 	<!--<filter root="/conf/global/settings/workflow/models/campus-solution-access-request" mode="replace"/>
 	<filter root="/var/workflow/models/campus-solution-access-request" mode="replace"/>-->
 	
-	<filter root="/conf/global/settings/workflow/models" mode="update">
+	<!--<filter root="/conf/global/settings/workflow/models" mode="update">
 		<exclude pattern="/conf/global/settings/workflow/models/Student-Course-Withdrawal(/.*)?"/>
 		<exclude pattern="/conf/global/settings/workflow/models/Student_Course_Withdrawal(/.*)?"/>
 	 </filter>
@@ -15,7 +18,7 @@
 	 <filter root="/var/workflow/models" mode="update">
 		<exclude pattern="/var/workflow/models/Student-Course-Withdrawal(/.*)?"/>
 		<exclude pattern="/var/workflow/models/Student_Course_Withdrawal(/.*)?"/>
-	 </filter>
+	 </filter>-->
 	 
 	<filter root="/conf/global/settings/workflow/models/titan-card--faculty---student-form-" mode="replace"/>
 	<filter root="/var/workflow/models/titan-card--faculty---student-form-" mode="merge"/>

@@ -45,7 +45,7 @@
             type="java.lang.String"/>
         <EIPEmailAddress
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="DL-IT_SCW_EIP@fullerton.edu"
             name="EIPEmailAddress"
             type="java.lang.String"/>
         <CWID
@@ -71,7 +71,7 @@
             type="java.lang.String"/>
         <AthleticEmailAddress6
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="cysaguire@fullerton.edu"
             name="AthleticEmailAddress6"
             type="java.lang.String"/>
         <Athletic_Flag
@@ -80,22 +80,22 @@
             type="java.lang.String"/>
         <SCWAdminEmail
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="arscworkflow@fullerton.edu"
             name="SCWAdminEmail"
             type="java.lang.String"/>
         <AthleticEmailAddress5
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="sareed@fullerton.edu"
             name="AthleticEmailAddress5"
             type="java.lang.String"/>
         <ARSCEmailAddress
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="arscworkflow@fullerton.edu"
             name="ARSCEmailAddress"
             type="java.lang.String"/>
         <AthleticEmailAddress4
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="gdupree@fullerton.edu"
             name="AthleticEmailAddress4"
             type="java.lang.String"/>
         <LName
@@ -108,32 +108,32 @@
             type="java.lang.String"/>
         <BCCEmailAddress
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="csuf@fullerton.edu"
             name="BCCEmailAddress"
             type="java.lang.String"/>
         <AthleticEmailAddress3
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="dkinsbury@fullerton.edu"
             name="AthleticEmailAddress3"
             type="java.lang.String"/>
         <AthleticEmailAddress2
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="sncollins@fullerton.edu"
             name="AthleticEmailAddress2"
             type="java.lang.String"/>
         <AthleticEmailAddress1
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="akelly@fullerton.edu"
             name="AthleticEmailAddress1"
             type="java.lang.String"/>
         <AthleticReviewerEmail
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="athleticsacademicsvs@fullerton.edu"
             name="AthleticReviewerEmail"
             type="java.lang.String"/>
         <NursingEmailAddress
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="DL-IT_SCW_Nursing_Major@fullerton.edu"
             name="NursingEmailAddress"
             type="java.lang.String"/>
         <CaseId
@@ -142,7 +142,7 @@
             type="java.lang.String"/>
         <MedicalReviewerEmail
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="DL-IT_SCW_MedicalReview@fullerton.edu"
             name="MedicalReviewerEmail"
             type="java.lang.String"/>
         <templatePath
@@ -153,11 +153,6 @@
         <Nursing_Flag
             jcr:primaryType="nt:unstructured"
             name="Nursing_Flag"
-            type="java.lang.String"/>
-        <ReplicaEmailforTesting
-            jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
-            name="ReplicaEmailforTesting"
             type="java.lang.String"/>
         <FormSubmittedData
             jcr:primaryType="nt:unstructured"
@@ -178,13 +173,13 @@
             type="java.lang.String"/>
         <InternationalStudEmailAddress
             jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
+            defaultValue="iss@fullerton.edu"
             name="InternationalStudEmailAddress"
             type="java.lang.String"/>
     </variables>
     <metaData
         cq:generatingPage="/conf/global/settings/workflow/models/Student_Course_Withdrawal/jcr:content"
-        cq:lastModified="{Long}1777048420043"
+        cq:lastModified="{Long}1797402484869"
         cq:lastModifiedBy="admin"
         jcr:primaryType="nt:unstructured"/>
     <nodes jcr:primaryType="nt:unstructured">
@@ -200,7 +195,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
                 PROCESS_ARGS="Start of the Workflow Instance"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node1>
@@ -210,7 +205,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalDB"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node2>
         <node3
@@ -287,7 +282,7 @@
                 templatemetadatatype="[Variable,Variable]"
                 templatePath="/etc/notification/email/csuf/SCW email templates/SCW_Student_Initial.txt"
                 toAddressType="Variable"
-                toAddressValue="ReplicaEmailforTesting"
+                toAddressValue="StudentEmail"
                 urlPath="[,]"
                 Value="[FName,LName]"/>
         </node7>
@@ -405,7 +400,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.ProgramaticallyStartSCWWorkflowProcess"
+                PROCESS="com.thoughtfocus.aem.csu.core.workflow.ProgramaticallyStartSCWWorkflowProcess"
                 PROCESS_ARGS="/var/workflow/models/Student-Course-Withdrawal=Student Course Withdrawal"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node18>
@@ -426,7 +421,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToMedical"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node20>
@@ -462,7 +457,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="Before Medical Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node22>
@@ -523,7 +518,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="After Medical Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node24>
@@ -556,7 +551,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToISS"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node28>
@@ -592,7 +587,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="Before Non Medical ISS Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node30>
@@ -654,7 +649,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="After Non Medical ISS Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node32>
@@ -697,7 +692,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToAthletic"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node37>
@@ -733,7 +728,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="Before Non Medical Athletic Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node39>
@@ -795,7 +790,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="After Non Medical Athletic Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node41>
@@ -826,7 +821,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToMedicalARSC"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node44>
@@ -862,7 +857,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="Before Medical Admin Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node46>
@@ -924,7 +919,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                 PROCESS_ARGS="After Medical Admin Review"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node48>
@@ -1014,7 +1009,7 @@
                 templatemetadatatype="[Variable,Variable]"
                 templatePath="/etc/notification/email/csuf/SCW email templates/SCW_Medical_Approved.txt"
                 toAddressType="Variable"
-                toAddressValue="ReplicaEmailforTesting"
+                toAddressValue="StudentEmail"
                 urlPath="[,]"
                 Value="[FName,LName]"/>
         </node55>
@@ -1045,7 +1040,7 @@
                 templatemetadatatype="[Variable,Variable]"
                 templatePath="/etc/notification/email/csuf/SCW email templates/SCW_Medical_Denied.txt"
                 toAddressType="Variable"
-                toAddressValue="ReplicaEmailforTesting"
+                toAddressValue="StudentEmail"
                 urlPath="[,]"
                 Value="[FName,LName]"/>
         </node56>
@@ -1087,7 +1082,7 @@
         </node58>
         <node59
             jcr:primaryType="cq:WorkflowNode"
-            title="Save Workflow Instance History - End Main"
+            title="Save Workflow Instance History - End"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"

@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2026-04-24T09:33:38.467-07:00"
+        cq:lastModified="{Date}2026-12-15T22:28:03.736-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-04-24T09:34:05.669-07:00"
+        cq:lastReplicated="{Date}2026-12-15T22:28:06.844-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -28,7 +28,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c>
@@ -42,7 +42,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalDB"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process>
             <aftodorstep_12162336
@@ -69,7 +69,7 @@
             <process_78854771
                 jcr:created="{Date}2021-07-05T02:31:36.126-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2021-07-05T23:49:19.989-07:00"
+                jcr:lastModified="{Date}2026-11-02T09:45:22.214-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Save Student DOR In Filenet"
@@ -113,7 +113,7 @@
                 jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2026-02-09T08:12:15.043-08:00"
+                jcr:lastModified="{Date}2026-10-28T14:13:39.268-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email To Students"
@@ -140,7 +140,7 @@
                     templatemetadatatype="[Variable,Variable]"
                     templatePath="/etc/notification/email/csuf/SCW email templates/SCW_Student_Initial.txt"
                     toAddressType="Variable"
-                    toAddressValue="ReplicaEmailforTesting"
+                    toAddressValue="StudentEmail"
                     urlPath="[,]"
                     Value="[FName,LName]"/>
             </sendemail_copy_copy_>
@@ -307,7 +307,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.workflow.ProgramaticallyStartSCWWorkflowProcess"
+                            PROCESS="com.thoughtfocus.aem.csu.core.workflow.ProgramaticallyStartSCWWorkflowProcess"
                             PROCESS_ARGS="/var/workflow/models/Student-Course-Withdrawal=Student Course Withdrawal"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process>
@@ -341,7 +341,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToMedical"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_2130259_600093718>
@@ -454,7 +454,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="After Medical Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_529854674_co_1069504734>
@@ -501,7 +501,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                                     PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToISS"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_copy_2130259>
@@ -545,7 +545,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
+                                    PROCESS="com.thoughtfocus.aem.csu.core.database.CourseWithdrawalWFHistoryDB"
                                     PROCESS_ARGS="Before Non Medical ISS Review"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_529854674_co>
@@ -682,7 +682,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                                     PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToAthletic"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_copy_2130259>
@@ -846,7 +846,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToMedicalARSC"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_2130259>
@@ -1033,9 +1033,9 @@
                             jcr:primaryType="nt:unstructured"
                             sling:resourceType="cq/flow/components/parsys">
                             <process
-                                jcr:created="{Date}2026-04-24T09:33:01.523-07:00"
+                                jcr:created="{Date}2019-08-29T05:10:13.083-07:00"
                                 jcr:createdBy="admin"
-                                jcr:lastModified="{Date}2026-04-24T09:33:38.453-07:00"
+                                jcr:lastModified="{Date}2021-07-07T22:44:55.119-07:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Custom Send Email To Instructor/Chair(approve)"
@@ -1049,7 +1049,7 @@
                                 jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                                 jcr:createdBy="admin"
                                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                                jcr:lastModified="{Date}2026-02-09T08:12:43.998-08:00"
+                                jcr:lastModified="{Date}2021-07-07T22:43:25.046-07:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Send email to students(med-approve)"
@@ -1076,7 +1076,7 @@
                                     templatemetadatatype="[Variable,Variable]"
                                     templatePath="/etc/notification/email/csuf/SCW email templates/SCW_Medical_Approved.txt"
                                     toAddressType="Variable"
-                                    toAddressValue="ReplicaEmailforTesting"
+                                    toAddressValue="StudentEmail"
                                     urlPath="[,]"
                                     Value="[FName,LName]"/>
                             </sendemail>
@@ -1088,7 +1088,7 @@
                                 jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                                 jcr:createdBy="admin"
                                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                                jcr:lastModified="{Date}2026-02-09T08:12:58.831-08:00"
+                                jcr:lastModified="{Date}2021-07-07T22:41:14.169-07:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Send email to students(med-deny)"
@@ -1115,7 +1115,7 @@
                                     templatemetadatatype="[Variable,Variable]"
                                     templatePath="/etc/notification/email/csuf/SCW email templates/SCW_Medical_Denied.txt"
                                     toAddressType="Variable"
-                                    toAddressValue="ReplicaEmailforTesting"
+                                    toAddressValue="StudentEmail"
                                     urlPath="[,]"
                                     Value="[FName,LName]"/>
                             </sendemail_copy>
@@ -1173,11 +1173,11 @@
                 jcr:lastModified="{Date}2021-06-25T02:03:17.762-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
-                jcr:title="Save Workflow Instance History - End Main"
+                jcr:title="Save Workflow Instance History - End"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="End of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c_1267285151>
@@ -1272,37 +1272,37 @@
             <BCCEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="csuf@fullerton.edu"
                 name="BCCEmailAddress"
                 type="java.lang.String"/>
             <EIPEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="DL-IT_SCW_EIP@fullerton.edu"
                 name="EIPEmailAddress"
                 type="java.lang.String"/>
             <InternationalStudEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="iss@fullerton.edu"
                 name="InternationalStudEmailAddress"
                 type="java.lang.String"/>
             <MedicalReviewerEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="DL-IT_SCW_MedicalReview@fullerton.edu"
                 name="MedicalReviewerEmail"
                 type="java.lang.String"/>
             <ARSCEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="arscworkflow@fullerton.edu"
                 name="ARSCEmailAddress"
                 type="java.lang.String"/>
             <NursingEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="DL-IT_SCW_Nursing_Major@fullerton.edu"
                 name="NursingEmailAddress"
                 type="java.lang.String"/>
             <stepRef
@@ -1335,7 +1335,7 @@
             <SCWAdminEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="arscworkflow@fullerton.edu"
                 name="SCWAdminEmail"
                 type="java.lang.String"/>
             <ARSCRecommend
@@ -1346,37 +1346,37 @@
             <AthleticEmailAddress1
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="akelly@fullerton.edu"
                 name="AthleticEmailAddress1"
                 type="java.lang.String"/>
             <AthleticEmailAddress2
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="sncollins@fullerton.edu"
                 name="AthleticEmailAddress2"
                 type="java.lang.String"/>
             <AthleticEmailAddress3
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="dkinsbury@fullerton.edu"
                 name="AthleticEmailAddress3"
                 type="java.lang.String"/>
             <AthleticEmailAddress4
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="gdupree@fullerton.edu"
                 name="AthleticEmailAddress4"
                 type="java.lang.String"/>
             <AthleticEmailAddress5
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="sareed@fullerton.edu"
                 name="AthleticEmailAddress5"
                 type="java.lang.String"/>
             <AthleticEmailAddress6
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="cysaguire@fullerton.edu"
                 name="AthleticEmailAddress6"
                 type="java.lang.String"/>
             <Athletic_Flag
@@ -1387,14 +1387,8 @@
             <AthleticReviewerEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="athleticsacademicsvs@fullerton.edu"
                 name="AthleticReviewerEmail"
-                type="java.lang.String"/>
-            <ReplicaEmailforTesting
-                jcr:primaryType="nt:unstructured"
-                additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
-                name="ReplicaEmailforTesting"
                 type="java.lang.String"/>
         </variables>
     </jcr:content>
