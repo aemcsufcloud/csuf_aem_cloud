@@ -9,9 +9,16 @@ vsp_cobra_vsp_cobra_old.generated_guideRootPanel_init0 = function (scope) {
             var userID = "rpurohit";
   
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCatastrophicLeaveRequest",
         data: {
+            //cwid: cwid123,
+            userID: userID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCatastrophicLeaveRequest",
             //cwid: cwid123,
             userID: userID
         },
@@ -331,9 +338,16 @@ vsp_cobra_vsp_cobra_old.generated_EmplID_valueCommit0 = function (scope) {
             var cwid = this.value;
 if(cwid !== null){
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPersonnelActiveNotice",
             data: {
+                cwid: cwid
+              	//userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPersonnelActiveNotice",
                 cwid: cwid
               	//userID : userID
             },
@@ -587,9 +601,16 @@ if(cwid !== null){
   var gifModal = document.getElementById('gifModal');
    gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNew",
             data: {
+                cwid: cwid
+              	//userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNew",
                 cwid: cwid
               	//userID : userID
             },
@@ -774,9 +795,16 @@ this.value= cwid;
 }
 if(cwid !== null){
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraFormerEmployee",
             data: {
+                cwid: cwid
+              	//userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraFormerEmployee",
                 cwid: cwid
               	//userID : userID
             },
@@ -846,9 +874,16 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
   // gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
+                cwid: cwid,
+              	dependentName : depName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNameLookup",
                 cwid: cwid,
               	dependentName : depName
             },
@@ -918,9 +953,16 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
+                cwid: cwid,
+              	dependentName : depName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNameLookup",
                 cwid: cwid,
               	dependentName : depName
             },
@@ -987,9 +1029,16 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
+                cwid: cwid,
+              	dependentName : depName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNameLookup",
                 cwid: cwid,
               	dependentName : depName
             },
@@ -1055,9 +1104,16 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
+                cwid: cwid,
+              	dependentName : depName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNameLookup",
                 cwid: cwid,
               	dependentName : depName
             },
@@ -1124,9 +1180,16 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
+                cwid: cwid,
+              	dependentName : depName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNameLookup",
                 cwid: cwid,
               	dependentName : depName
             },
@@ -1193,9 +1256,16 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
+                cwid: cwid,
+              	dependentName : depName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNameLookup",
                 cwid: cwid,
               	dependentName : depName
             },
@@ -1266,9 +1336,16 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
+                cwid: cwid,
+              	dependentName : depName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNameLookup",
                 cwid: cwid,
               	dependentName : depName
             },
@@ -1339,9 +1416,16 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
+                cwid: cwid,
+              	dependentName : depName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNameLookup",
                 cwid: cwid,
               	dependentName : depName
             },
@@ -1412,9 +1496,16 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
+                cwid: cwid,
+              	dependentName : depName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNameLookup",
                 cwid: cwid,
               	dependentName : depName
             },
@@ -1485,9 +1576,16 @@ if(depName !== null){
   var gifModal = document.getElementById('gifModal');
    //gifModal.style.display = "block";   
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVSPCobraNameLookup",
             data: {
+                cwid: cwid,
+              	dependentName : depName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVSPCobraNameLookup",
                 cwid: cwid,
               	dependentName : depName
             },

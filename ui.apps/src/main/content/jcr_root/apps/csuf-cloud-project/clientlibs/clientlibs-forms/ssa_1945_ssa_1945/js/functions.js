@@ -9,9 +9,16 @@ ssa_1945_ssa_1945.generated_guideRootPanel_init0 = function (scope) {
             var userID = "rpurohit";
   
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCatastrophicLeaveRequest",
         data: {
+            //cwid: cwid123,
+            userID: userID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCatastrophicLeaveRequest",
             //cwid: cwid123,
             userID: userID
         },

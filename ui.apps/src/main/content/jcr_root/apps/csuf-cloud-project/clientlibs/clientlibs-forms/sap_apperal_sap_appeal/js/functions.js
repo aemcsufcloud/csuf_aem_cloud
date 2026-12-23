@@ -37,10 +37,17 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCitizenShipData",
 
         data: {
+            action:"CV_USER_DETAILS", 
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCitizenShipData",
             action:"CV_USER_DETAILS", 
             userID: userValue
         },
@@ -87,9 +94,16 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentCWID) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: studentCWID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTaxFilingStatementDetails",
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
         },
@@ -289,10 +303,17 @@ function getCDAFinancialAidYear(financialAidYear) {
 
 function getCurrentMajor(cwid){
 $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/SAPAppealServlet",
 
         data: {
+          cwid: cwid,
+          action:"SAP_MAJOR_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "SAPAppealServlet",
           cwid: cwid,
           action:"SAP_MAJOR_DATA"
         },
@@ -318,9 +339,21 @@ var formCodeColumnName = "FORM_CODE";
 var faDecision = "Approved";
 if (StageIndicator.value === null) {
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getCitizenShipData",
 		data: {
+			action: 'CV_DUPLICATE_CHECK_DETAILS',
+			cwid: cwid.value,
+          faDecisionColumnName:financialAidDecisionColumnName,
+          tableName: tableName,
+          formCodeColumnName:formCodeColumnName,
+          formCode: formCodeVal,
+          faDecision: faDecision
+        },*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getCitizenShipData",
 			action: 'CV_DUPLICATE_CHECK_DETAILS',
 			cwid: cwid.value,
           faDecisionColumnName:financialAidDecisionColumnName,
@@ -344,10 +377,17 @@ if (StageIndicator.value === null) {
 
 function getEOPCounselorData(cwid){
 $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/SAPAppealServlet",
 
         data: {
+          cwid: cwid,
+          action:"SAP_EOP_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "SAPAppealServlet",
           cwid: cwid,
           action:"SAP_EOP_DATA"
         },
@@ -489,10 +529,17 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCitizenShipData",
 
         data: {
+            action:"CV_USER_DETAILS", 
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCitizenShipData",
             action:"CV_USER_DETAILS", 
             userID: userValue
         },
@@ -538,9 +585,16 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentCWID) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: studentCWID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTaxFilingStatementDetails",
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
         },
@@ -726,10 +780,17 @@ function getCDAFinancialAidYear(financialAidYear) {
 
 function getCurrentMajor(cwid){
 $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/SAPAppealServlet",
 
         data: {
+          cwid: cwid,
+          action:"SAP_MAJOR_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "SAPAppealServlet",
           cwid: cwid,
           action:"SAP_MAJOR_DATA"
         },
@@ -756,9 +817,23 @@ var formCodeColumnName = "FORM_CODE";
 var faDecision = "Approved";
 if (StageIndicator.value === null) {
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getCitizenShipData",
 		data: {
+			action: 'CV_UPDATED_DUPLICATE_CHECK',
+			cwid: cwid.value,
+          faDecisionColumnName:financialAidDecisionColumnName,
+          tableName: tableName,
+          formCodeColumnName:formCodeColumnName,
+          formCode: formCodeVal,
+          faDecision: faDecision,
+          financialAidYear: financialAidYearVal,
+          financialAidYearColumn: financialAidYearColumnName
+        },*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getCitizenShipData",
 			action: 'CV_UPDATED_DUPLICATE_CHECK',
 			cwid: cwid.value,
           faDecisionColumnName:financialAidDecisionColumnName,
@@ -784,10 +859,17 @@ if (StageIndicator.value === null) {
 
 function getEOPCounselorData(cwid){
 $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/SAPAppealServlet",
 
         data: {
+          cwid: cwid,
+          action:"SAP_EOP_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "SAPAppealServlet",
           cwid: cwid,
           action:"SAP_EOP_DATA"
         },
@@ -1009,9 +1091,15 @@ sap_apperal_sap_appeal.generated_EOPLastName_valueCommit0 = function (scope) {
 var appResult = [];
 if(EOPLastName.value !== null){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFAERData",
-	 data: {action: "FAER_SEARCH_APPROVER",lastName:EOPLastName.value},
+	 data: {action: "FAER_SEARCH_APPROVER",lastName:EOPLastName.value},*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getFAERData",
+        action: "FAER_SEARCH_APPROVER",lastName:EOPLastName.value
+    },
     dataType: 'json',
 
     success: function(fundApproverResult) {
@@ -1075,9 +1163,16 @@ sap_apperal_sap_appeal.generated_EOPName_valueCommit0 = function (scope) {
         approverName = approverName.substr(0, approverName.indexOf(' - '));
         EOPCounselorName.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -1103,9 +1198,16 @@ function getEmployeeDetails(EMPLID) {
     if (StageIndicator.value === null) {
         if (EOPEmpID.value !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: EOPEmpID.value
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: EOPEmpID.value
                 },
@@ -1489,9 +1591,15 @@ sap_apperal_sap_appeal.generated_EOPEmpID_valueCommit0 = function (scope) {
             if(StageIndicator.value === null){
    if(EOPEmpID.value !== null){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFAERData",
-	 data: {action: "FAER_APPROVER_DETAILS",approverEmplID:EOPEmpID.value},
+	 data: {action: "FAER_APPROVER_DETAILS",approverEmplID:EOPEmpID.value},*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getFAERData",
+        action: "FAER_APPROVER_DETAILS",approverEmplID:EOPEmpID.value
+    },
     dataType: 'json',
 	success: function(myresopnse) {
       if(myresopnse.length !== 0 ){

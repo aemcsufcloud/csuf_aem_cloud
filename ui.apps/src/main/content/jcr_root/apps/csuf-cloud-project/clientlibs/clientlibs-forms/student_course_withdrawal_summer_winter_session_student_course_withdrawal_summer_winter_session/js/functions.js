@@ -8798,13 +8798,21 @@ var term = "2265";
 workflow_initiator.value = userValue;
 $.ajax({
 
-    type: 'GET',
+    /*type: 'GET',
 
     url: "/bin/getCourseInfoSummerWinterSession",
 
 
 
     data: {
+        userId: userId,
+        term: term,
+        typeOfWithdrawal : typeOfWithdrawal
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getCourseInfoSummerWinterSession",
         userId: userId,
         term: term,
         typeOfWithdrawal : typeOfWithdrawal
@@ -11400,13 +11408,21 @@ var term = "2265";
 //userId = "josephfarnam";
 $.ajax({
 
-    type: 'GET',
+    /*type: 'GET',
 
     url: "/bin/getCourseInfoSummerWinterSession",
 
 
 
     data: {
+        userId: userId,
+        term: term,
+        typeOfWithdrawal : typeOfWithdrawal
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getCourseInfoSummerWinterSession",
         userId: userId,
         term: term,
         typeOfWithdrawal : typeOfWithdrawal
@@ -14454,13 +14470,22 @@ var sysDate = sysDateTest.value;
 
   $.ajax({
 
-    type: 'GET',
+    /*type: 'GET',
 
     url: "/bin/getCourseInfoSummerWinterCwidChange",
 
 
 
     data: {
+        cwid: cwidVal,
+        term: term,
+        typeOfWithdrawal:typeOfWithdrawal,
+      sysDate : sysDate
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getCourseInfoSummerWinterCwidChange",
         cwid: cwidVal,
         term: term,
         typeOfWithdrawal:typeOfWithdrawal,

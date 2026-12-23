@@ -89,12 +89,18 @@ dental_plan_enrollment_dental_plan_enrollment.generated_socialSecNo_valueCommit0
 
     $.ajax({
 
-       type: 'GET',
+       /*type: 'GET',
 
             url: "/bin/dentalPlanSSNLookUp",
 
 
           data:  {
+                 ssn: EmpSSN
+          },*/
+       url: window.location.origin + "/bin/fullertonProxy",
+       type: 'GET',
+       data: {
+                 path: "dentalPlanSSNLookUp",
                  ssn: EmpSSN
           },
 
@@ -582,9 +588,14 @@ if(this.value == 1){
             empSignedDate.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

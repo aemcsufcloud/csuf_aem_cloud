@@ -34,9 +34,16 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCitizenShipData",
         data: {
+            action: "CV_USER_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCitizenShipData",
             action: "CV_USER_DETAILS",
             userID: userValue
         },
@@ -69,9 +76,16 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentCWID) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: studentCWID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTaxFilingStatementDetails",
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
         },
@@ -244,9 +258,21 @@ function checkforDuplicateSubmissions(formCodeVal) {
     var faDecision = "1";
     if (StageIndicator.value === null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
+                action: 'CV_DUPLICATE_CHECK_DETAILS',
+                cwid: cwid.value,
+                faDecisionColumnName: financialAidDecisionColumnName,
+                tableName: tableName,
+                formCodeColumnName: formCodeColumnName,
+                formCode: formCodeVal,
+                faDecision: faDecision
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCitizenShipData",
                 action: 'CV_DUPLICATE_CHECK_DETAILS',
                 cwid: cwid.value,
                 faDecisionColumnName: financialAidDecisionColumnName,
@@ -355,9 +381,16 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_guideRootPanel_init2 = function
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCitizenShipData",
         data: {
+            action: "CV_USER_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCitizenShipData",
             action: "CV_USER_DETAILS",
             userID: userValue
         },
@@ -391,9 +424,16 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentCWID) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: studentCWID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTaxFilingStatementDetails",
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
         },
@@ -550,9 +590,23 @@ function checkforDuplicateSubmissions(formCodeVal,financialAidYearVal) {
     var faDecision = "1";
     if (StageIndicator.value === null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
+                action: 'CV_UPDATED_DUPLICATE_CHECK',
+                cwid: cwid.value,
+                faDecisionColumnName: financialAidDecisionColumnName,
+                tableName: tableName,
+                formCodeColumnName: formCodeColumnName,
+                formCode: formCodeVal,
+                faDecision: faDecision,
+                financialAidYear: financialAidYearVal,
+                financialAidYearColumn: financialAidYearColumnName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCitizenShipData",
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
                 cwid: cwid.value,
                 faDecisionColumnName: financialAidDecisionColumnName,
@@ -761,9 +815,16 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_textbox1658833379799_valueCommi
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -813,9 +874,16 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_AcademicDepartmentDropDown_valu
         AcademicDepartmentReviewerName.value = approverName;
         //BudgetAnalystName_1.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -842,9 +910,16 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === null) {
         if (approverEmplId !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: approverEmplId
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
                 },
@@ -879,9 +954,16 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_textbox_11821518121658833672145
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -930,9 +1012,16 @@ f1auct_unit_cap_appeal_unit_cap_appeal.generated_AcademicAdvisiongOfficeDropDown
         AcademicAdvisingOfficeReviewerName.value = approverName;
         //BudgetAnalystName_1.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -959,9 +1048,16 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === null) {
         if (approverEmplId !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: approverEmplId
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
                 },

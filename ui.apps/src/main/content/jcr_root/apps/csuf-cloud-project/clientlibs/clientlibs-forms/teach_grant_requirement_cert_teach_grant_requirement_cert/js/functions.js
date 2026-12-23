@@ -60,9 +60,16 @@ teach_grant_requirement_cert_teach_grant_requirement_cert.generated_guideRootPan
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCitizenShipData",
         data: {
+            action: "CV_USER_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCitizenShipData",
             action: "CV_USER_DETAILS",
             userID: userValue
         },
@@ -99,9 +106,16 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentIDNumber) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: studentIDNumber
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTaxFilingStatementDetails",
             action: 'STUDENT_DETAILS',
             cwid: studentIDNumber
         },
@@ -266,9 +280,23 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
     var financialAidYearColumn = "FINANCIAL_AID_YEAR";
     if (StageIndicator.value === null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
+                action: 'CV_UPDATED_DUPLICATE_CHECK',
+                cwid: cwid.value,
+                financialAidYear: financialAidYearVal,
+                faDecisionColumnName: financialAidDecisionColumnName,
+                tableName: tableName,
+                formCodeColumnName: formCodeColumnName,
+                formCode: formCodeVal,
+                faDecision: faDecision,
+                financialAidYearColumn: financialAidYearColumn
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCitizenShipData",
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
                 cwid: cwid.value,
                 financialAidYear: financialAidYearVal,
@@ -323,9 +351,16 @@ teach_grant_requirement_cert_teach_grant_requirement_cert.generated_guideRootPan
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCitizenShipData",
         data: {
+            action: "CV_USER_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCitizenShipData",
             action: "CV_USER_DETAILS",
             userID: userValue
         },
@@ -361,9 +396,16 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentIDNumber) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: studentIDNumber
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTaxFilingStatementDetails",
             action: 'STUDENT_DETAILS',
             cwid: studentIDNumber
         },
@@ -532,9 +574,23 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
     var financialAidYearColumn = "FINANCIAL_AID_YEAR";
     if (StageIndicator.value === null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
+                action: 'CV_UPDATED_DUPLICATE_CHECK',
+                cwid: cwid.value,
+                financialAidYear: financialAidYearVal,
+                faDecisionColumnName: financialAidDecisionColumnName,
+                tableName: tableName,
+                formCodeColumnName: formCodeColumnName,
+                formCode: formCodeVal,
+                faDecision: faDecision,
+                financialAidYearColumn: financialAidYearColumn
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCitizenShipData",
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
                 cwid: cwid.value,
                 financialAidYear: financialAidYearVal,

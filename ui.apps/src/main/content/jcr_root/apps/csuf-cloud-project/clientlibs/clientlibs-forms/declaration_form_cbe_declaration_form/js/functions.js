@@ -14,8 +14,13 @@ if (StageIndicator.value === null) {
   
     $.ajax({
 
+        /*type: 'GET',
+        url: "/bin/getAllLoggedInUserDetailsLookup",*/
+        url: window.location.origin + "/bin/fullertonProxy",
         type: 'GET',
-        url: "/bin/getAllLoggedInUserDetailsLookup",
+        data: {
+            path: "getAllLoggedInUserDetailsLookup"
+        },
         dataType: 'json',
         success: function(response) {
           	
@@ -39,9 +44,17 @@ if (StageIndicator.value === null) {
 function getAdvisorDetails(empUserId){
   	 $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getDeclarationDetails",
        	data: {
+          	action: 'ADVISOR_DETAILS', 
+          	empUserID: empUserId, 
+          	deptID: 10073
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          	path: "getDeclarationDetails",
           	action: 'ADVISOR_DETAILS', 
           	empUserID: empUserId, 
           	deptID: 10073
@@ -147,8 +160,13 @@ if (StageIndicator.value === null) {
 
     $.ajax({
 
+        /*type: 'GET',
+        url: "/bin/getAllLoggedInUserDetailsLookup",*/
+        url: window.location.origin + "/bin/fullertonProxy",
         type: 'GET',
-        url: "/bin/getAllLoggedInUserDetailsLookup",
+        data: {
+            path: "getAllLoggedInUserDetailsLookup"
+        },
         dataType: 'json',
         success: function(response) {
 
@@ -171,9 +189,16 @@ if (StageIndicator.value === null) {
 
 function checkIfUserBelongsToGroup(userValue, name, email) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/checkTheUserIsAnAuthorizableMember",
         data: {
+            userId: userValue,
+            groupId: "CBE-Form-Initiators"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "checkTheUserIsAnAuthorizableMember",
             userId: userValue,
             groupId: "CBE-Form-Initiators"
         },
@@ -262,11 +287,19 @@ declaration_form_cbe_declaration_form.generated_cwid_valueCommit0 = function (sc
 
         $.ajax({
 
-            type: 'GET',
+            /*type: 'GET',
 
             url: "/bin/getDeclarationDetails",
 
             data: {
+                action: 'STUDENT_DETAILS',
+                cwid: cwidVal
+                //acadPlan: acadPlanVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getDeclarationDetails",
                 action: 'STUDENT_DETAILS',
                 cwid: cwidVal
                 //acadPlan: acadPlanVal
@@ -339,10 +372,15 @@ function getAllMajorList () {
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getAllMajors",
         data: {
             //AcadProg: 'UGD'         		 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getAllMajors"
         },
 
         dataType: 'json',
@@ -366,11 +404,18 @@ function getCourseDetails(userId){
                        
                         $.ajax({
 
-                            type: 'GET',
+                            /*type: 'GET',
 
                             url: "/bin/getDeclarationDetails",
 
                             data: {
+                                action: "COURSE_DETAILS",
+                                userId: userId
+                            },*/
+                            url: window.location.origin + "/bin/fullertonProxy",
+                            type: 'GET',
+                            data: {
+                                path: "getDeclarationDetails",
                                 action: "COURSE_DETAILS",
                                 userId: userId
                             },
@@ -448,9 +493,17 @@ declaration_form_cbe_declaration_form.generated_cwid_valueCommit1 = function (sc
         //var acadPlanVal = "'42PBUSUND','42PINBUND','42PECNUND'";
         var userIDVal;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getDeclarationDetails",
             data: {
+                action: 'STUDENT_DETAILS',
+                cwid: cwidVal
+                //acadPlan: acadPlanVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getDeclarationDetails",
                 action: 'STUDENT_DETAILS',
                 cwid: cwidVal
                 //acadPlan: acadPlanVal
@@ -625,10 +678,15 @@ declaration_form_cbe_declaration_form.generated_cwid_valueCommit1 = function (sc
 function getAllMajorList() {
     var allMajorArray = [];
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getAllMajors",
         data: {
             //AcadProg: 'UGD'         		 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getAllMajors"
         },
         dataType: 'json',
         success: function(myresponse) {
@@ -647,9 +705,16 @@ function getCourseDetails(userId) {
     var gifModal = document.getElementById('gifModal');
     // userId ="jennaslee";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getDeclarationDetails",
         data: {
+            action: "COURSE_DETAILS",
+            userId: userId
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getDeclarationDetails",
             action: "COURSE_DETAILS",
             userId: userId
         },
@@ -821,9 +886,15 @@ declaration_form_cbe_declaration_form.generated_NewMajor_valueCommit0 = function
 
         $.ajax({
 
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getAllMajorsCode",
             data: {
+                TrnscrDescr: program
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getAllMajorsCode",
                 TrnscrDescr: program
             },
 

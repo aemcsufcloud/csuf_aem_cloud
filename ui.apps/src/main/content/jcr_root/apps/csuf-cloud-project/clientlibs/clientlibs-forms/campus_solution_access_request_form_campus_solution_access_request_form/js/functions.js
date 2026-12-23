@@ -658,9 +658,15 @@ StudentFinancialsPanel.visible = false;
 ExtendedEDPanel.visible = false;
 InternationalProgramsPanel.visible = false;
 $.ajax({
-          type: 'GET',
+          /*type: 'GET',
           url:"/bin/getFinancialARFData",
           data: {depID:DeptID.value,
+            action: "CS_DEPT"},*/
+          url: window.location.origin + "/bin/fullertonProxy",
+          type: 'GET',
+          data: {
+path: "getFinancialARFData",
+depID:DeptID.value,
             action: "CS_DEPT"},
           dataType: 'json',
           success: function(myresopnse) {
@@ -813,9 +819,15 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null){
 $.ajax({
-          type: 'GET',
+          /*type: 'GET',
           url:"/bin/getEvaluationFormData",
-          data: {action: "EMP_DETAILS"},
+          data: {action: "EMP_DETAILS"},*/
+          url: window.location.origin + "/bin/fullertonProxy",
+          type: 'GET',
+          data: {
+              path: "getEvaluationFormData",
+              action: "EMP_DETAILS"
+          },
           dataType: 'json',
           success: function(myresopnse) {
             var userValue = myresopnse[0].EMP_NAME;
@@ -844,9 +856,16 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 if (StageIndicator.value !== null) {
     if (DepartmentsPanelFlag.value === null && AdmissionsPanelFlag.value === null && RegistrationsAndRecordsPanelFlag.value === null && SchedulingOfficePanelFlag.value === null && FinancialAidPanelFlag.value === null && StudentBusinessServicesPanelFlag.value === null && ExtensionsOfficePanelFlag.value === null && InternationalProgramsPanelFlag.value === null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFinancialARFData",
             data: {
+                depID: DeptID.value,
+                action: "CS_DEPT"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFinancialARFData",
                 depID: DeptID.value,
                 action: "CS_DEPT"
             },
@@ -1018,9 +1037,16 @@ if (StageIndicator.value === null) {
                     var cwidVal = CWID.value;
 				    getCaseId();
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getFinancialARFData",
                         data: {
+                            cwid: cwidVal,
+                            action: "FS_EMP_DATA"
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getFinancialARFData",
                             cwid: cwidVal,
                             action: "FS_EMP_DATA"
                         },
@@ -1324,9 +1350,15 @@ InternationalProgramsPanel.visible = false;
   InternationalProgramsPanelFlag.value = "N";
 
 $.ajax({
-          type: 'GET',
+          /*type: 'GET',
           url:"/bin/getFinancialARFData",
           data: {depID:dept,
+            action: "CS_DEPT"},*/
+          url: window.location.origin + "/bin/fullertonProxy",
+          type: 'GET',
+          data: {
+path: "getFinancialARFData",
+depID:dept,
             action: "CS_DEPT"},
           dataType: 'json',
           success: function(myresopnse) {
@@ -1702,9 +1734,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
             debugger;
 if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Departments",
+      section:"Dep_Role",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Departments",
       section:"Dep_Role",
       status:"Yes",
@@ -1835,9 +1876,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Departments",
+      section:"Dep_CS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Departments",
       section:"Dep_CS",
       status:"Yes",
@@ -1958,9 +2008,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Departments",
+            section: "Dep_CS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Departments",
             section: "Dep_CS",
             status: "Yes",
@@ -2092,9 +2151,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer")
 {
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Departments",
+      section:"Dep_RS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Departments",
       section:"Dep_RS",
       status:"Yes",
@@ -2250,9 +2318,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Departments",
+            section: "Dep_RS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Departments",
             section: "Dep_RS",
             status: "Yes",
@@ -2403,9 +2480,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Departments",
+      section:"Dep_AS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Departments",
       section:"Dep_AS",
       status:"Yes",
@@ -2528,9 +2614,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Departments",
+            section: "Dep_AS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Departments",
             section: "Dep_AS",
             status: "Yes",
@@ -2681,9 +2776,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Departments",
+      section:"Dep_MQ",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Departments",
       section:"Dep_MQ",
       status:"Yes",
@@ -2804,9 +2908,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Departments",
+            section: "Dep_MQ",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Departments",
             section: "Dep_MQ",
             status: "Yes",
@@ -2955,9 +3068,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Departments",
+      section:"Dep_FAS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Departments",
       section:"Dep_FAS",
       status:"Yes",
@@ -3077,9 +3199,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Departments",
+            section: "Dep_FAS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Departments",
             section: "Dep_FAS",
             status: "Yes",
@@ -3229,9 +3360,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Departments",
+      section:"Dep_SFS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Departments",
       section:"Dep_SFS",
       status:"Yes",
@@ -3351,9 +3491,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Departments",
+            section: "Dep_SFS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Departments",
             section: "Dep_SFS",
             status: "Yes",
@@ -3504,9 +3653,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Departments",
+      section:"Dep_DW",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Departments",
       section:"Dep_DW",
       status:"Yes",
@@ -3627,9 +3785,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Departments",
+            section: "Dep_DW",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Departments",
             section: "Dep_DW",
             status: "Yes",
@@ -3760,9 +3927,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
             debugger;
 if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Admission Office",
+      section:"AO_Role",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Admission Office",
       section:"AO_Role",
       status:"Yes",
@@ -3849,9 +4025,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Admission Office",
+      section:"AS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Admission Office",
       section:"AS",
       status:"Yes",
@@ -4062,9 +4247,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Admission Office",
+            section: "AS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Admission Office",
             section: "AS",
             status: "Yes",
@@ -4255,9 +4449,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Admission Office",
+      section:"CS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Admission Office",
       section:"CS",
       status:"Yes",
@@ -4379,9 +4582,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Admission Office",
+            section: "CS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Admission Office",
             section: "CS",
             status: "Yes",
@@ -4531,9 +4743,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Admission Office",
+      section:"RS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Admission Office",
       section:"RS",
       status:"Yes",
@@ -4684,9 +4905,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Admission Office",
+            section: "RS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Admission Office",
             section: "RS",
             status: "Yes",
@@ -4837,9 +5067,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Admission Office",
+      section:"SFS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Admission Office",
       section:"SFS",
       status:"Yes",
@@ -4959,9 +5198,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Admission Office",
+            section: "SFS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Admission Office",
             section: "SFS",
             status: "Yes",
@@ -5091,9 +5339,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Records Office",
+      section:"RO_Role",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Records Office",
       section:"RO_Role",
       status:"Yes",
@@ -5273,9 +5530,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Records Office",
+      section:"REC_CS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Records Office",
       section:"REC_CS",
       status:"Yes",
@@ -5395,9 +5661,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Records Office",
+            section: "REC_CS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Records Office",
             section: "REC_CS",
             status: "Yes",
@@ -5548,9 +5823,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Records Office",
+      section:"REC_AS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Records Office",
       section:"REC_AS",
       status:"Yes",
@@ -5699,9 +5983,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Records Office",
+            section: "REC_AS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Records Office",
             section: "REC_AS",
             status: "Yes",
@@ -5852,9 +6145,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Records Office",
+      section:"REC_SFS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Records Office",
       section:"REC_SFS",
       status:"Yes",
@@ -6002,9 +6304,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Records Office",
+            section: "REC_SFS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Records Office",
             section: "REC_SFS",
             status: "Yes",
@@ -6155,9 +6466,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Records Office",
+      section:"REC_MQ",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Records Office",
       section:"REC_MQ",
       status:"Yes",
@@ -6305,9 +6625,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Records Office",
+            section: "REC_MQ",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Records Office",
             section: "REC_MQ",
             status: "Yes",
@@ -6437,9 +6766,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Scheduling Office",
+      section:"SO_Role",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Scheduling Office",
       section:"SO_Role",
       status:"Yes",
@@ -6525,9 +6863,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Scheduling Office",
+      section:"SCHE_SS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Scheduling Office",
       section:"SCHE_SS",
       status:"Yes",
@@ -6647,9 +6994,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Scheduling Office",
+            section: "SCHE_SS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Scheduling Office",
             section: "SCHE_SS",
             status: "Yes",
@@ -6800,9 +7156,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Scheduling Office",
+      section:"SCHE_MQ",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Scheduling Office",
       section:"SCHE_MQ",
       status:"Yes",
@@ -6922,9 +7287,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Scheduling Office",
+            section: "SCHE_MQ",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Scheduling Office",
             section: "SCHE_MQ",
             status: "Yes",
@@ -7074,9 +7448,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Scheduling Office",
+      section:"SCHE_AS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Scheduling Office",
       section:"SCHE_AS",
       status:"Yes",
@@ -7196,9 +7579,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Scheduling Office",
+            section: "SCHE_AS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Scheduling Office",
             section: "SCHE_AS",
             status: "Yes",
@@ -7329,9 +7721,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
             debugger;
 if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Financial Aid",
+      section:"FA_Role",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Financial Aid",
       section:"FA_Role",
       status:"Yes",
@@ -7471,9 +7872,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Financial Aid",
+      section:"FIN_AS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Financial Aid",
       section:"FIN_AS",
       status:"Yes",
@@ -7593,9 +8003,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Financial Aid",
+            section: "FIN_AS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Financial Aid",
             section: "FIN_AS",
             status: "Yes",
@@ -7746,9 +8165,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Financial Aid",
+      section:"FIN_RS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Financial Aid",
       section:"FIN_RS",
       status:"Yes",
@@ -7869,9 +8297,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Financial Aid",
+            section: "FIN_RS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Financial Aid",
             section: "FIN_RS",
             status: "Yes",
@@ -8023,9 +8460,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Financial Aid",
+      section:"FIN_CS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Financial Aid",
       section:"FIN_CS",
       status:"Yes",
@@ -8147,9 +8593,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Financial Aid",
+            section: "FIN_CS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Financial Aid",
             section: "FIN_CS",
             status: "Yes",
@@ -8300,9 +8755,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole" || StageIndicator.value == "ToSecurityAdminFromTimer"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Financial Aid",
+      section:"FIN_SFS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Financial Aid",
       section:"FIN_SFS",
       status:"Yes",
@@ -8424,9 +8888,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Financial Aid",
+            section: "FIN_SFS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Financial Aid",
             section: "FIN_SFS",
             status: "Yes",
@@ -8578,9 +9051,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Financial Aid",
+      section:"FIN_MQ",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Financial Aid",
       section:"FIN_MQ",
       status:"Yes",
@@ -8701,9 +9183,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Financial Aid",
+            section: "FIN_MQ",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Financial Aid",
             section: "FIN_MQ",
             status: "Yes",
@@ -8833,9 +9324,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Student Financials",
+      section:"SF_Role",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Student Financials",
       section:"SF_Role",
       status:"Yes",
@@ -8976,9 +9476,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Student Financials",
+      section:"SF_AS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Student Financials",
       section:"SF_AS",
       status:"Yes",
@@ -9099,9 +9608,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Student Financials",
+            section: "SF_AS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Student Financials",
             section: "SF_AS",
             status: "Yes",
@@ -9251,9 +9769,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Student Financials",
+      section:"SF_RS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Student Financials",
       section:"SF_RS",
       status:"Yes",
@@ -9373,9 +9900,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Student Financials",
+            section: "SF_RS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Student Financials",
             section: "SF_RS",
             status: "Yes",
@@ -9527,9 +10063,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Student Financials",
+      section:"SF_FAS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Student Financials",
       section:"SF_FAS",
       status:"Yes",
@@ -9651,9 +10196,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Student Financials",
+            section: "SF_FAS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Student Financials",
             section: "SF_FAS",
             status: "Yes",
@@ -9805,9 +10359,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Student Financials",
+      section:"SF_CS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Student Financials",
       section:"SF_CS",
       status:"Yes",
@@ -9928,9 +10491,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Student Financials",
+            section: "SF_CS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Student Financials",
             section: "SF_CS",
             status: "Yes",
@@ -10098,9 +10670,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Extended Ed",
+      section:"Exd_AS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Extended Ed",
       section:"Exd_AS",
       status:"Yes",
@@ -10222,9 +10803,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Extended Ed",
+            section: "Exd_AS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Extended Ed",
             section: "Exd_AS",
             status: "Yes",
@@ -10375,9 +10965,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Extended Ed",
+      section:"Exd_CS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Extended Ed",
       section:"Exd_CS",
       status:"Yes",
@@ -10498,9 +11097,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Extended Ed",
+            section: "Exd_CS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Extended Ed",
             section: "Exd_CS",
             status: "Yes",
@@ -10652,9 +11260,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Extended Ed",
+      section:"Exd_RS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Extended Ed",
       section:"Exd_RS",
       status:"Yes",
@@ -10776,9 +11393,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Extended Ed",
+            section: "Exd_RS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Extended Ed",
             section: "Exd_RS",
             status: "Yes",
@@ -10930,9 +11556,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Extended Ed",
+      section:"Exd_Sevis",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Extended Ed",
       section:"Exd_Sevis",
       status:"Yes",
@@ -11055,9 +11690,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Extended Ed",
+            section: "Exd_Sevis",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Extended Ed",
             section: "Exd_Sevis",
             status: "Yes",
@@ -11209,9 +11853,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Extended Ed",
+      section:"Exd_SFS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Extended Ed",
       section:"Exd_SFS",
       status:"Yes",
@@ -11333,9 +11986,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Extended Ed",
+            section: "Exd_SFS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Extended Ed",
             section: "Exd_SFS",
             status: "Yes",
@@ -11541,9 +12203,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Extended Ed",
+      section:"Exd_MQ",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Extended Ed",
       section:"Exd_MQ",
       status:"Yes",
@@ -11665,9 +12336,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "Extended Ed",
+            section: "Exd_MQ",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "Extended Ed",
             section: "Exd_MQ",
             status: "Yes",
@@ -11797,9 +12477,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"International Programs",
+      section:"IP_Role",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"International Programs",
       section:"IP_Role",
       status:"Yes",
@@ -11984,9 +12673,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"International Programs",
+      section:"IP_AS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"International Programs",
       section:"IP_AS",
       status:"Yes",
@@ -12108,9 +12806,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "International Programs",
+            section: "IP_AS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "International Programs",
             section: "IP_AS",
             status: "Yes",
@@ -12263,9 +12970,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"International Programs",
+      section:"IP_SFS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"International Programs",
       section:"IP_SFS",
       status:"Yes",
@@ -12387,9 +13103,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "International Programs",
+            section: "IP_SFS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "International Programs",
             section: "IP_SFS",
             status: "Yes",
@@ -12542,9 +13267,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
         with(scope) {
             if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToSecurityAdminFromISO" || StageIndicator.value == "ToDynamicRole"){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"International Programs",
+      section:"IP_RS",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"International Programs",
       section:"IP_RS",
       status:"Yes",
@@ -12699,9 +13433,18 @@ campus_solution_access_request_form_campus_solution_access_request_form.generate
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            dept: "International Programs",
+            section: "IP_RS",
+            status: "Yes",
+            action: "ARF_ROLE"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             dept: "International Programs",
             section: "IP_RS",
             status: "Yes",
@@ -12887,9 +13630,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -12968,9 +13716,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -13049,9 +13802,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -13132,9 +13890,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -13215,9 +13978,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -13298,9 +14066,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -13381,9 +14154,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -13463,9 +14241,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

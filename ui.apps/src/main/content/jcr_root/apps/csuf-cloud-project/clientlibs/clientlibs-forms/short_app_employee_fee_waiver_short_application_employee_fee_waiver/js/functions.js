@@ -9,9 +9,17 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
             var userID = "rpurohit";
   
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCatastrophicLeaveRequest",
         data: {
+            //cwid: cwid123,
+            //userID: userID
+            userID: 'nvadlakunta'
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCatastrophicLeaveRequest",
             //cwid: cwid123,
             //userID: userID
             userID: 'nvadlakunta'
@@ -75,9 +83,16 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
                         workflow_initiator.value = userValue;
                         EmpUserID.value = userValue;
                         $.ajax({
-                                type: 'GET',
+                                /*type: 'GET',
                                 url: "/bin/checkTheUserIsAnAuthorizableMember",
                                 data: {
+                                    userId: userValue,
+                                    groupId: "Fee-Waiver-Reviewers"
+                                },*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "checkTheUserIsAnAuthorizableMember",
                                     userId: userValue,
                                     groupId: "Fee-Waiver-Reviewers"
                                 },
@@ -94,9 +109,17 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
                                         var gifModal = document.getElementById('gifModal');
                                         gifModal.style.display = "block";
                                         $.ajax({
-                                            type: 'GET',
+                                            /*type: 'GET',
                                             url: "/bin/getShortAppEmpFeeWaiver",
                                             data: {
+                                                //cwid: cwid123,
+                                                userID: userValue
+                                                //userID: 'nvadlakunta'
+                                            },*/
+                                            url: window.location.origin + "/bin/fullertonProxy",
+                                            type: 'GET',
+                                            data: {
+                                                path: "getShortAppEmpFeeWaiver",
                                                 //cwid: cwid123,
                                                 userID: userValue
                                                 //userID: 'nvadlakunta'
@@ -158,10 +181,19 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
 
                                                     $.ajax({
 
-                                                        type: 'GET',
+                                                        /*type: 'GET',
 
                                                         url: "/bin/getManagerDetails",
                                                         data: {
+                                                            deptid: deptIdVal,
+                                                            cwid: empIdVal,
+                                                            union_cd: cbidVal
+
+                                                        },*/
+                                                        url: window.location.origin + "/bin/fullertonProxy",
+                                                        type: 'GET',
+                                                        data: {
+                                                            path: "getManagerDetails",
                                                             deptid: deptIdVal,
                                                             cwid: empIdVal,
                                                             union_cd: cbidVal
@@ -320,10 +352,19 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
 
                                                             $.ajax({
 
-                                                                type: 'GET',
+                                                                /*type: 'GET',
 
                                                                 url: "/bin/getManagerDetails",
                                                                 data: {
+                                                                    deptid: deptIdVal,
+                                                                    cwid: empIdVal,
+                                                                    union_cd: cbidVal
+
+                                                                },*/
+                                                                url: window.location.origin + "/bin/fullertonProxy",
+                                                                type: 'GET',
+                                                                data: {
+                                                                    path: "getManagerDetails",
                                                                     deptid: deptIdVal,
                                                                     cwid: empIdVal,
                                                                     union_cd: cbidVal
@@ -627,9 +668,16 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
                         workflow_initiator.value = userValue;
                         EmpUserID.value = userValue;
                         $.ajax({
-                                type: 'GET',
+                                /*type: 'GET',
                                 url: "/bin/checkTheUserIsAnAuthorizableMember",
                                 data: {
+                                    userId: userValue,
+                                    groupId: "Fee-Waiver-Reviewers"
+                                },*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "checkTheUserIsAnAuthorizableMember",
                                     userId: userValue,
                                     groupId: "Fee-Waiver-Reviewers"
                                 },
@@ -721,10 +769,19 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
 
                                                     $.ajax({
 
-                                                        type: 'GET',
+                                                        /*type: 'GET',
 
                                                         url: "/bin/getManagerDetails",
                                                         data: {
+                                                            deptid: deptIdVal,
+                                                            cwid: empIdVal,
+                                                            union_cd: cbidVal
+
+                                                        },*/
+                                                        url: window.location.origin + "/bin/fullertonProxy",
+                                                        type: 'GET',
+                                                        data: {
+                                                            path: "getManagerDetails",
                                                             deptid: deptIdVal,
                                                             cwid: empIdVal,
                                                             union_cd: cbidVal
@@ -892,10 +949,19 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_gu
 
                                                             $.ajax({
 
-                                                                type: 'GET',
+                                                                /*type: 'GET',
 
                                                                 url: "/bin/getManagerDetails",
                                                                 data: {
+                                                                    deptid: deptIdVal,
+                                                                    cwid: empIdVal,
+                                                                    union_cd: cbidVal
+
+                                                                },*/
+                                                                url: window.location.origin + "/bin/fullertonProxy",
+                                                                type: 'GET',
+                                                                data: {
+                                                                    path: "getManagerDetails",
                                                                     deptid: deptIdVal,
                                                                     cwid: empIdVal,
                                                                     union_cd: cbidVal
@@ -1132,9 +1198,16 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ch
                            // //userValue  = 'nvadlakunta';
 
                             $.ajax({
-                                    type: 'GET',
+                                    /*type: 'GET',
                                     url: "/bin/checkTheUserIsAnAuthorizableMember",
                                     data: {
+                                        userId: logUser.value,
+                                        groupId: "Fee-Waiver-Reviewers"
+                                    },*/
+                                    url: window.location.origin + "/bin/fullertonProxy",
+                                    type: 'GET',
+                                    data: {
+                                        path: "checkTheUserIsAnAuthorizableMember",
                                         userId: logUser.value,
                                         groupId: "Fee-Waiver-Reviewers"
                                     },
@@ -1232,10 +1305,19 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ch
 
                                                             $.ajax({
 
-                                                                type: 'GET',
+                                                                /*type: 'GET',
 
                                                                 url: "/bin/getManagerDetails",
                                                                 data: {
+                                                                    deptid: deptIdVal,
+                                                                    cwid: empIdVal,
+                                                                    union_cd: cbidVal
+
+                                                                },*/
+                                                                url: window.location.origin + "/bin/fullertonProxy",
+                                                                type: 'GET',
+                                                                data: {
+                                                                    path: "getManagerDetails",
                                                                     deptid: deptIdVal,
                                                                     cwid: empIdVal,
                                                                     union_cd: cbidVal
@@ -1402,10 +1484,19 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ch
 
                                                                     $.ajax({
 
-                                                                        type: 'GET',
+                                                                        /*type: 'GET',
 
                                                                         url: "/bin/getManagerDetails",
                                                                         data: {
+                                                                            deptid: deptIdVal,
+                                                                            cwid: empIdVal,
+                                                                            union_cd: cbidVal
+
+                                                                        },*/
+                                                                        url: window.location.origin + "/bin/fullertonProxy",
+                                                                        type: 'GET',
+                                                                        data: {
+                                                                            path: "getManagerDetails",
                                                                             deptid: deptIdVal,
                                                                             cwid: empIdVal,
                                                                             union_cd: cbidVal
@@ -1590,9 +1681,16 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Em
                             //userValue  = 'nvadlakunta';
 
                             $.ajax({
-                                    type: 'GET',
+                                    /*type: 'GET',
                                     url: "/bin/checkTheUserIsAnAuthorizableMember",
                                     data: {
+                                        userId: logUser.value,
+                                        groupId: "Fee-Waiver-Reviewers"
+                                    },*/
+                                    url: window.location.origin + "/bin/fullertonProxy",
+                                    type: 'GET',
+                                    data: {
+                                        path: "checkTheUserIsAnAuthorizableMember",
                                         userId: logUser.value,
                                         groupId: "Fee-Waiver-Reviewers"
                                     },
@@ -1621,9 +1719,17 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Em
                                                 var gifModal = document.getElementById('gifModal');
                                                 gifModal.style.display = "block";
                                                 $.ajax({
-                                                    type: 'GET',
+                                                    /*type: 'GET',
                                                     url: "/bin/getShortAppEmpLook",
                                                     data: {
+                                                        cwid: cwidVal,
+                                                        //userID: userValue
+                                                        //userID: 'nvadlakunta'
+                                                    },*/
+                                                    url: window.location.origin + "/bin/fullertonProxy",
+                                                    type: 'GET',
+                                                    data: {
+                                                        path: "getShortAppEmpLook",
                                                         cwid: cwidVal,
                                                         //userID: userValue
                                                         //userID: 'nvadlakunta'
@@ -1684,10 +1790,19 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Em
 
                                                             $.ajax({
 
-                                                                type: 'GET',
+                                                                /*type: 'GET',
 
                                                                 url: "/bin/getManagerDetails",
                                                                 data: {
+                                                                    deptid: deptIdVal,
+                                                                    cwid: empIdVal,
+                                                                    union_cd: cbidVal
+
+                                                                },*/
+                                                                url: window.location.origin + "/bin/fullertonProxy",
+                                                                type: 'GET',
+                                                                data: {
+                                                                    path: "getManagerDetails",
                                                                     deptid: deptIdVal,
                                                                     cwid: empIdVal,
                                                                     union_cd: cbidVal
@@ -1846,10 +1961,19 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Em
 
                                                                     $.ajax({
 
-                                                                        type: 'GET',
+                                                                        /*type: 'GET',
 
                                                                         url: "/bin/getManagerDetails",
                                                                         data: {
+                                                                            deptid: deptIdVal,
+                                                                            cwid: empIdVal,
+                                                                            union_cd: cbidVal
+
+                                                                        },*/
+                                                                        url: window.location.origin + "/bin/fullertonProxy",
+                                                                        type: 'GET',
+                                                                        data: {
+                                                                            path: "getManagerDetails",
                                                                             deptid: deptIdVal,
                                                                             cwid: empIdVal,
                                                                             union_cd: cbidVal
@@ -2047,11 +2171,17 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_de
 
    $.ajax({
 
-     type: 'GET',
+     /*type: 'GET',
 
      url: "/bin/getChairDeanInfo",
 
                 data:{
+           dept_id:dept_id
+                },*/
+     url: window.location.origin + "/bin/fullertonProxy",
+     type: 'GET',
+     data: {
+           path: "getChairDeanInfo",
            dept_id:dept_id
                 },
 
@@ -2224,9 +2354,14 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_ch
         deptchairSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -2287,9 +2422,14 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_su
         supervisorSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -2338,9 +2478,14 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ad
         AdmissionOfficeSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -2396,9 +2541,14 @@ if (this.value == 1) {
         hrSigneddate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;                    

@@ -106,12 +106,19 @@ grade_change_form_grade_change1.generated_guideRootPanel_init1 = function (scope
 					  
 					$.ajax({
 
-					  type: 'GET',
+					  /*type: 'GET',
 
 					  url: "/bin/getGCLoggedinUserIDNew",
 
 
 					  data: {
+							instUserID: userValue,
+							termDesc: term
+					  },*/
+					  url: window.location.origin + "/bin/fullertonProxy",
+					  type: 'GET',
+					  data: {
+							path: "getGCLoggedinUserIDNew",
 							instUserID: userValue,
 							termDesc: term
 					  },
@@ -122,11 +129,17 @@ grade_change_form_grade_change1.generated_guideRootPanel_init1 = function (scope
 						  
 								$.ajax({
 
-										  type: 'GET',
+										  /*type: 'GET',
 
 										  url: "/bin/getCWIDfromUserID",
 
 										  data: {
+												instUserID: userValue
+										  },*/
+										  url: window.location.origin + "/bin/fullertonProxy",
+										  type: 'GET',
+										  data: {
+												path: "getCWIDfromUserID",
 												instUserID: userValue
 										  },
 
@@ -149,11 +162,18 @@ grade_change_form_grade_change1.generated_guideRootPanel_init1 = function (scope
 
 													  $.ajax({
 
-														  type: 'GET', 
+														  /*type: 'GET', 
 
 														  url:"/bin/getGCTermServletNew",
 
 														  data: {
+															  termDesc: term,
+															  instCwid: InstCwid
+														  },*/
+														  url: window.location.origin + "/bin/fullertonProxy",
+														  type: 'GET',
+														  data: {
+															  path: "getGCTermServletNew",
 															  termDesc: term,
 															  instCwid: InstCwid
 														  },
@@ -292,11 +312,18 @@ if(ChairSignaturePanel.visible == false){
 	  
 			  $.ajax({
 
-				type: 'GET', 
+				/*type: 'GET', 
 
 				url:"/bin/getGCTermServletNew",
 
 				data: {
+				  termDesc: term,
+				  instCwid: InstCwid
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+				  path: "getGCTermServletNew",
 				  termDesc: term,
 				  instCwid: InstCwid
 				},
@@ -423,11 +450,18 @@ if(StageIndicator.value === null){
 
 							  $.ajax({
 
-								type: 'GET', 
+								/*type: 'GET', 
 
 								url:"/bin/getGCTermServletNew",
 
 								data: {
+								  termDesc: term,
+								  instCwid: InstCwid
+								},*/
+								url: window.location.origin + "/bin/fullertonProxy",
+								type: 'GET',
+								data: {
+								  path: "getGCTermServletNew",
 								  termDesc: term,
 								  instCwid: InstCwid
 								},
@@ -561,11 +595,19 @@ InstructorComment.value = null;
 
 $.ajax ({
   
-  		type: 'GET',
+  		/*type: 'GET',
   
   		url: '/bin/getGCClassSectionNew',
   
   		data: {
+          			instCwid: instCWID, 
+					termDesc: termValue,
+          			classNumber: clsNbr
+        },*/
+  		url: window.location.origin + "/bin/fullertonProxy",
+  		type: 'GET',
+  		data: {
+          			path: "getGCClassSectionNew",
           			instCwid: instCWID, 
 					termDesc: termValue,
           			classNumber: clsNbr
@@ -664,11 +706,18 @@ grade_change_form_grade_change1.generated_ClassNumber_valueCommit0 = function (s
         with(scope) {
             $.ajax({
 
-   type: 'GET',
+   /*type: 'GET',
 
       	url: "/bin/getGCClassLookUp",
      
 	data:  {
+        		classNbr : this.value,        		     		     	 	        	 
+        	 	instUserID : logUser.value
+      },*/
+   url: window.location.origin + "/bin/fullertonProxy",
+   type: 'GET',
+   data: {
+        		path: "getGCClassLookUp",
         		classNbr : this.value,        		     		     	 	        	 
         	 	instUserID : logUser.value
       },
@@ -896,12 +945,23 @@ debugger;
 
         $.ajax({
 
-            type: 'GET',
+            /*type: 'GET',
 
             url: "/bin/getGradeChangeDetailsNew",
 
 
             data: {
+                termDesc: term,
+                courseName: courseName.trim(),
+                classSection: secNumber.trim(),
+                classNumber: clasNumber.trim(),
+                instCwid: instCWID.trim(),
+                cwid: cwid
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getGradeChangeDetailsNew",
                 termDesc: term,
                 courseName: courseName.trim(),
                 classSection: secNumber.trim(),
@@ -923,11 +983,18 @@ debugger;
 
                     $.ajax({
 
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getGCSchemaNew",
 
                         data: {
+                            termDesc: term,
+                            courseId: courseID
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getGCSchemaNew",
                             termDesc: term,
                             courseId: courseID
                         },
@@ -954,11 +1021,19 @@ debugger;
 
                                 $.ajax({
 
-                                    type: 'GET',
+                                    /*type: 'GET',
 
                                     url: "/bin/getGCGradingServletNew",
 
                                     data: {
+                                        courseId: courseID, // '000045',  
+                                        gradingBasis: GradingBasis, //,	'GRD',
+                                        gradingScheme: GradingScheme //	'UGR'						
+                                    },*/
+                                    url: window.location.origin + "/bin/fullertonProxy",
+                                    type: 'GET',
+                                    data: {
+                                        path: "getGCGradingServletNew",
                                         courseId: courseID, // '000045',  
                                         gradingBasis: GradingBasis, //,	'GRD',
                                         gradingScheme: GradingScheme //	'UGR'						

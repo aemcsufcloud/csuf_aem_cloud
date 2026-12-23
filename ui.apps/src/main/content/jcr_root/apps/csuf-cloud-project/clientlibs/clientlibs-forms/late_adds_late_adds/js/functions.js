@@ -267,9 +267,15 @@ debugger;
 
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
                 url: '/bin/lateAddsUserLookUp',
                 data: {
+                    userID: userValue
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "lateAddsUserLookUp",
                     userID: userValue
                 },
 
@@ -548,9 +554,15 @@ if(StageIndicator.value === null){
 	 
 		$.ajax({
 
-			type: 'GET', 
+			/*type: 'GET', 
 			url: '/bin/lateAddsCWIDLookUp', 
 			data: {
+				cwid: userValue
+			},*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+				path: "lateAddsCWIDLookUp",
 				cwid: userValue
 			},
 
@@ -909,9 +921,16 @@ if(StageIndicator.value === null){
 					  gifModal.style.display = "block";
 					  $.ajax({
 
-						  type: 'GET', 
+						  /*type: 'GET', 
 						  url:'/bin/lateAddsCourseCatalogLookUp', 
 						  data: {
+							  ClassNumber: classNumberValue,
+							  STRM: semesterTakenValue
+						  },*/
+						  url: window.location.origin + "/bin/fullertonProxy",
+						  type: 'GET',
+						  data: {
+							  path: "lateAddsCourseCatalogLookUp",
 							  ClassNumber: classNumberValue,
 							  STRM: semesterTakenValue
 						  },

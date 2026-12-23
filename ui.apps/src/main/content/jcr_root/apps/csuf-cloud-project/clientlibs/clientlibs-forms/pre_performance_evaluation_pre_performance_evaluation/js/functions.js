@@ -28,9 +28,16 @@ $.ajax({
 
             //alert("userID="+userID);
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getEvaluationFormData",
                 data: {
+                    userID: userID,
+                  action:"PRE_EVAL_EMP_DETAILS"
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
                     userID: userID,
                   action:"PRE_EVAL_EMP_DETAILS"
                 },
@@ -268,9 +275,16 @@ $.ajax({
 
             //alert("userID="+userID);
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getEvaluationFormDataCHRSID",
                 data: {
+                    userID: userID,
+                  action:"PRE_EVAL_EMP_DETAILS"
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormDataCHRSID",
                     userID: userID,
                   action:"PRE_EVAL_EMP_DETAILS"
                 },
@@ -511,11 +525,20 @@ var deptid = DeptID.value;
 var union_cd = cbidHidden.value;
 $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
 url:"/bin/getEvaluationFormDataCHRSID",
 
 data: {deptID: deptid,
+      cwid:cwidVal,
+      union_cd:union_cd,
+       action:"SPE_MANAGER_DETAILS"
+      },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+path: "getEvaluationFormDataCHRSID",
+deptID: deptid,
       cwid:cwidVal,
       union_cd:union_cd,
        action:"SPE_MANAGER_DETAILS"
@@ -565,11 +588,20 @@ var deptid = DeptID.value;
 var union_cd = cbidHidden.value;
 $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
 url:"/bin/getEvaluationFormData",
 
 data: {deptID: deptid,
+      cwid:cwidVal,
+      union_cd:union_cd,
+       action:"SPE_MANAGER_DETAILS"
+      },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+path: "getEvaluationFormData",
+deptID: deptid,
       cwid:cwidVal,
       union_cd:union_cd,
        action:"SPE_MANAGER_DETAILS"
@@ -1019,10 +1051,16 @@ else{EmpDate.enabled = false;
     }
    $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
   url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormData",
+    action: "EMP_DETAILS"
+},
 dataType: 'json',
 success: function(myresopnse){
   userValue = myresopnse[0].EMP_NAME;

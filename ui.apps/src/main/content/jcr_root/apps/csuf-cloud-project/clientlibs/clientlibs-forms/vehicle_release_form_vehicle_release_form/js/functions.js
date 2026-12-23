@@ -248,9 +248,15 @@ if ((StageIndicator.value === null) && (StageIndicator.value !== "ToInitiator"))
 				workflow_initiator.value = userValue;
 
 				$.ajax({
-					type: 'GET',
+					/*type: 'GET',
 					url: "/bin/getEvaluationFormData",
 					data: {
+						action: "EMP_DETAILS"
+					},*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "getEvaluationFormData",
 						action: "EMP_DETAILS"
 					},
 					dataType: 'json',
@@ -549,9 +555,16 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 				
         $.ajax({
 
-            type: 'GET', 
+            /*type: 'GET', 
             url: '/bin/getSubstituteFacultyData',   
             data: { action: "SUB_FACULTY_CWID_LOOKUP",
+                    cwid: userValue
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+ path: "getSubstituteFacultyData",
+ action: "SUB_FACULTY_CWID_LOOKUP",
                     cwid: userValue
             },
 			dataType: 'json',
@@ -716,10 +729,18 @@ function getAssetCoData(division,deptId){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ASSET_CO_DATA',
+            division: division,
+			deptId: deptId
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ASSET_CO_DATA',
             division: division,
 			deptId: deptId
@@ -749,10 +770,17 @@ function getAddminData(division){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ADMIN_DATA', 
+          division: division
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ADMIN_DATA', 
           division: division
 		},
@@ -839,10 +867,18 @@ function getAssetCoData(division,deptId){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ASSET_CO_DATA',
+            division: division,
+			deptId: deptId
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ASSET_CO_DATA',
             division: division,
 			deptId: deptId
@@ -898,10 +934,17 @@ function getAddminData(division){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ADMIN_DATA', 
+          division: division
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ADMIN_DATA', 
           division: division
 		},
@@ -1092,9 +1135,17 @@ vehicle_release_form_vehicle_release_form.generated_PropertyTN_valueCommit0 = fu
 if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageIndicator.value == "ToInitiator")) {
 var tagNo = PropertyTN.value; 
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/propertyManagementServlet",
     data: {
+        action: "ASSET_DETAILS",
+        tagNumber: tagNo
+
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "propertyManagementServlet",
         action: "ASSET_DETAILS",
         tagNumber: tagNo
 
@@ -1173,9 +1224,15 @@ vehicle_release_form_vehicle_release_form.generated_InitiatorCB_valueCommit0 = f
         if (InitiatorDate.value === null) {           
             InitiatorDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1233,9 +1290,15 @@ vehicle_release_form_vehicle_release_form.generated_RequestorCB_valueCommit0 = f
         if (RequestorSignDate.value === null) {           
             RequestorSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1293,9 +1356,15 @@ vehicle_release_form_vehicle_release_form.generated_DeptAssetRecCB_valueCommit0 
         if (DeptAssetRecKeeperDate.value === null) {           
             DeptAssetRecKeeperDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1354,9 +1423,15 @@ vehicle_release_form_vehicle_release_form.generated_AckCB_valueCommit0 = functio
         if (DeptAdminAppDate.value === null) {           
             DeptAdminAppDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1415,9 +1490,15 @@ vehicle_release_form_vehicle_release_form.generated_CPFMCB_valueCommit0 = functi
         if (CPFMDate.value === null) {           
             CPFMDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1490,9 +1571,15 @@ vehicle_release_form_vehicle_release_form.generated_AssetCB_valueCommit0 = funct
         if (AssetDate.value === null) {           
             AssetDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;

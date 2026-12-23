@@ -36,9 +36,15 @@ if (this.value !== null) {
     gifModal.style.display = "block";
     var enteredSsn = this.value;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getVisionLifeLtdLookup",
         data: {
+            ssn: enteredSsn
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getVisionLifeLtdLookup",
             ssn: enteredSsn
         },
         dataType: 'json',

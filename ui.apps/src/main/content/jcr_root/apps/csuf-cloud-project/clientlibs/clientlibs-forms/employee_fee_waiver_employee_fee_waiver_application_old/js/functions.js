@@ -133,9 +133,16 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_guideRootPanel
             LogUser.value = userValue;
             workflow_initiator.value = userValue;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/checkTheUserIsAnAuthorizableMember",
                 data: {
+                    userId: userValue,
+                    groupId: "HRDI/Total Wellness Reviewers"
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "checkTheUserIsAnAuthorizableMember",
                     userId: userValue,
                     groupId: "HRDI/Total Wellness Reviewers"
                 },
@@ -150,10 +157,16 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_guideRootPanel
                     }
                     if (formSavedStatus.value === null) {
                         $.ajax({
-                            type: 'GET',
+                            /*type: 'GET',
                             url: "/bin/getEmployeeFeeWaiverUserLookUp",
 
                             data: {
+                                userID: userValue
+                            },*/
+                            url: window.location.origin + "/bin/fullertonProxy",
+                            type: 'GET',
+                            data: {
+                                path: "getEmployeeFeeWaiverUserLookUp",
                                 userID: userValue
                             },
                             dataType: 'json',
@@ -217,9 +230,17 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_guideRootPanel
                                     var union_cd = bargainingUnit.value;
                                     
                                     $.ajax({
-                                        type: 'GET',
+                                        /*type: 'GET',
                                         url: "/bin/getStaffManagerAdminDetailsLookup",
                                         data: {
+                                            deptid: deptid,
+                                            cwid: employeeId,
+                                            union_cd: union_cd
+                                        },*/
+                                        url: window.location.origin + "/bin/fullertonProxy",
+                                        type: 'GET',
+                                        data: {
+                                            path: "getStaffManagerAdminDetailsLookup",
                                             deptid: deptid,
                                             cwid: employeeId,
                                             union_cd: union_cd
@@ -383,9 +404,17 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_guideRootPanel
                                             var union_cd = bargainingUnit.value;
                                             
                                             $.ajax({
-                                                type: 'GET',
+                                                /*type: 'GET',
                                                 url: "/bin/getStaffManagerAdminDetailsLookup",
                                                 data: {
+                                                    deptid: deptid,
+                                                    cwid: employeeId,
+                                                    union_cd: union_cd
+                                                },*/
+                                                url: window.location.origin + "/bin/fullertonProxy",
+                                                type: 'GET',
+                                                data: {
+                                                    path: "getStaffManagerAdminDetailsLookup",
                                                     deptid: deptid,
                                                     cwid: employeeId,
                                                     union_cd: union_cd
@@ -545,9 +574,16 @@ if (StageIndicator.value === null) {
 
                     if (empId.value !== null) {
                         $.ajax({
-                            type: 'GET',
+                            /*type: 'GET',
                             url: "/bin/checkTheUserIsAnAuthorizableMember",
                             data: {
+                                userId: LogUser.value,
+                                groupId: "HRDI/Total Wellness Reviewers"
+                            },*/
+                            url: window.location.origin + "/bin/fullertonProxy",
+                            type: 'GET',
+                            data: {
+                                path: "checkTheUserIsAnAuthorizableMember",
                                 userId: LogUser.value,
                                 groupId: "HRDI/Total Wellness Reviewers"
                             },
@@ -574,12 +610,18 @@ if (StageIndicator.value === null) {
 
                                         $.ajax({
 
-                                            type: 'GET',
+                                            /*type: 'GET',
 
                                             url: "/bin/getFeeWaiverEmpLookUp",
 
 
                                             data: {
+                                                cwid: EmpId
+                                            },*/
+                                            url: window.location.origin + "/bin/fullertonProxy",
+                                            type: 'GET',
+                                            data: {
+                                                path: "getFeeWaiverEmpLookUp",
                                                 cwid: EmpId
                                             },
 
@@ -650,9 +692,17 @@ if (StageIndicator.value === null) {
                                                     var union_cd = bargainingUnit.value;
                                                    
                                                     $.ajax({
-                                                        type: 'GET',
+                                                        /*type: 'GET',
                                                         url: "/bin/getStaffManagerAdminDetailsLookup",
                                                         data: {
+                                                            deptid: deptid,
+                                                            cwid: employeeId,
+                                                            union_cd: union_cd
+                                                        },*/
+                                                        url: window.location.origin + "/bin/fullertonProxy",
+                                                        type: 'GET',
+                                                        data: {
+                                                            path: "getStaffManagerAdminDetailsLookup",
                                                             deptid: deptid,
                                                             cwid: employeeId,
                                                             union_cd: union_cd
@@ -874,9 +924,17 @@ if (StageIndicator.value === null) {
                                                             var union_cd = bargainingUnit.value;
                                                            
                                                             $.ajax({
-                                                                type: 'GET',
+                                                                /*type: 'GET',
                                                                 url: "/bin/getStaffManagerAdminDetailsLookup",
                                                                 data: {
+                                                                    deptid: deptid,
+                                                                    cwid: employeeId,
+                                                                    union_cd: union_cd
+                                                                },*/
+                                                                url: window.location.origin + "/bin/fullertonProxy",
+                                                                type: 'GET',
+                                                                data: {
+                                                                    path: "getStaffManagerAdminDetailsLookup",
                                                                     deptid: deptid,
                                                                     cwid: employeeId,
                                                                     union_cd: union_cd
@@ -1596,9 +1654,14 @@ if (this.value == 1) {
         dateInitiated.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;                    
@@ -1653,9 +1716,14 @@ if (this.value == 1) {
         dateInitiated.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;                    
@@ -1757,9 +1825,14 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_chairCB_valueC
         deptchairSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1831,9 +1904,14 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_deanCB_valueCo
         collegeDeanSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1958,9 +2036,14 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_supCB_valueCom
         supervisorSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -2032,9 +2115,14 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_adminCB_valueC
         administratorSignedDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -2259,9 +2347,14 @@ if (this.value == 1) {
         hrSigneddate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;                    
@@ -2387,9 +2480,15 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_deptId_valueCo
   debugger;
   var dept_id = deptId.value;
   $.ajax({
-                                type: 'GET',
+                                /*type: 'GET',
                                 url: "/bin/getChairDeanInfo",
-								data:{dept_id:dept_id},
+								data:{dept_id:dept_id},*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "getChairDeanInfo",
+                                    dept_id:dept_id
+                                },
                                 dataType: 'json',
 
                                 success: function(chairInfoResult) {
@@ -2423,10 +2522,16 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_ChairUserId_va
   var val2 = this.value;
    $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url: "/bin/getUserNameFromDB",
      data: {
+                    userID: val2
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getUserNameFromDB",
                     userID: val2
                 },
                 dataType: 'json',
@@ -2454,10 +2559,16 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_ManagerUserID_
   var val1 = this.value;
    $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url: "/bin/getUserNameFromDB",
      data: {
+                    userID: val1
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getUserNameFromDB",
                     userID: val1
                 },
                 dataType: 'json',

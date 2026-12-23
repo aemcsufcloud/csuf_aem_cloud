@@ -28,9 +28,16 @@ posthumous_degree_approval_posthumous_degree_approval.generated_guideRootPanel_i
 function getInitiatorDetails(userIdVal) {
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPosthumousDegreeApproval",
         data: {
+            action: "INITIATOR_DETAILS",
+            userid: userIdVal
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPosthumousDegreeApproval",
             action: "INITIATOR_DETAILS",
             userid: userIdVal
         },
@@ -55,9 +62,15 @@ function getInitiatorDetails(userIdVal) {
 
 function getChairDetails(){
   $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPosthumousDegreeApproval",
         data: {
+            action: "CHAIR_DETAILS",
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPosthumousDegreeApproval",
             action: "CHAIR_DETAILS",
         },
         dataType: 'json',
@@ -223,9 +236,16 @@ posthumous_degree_approval_posthumous_degree_approval.generated_StudentCWID_valu
         with(scope) {
             if (StageIndicator.value === null && StudentCWID.value !== null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPosthumousDegreeApproval",
         data: {
+            action: "STUDENT_DETAILS",
+            cwid: this.value
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPosthumousDegreeApproval",
             action: "STUDENT_DETAILS",
             cwid: this.value
         },
@@ -444,9 +464,16 @@ var arrayVal = JSON.parse(ChairArrayData.value);
 
 function getDeanDetails(fullCollegeVal) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPosthumousDegreeApproval",
         data: {
+            action: "DEAN_DETAILS_UPDATED",
+            fullCollege: fullCollegeVal
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPosthumousDegreeApproval",
             action: "DEAN_DETAILS_UPDATED",
             fullCollege: fullCollegeVal
         },
@@ -524,9 +551,16 @@ var arrayVal = JSON.parse(ChairArrayData.value);
 
 function getDeanDetails(fullCollegeVal) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPosthumousDegreeApproval",
         data: {
+            action: "DEAN_DETAILS_UPDATED",
+            fullCollege: fullCollegeVal
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPosthumousDegreeApproval",
             action: "DEAN_DETAILS_UPDATED",
             fullCollege: fullCollegeVal
         },
@@ -597,9 +631,16 @@ posthumous_degree_approval_posthumous_degree_approval.generated_DepartmentDropdo
 
 function getDeanDetails(fullCollegeVal) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPosthumousDegreeApproval",
         data: {
+            action: "DEAN_DETAILS_UPDATED",
+            fullCollege: fullCollegeVal
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPosthumousDegreeApproval",
             action: "DEAN_DETAILS_UPDATED",
             fullCollege: fullCollegeVal
         },
@@ -1163,10 +1204,17 @@ posthumous_degree_approval_posthumous_degree_approval.generated_StudentDeptId_va
 	
 if (StageIndicator.value === null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPosthumousDegreeApproval",
         data: {
             
+            DEPT_ID: this.value,
+            action: "DEPARTMENT_CHAIR_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPosthumousDegreeApproval",
             DEPT_ID: this.value,
             action: "DEPARTMENT_CHAIR_DATA"
         },
@@ -1197,9 +1245,16 @@ posthumous_degree_approval_posthumous_degree_approval.generated_StudentCollege_v
 debugger;
 if (StageIndicator.value === null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPosthumousDegreeApproval",
         data: {
+            StudentCollege: this.value,
+            action: "DEPARTMENT_DEAN_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPosthumousDegreeApproval",
             StudentCollege: this.value,
             action: "DEPARTMENT_DEAN_DATA"
         },

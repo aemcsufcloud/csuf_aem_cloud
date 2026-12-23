@@ -11,10 +11,16 @@ telecommuting_forms_telecommuting_agreement.generated_guideRootPanel_init0 = fun
    gifModal.style.display = "block";
    $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresponse) {debugger;
                    var modal = document.getElementById('myModal');
@@ -187,9 +193,18 @@ telecommuting_forms_telecommuting_agreement.generated_guideRootPanel_init0 = fun
 }
 function getAdministratorData(emplId,union_cd,deptId){
   $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                deptID: deptId,
+                cwid: emplId,
+              	union_cd:union_cd,
+              action:"SPE_MANAGER_DETAILS"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 deptID: deptId,
                 cwid: emplId,
               	union_cd:union_cd,
@@ -1683,9 +1698,15 @@ telecommuting_forms_telecommuting_agreement.generated_TelecommutingLocation_init
     with(this) {
         with(scope) {
             $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getTelecommuteAgreementData",
             data: {                
+              action:"CALFORNIA_CITIES"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+              path: "getTelecommuteAgreementData",
               action:"CALFORNIA_CITIES"
             },
             dataType: 'json',
@@ -1767,11 +1788,19 @@ if(StageIndicator.value === null){
   
 $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
 
 url:"/bin/getTelecommuteAgreementData",
   data: {
+                division: divisionVal,
+    			action:"HR_DIV_REVIEWER"
+                
+            },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+                path: "getTelecommuteAgreementData",
                 division: divisionVal,
     			action:"HR_DIV_REVIEWER"
                 
@@ -1833,10 +1862,16 @@ telecommuting_forms_telecommuting_agreement.generated_TelecommuterCB_valueCommit
             TelecommuterSignDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1969,10 +2004,16 @@ telecommuting_forms_telecommuting_agreement.generated_EmplCB_valueCommit0 = func
             EmpSignDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -2040,10 +2081,16 @@ telecommuting_forms_telecommuting_agreement.generated_AdminCB_valueCommit0 = fun
             AdminSignDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                   if(myresopnse.length == 1){
@@ -2192,10 +2239,16 @@ telecommuting_forms_telecommuting_agreement.generated_HRSCB_valueCommit0 = funct
             HRDISignDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -2234,10 +2287,16 @@ telecommuting_forms_telecommuting_agreement.generated_AVPCB_valueCommit0 = funct
             AVPSignDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;

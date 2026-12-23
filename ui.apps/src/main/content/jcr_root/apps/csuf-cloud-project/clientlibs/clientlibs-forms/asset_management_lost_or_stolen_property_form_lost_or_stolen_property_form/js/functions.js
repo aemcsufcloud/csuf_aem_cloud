@@ -125,9 +125,15 @@ if (StageIndicator.value === null){
 				workflow_initiator.value = userValue;
 
 				$.ajax({
-					type: 'GET',
+					/*type: 'GET',
 					url: "/bin/getEvaluationFormData",
 					data: {
+						action: "EMP_DETAILS"
+					},*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "getEvaluationFormData",
 						action: "EMP_DETAILS"
 					},
 					dataType: 'json',
@@ -460,9 +466,16 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
 
         $.ajax({
 
-            type: 'GET',
+            /*type: 'GET',
             url: '/bin/getSubstituteFacultyData',
             data: {
+                action: "SUB_FACULTY_CWID_LOOKUP",
+                cwid: userValue
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getSubstituteFacultyData",
                 action: "SUB_FACULTY_CWID_LOOKUP",
                 cwid: userValue
             },
@@ -619,10 +632,17 @@ function getAddminData(division){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ADMIN_DATA', 
+          division: division
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ADMIN_DATA', 
           division: division
 		},
@@ -703,10 +723,17 @@ function getAddminData(division){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ADMIN_DATA', 
+          division: division
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ADMIN_DATA', 
           division: division
 		},
@@ -895,9 +922,16 @@ var tagNo = PropertyTN.value;
 
 
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/propertyManagementServlet",
     data: {
+        action: "ASSET_DETAILS",
+        tagNumber: tagNo
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "propertyManagementServlet",
         action: "ASSET_DETAILS",
         tagNumber: tagNo
     },
@@ -918,9 +952,16 @@ $.ajax({
         } else if (response.length === 0 || (AssetDescription.value === "")) {
 
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getAssetManagementPropertyAssetData",
                 data: {
+                    action: "ASSET_API_LOOKUP",
+                    assetId: tagNo
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getAssetManagementPropertyAssetData",
                     action: "ASSET_API_LOOKUP",
                     assetId: tagNo
                 },
@@ -1017,9 +1058,15 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
         if (EmpSign.value === null) {           
             InitiatorDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1077,9 +1124,15 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
         if (RequestorSignDate.value === null) {           
             RequestorSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1137,9 +1190,15 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
         if (DeptHeadSignDate.value === null) {           
             DeptHeadSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1212,9 +1271,15 @@ asset_management_lost_or_stolen_property_form_lost_or_stolen_property_form.gener
         if (OfficeDate.value === null) {           
             OfficeDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;

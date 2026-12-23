@@ -81,10 +81,16 @@ this.value= cwid;
 }
 
 $.ajax({
-      type: 'GET',
+      /*type: 'GET',
       url: "/bin/cobraEnrollDeltaSSNLookUpServlet",
 
       data: {
+        ssn: ssnLookUp
+      },*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+        path: "cobraEnrollDeltaSSNLookUpServlet",
         ssn: ssnLookUp
       },
       dataType: 'json',

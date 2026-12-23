@@ -236,9 +236,15 @@ if (StageIndicator.value === null || StageIndicator.value === "ToInitiator") {
 
         if (this.value !== "Please select the county" && this.value !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/authorizationServlet",
                 data: {
+                    action: "COUNTY_DETAILS"
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "authorizationServlet",
                     action: "COUNTY_DETAILS"
                 },
                 dataType: 'json',
@@ -364,9 +370,16 @@ authorization_driver_record_external_form_inf_1101_authorization_release_driver_
 if (StageIndicator.value === null) {
     if (this.value && this.value !== "Please select the county") {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/authorizationServlet",
             data: {
+                action: "CITY_DETAILS",
+                county: this.value // county selected
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "authorizationServlet",
                 action: "CITY_DETAILS",
                 county: this.value // county selected
             },
@@ -455,9 +468,16 @@ if(StageIndicator.value === "ToUPDOne") {
 
         if (this.value !== "Please select the county" && this.value !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/authorizationServlet",
                 data: {
+                    action: "COUNTY_DETAILS"
+                    // deptName: this.value (commented out)
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "authorizationServlet",
                     action: "COUNTY_DETAILS"
                     // deptName: this.value (commented out)
                 },
@@ -537,9 +557,16 @@ authorization_driver_record_external_form_inf_1101_authorization_release_driver_
             if(StageIndicator.value === "ToUPDOne") {
     if (this.value !=="" && this.value !== "Please select the county") {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/authorizationServlet",
             data: {
+                action: "CITY_DETAILS",
+                county: this.value // selected county
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "authorizationServlet",
                 action: "CITY_DETAILS",
                 county: this.value // selected county
             },

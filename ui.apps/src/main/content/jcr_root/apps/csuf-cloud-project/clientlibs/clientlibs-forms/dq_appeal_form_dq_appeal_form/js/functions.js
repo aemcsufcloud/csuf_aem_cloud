@@ -25,9 +25,17 @@ dq_appeal_form_dq_appeal_form.generated_guideRootPanel_init0 = function (scope) 
                // userId = "autobrian"; // general
                 workflow_initiator.value = userId;
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getDQAppealDetails",
                     data: {
+                        action: "STUDENT_USERID_LOOKUP",
+                        userID: userId
+
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getDQAppealDetails",
                         action: "STUDENT_USERID_LOOKUP",
                         userID: userId
 
@@ -166,9 +174,16 @@ function getAssociateDean(college, major) {
         //DeanEmailID.value = "yjayaram@fullerton.edu";
     } else {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPosthumousDegreeApproval",
             data: {
+                action: "DEAN_DETAILS",
+                fullCollege: college
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPosthumousDegreeApproval",
                 action: "DEAN_DETAILS",
                 fullCollege: college
             },
@@ -636,9 +651,16 @@ if (StageIndicator.value === "ToPetitionAnalyst") {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -687,9 +709,16 @@ dq_appeal_form_dq_appeal_form.generated_DeanDropDown_valueCommit0 = function (sc
         approverName = approverName.substr(0, approverName.indexOf(' - '));
         DeanName.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -718,9 +747,16 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === "ToPetitionAnalyst") {
         if (approverEmplId !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: approverEmplId
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
                 },

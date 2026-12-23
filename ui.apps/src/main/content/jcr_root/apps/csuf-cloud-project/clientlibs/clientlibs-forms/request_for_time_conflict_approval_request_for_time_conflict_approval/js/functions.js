@@ -65,10 +65,19 @@ if (StageIndicator.value === null) {
           }*/
            // userValue = "mark.ghoubrial";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/requestforTimeConflictApprovalServlet",
 
                 data: {
+                    studentUserID: userValue,
+                    termName: TermName.value,
+                    tableName:tableName,
+                    action: "TC_ENROLLED_COURSE_LIST"
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "requestforTimeConflictApprovalServlet",
                     studentUserID: userValue,
                     termName: TermName.value,
                     tableName:tableName,
@@ -367,9 +376,18 @@ request_for_time_conflict_approval_request_for_time_conflict_approval.generated_
         }
     }
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/requestforTimeConflictApprovalServlet",
         data: {
+            action: "TC_ENROLLED_COURSE_DAYS_TIMES",
+            courseName: timeConflictCourseName,
+            classNumber: TimeConflictScheduleNumber.value,
+            term: "2267"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "requestforTimeConflictApprovalServlet",
             action: "TC_ENROLLED_COURSE_DAYS_TIMES",
             courseName: timeConflictCourseName,
             classNumber: TimeConflictScheduleNumber.value,
@@ -472,9 +490,17 @@ request_for_time_conflict_approval_request_for_time_conflict_approval.generated_
         gifModal.style.display = "block";
         var course = this.value;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/requestforTimeConflictApprovalServlet",
             data: {
+                action: "TC_COURSE_LIST",
+                term: 2267,
+                courseName: course,
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "requestforTimeConflictApprovalServlet",
                 action: "TC_COURSE_LIST",
                 term: 2267,
                 courseName: course,
@@ -566,9 +592,16 @@ request_for_time_conflict_approval_request_for_time_conflict_approval.generated_
         with(scope) {
             if(StageIndicator.value === null){
 $.ajax({
-	type: 'GET',
+	/*type: 'GET',
 	url: "/bin/requestforTimeConflictApprovalServlet",
 	data: {
+		action:"TC_COURSE_LIST",
+      term:2223,
+	},*/
+	url: window.location.origin + "/bin/fullertonProxy",
+	type: 'GET',
+	data: {
+		path: "requestforTimeConflictApprovalServlet",
 		action:"TC_COURSE_LIST",
       term:2223,
 	},

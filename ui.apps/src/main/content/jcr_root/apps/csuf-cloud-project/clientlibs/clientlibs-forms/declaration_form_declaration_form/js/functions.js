@@ -720,11 +720,17 @@ declaration_form_declaration_form.generated_guideRootPanel_init1 = function (sco
 
                 $.ajax({
 
-                    type: 'GET',
+                    /*type: 'GET',
 
                     url: "/bin/getStudentPeronalInformationWithUserID",
 
                     data: {
+                        userID: userValue
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getStudentPeronalInformationWithUserID",
                         userID: userValue
                     },
 
@@ -784,11 +790,17 @@ declaration_form_declaration_form.generated_guideRootPanel_init1 = function (sco
 
                         $.ajax({
 
-                            type: 'GET',
+                            /*type: 'GET',
 
                             url: "/bin/getCurrentMajor",
 
                             data: {
+                                userID: HiddenUserID.value
+                            },*/
+                            url: window.location.origin + "/bin/fullertonProxy",
+                            type: 'GET',
+                            data: {
+                                path: "getCurrentMajor",
                                 userID: HiddenUserID.value
                             },
 
@@ -806,11 +818,18 @@ declaration_form_declaration_form.generated_guideRootPanel_init1 = function (sco
 
                                 $.ajax({
 
-                                    type: 'GET',
+                                    /*type: 'GET',
 
                                     url: "/bin/getCurrentAdditionalMajor",
 
                                     data: {
+                                        userID: HiddenUserID.value
+
+                                    },*/
+                                    url: window.location.origin + "/bin/fullertonProxy",
+                                    type: 'GET',
+                                    data: {
+                                        path: "getCurrentAdditionalMajor",
                                         userID: HiddenUserID.value
 
                                     },
@@ -852,11 +871,17 @@ declaration_form_declaration_form.generated_guideRootPanel_init1 = function (sco
                                         }
                                         $.ajax({
 
-                                            type: 'GET',
+                                            /*type: 'GET',
 
                                             url: "/bin/getCurrentMinors",
 
                                             data: {
+                                                userID: HiddenUserID.value
+                                            },*/
+                                            url: window.location.origin + "/bin/fullertonProxy",
+                                            type: 'GET',
+                                            data: {
+                                                path: "getCurrentMinors",
                                                 userID: HiddenUserID.value
                                             },
 
@@ -914,8 +939,13 @@ declaration_form_declaration_form.generated_guideRootPanel_init2 = function (sco
             if (StageIndicator.value === null) {
     $.ajax({
 
+        /*type: 'GET',
+        url: "/bin/getAllLoggedInUserDetailsLookup",*/
+        url: window.location.origin + "/bin/fullertonProxy",
         type: 'GET',
-        url: "/bin/getAllLoggedInUserDetailsLookup",
+        data: {
+            path: "getAllLoggedInUserDetailsLookup"
+        },
         dataType: 'json',
         success: function(response) {
           	
@@ -1000,11 +1030,19 @@ declaration_form_declaration_form.generated_cwid_valueCommit0 = function (scope)
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
 
         url: "/bin/getDeclarationDetails",
 
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: cwidVal,
+            acadPlan: acadPlanVal
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getDeclarationDetails",
             action: 'STUDENT_DETAILS',
             cwid: cwidVal,
             acadPlan: acadPlanVal
@@ -1045,11 +1083,17 @@ declaration_form_declaration_form.generated_cwid_valueCommit0 = function (scope)
 function getCurrentMajor(userIDVal) {
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
 
         url: "/bin/getCurrentMajor",
 
         data: {
+            userID: userIDVal
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCurrentMajor",
             userID: userIDVal
         },
 
@@ -1152,9 +1196,14 @@ function getAllMajorsList(){
 
       $.ajax({
 
-          type: 'GET',
+          /*type: 'GET',
           url: "/bin/getAllMajors",
-          data: {},
+          data: {},*/
+          url: window.location.origin + "/bin/fullertonProxy",
+          type: 'GET',
+          data: {
+              path: "getAllMajors"
+          },
           dataType: 'json',
 
           success: function(myresponse) {
@@ -1234,11 +1283,17 @@ declaration_form_declaration_form.generated_NewMajor_valueCommit0 = function (sc
       
             $.ajax({
 
-                  type: 'GET', 
+                  /*type: 'GET', 
 
                   url:"/bin/getAllMajorsCode",
 
                  data:  {					 
+                           TrnscrDescr: program
+                    },*/
+                  url: window.location.origin + "/bin/fullertonProxy",
+                  type: 'GET',
+                  data: {
+                           path: "getAllMajorsCode",
                            TrnscrDescr: program
                     },
 
@@ -1350,11 +1405,17 @@ declaration_form_declaration_form.generated_NewMajor_valueCommit0 = function (sc
 
                           $.ajax({
 
-                                  type: 'GET', 
+                                  /*type: 'GET', 
 
                                   url:"/bin/getChairDetails",
 
                                  data:  {					 
+                                           Program: program
+                                    },*/
+                                  url: window.location.origin + "/bin/fullertonProxy",
+                                  type: 'GET',
+                                  data: {
+                                           path: "getChairDetails",
                                            Program: program
                                     },
 
@@ -1446,11 +1507,18 @@ declaration_form_declaration_form.generated_AddSecondMajorCHK_valueCommit0 = fun
 
     $.ajax({
 
-      type: 'GET', 
+      /*type: 'GET', 
 
       url:"/bin/getAllAdditionalMajors",
 
       data:  {
+        AcadProg: 'UGD' 
+        
+      },*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+        path: "getAllAdditionalMajors",
         AcadProg: 'UGD' 
         
       },
@@ -1536,11 +1604,17 @@ declaration_form_declaration_form.generated_AddSecondMajor_valueCommit0 = functi
 
 				$.ajax({
 
-					type: 'GET', 
+					/*type: 'GET', 
 
 					url:"/bin/getAllAdditionalMajorsCode",
 
 				    data:  {					
+							 TrnscrDescr: program
+					  },*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+							 path: "getAllAdditionalMajorsCode",
 							 TrnscrDescr: program
 					  },
 
@@ -1638,11 +1712,17 @@ declaration_form_declaration_form.generated_AddSecondMajor_valueCommit0 = functi
 
 						$.ajax({
 
-							type: 'GET', 
+							/*type: 'GET', 
 
 							url:"/bin/getChairDetails",
 
 						   data:  {                      
+									 Program: program
+							  },*/
+							url: window.location.origin + "/bin/fullertonProxy",
+							type: 'GET',
+							data: {
+									 path: "getChairDetails",
 									 Program: program
 							  },
 
@@ -1714,11 +1794,18 @@ declaration_form_declaration_form.generated_ChangeAdditionalMajorCHK_valueCommit
 
             $.ajax({
 
-              type: 'GET', 
+              /*type: 'GET', 
 
               url:"/bin/getCurrentAdditionalMajor",
 
               data:  {
+                userID: userId 
+
+              },*/
+              url: window.location.origin + "/bin/fullertonProxy",
+              type: 'GET',
+              data: {
+                path: "getCurrentAdditionalMajor",
                 userID: userId 
 
               },
@@ -1748,11 +1835,18 @@ declaration_form_declaration_form.generated_ChangeAdditionalMajorCHK_valueCommit
 
 						$.ajax({
 
-							  type: 'GET', 
+							  /*type: 'GET', 
 
 							  url:"/bin/getAllAdditionalMajors",
 
 							  data:  {
+								AcadProg: 'UGD' 
+
+							  },*/
+							  url: window.location.origin + "/bin/fullertonProxy",
+							  type: 'GET',
+							  data: {
+								path: "getAllAdditionalMajors",
 								AcadProg: 'UGD' 
 
 							  },
@@ -1836,11 +1930,18 @@ declaration_form_declaration_form.generated_ChangeAdditionalCurrentMajor_valueCo
 		if(this.value !== "Select Major/Concentration"){
 			$.ajax({
 
-					type: 'GET', 
+					/*type: 'GET', 
 
 					url:"/bin/getCurrentAdditionalMajorsCode",
 
 				   data:  {
+							 userID: HiddenUserID.value,
+							 TrnscrDescr: this.value
+					  },*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+							 path: "getCurrentAdditionalMajorsCode",
 							 userID: HiddenUserID.value,
 							 TrnscrDescr: this.value
 					  },
@@ -1894,12 +1995,18 @@ declaration_form_declaration_form.generated_ChangeAdditionalNewMajor_valueCommit
 				
 					$.ajax({
 
-							type: 'GET', 
+							/*type: 'GET', 
 
 							url:"/bin/getAllAdditionalMajorsCode",
 
 						    data:  {
 
+									 TrnscrDescr: descr
+							  },*/
+							url: window.location.origin + "/bin/fullertonProxy",
+							type: 'GET',
+							data: {
+									 path: "getAllAdditionalMajorsCode",
 									 TrnscrDescr: descr
 							  },
 
@@ -1991,11 +2098,17 @@ declaration_form_declaration_form.generated_ChangeAdditionalNewMajor_valueCommit
 
                                       $.ajax({
 
-                                          type: 'GET', 
+                                          /*type: 'GET', 
 
                                           url:"/bin/getChairDetails",
 
                                           data:  {                      
+                                                   Program: descr
+                                            },*/
+                                          url: window.location.origin + "/bin/fullertonProxy",
+                                          type: 'GET',
+                                          data: {
+                                                   path: "getChairDetails",
                                                    Program: descr
                                             },
 
@@ -2091,11 +2204,18 @@ declaration_form_declaration_form.generated_DropSecondMajorCHK_valueCommit1 = fu
 
 		$.ajax({
 
-		  type: 'GET', 
+		  /*type: 'GET', 
 
 		  url:"/bin/getCurrentAdditionalMajor",
 
 		  data:  {
+			userID: userId 
+			
+		  },*/
+		  url: window.location.origin + "/bin/fullertonProxy",
+		  type: 'GET',
+		  data: {
+			path: "getCurrentAdditionalMajor",
 			userID: userId 
 			
 		  },
@@ -2182,11 +2302,18 @@ declaration_form_declaration_form.generated_MajorToDrop_valueCommit0 = function 
 
 				$.ajax({
 
-						type: 'GET', 
+						/*type: 'GET', 
 
 						url:"/bin/getCurrentAdditionalMajorsCode",
 
 					   data:  {
+								 userID: HiddenUserID.value,
+								 TrnscrDescr: program
+						  },*/
+						url: window.location.origin + "/bin/fullertonProxy",
+						type: 'GET',
+						data: {
+								 path: "getCurrentAdditionalMajorsCode",
 								 userID: HiddenUserID.value,
 								 TrnscrDescr: program
 						  },
@@ -2203,11 +2330,17 @@ declaration_form_declaration_form.generated_MajorToDrop_valueCommit0 = function 
 
 						$.ajax({
 
-							type: 'GET', 
+							/*type: 'GET', 
 
 							url:"/bin/getChairDetails",
 
 						   data:  {                      
+									 Program: program
+							  },*/
+							url: window.location.origin + "/bin/fullertonProxy",
+							type: 'GET',
+							data: {
+									 path: "getChairDetails",
 									 Program: program
 							  },
 
@@ -2271,9 +2404,14 @@ declaration_form_declaration_form.generated_DeclareMinorCHK_valueCommit0 = funct
 
             $.ajax({
 
-                type: 'GET', 
+                /*type: 'GET', 
 
-                url:"/bin/getAllMinorsUpdated",
+                url:"/bin/getAllMinorsUpdated",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getAllMinorsUpdated"
+                },
 
                 dataType: 'json',
 
@@ -2300,11 +2438,17 @@ declaration_form_declaration_form.generated_DeclareMinorCHK_valueCommit0 = funct
 						
 						$.ajax({
 
-							type: 'GET', 
+							/*type: 'GET', 
 
 							url:"/bin/getCurrentMinors",
 						  
 						   data:  {
+									 userID: HiddenUserID.value                    
+							  },*/
+							url: window.location.origin + "/bin/fullertonProxy",
+							type: 'GET',
+							data: {
+									 path: "getCurrentMinors",
 									 userID: HiddenUserID.value                    
 							  },
 
@@ -2387,11 +2531,17 @@ declaration_form_declaration_form.generated_DeclareMinor_valueCommit0 = function
 
               $.ajax({
 
-                  type: 'GET', 
+                  /*type: 'GET', 
 
                   url:"/bin/getAllMinorsCode",
 
                   data:  {                     
+                           TrnscrDescr: program
+                    },*/
+                  url: window.location.origin + "/bin/fullertonProxy",
+                  type: 'GET',
+                  data: {
+                           path: "getAllMinorsCode",
                            TrnscrDescr: program
                     },
 
@@ -2484,11 +2634,17 @@ declaration_form_declaration_form.generated_DeclareMinor_valueCommit0 = function
 
                           $.ajax({
 
-                                  type: 'GET', 
+                                  /*type: 'GET', 
 
                                   url:"/bin/getChairDetails",
 
                                  data:  {                     
+                                           Program: program
+                                    },*/
+                                  url: window.location.origin + "/bin/fullertonProxy",
+                                  type: 'GET',
+                                  data: {
+                                           path: "getChairDetails",
                                            Program: program
                                     },
 
@@ -2556,9 +2712,16 @@ declaration_form_declaration_form.generated_AddSecondOrThirdMinorCHK_valueCommit
 
 			$.ajax({
 
-					type: 'GET', 
+					/*type: 'GET', 
 					url:"/bin/getCurrentMinors",					  
 					data:  {
+							 userID: userId     
+							                   
+					  },*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+							 path: "getCurrentMinors",
 							 userID: userId     
 							                   
 					  },
@@ -2570,8 +2733,13 @@ declaration_form_declaration_form.generated_AddSecondOrThirdMinorCHK_valueCommit
 							
 									$.ajax({
 
-											type: 'GET', 
-											url:"/bin/getAllMinorsUpdated",
+											/*type: 'GET', 
+											url:"/bin/getAllMinorsUpdated",*/
+											url: window.location.origin + "/bin/fullertonProxy",
+											type: 'GET',
+											data: {
+											    path: "getAllMinorsUpdated"
+											},
 											dataType: 'json',
 											success: function(myresponse){
 												gifModal.style.display = "none";
@@ -2652,11 +2820,17 @@ declaration_form_declaration_form.generated_AddSecondOrThirdMinor_valueCommit0 =
 
               $.ajax({
 
-                  type: 'GET', 
+                  /*type: 'GET', 
 
                   url:"/bin/getAllMinorsCode",
 
                   data:  {                     
+                           TrnscrDescr: program
+                    },*/
+                  url: window.location.origin + "/bin/fullertonProxy",
+                  type: 'GET',
+                  data: {
+                           path: "getAllMinorsCode",
                            TrnscrDescr: program
                     },
 
@@ -2739,11 +2913,17 @@ declaration_form_declaration_form.generated_AddSecondOrThirdMinor_valueCommit0 =
 
                           $.ajax({
 
-                                  type: 'GET', 
+                                  /*type: 'GET', 
 
                                   url:"/bin/getChairDetails",
 
                                  data:  {                     
+                                           Program: program
+                                    },*/
+                                  url: window.location.origin + "/bin/fullertonProxy",
+                                  type: 'GET',
+                                  data: {
+                                           path: "getChairDetails",
                                            Program: program
                                     },
 
@@ -2810,11 +2990,17 @@ declaration_form_declaration_form.generated_DropMinorCHK_valueCommit0 = function
 
             $.ajax({
 
-                type: 'GET', 
+                /*type: 'GET', 
 
                 url:"/bin/getCurrentMinors",
               
                data:  {
+                         userID: userId                                          
+                  },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                         path: "getCurrentMinors",
                          userID: userId                                          
                   },
 
@@ -2890,11 +3076,17 @@ declaration_form_declaration_form.generated_DropMinor_valueCommit0 = function (s
 
             $.ajax({
 
-                type: 'GET', 
+                /*type: 'GET', 
 
                 url:"/bin/getAllMinorsCode",
 
                data:  {                     
+                         Descr: descr
+                  },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                         path: "getAllMinorsCode",
                          Descr: descr
                   },
 
@@ -2911,11 +3103,17 @@ declaration_form_declaration_form.generated_DropMinor_valueCommit0 = function (s
 
                     $.ajax({
 
-                            type: 'GET', 
+                            /*type: 'GET', 
 
                             url:"/bin/getMinorChairDetails",
 
                            data:  {                     
+                                     TrnscrDescr: descr
+                              },*/
+                            url: window.location.origin + "/bin/fullertonProxy",
+                            type: 'GET',
+                            data: {
+                                     path: "getMinorChairDetails",
                                      TrnscrDescr: descr
                               },
 
@@ -2985,11 +3183,18 @@ declaration_form_declaration_form.generated_ChangeMinorCHK_valueCommit0 = functi
 
             $.ajax({
 
-                type: 'GET', 
+                /*type: 'GET', 
 
                 url:"/bin/getCurrentMinors",
               
                data:  {
+                         userID: userId                        
+                         //userID: 'horseylover17'
+                  },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                         path: "getCurrentMinors",
                          userID: userId                        
                          //userID: 'horseylover17'
                   },
@@ -3025,9 +3230,14 @@ declaration_form_declaration_form.generated_ChangeMinorCHK_valueCommit0 = functi
 						
 						$.ajax({
 
-							type: 'GET', 
+							/*type: 'GET', 
 
-							url:"/bin/getAllMinorsUpdated",
+							url:"/bin/getAllMinorsUpdated",*/
+							url: window.location.origin + "/bin/fullertonProxy",
+							type: 'GET',
+							data: {
+							    path: "getAllMinorsUpdated"
+							},
 
 							dataType: 'json',
 
@@ -3106,11 +3316,17 @@ if(StageIndicator.value === null){
 
             $.ajax({
 
-                type: 'GET', 
+                /*type: 'GET', 
 
                 url:"/bin/getAllMinorsCode",
 
                data:  {                     
+                         Descr: descr
+                  },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                         path: "getAllMinorsCode",
                          Descr: descr
                   },
 
@@ -3173,11 +3389,17 @@ declaration_form_declaration_form.generated_ChangeNewMinor_valueCommit0 = functi
 
               $.ajax({
 
-                  type: 'GET', 
+                  /*type: 'GET', 
 
                   url:"/bin/getAllMinorsCode",
 
                   data:  {                     
+                           TrnscrDescr: program
+                    },*/
+                  url: window.location.origin + "/bin/fullertonProxy",
+                  type: 'GET',
+                  data: {
+                           path: "getAllMinorsCode",
                            TrnscrDescr: program
                     },
 
@@ -3260,11 +3482,17 @@ declaration_form_declaration_form.generated_ChangeNewMinor_valueCommit0 = functi
 
                           $.ajax({
 
-                                  type: 'GET', 
+                                  /*type: 'GET', 
 
                                   url:"/bin/getChairDetails",
 
                                  data:  {                     
+                                           Program: program
+                                    },*/
+                                  url: window.location.origin + "/bin/fullertonProxy",
+                                  type: 'GET',
+                                  data: {
+                                           path: "getChairDetails",
                                            Program: program
                                     },
 
@@ -3340,9 +3568,14 @@ if(StageIndicator.value === null){
 
             $.ajax({
 
-                type: 'GET', 
+                /*type: 'GET', 
 
-                url:"/bin/getAllCertificatesUpdated",
+                url:"/bin/getAllCertificatesUpdated",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getAllCertificatesUpdated"
+                },
 
                 dataType: 'json',
 
@@ -3368,11 +3601,17 @@ if(StageIndicator.value === null){
 							
 							$.ajax({
 
-								type: 'GET', 
+								/*type: 'GET', 
 
 								url:"/bin/getCurrentCertificate",
 
 							   data:  {
+										 userID: HiddenUserID.value                     
+								  },*/
+								url: window.location.origin + "/bin/fullertonProxy",
+								type: 'GET',
+								data: {
+										 path: "getCurrentCertificate",
 										 userID: HiddenUserID.value                     
 								  },
 
@@ -3451,11 +3690,17 @@ declaration_form_declaration_form.generated_DeclareCertificate_valueCommit0 = fu
 		var that = this;
         $.ajax({
 
-            type: 'GET', 
+            /*type: 'GET', 
 
             url:"/bin/getAllCertificatesCode",
 
            data:  {                     
+                     TrnscrDescr: descr
+              },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                     path: "getAllCertificatesCode",
                      TrnscrDescr: descr
               },
 
@@ -3496,11 +3741,17 @@ declaration_form_declaration_form.generated_DeclareCertificate_valueCommit0 = fu
 					
 				$.ajax({
 
-					type: 'GET', 
+					/*type: 'GET', 
 
 					url:"/bin/getChairDetails",
 
 				    data:  {                     
+							 Program: descr
+					  },*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+							 path: "getChairDetails",
 							 Program: descr
 					  },
 
@@ -3566,11 +3817,17 @@ declaration_form_declaration_form.generated_DropCertificateCHK_valueCommit0 = fu
 
         $.ajax({
 
-            type: 'GET', 
+            /*type: 'GET', 
 
             url:"/bin/getCurrentCertificate",
 
            data:  {
+                     userID: userId                     
+              },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                     path: "getCurrentCertificate",
                      userID: userId                     
               },
 
@@ -3646,11 +3903,17 @@ declaration_form_declaration_form.generated_DropCertificate_valueCommit0 = funct
 
               $.ajax({
 
-                  type: 'GET', 
+                  /*type: 'GET', 
 
                   url:"/bin/getAllCertificatesCode",
 
                  data:  {                     
+                           Descr: descr
+                    },*/
+                  url: window.location.origin + "/bin/fullertonProxy",
+                  type: 'GET',
+                  data: {
+                           path: "getAllCertificatesCode",
                            Descr: descr
                     },
 
@@ -3666,11 +3929,17 @@ declaration_form_declaration_form.generated_DropCertificate_valueCommit0 = funct
 
                       $.ajax({
 
-                          type: 'GET', 
+                          /*type: 'GET', 
 
                           url:"/bin/getChairDetails",
 
                          data:  {                     
+                                   Program: descr
+                            },*/
+                          url: window.location.origin + "/bin/fullertonProxy",
+                          type: 'GET',
+                          data: {
+                                   path: "getChairDetails",
                                    Program: descr
                             },
 

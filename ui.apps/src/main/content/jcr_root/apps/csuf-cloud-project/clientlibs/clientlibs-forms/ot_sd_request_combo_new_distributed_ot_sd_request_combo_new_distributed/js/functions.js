@@ -23,10 +23,16 @@ ot_sd_request_combo_new_distributed_ot_sd_request_combo_new_distributed.generate
                 workflow_initiator.value = userValue;
                 logUser.value = userValue;
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getOTSDUserID",
                     data: {
 
+                        userID: userValue
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getOTSDUserID",
                         userID: userValue
                     },
                     dataType: 'json',
@@ -218,9 +224,16 @@ function getEmployemployeeEmployeeDetails() {
     var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getOTSDEmpID",
         data: {
+            cwid: "",
+            userID: userID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getOTSDEmpID",
             cwid: "",
             userID: userID
         },
@@ -673,9 +686,15 @@ ot_sd_request_combo_new_distributed_ot_sd_request_combo_new_distributed.generate
             debugger;
 if (StageIndicator.value === null || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToPayroll") {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPositionActionForm",
         data: {
+            action: "GET_ALL_FUNDING_DATA",
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPositionActionForm",
             action: "GET_ALL_FUNDING_DATA",
         },
         dataType: 'json',
@@ -748,9 +767,15 @@ if (StageIndicator.value === null || StageIndicator.value == "ToRequestor" || St
 
     if (StageIndicator.value === null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                action: "EMP_DETAILS"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 action: "EMP_DETAILS"
             },
             dataType: 'json',
@@ -1083,9 +1108,17 @@ function getpayrollAuthApproverData(deptId,division,fieldVal){
         ManagerName.value = "";
         ManagerEmailId.value = "";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPayrollTimekeeperDetails",
             data: {
+                deptId: deptId,
+              	division : division,
+				fieldVal:fieldVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPayrollTimekeeperDetails",
                 deptId: deptId,
               	division : division,
 				fieldVal:fieldVal

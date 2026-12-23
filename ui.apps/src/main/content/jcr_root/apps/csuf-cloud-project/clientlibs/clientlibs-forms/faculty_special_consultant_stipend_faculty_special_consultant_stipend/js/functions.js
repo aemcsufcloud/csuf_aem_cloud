@@ -23,10 +23,16 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
         workflow_initiator.value = userValue;
         logUser.value = userValue;
         $.ajax({
-          type: 'GET',
+          /*type: 'GET',
           url: "/bin/getOTSDUserID",
           data: {
 
+            userID: userValue
+          },*/
+          url: window.location.origin + "/bin/fullertonProxy",
+          type: 'GET',
+          data: {
+            path: "getOTSDUserID",
             userID: userValue
           },
           dataType: 'json',
@@ -171,9 +177,15 @@ function getUnitData() {
   var dept_id = DepartmentId.value;
 
   $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getUnitDepIDServlet",
     data: {
+      depID: dept_id
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getUnitDepIDServlet",
       depID: dept_id
     },
     dataType: 'json',
@@ -192,9 +204,17 @@ function getAuthApproverData(deptId, agencyUnit, fieldVal) {
   ManagerName.value = "";
   ManagerEmail.value = "";
   $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getTimekeeperDataForFacultyStipend",
     data: {
+      deptId: deptId,
+      agencyUnit: agencyUnit,
+      fieldVal: fieldVal
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getTimekeeperDataForFacultyStipend",
       deptId: deptId,
       agencyUnit: agencyUnit,
       fieldVal: fieldVal
@@ -1009,9 +1029,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
             debugger;
 if (StageIndicator.value === null || StageIndicator.value === "ToRequestor") {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getEvaluationFormData",
         data: {
+            action: "EMP_DETAILS"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getEvaluationFormData",
             action: "EMP_DETAILS"
         },
         dataType: 'json',
@@ -1054,9 +1080,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 var dept_id = DepartmentId.value;
 if ((StageIndicator.value === null && dept_id !== null) || (StageIndicator.value === "ToRequestor" && dept_id !== null)){
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getUnitDepIDServlet",
         data: {
+            depID: dept_id
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getUnitDepIDServlet",
             depID: dept_id
         },
         dataType: 'json',
@@ -1086,10 +1118,18 @@ if (StageIndicator.value === null || StageIndicator.value === "ToRequestor") {
   var depName = "";
 
   $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data: {
       
+      depID: depID,
+      depName: depName,
+      action: "FS_ARF_DEPT_OTHER_DIV"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       depID: depID,
       depName: depName,
       action: "FS_ARF_DEPT_OTHER_DIV"
@@ -1170,9 +1210,17 @@ function getAuthApproverData(deptId,agencyUnit,fieldVal){
         ManagerName.value = "";
         ManagerEmail.value = "";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getTimekeeperDataForFacultyStipend",
             data: {
+                deptId: deptId,
+                agencyUnit: agencyUnit,
+				fieldVal:fieldVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getTimekeeperDataForFacultyStipend",
                 deptId: deptId,
                 agencyUnit: agencyUnit,
 				fieldVal:fieldVal
@@ -1205,9 +1253,17 @@ if (StageIndicator.value === null || StageIndicator.value === "ToRequestor") {
    var fieldVal = Field_Value_2.value;
   
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTimekeeperDataForFacultyStipend",
         data: {
+                deptId: deptId,
+                agencyUnit: agencyUnit,
+				fieldVal:fieldVal
+            },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+                path: "getTimekeeperDataForFacultyStipend",
                 deptId: deptId,
                 agencyUnit: agencyUnit,
 				fieldVal:fieldVal
@@ -1274,9 +1330,15 @@ if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -1468,9 +1530,15 @@ if (StageIndicator.value === null || StageIndicator.value=="ToRequestor") {
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -1562,9 +1630,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -1664,9 +1738,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -1766,9 +1846,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -1868,9 +1954,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -1970,9 +2062,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -2072,9 +2170,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -2174,9 +2278,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -2276,9 +2386,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -2378,9 +2494,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -2480,9 +2602,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -2582,9 +2710,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -2684,9 +2818,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -2786,9 +2926,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -2888,9 +3034,15 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
       var gifModal = document.getElementById('gifModal');
       gifModal.style.display = "block";
       $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getShortAppEmpLook",
         data: {
+          cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+          path: "getShortAppEmpLook",
           cwid: cwid
         },
         dataType: 'json',
@@ -3020,9 +3172,16 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -3073,9 +3232,16 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
         OptionalReviewerName.value = approverName;
         //BudgetAnalystName_1.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -3104,9 +3270,16 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
         if (approverEmplId !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: approverEmplId
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
                 },
@@ -3203,9 +3376,14 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
 if(StageIndicator.value === null){
   $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                    var userValue = myresopnse.userName;
@@ -3533,9 +3711,17 @@ faculty_special_consultant_stipend_faculty_special_consultant_stipend.generated_
             if (StageIndicator.value === null) {
   var DepartmentId = this.value;
   $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getTimekeeperDataForFacultyStipend",
     data: {
+      deptId: deptId,
+      agencyUnit: agencyUnit,
+      fieldVal: fieldVal
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getTimekeeperDataForFacultyStipend",
       deptId: deptId,
       agencyUnit: agencyUnit,
       fieldVal: fieldVal

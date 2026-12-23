@@ -27,9 +27,16 @@ if (formSaveStatus.value !== "1") {
 
             //alert("userID="+userID);
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getEvaluationFormData",
                 data: {
+                    userID: userID,
+					action:"MPP_SELF_EMP_DETAILS"
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
                     userID: userID,
 					action:"MPP_SELF_EMP_DETAILS"
                 },
@@ -263,9 +270,16 @@ if (formSaveStatus.value !== "1") {
 
             //alert("userID="+userID);
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getEvaluationFormDataCHRSID",
                 data: {
+                    userID: userID,
+					action:"MPP_SELF_EMP_DETAILS"
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormDataCHRSID",
                     userID: userID,
 					action:"MPP_SELF_EMP_DETAILS"
                 },
@@ -499,11 +513,19 @@ var cwidVal = this.value;
 var deptid = DeptID.value;
 $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
 url:"/bin/getEvaluationFormDataCHRSID",
 
 data: {cwid: cwidVal,
+      deptID:deptid,
+       action:"MPP_MANAGER_DATA"
+      },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+path: "getEvaluationFormDataCHRSID",
+cwid: cwidVal,
       deptID:deptid,
        action:"MPP_MANAGER_DATA"
       },
@@ -557,11 +579,19 @@ var cwidVal = this.value;
 var deptid = DeptID.value;
 $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
 url:"/bin/getEvaluationFormData",
 
 data: {cwid: cwidVal,
+      deptID:deptid,
+       action:"MPP_MANAGER_DATA"
+      },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+path: "getEvaluationFormData",
+cwid: cwidVal,
       deptID:deptid,
        action:"MPP_MANAGER_DATA"
       },
@@ -909,10 +939,16 @@ mpp_employee_self_evaluation_mpp_employee_self_evaluation.generated_EmpCB_valueC
             if(this.value == 1){
  $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormData",
+    action: "EMP_DETAILS"
+},
 dataType: 'json',
 success: function(myresopnse){
   var userValue = myresopnse[0].EMP_NAME;

@@ -2221,9 +2221,16 @@ pet_form_payroll_expenditure_transfer_request.generated_guideRootPanel_init1 = f
 
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getSubstituteFacultyData",
                     data: {
+                        action: "SUB_FACULTY_USER_DATA",
+                        userID: userValue
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getSubstituteFacultyData",
                         action: "SUB_FACULTY_USER_DATA",
                         userID: userValue
                     },
@@ -2440,9 +2447,15 @@ pet_form_payroll_expenditure_transfer_request.generated_guideRootPanel_init2 = f
         with(scope) {
             if(StageIndicator.value === null){
 $.ajax({
-type: 'GET',
+/*type: 'GET',
 url:"/bin/getEvaluationFormData",
-data: {action: "EMP_DETAILS"},
+data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormData",
+    action: "EMP_DETAILS"
+},
 dataType: 'json',
 success: function(myresopnse) {
 var userValue = myresopnse[0].EMP_NAME;
@@ -2570,9 +2583,15 @@ pet_form_payroll_expenditure_transfer_request.generated_Division_init0 = functio
             if (StageIndicator.value === null) {
     var divisionResult = [];
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/petServlet",
         data: {
+            action: "PET_DIVISON_DATA",
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "petServlet",
             action: "PET_DIVISON_DATA",
         },
         dataType: 'json',
@@ -2604,9 +2623,15 @@ pet_form_payroll_expenditure_transfer_request.generated_Division_init1 = functio
             if (StageIndicator.value === null  || StageIndicator.value == "ToInitiator") {
     var divisionResult = [];
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/petServlet",
         data: {
+            action: "PET_DIVISON_DATA",
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "petServlet",
             action: "PET_DIVISON_DATA",
         },
         dataType: 'json',
@@ -2828,9 +2853,16 @@ debugger;
 
  
 $.ajax({
-type: 'GET',
+/*type: 'GET',
 url: "/bin/petServlet",
 data: {
+empid: empid,
+action:"PET_CHARGE_DATA"
+},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+path: "petServlet",
 empid: empid,
 action:"PET_CHARGE_DATA"
 },
@@ -3072,9 +3104,17 @@ debugger;
  var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
 $.ajax({
-type: 'GET',
+/*type: 'GET',
 url: "/bin/petServlet",
 data: {
+empid: empid,
+  fiscalYr:FISCALYR.value,
+action:"PET_CHARGE_DATA"
+},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+path: "petServlet",
 empid: empid,
   fiscalYr:FISCALYR.value,
 action:"PET_CHARGE_DATA"
@@ -3128,9 +3168,17 @@ if(empid !== null){
         debugger;
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/petServlet",
             data: {
+                empid: empid,
+                charge_id: charge_id,
+                action: "PET_EMP_DATA"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "petServlet",
                 empid: empid,
                 charge_id: charge_id,
                 action: "PET_EMP_DATA"
@@ -3872,9 +3920,16 @@ pet_form_payroll_expenditure_transfer_request.generated_Debit_Dept_valueCommit0 
     var workflowInitiatorVal = workflow_initiator.value;
     if (dept !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/petServlet",
             data: {
+                deptid: dept,
+                action: "PET_APPROVER_DATA"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "petServlet",
                 deptid: dept,
                 action: "PET_APPROVER_DATA"
             },
@@ -3928,9 +3983,17 @@ pet_form_payroll_expenditure_transfer_request.generated_Debit_Dept_valueCommit1 
             type = 'div';
         }
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/petServlet",
             data: {
+                deptid: deptidArray[0],
+                deptordiv: type,
+                action: "PET_APPROVER_DATA"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "petServlet",
                 deptid: deptidArray[0],
                 deptordiv: type,
                 action: "PET_APPROVER_DATA"
@@ -3998,9 +4061,16 @@ pet_form_payroll_expenditure_transfer_request.generated_Debit_Dept_valueCommit2 
         return deptidArray.indexOf(item) === index;
     }).join(',');
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/petServlet",
             data: {
+                deptid: uniqueDeptIds,
+                action: "PET_MULTI_DEPT_APPROVER_DATA"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "petServlet",
                 deptid: uniqueDeptIds,
                 action: "PET_MULTI_DEPT_APPROVER_DATA"
             },
@@ -4192,9 +4262,16 @@ debugger;
 
 function validateData(data) {
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/petServlet",
 		data: {
+			jsonArray: data,
+			action: "VALIDATE_PET_DATA"
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "petServlet",
 			jsonArray: data,
 			action: "VALIDATE_PET_DATA"
 		},
@@ -4467,9 +4544,16 @@ gifModal.style.display = "none";
 debugger;
 function validateData(data) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/petServlet",
         data: {
+            jsonArray: data,
+            action: "VALIDATE_PET_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "petServlet",
             jsonArray: data,
             action: "VALIDATE_PET_DATA"
         },
@@ -5257,9 +5341,16 @@ dataProcession(data);
 
 function dataProcession(data) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/petServlet",
         data: {
+            action: "PET_BUDGET_INPUT_SCREEN_DATA",
+            jsonArray: data
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "petServlet",
             action: "PET_BUDGET_INPUT_SCREEN_DATA",
             jsonArray: data
         },
@@ -5369,9 +5460,15 @@ pet_form_payroll_expenditure_transfer_request.generated_BudgetInputPanel_init4 =
             debugger;
 if (StageIndicator.value == "ToBudgetOffice" && BudgetInputScreenFlag.value != "TRIGGERSTOP") {
   $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/petServlet",
     data: {
+        action: "PET_MNEMONICS_DATA",
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "petServlet",
         action: "PET_MNEMONICS_DATA",
     },
     dataType: 'json',
@@ -5473,9 +5570,16 @@ var data = JSON.stringify(sheet);
 console.log(data);
 var errorArray = [];
  $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPETValidation",
         data: {
+            action: "BUDGET_INPUT_SCREEN_VALIDATE_BUTTON",
+            jsonArray: data
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPETValidation",
             action: "BUDGET_INPUT_SCREEN_VALIDATE_BUTTON",
             jsonArray: data
         },
@@ -5553,9 +5657,16 @@ var data = JSON.stringify(sheet);
 console.log(data);
 var errorArray = [];
  $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPETValidation",
         data: {
+            action: "BUDGET_INPUT_SCREEN_VALIDATE_BUTTON",
+            jsonArray: data
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPETValidation",
             action: "BUDGET_INPUT_SCREEN_VALIDATE_BUTTON",
             jsonArray: data
         },
@@ -5694,9 +5805,24 @@ var emailVariables = "InitiatorName:Naga vadlakunta";
 var emailSubject = "Testing";
 
 $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/sendEmailServlet",
         data: {
+        action:"SEND_EMAIL", 
+          fromEmailAddress:fromEmailAddress,
+          toName:toName,
+          toEmailAddress:toEmailAddress,
+          bccEmailAddress:bccEmailAddress,
+          ccEmailAddress:ccEmailAddress,
+          emailVariables:emailVariables,
+          emailSubject:emailSubject,
+          emailTemplatePath:templtePath,
+          emailTemplateImagePath:imagePath
+         },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+        path: "sendEmailServlet",
         action:"SEND_EMAIL", 
           fromEmailAddress:fromEmailAddress,
           toName:toName,
@@ -5752,9 +5878,16 @@ var data = JSON.stringify(sheet);
 console.log(data);
 var errorArray = [];
  $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPETValidation",
         data: {
+            action: "BUDGET_INPUT_SCREEN_VALIDATE_BUTTON",
+            jsonArray: data
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPETValidation",
             action: "BUDGET_INPUT_SCREEN_VALIDATE_BUTTON",
             jsonArray: data
         },
@@ -5993,9 +6126,20 @@ saveDataInDB(data,wid);
 
 function saveDataInDB(data,wid){
   $.ajax({
-type: 'GET',
+/*type: 'GET',
 url: "/bin/petServlet",
 data: {
+workItemId: wid,
+  //workItemId:"/var/workflow/instances/server0/2022-06-12/payroll-expenditure-transfer_187/workItems/node10_var_workflow_instances_server0_2022-06-12_payroll-expenditure-transfer_187",
+  caseId:Case_ID.value,
+  fiscalYr:FISCALYR.value,
+  jsonArray:data,
+action:"PET_SAVE_DATA"
+},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+path: "petServlet",
 workItemId: wid,
   //workItemId:"/var/workflow/instances/server0/2022-06-12/payroll-expenditure-transfer_187/workItems/node10_var_workflow_instances_server0_2022-06-12_payroll-expenditure-transfer_187",
   caseId:Case_ID.value,

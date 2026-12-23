@@ -186,9 +186,15 @@ property_management_request_for_property_survey_property_management_request_for_
 				workflow_initiator.value = userValue;
 
 				$.ajax({
-					type: 'GET',
+					/*type: 'GET',
 					url: "/bin/getEvaluationFormData",
 					data: {
+						action: "EMP_DETAILS"
+					},*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "getEvaluationFormData",
 						action: "EMP_DETAILS"
 					},
 					dataType: 'json',
@@ -619,9 +625,15 @@ property_management_request_for_property_survey_property_management_request_for_
 				workflow_initiator.value = userValue;
 
 				$.ajax({
-					type: 'GET',
+					/*type: 'GET',
 					url: "/bin/getEvaluationFormData",
 					data: {
+						action: "EMP_DETAILS"
+					},*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "getEvaluationFormData",
 						action: "EMP_DETAILS"
 					},
 					dataType: 'json',
@@ -880,9 +892,15 @@ property_management_request_for_property_survey_property_management_request_for_
                 workflow_initiator.value = userValue;
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getEvaluationFormData",
                     data: {
+                        action: "EMP_DETAILS"
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getEvaluationFormData",
                         action: "EMP_DETAILS"
                     },
                     dataType: 'json',
@@ -1217,10 +1235,17 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 
                     //InitiatorPanel.visible = true;
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getSubstituteFacultyData",
                         data: {
+                            action: "SUB_FACULTY_CWID_LOOKUP",
+                            cwid: cwid
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getSubstituteFacultyData",
                             action: "SUB_FACULTY_CWID_LOOKUP",
                             cwid: cwid
                         },
@@ -1462,10 +1487,18 @@ function getAssetCoData(division, deptId) {
     //  var divisionID = "10237";
     //var deptID = "10247";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/propertyManagementServlet",
 
         data: {
+            action: 'DEPT_ASSET_CO_DATA',
+            division: division,
+            deptId: deptId
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "propertyManagementServlet",
             action: 'DEPT_ASSET_CO_DATA',
             division: division,
             deptId: deptId
@@ -1496,10 +1529,17 @@ function getAddminData(division) {
     gifModal.style.display = "block";
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/propertyManagementServlet",
 
         data: {
+            action: 'DEPT_ADMIN_DATA',
+            division: division
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "propertyManagementServlet",
             action: 'DEPT_ADMIN_DATA',
             division: division
         },
@@ -1582,10 +1622,18 @@ function getAssetCoData(division,deptId){
   //  var divisionID = "10237";
    //var deptID = "10247";
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ASSET_CO_DATA',
+            division: division,
+			deptId: deptId
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ASSET_CO_DATA',
             division: division,
 			deptId: deptId
@@ -1650,10 +1698,17 @@ function getAddminData(division){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ADMIN_DATA', 
+          division: division
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ADMIN_DATA', 
           division: division
 		},
@@ -1743,10 +1798,16 @@ property_management_request_for_property_survey_property_management_request_for_
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_HEAD_DATA'
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_HEAD_DATA'
 		},
 
@@ -1886,10 +1947,16 @@ property_management_request_for_property_survey_property_management_request_for_
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_HEAD_DATA'
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_HEAD_DATA'
 		},
 
@@ -2030,9 +2097,16 @@ property_management_request_for_property_survey_property_management_request_for_
 //	gifModal.style.display = "block";
 var assetID = this.value; 
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getAssetManagementPropertyAssetData",
     data: {
+        action: "ASSET_API_LOOKUP",
+        assetId: assetID
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getAssetManagementPropertyAssetData",
         action: "ASSET_API_LOOKUP",
         assetId: assetID
     },
@@ -2093,9 +2167,16 @@ var assetID = this.value;
 debugger;
 
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/propertyManagementServlet",
     data: {
+        action: "ASSET_DETAILS",
+        tagNumber: assetID
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "propertyManagementServlet",
         action: "ASSET_DETAILS",
         tagNumber: assetID
     },
@@ -2127,9 +2208,16 @@ $.ajax({
         } else if (response.length === 0 || (Description.value === "") || (Location.value === "") || (CurrentValue.value === "")) {
             // If response is empty and the details are also empty
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getAssetManagementPropertyAssetData",
                 data: {
+                    action: "ASSET_API_LOOKUP",
+                    assetId: assetID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getAssetManagementPropertyAssetData",
                     action: "ASSET_API_LOOKUP",
                     assetId: assetID
                 },
@@ -2205,9 +2293,16 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/propertyManagementServlet",
         data: {
+            action: "ASSET_DETAILS",
+            tagNumber: assetID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "propertyManagementServlet",
             action: "ASSET_DETAILS",
             tagNumber: assetID
         },
@@ -2234,9 +2329,16 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
             } else if (response.length === 0 || (Description.value === "") || (Location.value === "") || (CurrentValue.value === "")) {
        
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getAssetManagementPropertyAssetData",
                     data: {
+                        action: "ASSET_API_LOOKUP",
+                        assetId: assetID
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getAssetManagementPropertyAssetData",
                         action: "ASSET_API_LOOKUP",
                         assetId: assetID
                     },
@@ -2365,9 +2467,15 @@ property_management_request_for_property_survey_property_management_request_for_
         if (InitiatorSignDate.value === null) {           
             InitiatorSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -2425,9 +2533,15 @@ property_management_request_for_property_survey_property_management_request_for_
         if (RequestorSignDate.value === null) {           
             RequestorSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -2463,9 +2577,15 @@ if (this.value == 1) {
         if (DeptAssetRecordKeeperSignDate.value === null) {           
             DeptAssetRecordKeeperSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -2524,9 +2644,15 @@ property_management_request_for_property_survey_property_management_request_for_
         if (DeptHeadSignDate.value === null) {           
             DeptHeadSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -2560,9 +2686,15 @@ property_management_request_for_property_survey_property_management_request_for_
         if (DeptAdminApproverSignDate.value === null) {           
             DeptAdminApproverSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -2621,9 +2753,15 @@ property_management_request_for_property_survey_property_management_request_for_
         if (AssetDate.value === null) {           
             AssetDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;

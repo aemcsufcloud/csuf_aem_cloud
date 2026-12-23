@@ -265,9 +265,16 @@ if (StageIndicator.value === null) {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVolunteerData",
             data: {
+                action: "VOLUNTEER_SUPERVISOR_SEARCH",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVolunteerData",
                 action: "VOLUNTEER_SUPERVISOR_SEARCH",
                 lastName: this.value
             },
@@ -331,9 +338,16 @@ if (StageIndicator.value === null)   {
    //SupervisorSearchEmailId.value = "csufaemform@gmail.com";
     if(this.value !== null){
       $.ajax({
-        	type: 'GET',
+        	/*type: 'GET',
        		url: "/bin/getVolunteerData",
         data: { 
+        	action: "DEPARTMENT_DETAILS",
+        	userID: approverUserId 
+        },*/
+        	url: window.location.origin + "/bin/fullertonProxy",
+        	type: 'GET',
+        	data: {
+        	path: "getVolunteerData",
         	action: "DEPARTMENT_DETAILS",
         	userID: approverUserId 
         },
@@ -805,9 +819,15 @@ if (this.value == 1) {
 
         // Second AJAX call to get job title/description
         $.ajax({
-          type: 'GET',
+          /*type: 'GET',
           url: "/bin/getEvaluationFormDataCHRSID",
           data: {
+            action: "EMP_DETAILS"
+          },*/
+          url: window.location.origin + "/bin/fullertonProxy",
+          type: 'GET',
+          data: {
+            path: "getEvaluationFormDataCHRSID",
             action: "EMP_DETAILS"
           },
           dataType: 'json',

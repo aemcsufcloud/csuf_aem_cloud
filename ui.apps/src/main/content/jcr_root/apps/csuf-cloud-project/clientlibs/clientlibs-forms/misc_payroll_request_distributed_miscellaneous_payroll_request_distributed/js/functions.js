@@ -23,10 +23,16 @@ var userValue=myresponse.userId;
 workflow_initiator.value = userValue;
 logUser.value = userValue;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getOTSDUserID",
         data: {
             
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getOTSDUserID",
             userID: userValue
         },
         dataType: 'json',
@@ -757,9 +763,15 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
   var dept_id = DepartmentId.value;
   var user_ID = logUser.value;
   $.ajax({
-                                type: 'GET',
+                                /*type: 'GET',
                                 url: "/bin/getOTSDManagerUserId",
-								data:{userID:user_ID,deptid:dept_id},
+								data:{userID:user_ID,deptid:dept_id},*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "getOTSDManagerUserId",
+                                    userID:user_ID,deptid:dept_id
+                                },
                                 dataType: 'json',
 
                                 success: function(managerInforesult) {
@@ -810,9 +822,17 @@ function getPayrollAuthApproverData(deptId,division,fieldVal){
 	ManagerName.value = "";
 	ManagerEmailId.value = "";
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getPayrollTimekeeperDetails",
 		data: {
+			deptId: deptId,
+			division : division,
+			fieldVal:fieldVal
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getPayrollTimekeeperDetails",
 			deptId: deptId,
 			division : division,
 			fieldVal:fieldVal
@@ -889,9 +909,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -1141,9 +1168,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -1476,9 +1510,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -1728,9 +1769,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -1981,9 +2029,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -2235,9 +2290,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -2489,9 +2551,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -2721,9 +2790,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -2952,9 +3028,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -3187,9 +3270,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -3422,9 +3512,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -3671,9 +3768,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -3920,9 +4024,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -4172,9 +4283,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -4424,9 +4542,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -4675,9 +4800,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -4928,9 +5060,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -5180,9 +5319,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -5430,9 +5576,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -5682,9 +5835,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -5934,9 +6094,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -6186,9 +6353,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -6438,9 +6612,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -6690,9 +6871,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -6941,9 +7129,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -7190,9 +7385,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -7440,9 +7642,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -7690,9 +7899,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                  url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -7940,9 +8156,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -8190,9 +8413,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -8439,9 +8669,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getOTSDEmpID",
                 data: {
+                    cwid: cwid,
+                    userID: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getOTSDEmpID",
                     cwid: cwid,
                     userID: userID
                 },
@@ -8688,9 +8925,16 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
             var gifModal = document.getElementById('gifModal');
             gifModal.style.display = "block";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHourlyINTEmp",
                 data: {
+                    empId: cwid,
+                    userId: userID
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHourlyINTEmp",
                     empId: cwid,
                     userId: userID
                 },
@@ -9141,9 +9385,14 @@ misc_payroll_request_distributed_miscellaneous_payroll_request_distributed.gener
 if(StageIndicator.value === null){
   $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

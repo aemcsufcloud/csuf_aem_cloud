@@ -23,10 +23,16 @@ var userValue=myresponse.userId;
 logUser.value = userValue;
   //userValue ='nvadlakunta';
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getDockNoticeUserServlet",
         data: {
             
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getDockNoticeUserServlet",
             userID: userValue
         },
         dataType: 'json',
@@ -2040,9 +2046,15 @@ dock_notice_dock_notice.generated_TimeKeeper_init0 = function (scope) {
         with(scope) {
             if(StageIndicator.value === null){
 $.ajax({
-type: 'GET',
+/*type: 'GET',
   url:"/bin/getEvaluationFormData",
-  data: {action: "EMP_DETAILS"},
+  data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormData",
+    action: "EMP_DETAILS"
+},
   dataType: 'json',
   success: function(myresopnse) {
     var userValue = myresopnse[0].EMP_NAME;
@@ -2377,9 +2389,16 @@ if(StageIndicator.value === null && formSavedStatus.value !== "1"){
 if(HiddenCWIDFlag.value !== cwid){
        // alert("userID="+userID);
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getDockNoticeEmpServlet",
             data: {
+                cwid: cwid,
+              	userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getDockNoticeEmpServlet",
                 cwid: cwid,
               	userID : userID
             },
@@ -2763,9 +2782,14 @@ dock_notice_dock_notice.generated_checkbox1605078540600_valueCommit0 = function 
             SupervisorDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -2813,9 +2837,14 @@ dock_notice_dock_notice.generated_checkbox1598940697462_valueCommit0 = function 
             PayrollDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

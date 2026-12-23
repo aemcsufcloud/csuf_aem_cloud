@@ -148,9 +148,16 @@ if (StageIndicator.value === null) {
 
 function checkIfUserBelongsToGroup(userValue){
    $.ajax({
-      type: 'GET',
+      /*type: 'GET',
                 url: "/bin/checkTheUserIsAnAuthorizableMember",
                 data: {
+                    userId: userValue,
+                    groupId: "Titan-Card-Staff-Reviewers"
+                },*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+                    path: "checkTheUserIsAnAuthorizableMember",
                     userId: userValue,
                     groupId: "Titan-Card-Staff-Reviewers"
                 },
@@ -169,9 +176,16 @@ function checkIfUserBelongsToGroup(userValue){
 
 function getInitiatorDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
+            action: "STAFF_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTitanCardData",
             action: "STAFF_DETAILS",
             userID: userValue
         },
@@ -247,9 +261,16 @@ if (StageIndicator.value === null) {
 function getStudentDetails(cwidVal) {
   var result = "";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
+            action: "STUDENT_DETAILS_CWID_LOOKUP",
+            cwid: cwidVal
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTitanCardData",
             action: "STUDENT_DETAILS_CWID_LOOKUP",
             cwid: cwidVal
         },
@@ -286,9 +307,16 @@ function getStudentDetails(cwidVal) {
 function getFacultyDetails(cwidVal) {
   var result = "";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
+            action: "STAFF_DETAILS_CWID_LOOKUP",
+            cwid: cwidVal
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTitanCardData",
             action: "STAFF_DETAILS_CWID_LOOKUP",
             cwid: cwidVal
         },
@@ -342,9 +370,16 @@ if (StageIndicator.value === null) {
   
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
+            action: "STAFF_DETAILS_CWID_LOOKUP",
+            cwid: cwidVal
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTitanCardData",
             action: "STAFF_DETAILS_CWID_LOOKUP",
             cwid: cwidVal
         },
@@ -380,9 +415,16 @@ if (StageIndicator.value === null) {
 
  if(facultyCheck == "NoFacultyData" || facultyCheck === ""){
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
+            action: "STUDENT_DETAILS_CWID_LOOKUP",
+            cwid: cwidVal
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTitanCardData",
             action: "STUDENT_DETAILS_CWID_LOOKUP",
             cwid: cwidVal
         },
@@ -448,9 +490,16 @@ titan_card__faculty___student_form__titan_card__faculty___student_form_.generate
   }
     if (cwidVal !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getTitanCardData",
             data: {
+                action: "STAFF_DETAILS_CWID_LOOKUP",
+                cwid: cwidVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getTitanCardData",
                 action: "STAFF_DETAILS_CWID_LOOKUP",
                 cwid: cwidVal
             },
@@ -479,9 +528,16 @@ titan_card__faculty___student_form__titan_card__faculty___student_form_.generate
                 }
                 } else {
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getTitanCardData",
                         data: {
+                            action: "STUDENT_DETAILS_CWID_LOOKUP",
+                            cwid: cwidVal
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getTitanCardData",
                             action: "STUDENT_DETAILS_CWID_LOOKUP",
                             cwid: cwidVal
                         },

@@ -26,9 +26,15 @@ if (StageIndicator.value === null && formSavedStatus.value === null) {
              	workflow_initiator.value = userValue;
               
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getNewPositionStaffUserIDLookup",
                     data: {
+                        userID: userID
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getNewPositionStaffUserIDLookup",
                         userID: userID
                     },
                     dataType: 'json',
@@ -904,9 +910,16 @@ new_position_staff_new_position_description_staff.generated_EmplID_valueCommit0 
 		//var userId = 'jmccoy';
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getNewPositionStaffEmpoyeeIDLookup",
             data: {
+                cwid: empId,
+              userID:userId,
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getNewPositionStaffEmpoyeeIDLookup",
                 cwid: empId,
               userID:userId,
             },
@@ -1092,9 +1105,16 @@ if (StageIndicator.value === null || StageIndicator.value == "ToCompService") {
         resetVPDelegationRelatedFields();
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPositionNumberLookUp",
             data: {
+                positionNumber: positionNum,
+                unionCD: 'M80'
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPositionNumberLookUp",
                 positionNumber: positionNum,
                 unionCD: 'M80'
             },
@@ -1146,9 +1166,15 @@ function getHRCooDetailsForManagementSupervisor() {
         var departmentManagerUserId = HiddenManagementSupervisorUserId.value;
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getDeptCoordinatorForVP",
             data: {
+                userID: departmentManagerUserId
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getDeptCoordinatorForVP",
                 userID: departmentManagerUserId
             },
             dataType: 'json',
@@ -1178,9 +1204,15 @@ function getHRCooDetailsForAppropriateAdmin() {
         var adminUserId = HiddenAppropriateAdminUserId.value;
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getDeptCoordinatorForVP",
             data: {
+                userID: adminUserId
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getDeptCoordinatorForVP",
                 userID: adminUserId
             },
             dataType: 'json',
@@ -1325,9 +1357,15 @@ new_position_staff_new_position_description_staff.generated_managementSupervisor
       	}
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getUserDetailsForSearchFunctionality",
             data: {
+                lName: lastName				
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getUserDetailsForSearchFunctionality",
                 lName: lastName				
             },
             dataType: 'json',
@@ -1385,9 +1423,16 @@ new_position_staff_new_position_description_staff.generated_managementSupervisor
 	HrCOO_ManagementSupervisor.value = null;
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getUserDetailsForSearchFunctionality",
         data: {
+            fName: firstNameValue,
+            lName: lastNameValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getUserDetailsForSearchFunctionality",
             fName: firstNameValue,
             lName: lastNameValue
         },
@@ -1404,9 +1449,15 @@ new_position_staff_new_position_description_staff.generated_managementSupervisor
 
                 var mngmntSupervisorId = myresponse[0].USER_ID;
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getDeptCoordinatorForVP",
                     data: {
+                        userID: mngmntSupervisorId
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getDeptCoordinatorForVP",
                         userID: mngmntSupervisorId
                     },
                     dataType: 'json',
@@ -1479,9 +1530,15 @@ new_position_staff_new_position_description_staff.generated_departmentHeadLastNa
       	}
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getUserDetailsForSearchFunctionality",
             data: {
+                lName: lastName				
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getUserDetailsForSearchFunctionality",
                 lName: lastName				
             },
             dataType: 'json',
@@ -1539,9 +1596,16 @@ new_position_staff_new_position_description_staff.generated_DepartmentHeadNamesL
   
 	
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getUserDetailsForSearchFunctionality",
 		data: {
+				fName: firstNameValue,
+				lName: lastNameValue			
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+				path: "getUserDetailsForSearchFunctionality",
 				fName: firstNameValue,
 				lName: lastNameValue			
 		},
@@ -1560,9 +1624,15 @@ new_position_staff_new_position_description_staff.generated_DepartmentHeadNamesL
 				  var departmentHeadUserId = myresponse[0].USER_ID;
 				  
 				  $.ajax({
-						type: 'GET',
+						/*type: 'GET',
 						url: "/bin/getDeptCoordinatorForVP",
 						data: {
+								userID: departmentHeadUserId               	
+						},*/
+						url: window.location.origin + "/bin/fullertonProxy",
+						type: 'GET',
+						data: {
+								path: "getDeptCoordinatorForVP",
 								userID: departmentHeadUserId               	
 						},
 						dataType: 'json',
@@ -1642,9 +1712,15 @@ new_position_staff_new_position_description_staff.generated_appropriateAdminLast
       	}
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getUserDetailsForSearchFunctionality",
             data: {
+                lName: lastName				
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getUserDetailsForSearchFunctionality",
                 lName: lastName				
             },
             dataType: 'json',
@@ -1706,9 +1782,16 @@ new_position_staff_new_position_description_staff.generated_appropriateAdminName
     }
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getUserDetailsForSearchFunctionality",
         data: {
+            fName: firstNameValue,
+            lName: lastNameValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getUserDetailsForSearchFunctionality",
             fName: firstNameValue,
             lName: lastNameValue
         },
@@ -1726,9 +1809,15 @@ new_position_staff_new_position_description_staff.generated_appropriateAdminName
                 var adminId = myresponse[0].USER_ID;
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getDeptCoordinatorForVP",
                     data: {
+                        userID: adminId
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getDeptCoordinatorForVP",
                         userID: adminId
                     },
                     dataType: 'json',
@@ -2629,9 +2718,15 @@ new_position_staff_new_position_description_staff.generated_ManagerID_valueCommi
 	var managerId = this.value;
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getManagerIDLookUp",
 		data: {
+			managerID: managerId
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getManagerIDLookUp",
 			managerID: managerId
 		},
 		dataType: 'json',
@@ -2775,9 +2870,15 @@ new_position_staff_new_position_description_staff.generated__valueCommit0 = func
 	var managerId = this.value;
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getManagerIDLookUp",
 		data: {
+			managerID: managerId
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getManagerIDLookUp",
 			managerID: managerId
 		},
 		dataType: 'json',

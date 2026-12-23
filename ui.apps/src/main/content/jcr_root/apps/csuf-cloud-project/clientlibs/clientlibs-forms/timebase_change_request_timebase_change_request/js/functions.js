@@ -25,10 +25,17 @@ if(StageIndicator.value === null && formSavedStatus.value === null){
 				workflow_initiator.value = userValue;
 
 				$.ajax({
-				 type: 'GET',
+				 /*type: 'GET',
 						url: "/bin/geTimebaseUserDetails",
 						data: {
 							
+						   userId: userValue
+						  //userID: 'nvadlakunta'
+						},*/
+				 url: window.location.origin + "/bin/fullertonProxy",
+				 type: 'GET',
+				 data: {
+						   path: "geTimebaseUserDetails",
 						   userId: userValue
 						  //userID: 'nvadlakunta'
 						},
@@ -827,9 +834,17 @@ timebase_change_request_timebase_change_request.generated_EmplID_valueCommit0 = 
 		gifModal.style.display = "block";
 
 		$.ajax({
-		 type: 'GET',
+		 /*type: 'GET',
 				url: "/bin/geTimebaseEmpDetails",
 				data: {
+					cwid: cwidVal,
+				   userId: userValue,
+				  //userID: 'nvadlakunta'
+				},*/
+		 url: window.location.origin + "/bin/fullertonProxy",
+		 type: 'GET',
+		 data: {
+					path: "geTimebaseEmpDetails",
 					cwid: cwidVal,
 				   userId: userValue,
 				  //userID: 'nvadlakunta'
@@ -1139,9 +1154,15 @@ timebase_change_request_timebase_change_request.generated_appropriateAdminLastNa
       	}
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getUserDetailsForSearchFunctionality",
             data: {
+                lName: lastName				
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getUserDetailsForSearchFunctionality",
                 lName: lastName				
             },
             dataType: 'json',
@@ -1197,9 +1218,16 @@ timebase_change_request_timebase_change_request.generated_appropriateAdminNameLi
   		var lastNameValue = lastName[1];
   		
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getUserDetailsForSearchFunctionality",
             data: {
+              		fName: firstNameValue,
+                	lName: lastNameValue			
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+              		path: "getUserDetailsForSearchFunctionality",
               		fName: firstNameValue,
                 	lName: lastNameValue			
             },
@@ -1744,10 +1772,19 @@ if(StageIndicator.value === null && formSavedStatus.value === null){
 
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
 
         url: "/bin/geTimebaseManagerAdmin",
         data: {
+           // deptid: deptIdVal,
+            cwid: empIdVal,
+            //union_cd: cbidVal
+
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+           path: "geTimebaseManagerAdmin",
            // deptid: deptIdVal,
             cwid: empIdVal,
             //union_cd: cbidVal
@@ -1814,10 +1851,18 @@ timebase_change_request_timebase_change_request.generated_DivisionID_valueCommit
   
 $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
 url:"/bin/getEvaluationFormData",
   data: {
+                division: divisionVal,
+    			action:"HR_COO_DATA"
+                
+            },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+                path: "getEvaluationFormData",
                 division: divisionVal,
     			action:"HR_COO_DATA"
                 

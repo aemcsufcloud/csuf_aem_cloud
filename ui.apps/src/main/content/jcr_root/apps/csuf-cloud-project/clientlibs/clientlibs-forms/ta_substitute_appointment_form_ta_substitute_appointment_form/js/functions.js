@@ -381,10 +381,16 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_guideRoo
 
                 $.ajax({
 
-                    type: 'GET',
+                    /*type: 'GET',
 
                     url: "/bin/getEvaluationFormData",
                     data: {
+                        action: "EMP_DETAILS"
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getEvaluationFormData",
                         action: "EMP_DETAILS"
                     },
                     dataType: 'json',
@@ -439,9 +445,17 @@ if (StageIndicator.value === null && formSavedStatus.value !== "1") {
         var gifModal = document.getElementById('gifModal');
         gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getTASubstituteFacultyData",
             data: {
+                action: "TASUBSTITUTE_USER_DATA",
+                cwid: cwid,
+                userID: userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getTASubstituteFacultyData",
                 action: "TASUBSTITUTE_USER_DATA",
                 cwid: cwid,
                 userID: userID
@@ -638,9 +652,16 @@ function getChairDeanDetails(deptId){
 	
 	$.ajax({
 
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getSubstitudeFacultyAppointmentData",
 		data: {
+			deptID: deptIdValue,
+			action: 'CHAIRDEANDETAILS'
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getSubstitudeFacultyAppointmentData",
 			deptID: deptIdValue,
 			action: 'CHAIRDEANDETAILS'
 		},
@@ -672,9 +693,16 @@ if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
   
   
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTASubstituteFacultyData",
         data: {
+            action: "TASUBSTITUTE_DEAN_DATA",
+            college: college
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTASubstituteFacultyData",
             action: "TASUBSTITUTE_DEAN_DATA",
             college: college
         },
@@ -764,9 +792,16 @@ if (StageIndicator.value === null) {
         var gifModal = document.getElementById('gifModal');
         gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getSubstituteFacultyData",
             data: {
+                action: "SUB_FACULTY_POSITION_LOOKUP",
+                position_nbr: posNo
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getSubstituteFacultyData",
                 action: "SUB_FACULTY_POSITION_LOOKUP",
                 position_nbr: posNo
             },
@@ -826,9 +861,16 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_CMSPosNo
     if (posNo !== null) {
         
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getSubstituteFacultyData",
             data: {
+                action: "SUB_FACULTY_POSITION_LOOKUP",
+                position_nbr: posNo
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getSubstituteFacultyData",
                 action: "SUB_FACULTY_POSITION_LOOKUP",
                 position_nbr: posNo
             },
@@ -876,9 +918,16 @@ function getChairDeanDetails(deptId){
 	
 	$.ajax({
 
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getSubstitudeFacultyAppointmentData",
 		data: {
+			deptID: deptIdValue,
+			action: 'CHAIRDEANDETAILS'
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getSubstitudeFacultyAppointmentData",
 			deptID: deptIdValue,
 			action: 'CHAIRDEANDETAILS'
 		},
@@ -905,9 +954,16 @@ function getDean(college){
   
   
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTASubstituteFacultyData",
         data: {
+            action: "TASUBSTITUTE_DEAN_DATA",
+            college: college
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTASubstituteFacultyData",
             action: "TASUBSTITUTE_DEAN_DATA",
             college: college
         },
@@ -970,9 +1026,16 @@ if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
   	var dept = this.value;
   
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTASubstituteFacultyData",
         data: {
+            action: "TASUBSTITUTE_CHAIR_DATA",
+            dept: dept
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTASubstituteFacultyData",
             action: "TASUBSTITUTE_CHAIR_DATA",
             dept: dept
         },
@@ -1054,9 +1117,16 @@ if ((StageIndicator.value === null) || (StageIndicator.value == "ToRequestor")) 
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -1106,9 +1176,16 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_Optional
         OptionalReviewerName.value = approverName;
         //BudgetAnalystName_1.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -1135,9 +1212,16 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === null) {
         if (approverEmplId !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: approverEmplId
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
                 },
@@ -1362,10 +1446,16 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_PayrollC
             PayrollDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1401,8 +1491,13 @@ if(this.value == 1){
 
         $.ajax({
 
+            /*type: 'GET',
+            url: "/bin/getLoggedInUserDetailsFromDB",*/
+            url: window.location.origin + "/bin/fullertonProxy",
             type: 'GET',
-            url: "/bin/getLoggedInUserDetailsFromDB",
+            data: {
+                path: "getLoggedInUserDetailsFromDB"
+            },
             dataType: 'json',
           
             success: function(myresopnse) {
@@ -1459,9 +1554,14 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_HRCB_val
 
         $.ajax({
 
-            type: 'GET',
+            /*type: 'GET',
 
-            url: "/bin/getLoggedInUserDetailsFromDB",
+            url: "/bin/getLoggedInUserDetailsFromDB",*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getLoggedInUserDetailsFromDB"
+            },
             dataType: 'json',
             success: function(myresopnse) {               
                 ReviewedBySign.value = myresopnse[0].FULL_NAME;
@@ -1517,9 +1617,14 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_DeanCB_v
             DeanDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1584,9 +1689,14 @@ if (this.value == "0") {
             ChairDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1683,9 +1793,14 @@ if (this.value == "0") {
             ReqDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

@@ -235,9 +235,16 @@ if (StageIndicator.value === null) {
                     var cwidVal = CWID.value;
 
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getFERPData",
                         data: {
+                            cwid: cwidVal,
+                            action: "FERP_CWID_DATA"
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getFERPData",
                             cwid: cwidVal,
                             action: "FERP_CWID_DATA"
                         },
@@ -428,9 +435,16 @@ if (StageIndicator.value === null) {
 }
 function getDeanData(college){
    $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getPreRetirementData",
                         data: {
+                            fulCollege: college,
+                            action: "PR_DEAN_DATA"
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getPreRetirementData",
                             fulCollege: college,
                             action: "PR_DEAN_DATA"
                         },
@@ -544,9 +558,16 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
         with(scope) {
             if((StageIndicator.value === null || StageIndicator.value == "ToRequestor") && this.value !== null){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getPreRetirementData",
     data: {
+        action: "AHR_SEARCH_DEPT",
+        searchInput: this.value
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getPreRetirementData",
         action: "AHR_SEARCH_DEPT",
         searchInput: this.value
     },
@@ -1202,9 +1223,15 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
             if(StageIndicator.value === null || StageIndicator.value == "ToRequestor"){
   var dept_id = this.value;
   $.ajax({
-                                type: 'GET',
+                                /*type: 'GET',
                                 url: "/bin/getChairDeanInfo",
-								data:{dept_id:dept_id},
+								data:{dept_id:dept_id},*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "getChairDeanInfo",
+                                    dept_id:dept_id
+                                },
                                 dataType: 'json',
 
                                 success: function(chairInfoResult) {
@@ -1241,10 +1268,16 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
        debugger;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1272,9 +1305,16 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
         with(scope) {
             if(StageIndicator.value == "ToRequestor" || StageIndicator.value === null){ 
 $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getPreRetirementData",
                         data: {
+                            fulCollege: this.value,
+                            action: "PR_DEAN_DATA"
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getPreRetirementData",
                             fulCollege: this.value,
                             action: "PR_DEAN_DATA"
                         },
@@ -1307,10 +1347,16 @@ if (this.value == 1) {
             AHRDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1359,10 +1405,16 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
             VPAADate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1412,10 +1464,16 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
             DeanDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1464,10 +1522,16 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
             ChairDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1517,10 +1581,16 @@ faculty_early_retirement_program_faculty_early_retirement_program_request.genera
             FacultyMemDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1570,10 +1640,16 @@ if (this.value == 1) {
             DeptCooDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;

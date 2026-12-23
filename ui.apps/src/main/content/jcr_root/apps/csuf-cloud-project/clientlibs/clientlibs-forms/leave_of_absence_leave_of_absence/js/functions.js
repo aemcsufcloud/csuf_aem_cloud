@@ -439,9 +439,15 @@ function getLOADetails() {
 
                 $.ajax({
 
-                    type: 'GET',
+                    /*type: 'GET',
                     url: '/bin/leaveOfAbsenceUserLookUp',
                     data: {
+                        userID: userValue
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "leaveOfAbsenceUserLookUp",
                         userID: userValue
                     },
 
@@ -672,9 +678,16 @@ function getLOADetails() {
 
 function getChairData(deptId){ 
 $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFARData",
         data: {
+            action: "FAR_CHAIR_DEAN_DATA",
+            depID: deptId
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFARData",
             action: "FAR_CHAIR_DEAN_DATA",
             depID: deptId
         },
@@ -802,9 +815,15 @@ if(StageIndicator.value === null){
 
 		$.ajax({
 
-			type: 'GET', 
+			/*type: 'GET', 
 			url: '/bin/leaveOfAbsenceCWIDLookUp', 
 			data: {
+				cwid: userValue
+			},*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+				path: "leaveOfAbsenceCWIDLookUp",
 				cwid: userValue
 			},
 

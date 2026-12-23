@@ -968,9 +968,15 @@ hr_access_request_hr_access_request_form.generated_guideRootPanel_init2 = functi
         with(scope) {
             if(StageIndicator.value === null){
 $.ajax({
-          type: 'GET',
+          /*type: 'GET',
           url:"/bin/getEvaluationFormData",
-          data: {action: "EMP_DETAILS"},
+          data: {action: "EMP_DETAILS"},*/
+          url: window.location.origin + "/bin/fullertonProxy",
+          type: 'GET',
+          data: {
+              path: "getEvaluationFormData",
+              action: "EMP_DETAILS"
+          },
           dataType: 'json',
           success: function(myresopnse) {
             var userValue = myresopnse[0].EMP_NAME;
@@ -1300,9 +1306,16 @@ ManagerEmail.value = "";
                     var cwidVal = CWID.value;
 				    
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getFinancialARFData",
                         data: {
+                            cwid: cwidVal,
+                            action: "FS_EMP_DATA"
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getFinancialARFData",
                             cwid: cwidVal,
                             action: "FS_EMP_DATA"
                         },
@@ -3235,9 +3248,18 @@ var distrubetRolesArray = ["Student Appointment Processing", "Receives Confirmat
     if (this.value == 2) {
         SelectButton.enabled = false;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFinancialARFData",
             data: {
+                dept: "HR Central Roles",
+                section: "HR_CR",
+                status: "Yes",
+                action: "ARF_ROLE"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFinancialARFData",
                 dept: "HR Central Roles",
                 section: "HR_CR",
                 status: "Yes",
@@ -3554,9 +3576,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -3783,9 +3812,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },

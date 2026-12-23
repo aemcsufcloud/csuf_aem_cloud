@@ -57,9 +57,16 @@ success: function(myresopnse){
       LogUser.value = userValue;
 
   $.ajax({
-type: 'GET', 
+/*type: 'GET', 
 url:"/bin/checkTheUserIsAnAuthorizableMember",
 data: {
+userId: userValue,
+  groupId : "Fee-Waiver-Reviewers"
+ },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+path: "checkTheUserIsAnAuthorizableMember",
 userId: userValue,
   groupId : "Fee-Waiver-Reviewers"
  },
@@ -79,10 +86,16 @@ success: function(userDetails){
         empID.enabled = false;
         }
           $.ajax({
-                  type: 'GET',
+                  /*type: 'GET',
                   url: "/bin/getDependentFeeWaiverUserLookUp",
 
                   data: {
+                      userID: userValue
+                  },*/
+                  url: window.location.origin + "/bin/fullertonProxy",
+                  type: 'GET',
+                  data: {
+                      path: "getDependentFeeWaiverUserLookUp",
                       userID: userValue
                   },
                   dataType: 'json',
@@ -424,10 +437,16 @@ success: function(myresopnse){
       //LogUser.value = userValue;
 
           $.ajax({
-                  type: 'GET',
+                  /*type: 'GET',
                   url: "/bin/getDependentFeeWaiverUserLookUp",
 
                   data: {
+                      userID: userValue
+                  },*/
+                  url: window.location.origin + "/bin/fullertonProxy",
+                  type: 'GET',
+                  data: {
+                      path: "getDependentFeeWaiverUserLookUp",
                       userID: userValue
                   },
                   dataType: 'json',
@@ -786,9 +805,16 @@ success: function(myresopnse){
       LogUser.value = userValue;
 
   $.ajax({
-type: 'GET', 
+/*type: 'GET', 
 url:"/bin/checkTheUserIsAnAuthorizableMember",
 data: {
+userId: userValue,
+  groupId : "Fee-Waiver-Reviewers"
+ },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+path: "checkTheUserIsAnAuthorizableMember",
 userId: userValue,
   groupId : "Fee-Waiver-Reviewers"
  },
@@ -2435,9 +2461,16 @@ if (StageIndicator.value === null) {
                 var gifModal = document.getElementById('gifModal');
                 gifModal.style.display = "block";
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/checkTheUserIsAnAuthorizableMember",
                     data: {
+                        userId: LogUser.value,
+                        groupId: "Fee-Waiver-Reviewers"
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "checkTheUserIsAnAuthorizableMember",
                         userId: LogUser.value,
                         groupId: "Fee-Waiver-Reviewers"
                     },
@@ -2874,9 +2907,16 @@ dependent_fee_waiver_dependent_fee_waiver_application.generated_empID_valueCommi
                 var gifModal = document.getElementById('gifModal');
                 gifModal.style.display = "block";
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/checkTheUserIsAnAuthorizableMember",
                     data: {
+                        userId: LogUser.value,
+                        groupId: "Fee-Waiver-Reviewers"
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "checkTheUserIsAnAuthorizableMember",
                         userId: LogUser.value,
                         groupId: "Fee-Waiver-Reviewers"
                     },
@@ -2902,12 +2942,18 @@ dependent_fee_waiver_dependent_fee_waiver_application.generated_empID_valueCommi
                             }
                             $.ajax({
 
-                                type: 'GET',
+                                /*type: 'GET',
 
                                 url: "/bin/getDependentFeeWaiverEmpLookUp",
 
 
                                 data: {
+                                    cwid: EmpId
+                                },*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "getDependentFeeWaiverEmpLookUp",
                                     cwid: EmpId
                                 },
 
@@ -3395,12 +3441,19 @@ gifModal.style.display = "block";
 
 $.ajax({
 
-   type: 'GET',
+   /*type: 'GET',
 
       	url: "/bin/getDependentFeeWaiverApplicantLookUp",
       
       
       data:  {
+        	 cwid: EmpId,
+        	 applicantFirstName: applicantName
+      },*/
+   url: window.location.origin + "/bin/fullertonProxy",
+   type: 'GET',
+   data: {
+        	 path: "getDependentFeeWaiverApplicantLookUp",
         	 cwid: EmpId,
         	 applicantFirstName: applicantName
       },
@@ -3471,12 +3524,19 @@ dependent_fee_waiver_dependent_fee_waiver_application.generated_applicantFirstNa
 debugger;
     $.ajax({
 
-        type: 'GET',
+        /*type: 'GET',
 
         url: "/bin/getDependentFeeWaiverApplicantLookUp",
 
 
         data: {
+            cwid: EmpId,
+            applicantFirstName: applicantName
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getDependentFeeWaiverApplicantLookUp",
             cwid: EmpId,
             applicantFirstName: applicantName
         },
@@ -3742,11 +3802,18 @@ dependent_fee_waiver_dependent_fee_waiver_application.generated_dependentAddress
       
         $.ajax({
 
-           type: 'GET',
+           /*type: 'GET',
 
               	url: "/bin/getDependentFeeWaiverApplicantLookUp",             
               
               data:  {
+                	 cwid: EmpId,
+                	 applicantFirstName: applicantName
+              },*/
+           url: window.location.origin + "/bin/fullertonProxy",
+           type: 'GET',
+           data: {
+                	 path: "getDependentFeeWaiverApplicantLookUp",
                 	 cwid: EmpId,
                 	 applicantFirstName: applicantName
               },
@@ -4135,9 +4202,14 @@ EmployeeSignature.enabled = false;
             EmployeeSignature.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -4233,9 +4305,14 @@ EmployeeSignature.enabled = false;
             EmployeeSignature.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -4471,9 +4548,14 @@ debugger;
             hrSignature.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

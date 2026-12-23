@@ -179,9 +179,15 @@ $.ajax({
       	//userID = "jluzzi";
       //debugger;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getSplConsultantUserDetails",
             data: {
+                userId: userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getSplConsultantUserDetails",
                 userId: userID
             },
             dataType: 'json',
@@ -664,9 +670,17 @@ function getPayrollTimekeeperData(deptId,division,fieldVal){
         TimekeeperEmailId.value = "";
         TimekeeperName.value = "";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPayrollTimekeeperDetails",
             data: {
+                deptId: deptId,
+              	division : division,
+				fieldVal:fieldVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPayrollTimekeeperDetails",
                 deptId: deptId,
               	division : division,
 				fieldVal:fieldVal
@@ -1279,9 +1293,17 @@ function getPayrollTimekeeperData(deptId, division, fieldVal) {
         TimekeeperEmailId.value = "";
         TimekeeperName.value = "";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPayrollTimekeeperDetails",
             data: {
+                deptId: deptId,
+                division: division,
+                fieldVal: fieldVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPayrollTimekeeperDetails",
                 deptId: deptId,
                 division: division,
                 fieldVal: fieldVal
@@ -1404,9 +1426,16 @@ $.ajax({
 
             } else {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getSplConsultantEmp",
             data: {
+                empId : empId,
+                userId: userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getSplConsultantEmp",
                 empId : empId,
                 userId: userID
             },

@@ -113,9 +113,15 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_gui
         with(scope) {
             if (StageIndicator.value === null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getEvaluationFormData",
         data: {
+            action: "EMP_DETAILS"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getEvaluationFormData",
             action: "EMP_DETAILS"
         },
         dataType: 'json',
@@ -206,9 +212,16 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
 
 function getData(cwid){
    $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPilotSummerWorkSchedule",
         data: {
+            action: "EMPLOYEE_CWID_LOOKUP",
+            cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPilotSummerWorkSchedule",
             action: "EMPLOYEE_CWID_LOOKUP",
             cwid: cwid
         },
@@ -473,9 +486,16 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
     var cwid = this.value;
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPilotSummerWorkSchedule",
         data: {
+            action: "EMPLOYEE_CWID_LOOKUP_CHRSID_UPDATED",
+            cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPilotSummerWorkSchedule",
             action: "EMPLOYEE_CWID_LOOKUP_CHRSID_UPDATED",
             cwid: cwid
         },
@@ -766,9 +786,16 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Cwi
     var cwid = this.value;
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPilotSummerWorkSchedule",
         data: {
+            action: "EMPLOYEE_CWID_LOOKUP",
+            cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPilotSummerWorkSchedule",
             action: "EMPLOYEE_CWID_LOOKUP",
             cwid: cwid
         },
@@ -1033,9 +1060,16 @@ if (StageIndicator.value === null) {
     var cwid = this.value;
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getEvaluationFormData",
         data: {
+            action: "EMP_DETAILS_CWID",
+            cwid: cwid
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getEvaluationFormData",
             action: "EMP_DETAILS_CWID",
             cwid: cwid
         },
@@ -1395,9 +1429,15 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Man
     if (this.value == 1) {
         var uservalue;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                action: "EMP_DETAILS"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 action: "EMP_DETAILS"
             },
             dataType: 'json',
@@ -1475,9 +1515,15 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
     if (this.value == 1) {
         var uservalue;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                action: "EMP_DETAILS"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 action: "EMP_DETAILS"
             },
             dataType: 'json',
@@ -1541,9 +1587,16 @@ work_schedule_request_pilot_summer_9_80_work_schedule_request_form.generated_Emp
     if (this.value !== null) {
         var divisionVal = this.value;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                division: divisionVal,
+                action: "HR_COO_DATA"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 division: divisionVal,
                 action: "HR_COO_DATA"
             },

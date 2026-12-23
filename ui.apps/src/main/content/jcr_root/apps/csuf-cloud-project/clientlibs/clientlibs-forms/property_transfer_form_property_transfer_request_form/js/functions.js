@@ -25,9 +25,16 @@ property_transfer_form_property_transfer_request_form.generated_guideRootPanel_i
 
 function getEmployeeData(userValue){
   $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getPropertTransferRequestFormData",
     data: {
+        action: "CURRENT_CUSTODIAN_USERID_LOOKUP",
+        userID: userValue
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getPropertTransferRequestFormData",
         action: "CURRENT_CUSTODIAN_USERID_LOOKUP",
         userID: userValue
     },
@@ -73,9 +80,15 @@ property_transfer_form_property_transfer_request_form.generated_guideRootPanel_i
             if (StageIndicator.value === null) {
  //if (StageIndicator.value === null || (StageIndicator.value == "ToInitiator") ) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPropertTransferRequestFormData",
         data: {
+            action: "DEPARTMENT_LOOKUP"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPropertTransferRequestFormData",
             action: "DEPARTMENT_LOOKUP"
         },
         dataType: 'json',
@@ -290,9 +303,16 @@ if (StageIndicator.value === null) {
 
 function getEmployeeData(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPropertTransferRequestFormData",
         data: {
+            action: "CURRENT_CUSTODIAN_USERID_LOOKUP",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPropertTransferRequestFormData",
             action: "CURRENT_CUSTODIAN_USERID_LOOKUP",
             userID: userValue
         },
@@ -608,10 +628,17 @@ if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === 
                     var cwid = CWID.value;
 
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getSubstituteFacultyData",
                         data: {
+                            action: "SUB_FACULTY_CWID_LOOKUP",
+                            cwid: cwid
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getSubstituteFacultyData",
                             action: "SUB_FACULTY_CWID_LOOKUP",
                             cwid: cwid
                         },
@@ -844,10 +871,18 @@ function getAssetCoData(division, deptId) {
     var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/propertyManagementServlet",
 
         data: {
+            action: 'DEPT_ASSET_CO_DATA',
+            division: division,
+            deptId: deptId
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "propertyManagementServlet",
             action: 'DEPT_ASSET_CO_DATA',
             division: division,
             deptId: deptId
@@ -879,10 +914,18 @@ function getAssetCoData(division, deptId) {
     //  var divisionID = "10237";
     //var deptID = "10247";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/propertyManagementServlet",
 
         data: {
+            action: 'DEPT_ASSET_CO_DATA',
+            division: division,
+            deptId: deptId
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "propertyManagementServlet",
             action: 'DEPT_ASSET_CO_DATA',
             division: division,
             deptId: deptId
@@ -911,10 +954,17 @@ function getAddminData(division) {
     gifModal.style.display = "block";
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/propertyManagementServlet",
 
         data: {
+            action: 'DEPT_ADMIN_DATA',
+            division: division
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "propertyManagementServlet",
             action: 'DEPT_ADMIN_DATA',
             division: division
         },
@@ -970,10 +1020,17 @@ function getAddminData(division){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ADMIN_DATA', 
+          division: division
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ADMIN_DATA', 
           division: division
 		},
@@ -1028,10 +1085,18 @@ function getAssetCoData(division,deptId){
 	var gifModal = document.getElementById('gifModal');
 	gifModal.style.display = "block";
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ASSET_CO_DATA',
+            division: division,
+			deptId: deptId
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ASSET_CO_DATA',
             division: division,
 			deptId: deptId
@@ -1083,10 +1148,18 @@ function getAssetCoData(division,deptId){
   //  var divisionID = "10237";
    //var deptID = "10247";
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ASSET_CO_DATA',
+            division: division,
+			deptId: deptId
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ASSET_CO_DATA',
             division: division,
 			deptId: deptId
@@ -1217,9 +1290,16 @@ property_transfer_form_property_transfer_request_form.generated_PropertyTagandSe
 if(StageIndicator.value === null || StageIndicator.value == "ToInitiator"){
 var assetID = this.value; 
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getAssetManagementPropertyAssetData",
     data: {
+        action: "ASSET_API_LOOKUP",
+        assetId: assetID
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getAssetManagementPropertyAssetData",
         action: "ASSET_API_LOOKUP",
         assetId: assetID
     },
@@ -1289,9 +1369,16 @@ if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === 
   
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/propertyManagementServlet",
         data: {
+            action: "ASSET_DETAILS",
+            tagNumber: assetID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "propertyManagementServlet",
             action: "ASSET_DETAILS",
             tagNumber: assetID
         },
@@ -1324,9 +1411,16 @@ if ((StageIndicator.value === null && AssetManagementSignaturePanel.visible === 
             } else if (response.length === 0 || (Description.value === "") || (CurrentLocation.value === "")) {
                 // If response is empty and other details are empty, then
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getAssetManagementPropertyAssetData",
                     data: {
+                        action: "ASSET_API_LOOKUP",
+                        assetId: assetID
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getAssetManagementPropertyAssetData",
                         action: "ASSET_API_LOOKUP",
                         assetId: assetID
                     },
@@ -1484,9 +1578,16 @@ property_transfer_form_property_transfer_request_form.generated_TTDepartment_val
       }
     }
     $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getPropertTransferRequestFormData",
     data: {
+        action: "NEW_CUSTODIAN_LOOKUP",
+        deptID: deptId
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getPropertTransferRequestFormData",
         action: "NEW_CUSTODIAN_LOOKUP",
         deptID: deptId
     },
@@ -1746,9 +1847,15 @@ if (StageIndicator.value === "ToDepartmentAssetCoordinator") {
        if (DepartmentAssetCoordinatorSignatureDate.value === null) {           
             DepartmentAssetCoordinatorSignatureDate.enabled = false;
 		$.ajax({
-			type: 'GET',
+			/*type: 'GET',
 			url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+			    path: "getEvaluationFormData",
+			    action: "EMP_DETAILS"
+			},
 			dataType: 'json',
 			success: function(myresopnse) {
 				var userValue = myresopnse[0].EMP_NAME;
@@ -1823,9 +1930,15 @@ if (StageIndicator.value === "ToDepartmentAdministrator") {
             DepartmentAdministratorSignatureDate.enabled = false;
 
 		$.ajax({
-			type: 'GET',
+			/*type: 'GET',
 			url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+			    path: "getEvaluationFormData",
+			    action: "EMP_DETAILS"
+			},
 			dataType: 'json',
 			success: function(myresponse) {
 				var userValue =  myresponse[0].EMP_NAME;

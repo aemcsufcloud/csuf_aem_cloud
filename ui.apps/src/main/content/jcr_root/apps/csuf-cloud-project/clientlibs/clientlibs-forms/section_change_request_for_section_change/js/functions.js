@@ -53,10 +53,18 @@ if (StageIndicator.value === null) {
             }
 
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/sectionChangeServlet",
 
                 data: {
+                    STUDENT_USERID: userValue,
+                    tableName:tableName,
+                    action: "SECTION_CHANGE_DATA"
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "sectionChangeServlet",
                     STUDENT_USERID: userValue,
                     tableName:tableName,
                     action: "SECTION_CHANGE_DATA"
@@ -325,10 +333,18 @@ section_change_request_for_section_change.generated_DeptCourse_Add_valueCommit0 
     term = "2267";
     gifModal.style.display = "none";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/sectionChangeServlet",
 
         data: {
+            CRSE_NAME: courseName,
+            STRM: term,
+            action: "SECTION_CHANGE_ADD_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "sectionChangeServlet",
             CRSE_NAME: courseName,
             STRM: term,
             action: "SECTION_CHANGE_ADD_DATA"
@@ -420,10 +436,18 @@ section_change_request_for_section_change.generated_Schedule_Add_valueCommit0 = 
     term = "2225";
     gifModal.style.display = "none";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/sectionChangeServlet",
 
         data: {
+            CLASS_NBR: classNo,
+            STRM: term,
+            action: "SECTION_CHANGE_ADD_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "sectionChangeServlet",
             CLASS_NBR: classNo,
             STRM: term,
             action: "SECTION_CHANGE_ADD_DATA"

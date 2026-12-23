@@ -170,9 +170,15 @@ $.ajax({
      	workflow_initiator.value = userValue;      	
      
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getHourlyINTUser",
             data: {
+                userId: userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getHourlyINTUser",
                 userId: userID
             },
             dataType: 'json',
@@ -652,9 +658,17 @@ function getPayrollTimekeeperData(deptId,division,fieldVal){
         TimekeeperEmailId.value = "";
         TimekeeperName.value = "";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPayrollTimekeeperDetails",
             data: {
+                deptId: deptId,
+              	division : division,
+				fieldVal:fieldVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPayrollTimekeeperDetails",
                 deptId: deptId,
               	division : division,
 				fieldVal:fieldVal
@@ -1262,9 +1276,17 @@ function getPayrollTimekeeperData(deptId, division, fieldVal) {
         TimekeeperEmailId.value = "";
         TimekeeperName.value = "";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPayrollTimekeeperDetails",
             data: {
+                deptId: deptId,
+                division: division,
+                fieldVal: fieldVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPayrollTimekeeperDetails",
                 deptId: deptId,
                 division: division,
                 fieldVal: fieldVal
@@ -1393,9 +1415,16 @@ $.ajax({
 
             } else {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getHourlyINTEmp",
             data: {
+                empId : empId,
+                userId: userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getHourlyINTEmp",
                 empId : empId,
                 userId: userID
             },

@@ -31,9 +31,15 @@ $.ajax({
         var userID = userValue;
       	workflow_initiator.value = userValue;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getDomesticPartnerEmpDetails",
             data: {
+                userId: userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getDomesticPartnerEmpDetails",
                 userId: userID
             },
             dataType: 'json',

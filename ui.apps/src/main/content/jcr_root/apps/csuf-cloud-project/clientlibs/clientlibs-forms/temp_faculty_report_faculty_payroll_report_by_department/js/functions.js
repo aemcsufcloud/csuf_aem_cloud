@@ -96,9 +96,15 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_guideRootPane
                    workflow_initiator.value = userValue;
                 }
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getTempFacultyDeptData",
                     data: {
+                        user_id: userValue
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getTempFacultyDeptData",
                         user_id: userValue
                     },
                     dataType: 'json',
@@ -126,8 +132,13 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_guideRootPane
                                }
 						} 
                             $.ajax({
+                                /*type: 'GET',
+                                url: "/bin/getTempFacultyJobcode",*/
+                                url: window.location.origin + "/bin/fullertonProxy",
                                 type: 'GET',
-                                url: "/bin/getTempFacultyJobcode",
+                                data: {
+                                    path: "getTempFacultyJobcode"
+                                },
 
                                 dataType: 'json',
 
@@ -188,9 +199,15 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_Department_va
   debugger;
   var dept_id = (Department.value).substring(0,5);
   $.ajax({
-                                type: 'GET',
+                                /*type: 'GET',
                                 url: "/bin/getTempFacultyChairInfo",
-								data:{dept_id:dept_id},
+								data:{dept_id:dept_id},*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "getTempFacultyChairInfo",
+                                    dept_id:dept_id
+                                },
                                 dataType: 'json',
 
                                 success: function(chairInfoResult) {
@@ -220,8 +237,13 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_JobCode_init0
         with(scope) {
             if(StageIndicator.value !== null && FormSavedStatus.value !== "1"){
 $.ajax({
+    /*type: 'GET',
+    url: "/bin/getTempFacultyJobcode",*/
+    url: window.location.origin + "/bin/fullertonProxy",
     type: 'GET',
-    url: "/bin/getTempFacultyJobcode",
+    data: {
+        path: "getTempFacultyJobcode"
+    },
 
     dataType: 'json',
 
@@ -393,10 +415,20 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_SearchRecords
 		var empId = "";
       
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getTempFacultyPayrollData",
 
             data: {
+                job_code: job_code,
+                dept_id: dept_id,
+                from_dt: from_dt,
+                through_dt: through_dt,
+				emp_id:empId
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getTempFacultyPayrollData",
                 job_code: job_code,
                 dept_id: dept_id,
                 from_dt: from_dt,
@@ -544,10 +576,19 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_InformationTa
         var through_dt = ThroughDate.value;
  alert("insd");
 $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getTempFacultyPayrollData",
 
             data: {
+                job_code: job_code,
+                dept_id: dept_id,
+                from_dt: from_dt,
+                through_dt: through_dt
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getTempFacultyPayrollData",
                 job_code: job_code,
                 dept_id: dept_id,
                 from_dt: from_dt,
@@ -1031,9 +1072,14 @@ temp_faculty_report_faculty_payroll_report_by_department.generated_OPRName_init0
         with(scope) {
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

@@ -189,10 +189,16 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_guideRootPan
      
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                    
@@ -918,9 +924,16 @@ if (StageIndicator.value === null) {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVolunteerData",
             data: {
+                action: "VOLUNTEER_SUPERVISOR_SEARCH",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVolunteerData",
                 action: "VOLUNTEER_SUPERVISOR_SEARCH",
                 lastName: this.value
             },
@@ -1020,9 +1033,16 @@ if (StageIndicator.value === null)   {
   // SupervisorSearchEmailId.value = "mepacheco@fullerton.edu";
     if(this.value !== null){
       $.ajax({
-        	type: 'GET',
+        	/*type: 'GET',
        		url: "/bin/getVolunteerData",
         data: { 
+        	action: "DEPARTMENT_DETAILS",
+        	userID: approverUserId 
+        },*/
+        	url: window.location.origin + "/bin/fullertonProxy",
+        	type: 'GET',
+        	data: {
+        	path: "getVolunteerData",
         	action: "DEPARTMENT_DETAILS",
         	userID: approverUserId 
         },
@@ -1057,9 +1077,15 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_DeptName_ini
 if(StageIndicator.value === null){
     var appResult = [];
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVolunteerData",
             data: {
+                action: "DEPARTMENT_DETAILS",
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVolunteerData",
                 action: "DEPARTMENT_DETAILS",
             },
             dataType: 'json',
@@ -2838,10 +2864,16 @@ csuf_volunteer_form_external_csuf_volunteer_form_external.generated_RiskCB_value
             RiskDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -3359,9 +3391,16 @@ if (StageIndicator.value === "ToDepartmentCoordinator") {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -3408,9 +3447,16 @@ if (StageIndicator.value === "ToDepartmentCoordinator") {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVolunteerData",
             data: {
+                action: "VOLUNTEER_SUPERVISOR_SEARCH",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVolunteerData",
                 action: "VOLUNTEER_SUPERVISOR_SEARCH",
                 lastName: this.value
             },
@@ -3500,9 +3546,16 @@ if (StageIndicator.value === "ToDepartmentCoordinator") {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -3549,9 +3602,16 @@ if (StageIndicator.value === "ToDepartmentCoordinator") {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVolunteerData",
             data: {
+                action: "VOLUNTEER_SUPERVISOR_SEARCH",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVolunteerData",
                 action: "VOLUNTEER_SUPERVISOR_SEARCH",
                 lastName: this.value
             },
@@ -3766,9 +3826,17 @@ if (StageIndicator.value === "ToSupervisor") {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVolunteerData",
             data: {
+                action: "VOLUNTEER_SEARCH_APPROVER",
+                lastName: this.value, 
+                DivisionId : DivisionId.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVolunteerData",
                 action: "VOLUNTEER_SEARCH_APPROVER",
                 lastName: this.value, 
                 DivisionId : DivisionId.value
@@ -3817,9 +3885,16 @@ if (StageIndicator.value === "ToSupervisor") {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getVolunteerData",
             data: {
+                action: "VOLUNTEER_SUPERVISOR_SEARCH",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getVolunteerData",
                 action: "VOLUNTEER_SUPERVISOR_SEARCH",
                 lastName: this.value
             },

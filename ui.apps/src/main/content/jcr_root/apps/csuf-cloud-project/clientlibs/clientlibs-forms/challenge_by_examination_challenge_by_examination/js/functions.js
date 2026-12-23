@@ -29,9 +29,16 @@ if (StageIndicator.value === null) {
 //debugger;
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getUniversityWithdrawalData",
         data: {
+            action: "UNIVERSITY_WITHDRAWAL_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getUniversityWithdrawalData",
             action: "UNIVERSITY_WITHDRAWAL_DETAILS",
             userID: userValue
         },
@@ -116,9 +123,17 @@ challenge_by_examination_challenge_by_examination.generated_guideRootPanel_init1
                       
                         $.ajax({
 
-                            type: 'GET',
+                            /*type: 'GET',
                             url: "/bin/getChallengeByExamination",
                             data: {
+                                userId: userId,
+                                term: term,
+                              	tblName: tblName
+                            },*/
+                            url: window.location.origin + "/bin/fullertonProxy",
+                            type: 'GET',
+                            data: {
+                                path: "getChallengeByExamination",
                                 userId: userId,
                                 term: term,
                               	tblName: tblName

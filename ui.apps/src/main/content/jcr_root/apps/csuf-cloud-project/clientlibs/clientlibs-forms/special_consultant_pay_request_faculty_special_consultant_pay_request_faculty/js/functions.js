@@ -22,9 +22,15 @@ $.ajax({
 
         //alert("userID="+userID);
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getSplUserLookup",
             data: {
+                userID: userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getSplUserLookup",
                 userID: userID
             },
             dataType: 'json',
@@ -60,10 +66,19 @@ $.ajax({
                     var empIdVal = EmpID.value;
                     $.ajax({
 
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getManagerDetails",
                         data: {
+                            deptid: deptIdVal,
+                            cwid: empIdVal,
+                            union_cd: cbidVal
+
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getManagerDetails",
                             deptid: deptIdVal,
                             cwid: empIdVal,
                             union_cd: cbidVal
@@ -173,10 +188,19 @@ $.ajax({
                     var empIdVal = EmpID.value;
                     $.ajax({
 
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getManagerDetails",
                         data: {
+                            deptid: deptIdVal,
+                            cwid: empIdVal,
+                            union_cd: cbidVal
+
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getManagerDetails",
                             deptid: deptIdVal,
                             cwid: empIdVal,
                             union_cd: cbidVal
@@ -293,9 +317,15 @@ empPanel.enabled = false;
 EmpIdFlag.value = cwid;
           if(EmpIDInitiator.value !== this.value){
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getSplEmpLookup",
             data: {
+                cwid: cwid
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getSplEmpLookup",
                 cwid: cwid
             },
             dataType: 'json',
@@ -331,10 +361,19 @@ EmpIdFlag.value = cwid;
                     var empIdVal = EmpID.value;
                     $.ajax({
 
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getManagerDetails",
                         data: {
+                            deptid: deptIdVal,
+                            cwid: empIdVal,
+                            union_cd: cbidVal
+
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getManagerDetails",
                             deptid: deptIdVal,
                             cwid: empIdVal,
                             union_cd: cbidVal
@@ -464,10 +503,19 @@ EmpIdFlag.value = cwid;
                     var empIdVal = EmpID.value;
                     $.ajax({
 
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getManagerDetails",
                         data: {
+                            deptid: deptIdVal,
+                            cwid: empIdVal,
+                            union_cd: cbidVal
+
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getManagerDetails",
                             deptid: deptIdVal,
                             cwid: empIdVal,
                             union_cd: cbidVal
@@ -703,9 +751,14 @@ if(this.value == 1){
             EmpDate.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -758,9 +811,14 @@ if(this.value == 1){
             ManagerSignDate.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -813,9 +871,14 @@ if(this.value == 1){
             PayRollSignDate.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

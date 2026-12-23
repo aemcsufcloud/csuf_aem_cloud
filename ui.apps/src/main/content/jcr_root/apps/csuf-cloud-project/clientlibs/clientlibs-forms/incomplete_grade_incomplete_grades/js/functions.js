@@ -21,9 +21,16 @@ incomplete_grade_incomplete_grades.generated_guideRootPanel_init0 = function (sc
             InstructorUserId.value = userValue;
             var term = TermAndYear.value;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getIGradeLoggedinUserID",
                 data: {
+                    instUserID: userID,
+                    termDesc: term
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getIGradeLoggedinUserID",
                     instUserID: userID,
                     termDesc: term
                 },
@@ -142,9 +149,16 @@ incomplete_grade_incomplete_grades.generated_TermAndYear_valueCommit0 = function
             var term = TermAndYear.value;
             InitialAjaxCallStatus.value = TermAndYear.value;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getIGradeLoggedinUserID",
                 data: {
+                    instUserID: userID,
+                    termDesc: term
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getIGradeLoggedinUserID",
                     instUserID: userID,
                     termDesc: term
                 },
@@ -248,9 +262,16 @@ function getScheduleAndUnits(argClassNo,argCourseName){
             InstructorUserId.value = userValue;
             var term = TermAndYear.value;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getIGradeLoggedinUserID",
                 data: {
+                    instUserID: userID,
+                    termDesc: term
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getIGradeLoggedinUserID",
                     instUserID: userID,
                     termDesc: term
                 },
@@ -306,9 +327,19 @@ var crse_name = DeptOrCourseNo.value;
      var gifModal = document.getElementById('gifModal');
                   gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/incompleteCWID",
             data: {
+                cwid: cwidVal,
+              class_nbr:class_nbr,
+              term_desc:term_dec,
+              crse_name:crse_name,
+              instr_userid:instr_userid
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "incompleteCWID",
                 cwid: cwidVal,
               class_nbr:class_nbr,
               term_desc:term_dec,
@@ -425,9 +456,19 @@ var crse_name = DeptOrCourseNo.value;
      var gifModal = document.getElementById('gifModal');
                   gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/incompleteCWID",
             data: {
+                cwid: cwidVal,
+              class_nbr:class_nbr,
+              term_desc:term_dec,
+              crse_name:crse_name,
+              instr_userid:instr_userid
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "incompleteCWID",
                 cwid: cwidVal,
               class_nbr:class_nbr,
               term_desc:term_dec,

@@ -367,9 +367,16 @@ staff_performance_evaluation_unit_custodial_dist_staff_performance_evaluation_un
                     var cwidVal = EmpID.value;
 
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/staffEvalCustEmplIDLookup",
                         data: {
+                            cwid: cwidVal,
+                            userID: userValue
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "staffEvalCustEmplIDLookup",
                             cwid: cwidVal,
                             userID: userValue
                         },
@@ -826,9 +833,16 @@ staff_performance_evaluation_unit_custodial_dist_staff_performance_evaluation_un
         var deptid = this.value;
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getStaffManagerAdminDetailsLookup",
             data: {
+                deptid: deptid,
+                cwid: empId
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getStaffManagerAdminDetailsLookup",
                 deptid: deptid,
                 cwid: empId
             },
@@ -1095,10 +1109,17 @@ staff_performance_evaluation_unit_custodial_dist_staff_performance_evaluation_un
   
 $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
 url:"/bin/getHRCooLookup",
   data: {
+                division: divisionVal
+                
+            },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+                path: "getHRCooLookup",
                 division: divisionVal
                 
             },
@@ -3508,10 +3529,16 @@ staff_performance_evaluation_unit_custodial_dist_staff_performance_evaluation_un
 var instance = instanceId.value;
 $.ajax({
 
-    type: 'GET',
+    /*type: 'GET',
 
     url: "/bin/getSelfEvalSupDoc",
     data: {
+        instanceId: instance
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getSelfEvalSupDoc",
         instanceId: instance
     },
     success: function(myresopnse) {
@@ -3561,10 +3588,16 @@ selfEvalSupDocsPanel.visible = true;
 var instance = this.value;
 $.ajax({
 
-    type: 'GET',
+    /*type: 'GET',
 
     url: "/bin/getSelfEvalSupDoc",
     data: {
+        instanceId: instance
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getSelfEvalSupDoc",
         instanceId: instance
     },
     success: function(myresopnse) {

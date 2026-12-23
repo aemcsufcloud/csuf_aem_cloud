@@ -22,10 +22,16 @@ var userValue=myresponse.userId;
 //alert("userValue="+userValue);
 logUser.value = userValue;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getOTSDUserID",
         data: {
             
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getOTSDUserID",
             userID: userValue
         },
         dataType: 'json',
@@ -290,9 +296,16 @@ if(cwid !== null){
   var gifModal = document.getElementById('gifModal');
               gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getOTSDEmpID",
             data: {
+                cwid: cwid,
+              	userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getOTSDEmpID",
                 cwid: cwid,
               	userID : userID
             },
@@ -505,9 +518,16 @@ if(cwid !== null){
   var gifModal = document.getElementById('gifModal');
               gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getOTSDEmpID",
             data: {
+                cwid: cwid,
+              	userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getOTSDEmpID",
                 cwid: cwid,
               	userID : userID
             },
@@ -700,9 +720,16 @@ if(cwid !== null){
   var gifModal = document.getElementById('gifModal');
               gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getOTSDEmpID",
             data: {
+                cwid: cwid,
+              	userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getOTSDEmpID",
                 cwid: cwid,
               	userID : userID
             },
@@ -894,9 +921,16 @@ if(cwid !== null){
   var gifModal = document.getElementById('gifModal');
               gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getOTSDEmpID",
             data: {
+                cwid: cwid,
+              	userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getOTSDEmpID",
                 cwid: cwid,
               	userID : userID
             },
@@ -1088,9 +1122,16 @@ if(cwid !== null){
   var gifModal = document.getElementById('gifModal');
               gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getOTSDEmpID",
             data: {
+                cwid: cwid,
+              	userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getOTSDEmpID",
                 cwid: cwid,
               	userID : userID
             },
@@ -1283,9 +1324,16 @@ if(cwid !== null){
   var gifModal = document.getElementById('gifModal');
               gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getOTSDEmpID",
             data: {
+                cwid: cwid,
+              	userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getOTSDEmpID",
                 cwid: cwid,
               	userID : userID
             },
@@ -1478,9 +1526,16 @@ if(cwid !== null){
   var gifModal = document.getElementById('gifModal');
               gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getOTSDEmpID",
             data: {
+                cwid: cwid,
+              	userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getOTSDEmpID",
                 cwid: cwid,
               	userID : userID
             },

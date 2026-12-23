@@ -111,9 +111,16 @@ titan_card__faculty_form__titan_card__faculty_form_.generated_guideRootPanel_ini
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
+            action: "STAFF_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTitanCardData",
             action: "STAFF_DETAILS",
             userID: userValue
         },

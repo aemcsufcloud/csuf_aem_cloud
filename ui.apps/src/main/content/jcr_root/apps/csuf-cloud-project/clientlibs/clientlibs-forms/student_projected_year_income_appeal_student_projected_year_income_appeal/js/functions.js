@@ -77,11 +77,18 @@ student_projected_year_income_appeal_student_projected_year_income_appeal.genera
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
        
        url: "/bin/getCitizenShipData",
 
         data: {
+            action:"CV_USER_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCitizenShipData",
             action:"CV_USER_DETAILS",
             userID: userValue
         },
@@ -118,9 +125,16 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(CWID) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: CWID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTaxFilingStatementDetails",
             action: 'STUDENT_DETAILS',
             cwid: CWID
         },
@@ -305,9 +319,21 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
     var faDecision = "1";
     if (StageIndicator.value === null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
+                action: 'CV_DUPLICATE_CHECK_DETAILS',
+                cwid: cwid.value,
+                faDecisionColumnName: financialAidDecisionColumnName,
+                tableName: tableName,
+                formCodeColumnName: formCodeColumnName,
+                formCode: formCodeVal,
+                faDecision: faDecision
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCitizenShipData",
                 action: 'CV_DUPLICATE_CHECK_DETAILS',
                 cwid: cwid.value,
                 faDecisionColumnName: financialAidDecisionColumnName,

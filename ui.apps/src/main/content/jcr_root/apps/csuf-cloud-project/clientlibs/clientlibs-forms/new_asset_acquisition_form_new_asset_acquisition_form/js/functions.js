@@ -87,9 +87,15 @@ new_asset_acquisition_form_new_asset_acquisition_form.generated_guideRootPanel_i
                 workflow_initiator.value = userValue;
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getEvaluationFormData",
                     data: {
+                        action: "EMP_DETAILS"
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getEvaluationFormData",
                         action: "EMP_DETAILS"
                     },
                     dataType: 'json',
@@ -401,9 +407,16 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 
         $.ajax({
 
-            type: 'GET',
+            /*type: 'GET',
             url: '/bin/getSubstituteFacultyData',
             data: {
+                action: "SUB_FACULTY_CWID_LOOKUP",
+                cwid: userValue
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getSubstituteFacultyData",
                 action: "SUB_FACULTY_CWID_LOOKUP",
                 cwid: userValue
             },
@@ -742,9 +755,15 @@ new_asset_acquisition_form_new_asset_acquisition_form.generated_InitiatorCB_valu
         if (InitiatorSign.value === null) {           
             InitiatorDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -802,9 +821,15 @@ new_asset_acquisition_form_new_asset_acquisition_form.generated_RequestorCB_valu
         if (RequestorSignDate.value === null) {           
             RequestorSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -862,9 +887,15 @@ new_asset_acquisition_form_new_asset_acquisition_form.generated_AssetCB_valueCom
         if (AssetDate.value === null) {           
             AssetDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;

@@ -56,9 +56,16 @@ function showWithdrawalTypePopup() {
 
 function populateStudentData() {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPetitionForRetroactiveWithdrawal",
         data: {
+            action: "STUDENT_DETAILS",
+            userId: StudentUserId.value
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPetitionForRetroactiveWithdrawal",
             action: "STUDENT_DETAILS",
             userId: StudentUserId.value
         },
@@ -809,10 +816,19 @@ if (StageIndicator.value === null) {
     }
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPetitionRetroactiveCourseInfo",
 
         data: {
+            userId: userId,
+            term: TermCode.value,
+            typeOfWithdrawal: TypeOfWithdrawal,
+            typeOfForm: "regular"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPetitionRetroactiveCourseInfo",
             userId: userId,
             term: TermCode.value,
             typeOfWithdrawal: TypeOfWithdrawal,
@@ -956,9 +972,17 @@ petition_for_retroactive_withdrawal_petition_for_retroactive_withdrawal.generate
         with(scope) {
             if (StageIndicator.value === null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/PetitionFormsServlet",
         data: {
+            deptNo: this.value,
+            term: TermCode.value,
+            action: "MAJOR_DEAN_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "PetitionFormsServlet",
             deptNo: this.value,
             term: TermCode.value,
             action: "MAJOR_DEAN_DATA"

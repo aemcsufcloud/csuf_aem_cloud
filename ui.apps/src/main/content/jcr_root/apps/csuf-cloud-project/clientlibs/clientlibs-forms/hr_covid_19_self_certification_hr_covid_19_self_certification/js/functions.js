@@ -58,9 +58,16 @@ if (StageIndicator.value === null) {
             gifModal.style.display = "block";
 
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getHRCovidVaccinationFormData",
                 data: {
+                    userId: userValue,
+                    action: "HR_EMP_DATA"
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getHRCovidVaccinationFormData",
                     userId: userValue,
                     action: "HR_EMP_DATA"
                 },

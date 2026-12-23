@@ -24,9 +24,15 @@ if(StageIndicator.value === null){
              
 
 				$.ajax({
-				 type: 'GET',
+				 /*type: 'GET',
 						url: "/bin/getPreRetirementData",
-						data: {action: "PR_USER_DATA",userID:userValue},
+						data: {action: "PR_USER_DATA",userID:userValue},*/
+				 url: window.location.origin + "/bin/fullertonProxy",
+				 type: 'GET',
+				 data: {
+				     path: "getPreRetirementData",
+				     action: "PR_USER_DATA",userID:userValue
+				 },
 						dataType: 'json',
 						success: function(myresopnse) {
 						  
@@ -416,10 +422,16 @@ var userValue=myresponse.userId;
 
   $.ajax({
 
-  type: 'GET',
+  /*type: 'GET',
 
   url: "/bin/getEvaluationFormData",
-    data : {action : "EMP_DETAILS"},
+    data : {action : "EMP_DETAILS"},*/
+  url: window.location.origin + "/bin/fullertonProxy",
+  type: 'GET',
+  data: {
+      path: "getEvaluationFormData",
+      action : "EMP_DETAILS"
+  },
   dataType: 'json',
   success: function(myresopnse) {
     var preByValue = myresopnse[0].EMP_NAME;
@@ -769,9 +781,15 @@ if(StageIndicator.value === null){
              
 
 				$.ajax({
-				 type: 'GET',
+				 /*type: 'GET',
 						url: "/bin/getPreRetirementData",
-						data: {action: "PR_USER_DATA",cwid:CWID.value},
+						data: {action: "PR_USER_DATA",cwid:CWID.value},*/
+				 url: window.location.origin + "/bin/fullertonProxy",
+				 type: 'GET',
+				 data: {
+				     path: "getPreRetirementData",
+				     action: "PR_USER_DATA",cwid:CWID.value
+				 },
 						dataType: 'json',
 						success: function(myresopnse) {
 						  
@@ -1077,9 +1095,16 @@ pre_retirement_reduction_in_time_base_form_pre_retirement_reduction_in_time_base
         with(scope) {
             if((StageIndicator.value === null || StageIndicator.value == "ToRequestor") && this.value !== null){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getPreRetirementData",
     data: {
+        action: "AHR_SEARCH_DEPT",
+        searchInput: this.value
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getPreRetirementData",
         action: "AHR_SEARCH_DEPT",
         searchInput: this.value
     },
@@ -1426,10 +1451,16 @@ pre_retirement_reduction_in_time_base_form_pre_retirement_reduction_in_time_base
 if(StageIndicator.value === null || StageIndicator.value == "ToRequestor"){
 $.ajax({
 
-  type: 'GET',
+  /*type: 'GET',
 
   url: "/bin/getPreRetirementData",
-    data : {action : "PR_CHAIR_DATA",depID:depID},
+    data : {action : "PR_CHAIR_DATA",depID:depID},*/
+  url: window.location.origin + "/bin/fullertonProxy",
+  type: 'GET',
+  data: {
+      path: "getPreRetirementData",
+      action : "PR_CHAIR_DATA",depID:depID
+  },
   dataType: 'json',
   success: function(myresopnse) {
    /* DeanName.value = myresopnse[0].DEAN_NAME;
@@ -1464,10 +1495,16 @@ pre_retirement_reduction_in_time_base_form_pre_retirement_reduction_in_time_base
 if(StageIndicator.value === null){
 $.ajax({
 
-  type: 'GET',
+  /*type: 'GET',
 
   url: "/bin/getPreRetirementData",
-    data : {action : "PR_DEAN_DATA",fulCollege:fulCollege},
+    data : {action : "PR_DEAN_DATA",fulCollege:fulCollege},*/
+  url: window.location.origin + "/bin/fullertonProxy",
+  type: 'GET',
+  data: {
+      path: "getPreRetirementData",
+      action : "PR_DEAN_DATA",fulCollege:fulCollege
+  },
   dataType: 'json',
   success: function(myresopnse) {
     DeanName.value = myresopnse[0].EMPNAME;
@@ -1500,9 +1537,14 @@ if (this.value == "0") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1555,9 +1597,14 @@ if (this.value == "0") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1610,9 +1657,14 @@ if (this.value == "0") {
             DeanDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1652,9 +1704,14 @@ if (this.value == "0") {
             ChairDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1707,9 +1764,14 @@ if (this.value == "1") {
             FacultyMemDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1765,9 +1827,14 @@ if (this.value == "1") {
             DeptCooDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

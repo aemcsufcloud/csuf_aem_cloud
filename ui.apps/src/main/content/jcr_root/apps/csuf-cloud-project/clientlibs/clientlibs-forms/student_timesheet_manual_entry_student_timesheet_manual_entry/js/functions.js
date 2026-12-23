@@ -341,10 +341,16 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_guideRoo
             if(StageIndicator.value === null){
    $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].CSU_CHRS_ID;
@@ -675,10 +681,16 @@ student_timesheet_manual_entry_student_timesheet_manual_entry.generated_Employee
 if(StageIndicator.value === null){
    $.ajax({
 
-     type: 'GET',
+     /*type: 'GET',
 
      url:"/bin/getEvaluationFormData",
-     data: {action: "EMP_DETAILS_CWID",cwid:empId},
+     data: {action: "EMP_DETAILS_CWID",cwid:empId},*/
+     url: window.location.origin + "/bin/fullertonProxy",
+     type: 'GET',
+     data: {
+         path: "getEvaluationFormData",
+         action: "EMP_DETAILS_CWID",cwid:empId
+     },
      dataType: 'json',
      success: function(myresopnse) {
        StudentUserID.value = myresopnse[0].EMPUSERID;
@@ -725,10 +737,16 @@ if(StageIndicator.value === null){
 	gifModal.style.display = "block";
    $.ajax({
 
-     type: 'GET',
+     /*type: 'GET',
 
      url:"/bin/getEvaluationFormData",
-     data: {action: "EMP_DETAILS_CWID",cwid:empId},
+     data: {action: "EMP_DETAILS_CWID",cwid:empId},*/
+     url: window.location.origin + "/bin/fullertonProxy",
+     type: 'GET',
+     data: {
+         path: "getEvaluationFormData",
+         action: "EMP_DETAILS_CWID",cwid:empId
+     },
      dataType: 'json',
      success: function(myresopnse) {
 
@@ -738,9 +756,17 @@ if(StageIndicator.value === null){
        StudentEmailId.value = myresopnse[0].EMAILID;
 		 
 	   $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getStudentTimesheetData",
                         data: {
+							cwid:empId,
+                            userID: userValue,
+                            action : "ST_EMP_DATA"
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+							path: "getStudentTimesheetData",
 							cwid:empId,
                             userID: userValue,
                             action : "ST_EMP_DATA"
@@ -1003,10 +1029,22 @@ if (monthVal === "1" || monthVal === "2" || monthVal === "3" || monthVal === "4"
     var fiscalStartMonthVal = fiscalStartMonth.value;
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPayrollCalendar?action=PAYROLL_CALENDAR",
 
         data: {
+            month: monthVal,
+            year: yearVal,
+            fiscalYear: fiscalVal,
+            fiscalStartMonth: fiscalStartMonthVal,
+            fiscalEndMonth: fiscalEndMonthVal
+
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPayrollCalendar",
+            action: "PAYROLL_CALENDAR",
             month: monthVal,
             year: yearVal,
             fiscalYear: fiscalVal,
@@ -2527,10 +2565,19 @@ var fiscalVal = FiscalYear.value;
 var yearVal = Year.value;
 
     $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPayrollCalendar?action=PAYROLL_CALENDAR",
 
             data: {
+                month: monthVal,
+                year: yearVal,
+                fiscalYear: fiscalVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPayrollCalendar",
+                action: "PAYROLL_CALENDAR",
                 month: monthVal,
                 year: yearVal,
                 fiscalYear: fiscalVal

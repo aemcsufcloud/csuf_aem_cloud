@@ -34,10 +34,17 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCitizenShipData",
 
         data: {
+            action: "CV_USER_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCitizenShipData",
             action: "CV_USER_DETAILS",
             userID: userValue
         },
@@ -70,9 +77,16 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentCWID) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: studentCWID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTaxFilingStatementDetails",
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
         },
@@ -235,9 +249,23 @@ function checkforDuplicateSubmissions(formCodeVal) {
     var financialAidYearColumn = "FINANCIAL_AID_YEAR";
     if (StageIndicator.value === null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
+                action: 'CV_UPDATED_DUPLICATE_CHECK',
+                cwid: cwid.value,
+                financialAidYear: financialAidYear.value,
+                faDecisionColumnName: financialAidDecisionColumnName,
+                tableName: tableName,
+                formCodeColumnName: formCodeColumnName,
+                formCode: formCodeVal,
+                faDecision: faDecision,
+                financialAidYearColumn: financialAidYearColumn
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCitizenShipData",
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
                 cwid: cwid.value,
                 financialAidYear: financialAidYear.value,
@@ -261,9 +289,16 @@ function checkforDuplicateSubmissions(formCodeVal) {
 
 function EOPStatusCheck(CWID) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/SAPAppealServlet",
         data: {
+            cwid: CWID,
+            action: "SAP_EOP_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "SAPAppealServlet",
             cwid: CWID,
             action: "SAP_EOP_DATA"
         },
@@ -432,9 +467,16 @@ chafee_student_success_plan_chafee_student_success_plan.generated_textbox1667452
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -483,9 +525,16 @@ chafee_student_success_plan_chafee_student_success_plan.generated_AcademicAdviso
         approverName = approverName.substr(0, approverName.indexOf(' - '));
         AcademicAdvisorName.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -512,9 +561,16 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === null) {
         if (approverEmplId !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: approverEmplId
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
                 },

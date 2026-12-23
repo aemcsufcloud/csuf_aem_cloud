@@ -243,9 +243,15 @@ blended_program_blended_program.generated_guideRootPanel_init1 = function (scope
                 workflow_initiator.value = userValue;
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getBlendedStudentPeronalInformationWithUserID",
                     data: {
+                        userID: userValue
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getBlendedStudentPeronalInformationWithUserID",
                         userID: userValue
                     },
                     dataType: 'json',
@@ -292,9 +298,15 @@ blended_program_blended_program.generated_guideRootPanel_init1 = function (scope
                         }
 
                         $.ajax({
-                            type: 'GET',
+                            /*type: 'GET',
                             url: "/bin/getCurrentMajor",
                             data: {
+                                userID: HiddenUserID.value
+                            },*/
+                            url: window.location.origin + "/bin/fullertonProxy",
+                            type: 'GET',
+                            data: {
+                                path: "getCurrentMajor",
                                 userID: HiddenUserID.value
                             },
                             dataType: 'json',
@@ -309,9 +321,15 @@ blended_program_blended_program.generated_guideRootPanel_init1 = function (scope
                                 }
 
                                 $.ajax({
-                                    type: 'GET',
+                                    /*type: 'GET',
                                     url: "/bin/getCurrentAdditionalMajor",
                                     data: {
+                                        userID: HiddenUserID.value
+                                    },*/
+                                    url: window.location.origin + "/bin/fullertonProxy",
+                                    type: 'GET',
+                                    data: {
+                                        path: "getCurrentAdditionalMajor",
                                         userID: HiddenUserID.value
                                     },
                                     dataType: 'json',
@@ -572,13 +590,18 @@ if(StageIndicator.value === null){
           
 				$.ajax({
 
-					type: 'GET', 
+					/*type: 'GET', 
 
 					url:"/bin/getBlendedAllMajors",
 
 				   data:  {
 							 //AcadProg: 'UGD'         		 
-					  },
+					  },*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+					    path: "getBlendedAllMajors"
+					},
 
 					dataType: 'json',
 
@@ -657,9 +680,15 @@ blended_program_blended_program.generated_NewMajor_valueCommit0 = function (scop
         if (this.value !== "Select the blended program") {
 
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getBlendedAllMajorsCode",
                 data: {
+                    TrnscrDescr: program
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getBlendedAllMajorsCode",
                     TrnscrDescr: program
                 },
                 dataType: 'json',
@@ -726,9 +755,15 @@ blended_program_blended_program.generated_NewMajor_valueCommit0 = function (scop
                         }
 
                         $.ajax({
-                            type: 'GET',
+                            /*type: 'GET',
                             url: "/bin/getChairDetails",
                             data: {
+                                Program: program
+                            },*/
+                            url: window.location.origin + "/bin/fullertonProxy",
+                            type: 'GET',
+                            data: {
+                                path: "getChairDetails",
                                 Program: program
                             },
                             dataType: 'json',
@@ -890,13 +925,18 @@ blended_program_blended_program.generated_AddSecondMajorCHK_valueCommit0 = funct
 
     $.ajax({
 
-      type: 'GET', 
+      /*type: 'GET', 
 
       url:"/bin/getBlendedAllMajors",
 
       data:  {
        // AcadProg: 'UGD' 
         
+      },*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+          path: "getBlendedAllMajors"
       },
 
       dataType: 'json',
@@ -969,9 +1009,15 @@ blended_program_blended_program.generated_AddSecondMajor_valueCommit0 = function
         if (this.value !== "Select the blended program") {
 
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getBlendedAllMajorsCode",
                 data: {
+                    TrnscrDescr: program
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getBlendedAllMajorsCode",
                     TrnscrDescr: program
                 },
                 dataType: 'json',
@@ -1035,9 +1081,15 @@ blended_program_blended_program.generated_AddSecondMajor_valueCommit0 = function
                         }
 
                         $.ajax({
-                            type: 'GET',
+                            /*type: 'GET',
                             url: "/bin/getChairDetails",
                             data: {
+                                Program: program
+                            },*/
+                            url: window.location.origin + "/bin/fullertonProxy",
+                            type: 'GET',
+                            data: {
+                                path: "getChairDetails",
                                 Program: program
                             },
                             dataType: 'json',
@@ -1180,9 +1232,18 @@ blended_program_blended_program.generated_RecordsOfficeUseOnlyPanel_init0 = func
     var termnumber = "";
 	debugger;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getMajorMinorDataForRecordsReview",
         data: {
+            action: 'MAJOR_MINOR_DATA_LOOKUP',
+            cwid: StudentCWID.value,
+            termDescr: CatalogYear.value,
+            program: StudentInformationTabCurrentMajor.value
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getMajorMinorDataForRecordsReview",
             action: 'MAJOR_MINOR_DATA_LOOKUP',
             cwid: StudentCWID.value,
             termDescr: CatalogYear.value,

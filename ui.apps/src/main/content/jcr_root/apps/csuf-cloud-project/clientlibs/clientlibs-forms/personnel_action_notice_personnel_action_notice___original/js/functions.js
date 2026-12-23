@@ -367,9 +367,16 @@ var cwid = this.value;
 				
 					  $.ajax({
 						  
-							type: 'GET',
+							/*type: 'GET',
 							url: "/bin/getPersonnelActiveNotice",
 							data: {
+								cwid: cwid
+								//userID : userID
+							},*/
+							url: window.location.origin + "/bin/fullertonProxy",
+							type: 'GET',
+							data: {
+								path: "getPersonnelActiveNotice",
 								cwid: cwid
 								//userID : userID
 							},
@@ -1056,9 +1063,14 @@ personnel_action_notice_personnel_action_notice___original.generated_PayrollDept
             PayrollDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

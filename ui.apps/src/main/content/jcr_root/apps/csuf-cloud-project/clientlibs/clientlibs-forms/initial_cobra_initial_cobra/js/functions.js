@@ -35,12 +35,19 @@ if(result === true ){
 
           $.ajax({
 
-                type: 'GET', 
+                /*type: 'GET', 
 
                   url:"/bin/getInitialCobraEmpLookup",
 
                   data: {
 
+                   cwid: this.value
+
+                   },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                   path: "getInitialCobraEmpLookup",
                    cwid: this.value
 
                    },

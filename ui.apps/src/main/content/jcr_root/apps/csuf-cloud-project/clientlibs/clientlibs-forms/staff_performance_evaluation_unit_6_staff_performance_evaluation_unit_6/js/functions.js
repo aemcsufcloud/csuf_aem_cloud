@@ -402,9 +402,15 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
             if(StageIndicator.value === null && formSavedStatus.value === null){
 
   $.ajax({
-type: 'GET', 
+/*type: 'GET', 
 url:"/bin/getEvaluationFormData",
-data: {action: "EMP_DETAILS"},
+data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormData",
+    action: "EMP_DETAILS"
+},
 dataType: 'json',
  
 success: function(myresopnse){
@@ -1141,9 +1147,19 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
             var reviewPeriodTo = Copy_ReviewPeriodTo.value;
             var actionType = "SPE_UNIT6_COPY_DATA";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getEvaluationFormData",
                 data: {
+                    cwid: cwid,
+                    reviewPeriodFrom: reviewPeriodFrom,
+                    reviewPeriodTo: reviewPeriodTo,
+                    //evalType: evalType,
+                    action: actionType
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
                     cwid: cwid,
                     reviewPeriodFrom: reviewPeriodFrom,
                     reviewPeriodTo: reviewPeriodTo,
@@ -1677,9 +1693,17 @@ EmpIdFlag.value = null;
 
 function getEmpEmail(cwid,userId){
   $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getEvaluationFormData",
             data: {
+                cwid: cwid,
+                userID: userId,
+                action:"SPE_UNIT6_EMP_DETAILS"
+            },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                path: "getEvaluationFormData",
                 cwid: cwid,
                 userID: userId,
                 action:"SPE_UNIT6_EMP_DETAILS"
@@ -1840,9 +1864,19 @@ if (StageIndicator.value === null) {
             var reviewPeriodTo = Copy_ReviewPeriodTo.value;
             var actionType = "SPE_UNIT6_COPY_DATA";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getEvaluationFormDataCHRSID",
                 data: {
+                    chrsId: chrsIdVal,
+                    reviewPeriodFrom: reviewPeriodFrom,
+                    reviewPeriodTo: reviewPeriodTo,
+                    //evalType: evalType,
+                    action: actionType
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormDataCHRSID",
                     chrsId: chrsIdVal,
                     reviewPeriodFrom: reviewPeriodFrom,
                     reviewPeriodTo: reviewPeriodTo,
@@ -2380,9 +2414,17 @@ EmpIdFlag.value = null;
 
 function getEmpEmail(cwid,userId){
   $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getEvaluationFormData",
             data: {
+                cwid: cwid,
+                userID: userId,
+                action:"SPE_UNIT6_EMP_DETAILS"
+            },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                path: "getEvaluationFormData",
                 cwid: cwid,
                 userID: userId,
                 action:"SPE_UNIT6_EMP_DETAILS"
@@ -2623,9 +2665,17 @@ logUser.value = userValue;
                     var cwidVal = chrsId.value;
 
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getEvaluationFormDataCHRSID",
                         data: {
+                            cwid: cwidVal,
+                            userID: userValue,
+                            action : "SPE_UNIT6_EMP_DETAILS"
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getEvaluationFormDataCHRSID",
                             cwid: cwidVal,
                             userID: userValue,
                             action : "SPE_UNIT6_EMP_DETAILS"
@@ -3091,9 +3141,17 @@ logUser.value = userValue;
                     var cwidVal = EmpID.value;
 
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getEvaluationFormData",
                         data: {
+                            cwid: cwidVal,
+                            userID: userValue,
+                            action : "SPE_UNIT6_EMP_DETAILS"
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getEvaluationFormData",
                             cwid: cwidVal,
                             userID: userValue,
                             action : "SPE_UNIT6_EMP_DETAILS"
@@ -3556,9 +3614,18 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
         var deptid = this.value;
 		var union_cd = CBID.value;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                deptID: deptid,
+                cwid: empId,
+              	union_cd:union_cd,
+              action:"SPE_MANAGER_DETAILS"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 deptID: deptid,
                 cwid: empId,
               	union_cd:union_cd,
@@ -3602,9 +3669,18 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
         var deptid = this.value;
 		var union_cd = CBID.value;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormDataCHRSID",
             data: {
+                deptID: deptid,
+                cwid: empId,
+              	union_cd:union_cd,
+              action:"SPE_MANAGER_DETAILS"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormDataCHRSID",
                 deptID: deptid,
                 cwid: empId,
               	union_cd:union_cd,
@@ -3859,11 +3935,19 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
   
 $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
 
 url:"/bin/getEvaluationFormData",
   data: {
+                division: divisionVal,
+    			action:"HR_COO_DATA"
+                
+            },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+                path: "getEvaluationFormData",
                 division: divisionVal,
     			action:"HR_COO_DATA"
                 
@@ -6064,10 +6148,16 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
 var instance = instanceId.value;
 $.ajax({
 
-    type: 'GET',
+    /*type: 'GET',
 
     url: "/bin/getSelfEvalSupDoc",
     data: {
+        instanceId: instance
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getSelfEvalSupDoc",
         instanceId: instance
     },
     success: function(myresopnse) {
@@ -6658,10 +6748,16 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
         
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -6739,10 +6835,16 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
             HRCoordinatorSignDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -6870,10 +6972,16 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
             EmpDate.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -6974,10 +7082,16 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
             EmpDate.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     //var userValue = myresopnse[0].EMP_NAME;
@@ -7127,10 +7241,16 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
             
           $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -7207,10 +7327,16 @@ staff_performance_evaluation_unit_6_staff_performance_evaluation_unit_6.generate
             HRDIDate.enabled = false;
              $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -8126,9 +8252,17 @@ HrCoordEmailId.value = "hrdievaluations@fullerton.edu";*/
 
         var data = JSON.stringify(sheet);
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                action: "SAVE_EVAL_DATA",
+                jsonData: data,
+                cwid: EmpID.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 action: "SAVE_EVAL_DATA",
                 jsonData: data,
                 cwid: EmpID.value

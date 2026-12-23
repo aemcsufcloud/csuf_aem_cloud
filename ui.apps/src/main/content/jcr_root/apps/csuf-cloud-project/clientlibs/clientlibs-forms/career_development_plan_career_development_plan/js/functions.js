@@ -19,10 +19,16 @@ $.ajax({
         //LogUser.value = userValue;
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/careerDevelopmentPlanUserLookUp",
 
             data: {
+                userID: userValue
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "careerDevelopmentPlanUserLookUp",
                 userID: userValue
             },
             dataType: 'json',
@@ -50,10 +56,19 @@ $.ajax({
                     var empIdVal = emplID.value;
                     $.ajax({
 
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getManagerDetails",
                         data: {
+                            deptid: deptIdVal,
+                            cwid: empIdVal,
+                            union_cd: cbidVal
+
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getManagerDetails",
                             deptid: deptIdVal,
                             cwid: empIdVal,
                             union_cd: cbidVal
@@ -177,10 +192,19 @@ $.ajax({
                             var empIdVal = emplID.value;
                             $.ajax({
 
-                                type: 'GET',
+                                /*type: 'GET',
 
                                 url: "/bin/getManagerDetails",
                                 data: {
+                                    deptid: deptIdVal,
+                                    cwid: empIdVal,
+                                    union_cd: cbidVal
+
+                                },*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "getManagerDetails",
                                     deptid: deptIdVal,
                                     cwid: empIdVal,
                                     union_cd: cbidVal
@@ -325,10 +349,19 @@ $.ajax({
                     var empIdVal = emplID.value;
                     $.ajax({
 
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getManagerDetails",
                         data: {
+                            deptid: deptIdVal,
+                            cwid: empIdVal,
+                            union_cd: cbidVal
+
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getManagerDetails",
                             deptid: deptIdVal,
                             cwid: empIdVal,
                             union_cd: cbidVal
@@ -461,10 +494,19 @@ $.ajax({
                             var empIdVal = emplID.value;
                             $.ajax({
 
-                                type: 'GET',
+                                /*type: 'GET',
 
                                 url: "/bin/getManagerDetails",
                                 data: {
+                                    deptid: deptIdVal,
+                                    cwid: empIdVal,
+                                    union_cd: cbidVal
+
+                                },*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "getManagerDetails",
                                     deptid: deptIdVal,
                                     cwid: empIdVal,
                                     union_cd: cbidVal
@@ -1965,9 +2007,14 @@ if(this.value == 1){
             employeeDate.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -2056,9 +2103,14 @@ if(this.value == 1){
             supervisorDate.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -2147,9 +2199,14 @@ if(this.value == 1){
             analystDate.enabled = false;
            $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

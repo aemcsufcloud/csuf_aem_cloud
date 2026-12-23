@@ -810,10 +810,16 @@ logUser.value = userValue;
 
   $.ajax({
 
-  type: 'GET',
+  /*type: 'GET',
 
   url: "/bin/getEvaluationFormData",
-    data : {action : "EMP_DETAILS"},
+    data : {action : "EMP_DETAILS"},*/
+  url: window.location.origin + "/bin/fullertonProxy",
+  type: 'GET',
+  data: {
+      path: "getEvaluationFormData",
+      action : "EMP_DETAILS"
+  },
   dataType: 'json',
   success: function(myresopnse) {
     var preByValue = myresopnse[0].EMP_NAME;
@@ -972,9 +978,16 @@ if (StageIndicator.value === null) {
                     var cwidVal = CWID.value;
 				    
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getFinancialARFData",
                         data: {
+                            cwid: cwidVal,
+                            action: "FS_EMP_DATA"
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getFinancialARFData",
                             cwid: cwidVal,
                             action: "FS_EMP_DATA"
                         },
@@ -1414,9 +1427,16 @@ if (StageIndicator.value !== null && EmploymentCatagory.value === null) {
 		var cwidVal = CWID.value;
 
 		$.ajax({
-			type: 'GET',
+			/*type: 'GET',
 			url: "/bin/getFinancialARFData",
 			data: {
+				cwid: cwidVal,
+				action: "FS_EMP_DATA"
+			},*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+				path: "getFinancialARFData",
 				cwid: cwidVal,
 				action: "FS_EMP_DATA"
 			},
@@ -1628,12 +1648,19 @@ financial_access_request_form_financial_access_request_form.generated_DivisionID
   if(StageIndicator.value === null){
 $.ajax({
 
-type: 'GET',
+/*type: 'GET',
 url:"/bin/getFinancialARFData",
 dataType: 'json',
   data:{
     action:"BUDGET_CONTACT",userId:EmployeeUserID.value,divID:DivisionID.value
-  },
+  },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getFinancialARFData",
+    action:"BUDGET_CONTACT",userId:EmployeeUserID.value,divID:DivisionID.value
+},
+dataType: 'json',
 
 success: function(myresponse){
   debugger;
@@ -2298,9 +2325,18 @@ financial_access_request_form_financial_access_request_form.generated_TypeOfAcce
 if(StageIndicator.value === null || StageIndicator.value == "ToManager" || StageIndicator.value == "ToRequestor" || StageIndicator.value == "ToSecurityAdminFromTrainer" || StageIndicator.value =="ToSecurityAdminFromISO" || StageIndicator.value == "ToSecurityAdminFromCISO" || StageIndicator.value == "ToBusinessAnalyst"){
   if(this.value == 1){
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Finance Distributed Roles",
+      section:"FARF_FDR",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Finance Distributed Roles",
       section:"FARF_FDR",
       status:"Yes",
@@ -2343,9 +2379,18 @@ $.ajax({
   }
   if(this.value == 2){
     $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFinancialARFData",
     data:{
+      dept:"Finance Central Roles",
+      section:"FARF_FCR",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFinancialARFData",
       dept:"Finance Central Roles",
       section:"FARF_FCR",
       status:"Yes",
@@ -3867,9 +3912,18 @@ if(StageIndicator.value === null || StageIndicator.value == "ToManager" || Stage
 
 		$.ajax({
 
-			type: 'GET', 
+			/*type: 'GET', 
 			url: "/bin/getFinancialARFData",
     data:{
+      dept:"Finance Distributed Roles",
+      section:"FARF_FDR",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+      path: "getFinancialARFData",
       dept:"Finance Distributed Roles",
       section:"FARF_FDR",
       status:"Yes",
@@ -4149,9 +4203,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -4360,9 +4421,17 @@ searchButton.onclick = function(event) {
     var depName = document.getElementById('deptName').value;
     //var cwidVal = "806225686";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -4666,9 +4735,18 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+           // action : "FS_ARF_REQAPPROVER_LOOKUP",
+            action : "UPDATED_FS_ARF_REQAPPROVER_LOOKUP",
+            divID: DivisionID.value,
+          cwid:CWID.value
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+           path: "getFinancialARFData",
            // action : "FS_ARF_REQAPPROVER_LOOKUP",
             action : "UPDATED_FS_ARF_REQAPPROVER_LOOKUP",
             divID: DivisionID.value,
@@ -4838,9 +4916,18 @@ if(result.Status == "Success"){
 var userValue=result.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+           // action : "FS_ARF_REQAPPROVER_OTHER_DIV",
+            action : "UPDATED_FS_ARF_REQAPPROVER_OTHER_DIV",
+            divID: DivisionID.value,
+          cwid:CWID.value
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+           path: "getFinancialARFData",
            // action : "FS_ARF_REQAPPROVER_OTHER_DIV",
             action : "UPDATED_FS_ARF_REQAPPROVER_OTHER_DIV",
             divID: DivisionID.value,
@@ -5042,9 +5129,20 @@ searchButton.onclick = function(event) {
   if(lName !== "" || fName !== "" || empId !== ""){
         //var cwidVal = "806225686";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFinancialARFData",
             data: {
+                divID: div,
+                lastName: lName,
+                firstName: fName,
+                empId: empId,
+                divType:"In",
+                action: "FS_ARF_REQ_DIV"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFinancialARFData",
                 divID: div,
                 lastName: lName,
                 firstName: fName,
@@ -5386,9 +5484,20 @@ searchButton.onclick = function(event) {debugger;
   if(lName !== "" || fName !== "" || empId !== ""){
         //var cwidVal = "806225686";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFinancialARFData",
             data: {
+                divID: div,
+                lastName: lName,
+                firstName: fName,
+                empId: empId,
+                divType:"Other".toString(),
+                action: "FS_ARF_REQ_DIV"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFinancialARFData",
                 divID: div,
                 lastName: lName,
                 firstName: fName,
@@ -5710,9 +5819,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -5923,9 +6039,17 @@ searchButton.onclick = function(event) {
     var depName = document.getElementById('deptNameDOA').value;
     //var cwidVal = "806225686";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -6607,9 +6731,18 @@ financial_access_request_form_financial_access_request_form.generated_FDRAddButt
 
 		$.ajax({
 
-			type: 'GET', 
+			/*type: 'GET', 
 			url: "/bin/getFinancialARFData",
     data:{
+      dept:"Finance Central Roles",
+      section:"FARF_FCR",
+      status:"Yes",
+      action:"ARF_ROLE"
+    },*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+      path: "getFinancialARFData",
       dept:"Finance Central Roles",
       section:"FARF_FCR",
       status:"Yes",
@@ -6820,9 +6953,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -6901,9 +7039,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -6982,9 +7125,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -7064,9 +7212,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -7146,9 +7299,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -7228,9 +7386,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -7310,9 +7473,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -7392,9 +7560,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -7474,9 +7647,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -7556,9 +7734,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

@@ -8,9 +8,15 @@ position_action_form_position_action_form.generated_guideRootPanel_init0 = funct
         with(scope) {
             if (StageIndicator.value === null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPositionActionForm",
         data: {
+            action: "GET_ALL_FUNDING_DATA",
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPositionActionForm",
             action: "GET_ALL_FUNDING_DATA",
         },
         dataType: 'json',
@@ -91,9 +97,16 @@ if (StageIndicator.value === null && AppropriateRequestorUserId.value === null) 
             workflow_initiator.value = userValue;
             AppropriateRequestorUserId.value = userValue;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getPositionActionForm",
                 data: {
+                    action: "GET_REQUESTOR_DATA",
+                    userId: userValue
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getPositionActionForm",
                     action: "GET_REQUESTOR_DATA",
                     userId: userValue
                 },
@@ -629,9 +642,15 @@ position_action_form_position_action_form.generated_guideRootPanel_init4 = funct
         with(scope) {
             if (StageIndicator.value === null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPositionActionForm",
         data: {
+            action: "GET_CONSOLIDATED_SUPERVISOR_DATA",
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPositionActionForm",
             action: "GET_CONSOLIDATED_SUPERVISOR_DATA",
         },
         dataType: 'json',
@@ -1502,9 +1521,16 @@ position_action_form_position_action_form.generated_TOnePositionNumberCurrent_va
   (StageIndicator.value == "ToPositionManagement" && LoadingFlag.value == "true")
   ){
 $.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getPositionActionForm",
 		data: {
+			action: "GET_REQUESTOR_DATA_POSITION_NUMBER_LOOKUP",
+            positionNumber: TOnePositionNumberCurrent.value
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getPositionActionForm",
 			action: "GET_REQUESTOR_DATA_POSITION_NUMBER_LOOKUP",
             positionNumber: TOnePositionNumberCurrent.value
 		},
@@ -1591,9 +1617,16 @@ $.ajax({
                   getCurrentFundingInformation();
             
             $.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getPositionActionForm",
 		data: {
+			action: "GET_REQUESTOR_DATA_POSITION_NUMBER_LOOKUP_BACKUP",
+            positionNumber: TOnePositionNumberCurrent.value
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getPositionActionForm",
 			action: "GET_REQUESTOR_DATA_POSITION_NUMBER_LOOKUP_BACKUP",
             positionNumber: TOnePositionNumberCurrent.value
 		},
@@ -1722,9 +1755,16 @@ function getCurrentFundingInformation(){
   
   if(PositionNumberValidationCheck.value == "Y"){
       $.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getPositionActionForm",
 		data: {
+			action: "GET_CURRENT_FUNDING_DATA",
+            positionNumber: TOnePositionNumberCurrent.value
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getPositionActionForm",
 			action: "GET_CURRENT_FUNDING_DATA",
             positionNumber: TOnePositionNumberCurrent.value
 		},
@@ -1778,9 +1818,16 @@ if (
     (StageIndicator.value == "ToAppropriateReviewer" && LoadingFlag.value == "true")
 ) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPositionActionForm",
         data: {
+            action: "GET_POSITION_NUMBER_DATA_UPDATED",
+            positionNumber: TOnePositionNumberCurrent.value
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPositionActionForm",
             action: "GET_POSITION_NUMBER_DATA_UPDATED",
             positionNumber: TOnePositionNumberCurrent.value
         },
@@ -2084,9 +2131,17 @@ function getCurrentFundingInformation(){
   
   if(PositionNumberValidationCheck.value == "Y"){
       $.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getPositionActionForm",
 		data: {
+			action: "GET_CURRENT_FUNDING_DATA",
+            positionNumber: TOnePositionNumberCurrent.value,
+            name: TOneIncumbentNameCurrent.value
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getPositionActionForm",
 			action: "GET_CURRENT_FUNDING_DATA",
             positionNumber: TOnePositionNumberCurrent.value,
             name: TOneIncumbentNameCurrent.value

@@ -19,9 +19,16 @@ schedule_change_form_schedule_change_form.generated_guideRootPanel_init0 = funct
             InitiatorUserID.value = userValue;
 
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getSCFRequestData",
                 data: {
+                    action: "SCHEDULE_CHANGE_FORM_USER_ID_LOOKUP",
+                    userid: userValue
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getSCFRequestData",
                     action: "SCHEDULE_CHANGE_FORM_USER_ID_LOOKUP",
                     userid: userValue
                 },
@@ -300,9 +307,17 @@ gifModal.style.display = "block";
         if (classNumber && String(classNumber).length === 5) {
             if (Semester.value && Year.value && Career.value) {
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getSCFRequestData",
                     data: {
+                        action: "SCHEDULE_CHANGE_FORM_DROP_SECTION_LOOKUP",
+                        strm: STRM.value,
+                        classNumber: classNumber
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getSCFRequestData",
                         action: "SCHEDULE_CHANGE_FORM_DROP_SECTION_LOOKUP",
                         strm: STRM.value,
                         classNumber: classNumber
@@ -500,9 +515,18 @@ schedule_change_form_schedule_change_form.generated_NewCourseSearchbox_valueComm
                 var careerVal = Career.value;
                 var acadplan = careerVal.slice(-4);
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getSCFRequestData",
                     data: {
+                        action: "SCHEDULE_CHANGE_FORM_ADD_NEW_SECTION_SEARCH_LOOKUP",
+                        strm: STRM.value,
+                        searchValue: courseID, 
+                        acadPlan: acadplan
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getSCFRequestData",
                         action: "SCHEDULE_CHANGE_FORM_ADD_NEW_SECTION_SEARCH_LOOKUP",
                         strm: STRM.value,
                         searchValue: courseID, 
@@ -572,9 +596,20 @@ schedule_change_form_schedule_change_form.generated_AN_CourseID_valueCommit0 = f
   AN_Cwid.items = ""; 
   AN_ClassNote.items = ""; 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getSCFRequestData",
         data: {
+            action: "SCHEDULE_CHANGE_FORM_ADD_NEW_SECTION_CRSE_ID_LOOKUP",
+            //&strm=2267&acadPlan=UGRD&crseid=004910&subject=ENGL
+            strm: STRM.value,
+            acadPlan: acadplan,
+            crseid: crseID,
+            subject: AN_Subject.value
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getSCFRequestData",
             action: "SCHEDULE_CHANGE_FORM_ADD_NEW_SECTION_CRSE_ID_LOOKUP",
             /*&strm=2267&acadPlan=UGRD&crseid=004910&subject=ENGL*/
             strm: STRM.value,
@@ -854,13 +889,21 @@ schedule_change_form_schedule_change_form.generated_AN_Cwid_valueCommit0 = funct
         with(scope) {
             if(StageIndicator.value === null && this.value !== null){
   $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getSCFRequestData",
         dataType: 'json',
         data: {
                     action: "SCHEDULE_CHANGE_FORM_ADD_NEW_SECTION_CWID_LOOKUP",
                     cwid: this.value
+                },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+                    path: "getSCFRequestData",
+                    action: "SCHEDULE_CHANGE_FORM_ADD_NEW_SECTION_CWID_LOOKUP",
+                    cwid: this.value
                 },
+        dataType: 'json',
         success: function(myresponse) {
           if(myresponse.length !== 0){
             AN_InstructorName.value = myresponse[0].EMP_NAME;
@@ -928,9 +971,17 @@ gifModal.style.display = "block";
         if (classNumber && String(classNumber).length === 5) {
             if (Semester.value && Year.value && Career.value) {
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getSCFRequestData",
                     data: {
+                        action: "SCHEDULE_CHANGE_FORM_DROP_SECTION_LOOKUP",
+                        strm: STRM.value,
+                        classNumber: classNumber
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getSCFRequestData",
                         action: "SCHEDULE_CHANGE_FORM_DROP_SECTION_LOOKUP",
                         strm: STRM.value,
                         classNumber: classNumber

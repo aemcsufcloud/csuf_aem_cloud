@@ -1717,8 +1717,13 @@ if(stage_indicator.value === null && formSavedStatus.value != "1"){
 
 	$.ajax({
 
-		type: 'GET', 
-		url:"/bin/getAllLoggedInUserDetailsLookup",
+		/*type: 'GET', 
+		url:"/bin/getAllLoggedInUserDetailsLookup",*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+		    path: "getAllLoggedInUserDetailsLookup"
+		},
 		dataType: 'json',
 		success: function(myresponse){
 			if(myresponse.length > 0){
@@ -1736,11 +1741,17 @@ if(stage_indicator.value === null && formSavedStatus.value != "1"){
 		  
 			$.ajax({
 
-				type: 'GET', 
+				/*type: 'GET', 
 
 				url:"/bin/getAllDetailsFromCWIDLookUp",
 
 				data:  {
+					 cwid: userCWID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					 path: "getAllDetailsFromCWIDLookUp",
 					 cwid: userCWID
 				},
 
@@ -1899,11 +1910,18 @@ delegation_of_authority_change_delegation_of_authority_change.generated_division
 
 		$.ajax({
 
-			type: 'GET', 
+			/*type: 'GET', 
 
 			url:"/bin/getCollegeList",
 
 			data: {
+				  cwid: userCWID,
+				  divisionCode: fullDivisionValue
+			},*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+				  path: "getCollegeList",
 				  cwid: userCWID,
 				  divisionCode: fullDivisionValue
 			},
@@ -1939,11 +1957,19 @@ delegation_of_authority_change_delegation_of_authority_change.generated_division
 						debugger;
 						$.ajax({
 
-								type: 'GET', 
+								/*type: 'GET', 
 
 								//url:"/bin/getCollegeDeanAndDivisionHeadDetailsLookUp",
 								url:"/bin/getDepartmentHeadDetailsLookUp",
 								data: {
+								  //deptCode: fullDivisionValue,								    
+                                  divisonCode:fullDivisionValue,
+                                  unionCD: 'M80'
+								},*/
+								url: window.location.origin + "/bin/fullertonProxy",
+								type: 'GET',
+								data: {
+								  path: "getDepartmentHeadDetailsLookUp",
 								  //deptCode: fullDivisionValue,								    
                                   divisonCode:fullDivisionValue,
                                   unionCD: 'M80'
@@ -2073,11 +2099,18 @@ delegation_of_authority_change_delegation_of_authority_change.generated_college_
 
 		$.ajax({
 
-			type: 'GET', 
+			/*type: 'GET', 
 
 			url:"/bin/getDepartmentIDList",
 
 			data: {
+				  collegeCode: actualCollegeCodeValue,
+				  divisionCode: actualDivisionCodeValue
+			},*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+				  path: "getDepartmentIDList",
 				  collegeCode: actualCollegeCodeValue,
 				  divisionCode: actualDivisionCodeValue
 			},
@@ -2128,11 +2161,18 @@ delegation_of_authority_change_delegation_of_authority_change.generated_college_
 								//else{
 				  $.ajax({
 
-						type: 'GET', 
+						/*type: 'GET', 
 
 						url:"/bin/getUsersAndApprovingOfficialListToAdd",
 
 						data: {													
+								divisionCode: actualDivisionCodeValue,
+								unionCode: 'M80'
+						},*/
+						url: window.location.origin + "/bin/fullertonProxy",
+						type: 'GET',
+						data: {
+								path: "getUsersAndApprovingOfficialListToAdd",
 								divisionCode: actualDivisionCodeValue,
 								unionCode: 'M80'
 						},
@@ -2194,11 +2234,18 @@ function getUserListToAddWithDivison(){
 	
 	$.ajax({
 
-			type: 'GET', 
+			/*type: 'GET', 
 
 			url:"/bin/getUsersAndApprovingOfficialListToAdd",
 
 			data: {
+					//collegeCode: actualCollegeCodeValue,
+					divisionCode: actualDivisionCodeValue
+			},*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+					path: "getUsersAndApprovingOfficialListToAdd",
 					//collegeCode: actualCollegeCodeValue,
 					divisionCode: actualDivisionCodeValue
 			},
@@ -2236,11 +2283,18 @@ function getUserListToAddWithDivisonAndCollege(){
 	
 	$.ajax({
 
-			type: 'GET', 
+			/*type: 'GET', 
 
 			url:"/bin/getUsersAndApprovingOfficialListToAdd",
 
 			data: {
+					collegeCode: actualCollegeCodeValue,
+					divisionCode: actualDivisionCodeValue
+			},*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+					path: "getUsersAndApprovingOfficialListToAdd",
 					collegeCode: actualCollegeCodeValue,
 					divisionCode: actualDivisionCodeValue
 			},
@@ -2278,9 +2332,16 @@ function getCollegeDeanAndDivisionHeadDetails(){
 	
 	 $.ajax({
 
-		type: 'GET', 
+		/*type: 'GET', 
 		url:"/bin/getCollegeDeanAndDivisionHeadDetailsLookUp",
 		data: {
+			  collegeCode: actualCollegeCodeValue
+			  
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			  path: "getCollegeDeanAndDivisionHeadDetailsLookUp",
 			  collegeCode: actualCollegeCodeValue
 			  
 		},
@@ -2378,11 +2439,17 @@ if(stage_indicator.value === null){
 
 				$.ajax({
 
-				  type: 'GET', 
+				  /*type: 'GET', 
 
 				  url:"/bin/getDepartmentIDList", 
 
 				  data: {
+						deptID: deptValue
+				  },*/
+				  url: window.location.origin + "/bin/fullertonProxy",
+				  type: 'GET',
+				  data: {
+						path: "getDepartmentIDList",
 						deptID: deptValue
 				  },
 
@@ -2415,9 +2482,16 @@ if(stage_indicator.value === null){
 
 									$.ajax({
 
-										  type: 'GET', 
+										  /*type: 'GET', 
 										  url:"/bin/getDepartmentHeadDetailsLookUp",
 										  data: {
+												deptID: actualDeptIDValueForAddNames,
+												unionCD: 'M80'
+										  },*/
+										  url: window.location.origin + "/bin/fullertonProxy",
+										  type: 'GET',
+										  data: {
+												path: "getDepartmentHeadDetailsLookUp",
 												deptID: actualDeptIDValueForAddNames,
 												unionCD: 'M80'
 										  },
@@ -2485,9 +2559,16 @@ if(stage_indicator.value === null){
 function getDepartmentHeadDetailsWithDivisionCode(divisionCode){
 	debugger;
 	$.ajax({
-			  type: 'GET', 
+			  /*type: 'GET', 
 			  url:"/bin/getDepartmentHeadDetailsLookUp",
 			  data: {
+					divisonCode: divisionCode,
+					unionCD: 'M80'
+			  },*/
+			  url: window.location.origin + "/bin/fullertonProxy",
+			  type: 'GET',
+			  data: {
+					path: "getDepartmentHeadDetailsLookUp",
 					divisonCode: divisionCode,
 					unionCD: 'M80'
 			  },
@@ -2559,11 +2640,22 @@ if((stage_indicator.value === null)){
 
 		$.ajax({
 
-		  type: 'GET',
+		  /*type: 'GET',
 		  
 		  url:"/bin/getDeleteColumnNamesList",
 		  
 		  data: {
+				divisionCode: hidden_division_code.value, 
+				collegeCode: hidden_college_code.value,
+				//departmentID: hidden_department_ID.value, 
+				departmentID: actualDeptIDValueForDeleteNames,
+				csuUnit: actualAgencyUnitValueForDeleteNames,
+				deleteFlag: 'N'
+		  },*/
+		  url: window.location.origin + "/bin/fullertonProxy",
+		  type: 'GET',
+		  data: {
+				path: "getDeleteColumnNamesList",
 				divisionCode: hidden_division_code.value, 
 				collegeCode: hidden_college_code.value,
 				//departmentID: hidden_department_ID.value, 
@@ -2945,9 +3037,16 @@ delegation_of_authority_change_delegation_of_authority_change.generated_add_clic
 
 		$.ajax({
 
-			type: 'GET', 
+			/*type: 'GET', 
 			url:"/bin/getDepartmentIDList",
 			data: {
+				  collegeCode: actualCollegeCodeValue,
+				  divisionCode: actualDivisionCodeValue
+			},*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+				  path: "getDepartmentIDList",
 				  collegeCode: actualCollegeCodeValue,
 				  divisionCode: actualDivisionCodeValue
 			},
@@ -3067,9 +3166,16 @@ if(stage_indicator.value === null){
 
 				$.ajax({
 
-				  type: 'GET', 
+				  /*type: 'GET', 
 				  url:"/bin/getDepartmentHeadDetailsLookUp",
 				  data: {
+					deptID: actualDeptIDValueForAddNames,
+					unionCD: 'M80'
+				  },*/
+				  url: window.location.origin + "/bin/fullertonProxy",
+				  type: 'GET',
+				  data: {
+					path: "getDepartmentHeadDetailsLookUp",
 					deptID: actualDeptIDValueForAddNames,
 					unionCD: 'M80'
 				  },
@@ -3119,9 +3225,16 @@ if(stage_indicator.value === null){
 function getDepartmentHeadDetailsWithDivisionCode(divisionCode){
 	
 	$.ajax({
-			  type: 'GET', 
+			  /*type: 'GET', 
 			  url:"/bin/getDepartmentHeadDetailsLookUp",
 			  data: {
+					divisonCode: divisionCode,
+					unionCD: 'M80'
+			  },*/
+			  url: window.location.origin + "/bin/fullertonProxy",
+			  type: 'GET',
+			  data: {
+					path: "getDepartmentHeadDetailsLookUp",
 					divisonCode: divisionCode,
 					unionCD: 'M80'
 			  },
@@ -3178,11 +3291,22 @@ function getDeleteNames(){
 
 		$.ajax({
 
-		  type: 'GET',
+		  /*type: 'GET',
 		  
 		  url:"/bin/getDeleteColumnNamesList",
 		  
 		  data: {
+				divisionCode: hidden_division_code.value, 
+				collegeCode: hidden_college_code.value,
+				//departmentID: hidden_department_ID.value, 
+				departmentID: actualDeptIDValueForDeleteNames,
+				csuUnit: actualAgencyUnitValueForDeleteNames,
+				deleteFlag: 'N'
+		  },*/
+		  url: window.location.origin + "/bin/fullertonProxy",
+		  type: 'GET',
+		  data: {
+				path: "getDeleteColumnNamesList",
 				divisionCode: hidden_division_code.value, 
 				collegeCode: hidden_college_code.value,
 				//departmentID: hidden_department_ID.value, 
@@ -3617,11 +3741,18 @@ function getCollegeList(){
 
 	$.ajax({
 
-		type: 'GET', 
+		/*type: 'GET', 
 
 		url:"/bin/getCollegeList",
 
 		data: {
+			  cwid: userCWID,
+			  divisionCode: fullDivisionValue
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			  path: "getCollegeList",
 			  cwid: userCWID,
 			  divisionCode: fullDivisionValue
 		},

@@ -25,10 +25,16 @@ if(StageIndicator.value === null){
       workflow_initiator.value = userID;
 
 			$.ajax({
-					type: 'GET',
+					/*type: 'GET',
 					url: "/bin/payPlanUserLookUpServlet",
 				  
 					data: {
+						userID: userID
+					},*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "payPlanUserLookUpServlet",
 						userID: userID
 					},
 					dataType: 'json',
@@ -61,9 +67,17 @@ if(StageIndicator.value === null){
                                 var union_cd = cbid.value;
                               
                                 $.ajax({
-                                    type: 'GET',
+                                    /*type: 'GET',
                                     url: "/bin/getManagerDetails",
                                     data: {
+                                        deptid: dept_id,
+                                        cwid: employeeId,
+                                        union_cd: union_cd
+                                    },*/
+                                    url: window.location.origin + "/bin/fullertonProxy",
+                                    type: 'GET',
+                                    data: {
+                                        path: "getManagerDetails",
                                         deptid: dept_id,
                                         cwid: employeeId,
                                         union_cd: union_cd
@@ -211,9 +225,17 @@ if(StageIndicator.value === null){
 							  
                              
 									$.ajax({
-										type: 'GET',
+										/*type: 'GET',
 										url: "/bin/getManagerDetails",
 										data: {
+												deptid: deptIdVal,
+												cwid: empIdVal,
+												union_cd: cbidVal
+										},*/
+										url: window.location.origin + "/bin/fullertonProxy",
+										type: 'GET',
+										data: {
+												path: "getManagerDetails",
 												deptid: deptIdVal,
 												cwid: empIdVal,
 												union_cd: cbidVal
@@ -408,9 +430,17 @@ if(StageIndicator.value === null){
                                 var union_cd = cbid.value;
                               
                                 $.ajax({
-                                    type: 'GET',
+                                    /*type: 'GET',
                                     url: "/bin/getManagerDetails",
                                     data: {
+                                        deptid: dept_id,
+                                        cwid: employeeId,
+                                        union_cd: union_cd
+                                    },*/
+                                    url: window.location.origin + "/bin/fullertonProxy",
+                                    type: 'GET',
+                                    data: {
+                                        path: "getManagerDetails",
                                         deptid: dept_id,
                                         cwid: employeeId,
                                         union_cd: union_cd
@@ -561,9 +591,17 @@ if(StageIndicator.value === null){
 							  
                              
 									$.ajax({
-										type: 'GET',
+										/*type: 'GET',
 										url: "/bin/getManagerDetails",
 										data: {
+												deptid: deptIdVal,
+												cwid: empIdVal,
+												union_cd: cbidVal
+										},*/
+										url: window.location.origin + "/bin/fullertonProxy",
+										type: 'GET',
+										data: {
+												path: "getManagerDetails",
 												deptid: deptIdVal,
 												cwid: empIdVal,
 												union_cd: cbidVal
@@ -980,9 +1018,14 @@ if (this.value == 1) {
         managerSignDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1053,9 +1096,14 @@ if (this.value == 1) {
         adminSignDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1126,9 +1174,14 @@ if (this.value == 1) {
         vpSignDate.enabled = false;
          $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

@@ -28,12 +28,18 @@ gifModal.style.display = "block";
   
 $.ajax({
 
-    type: 'GET',
+    /*type: 'GET',
 
     url: "/bin/getStudentPerf",
 
     //data: {cwid: cwid123,userID:userID},
     data: {
+        cwid: cwid123
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getStudentPerf",
         cwid: cwid123
     },
 

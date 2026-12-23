@@ -24,9 +24,15 @@ if(StageIndicator.value === null){
              
 
 				$.ajax({
-				 type: 'GET',
+				 /*type: 'GET',
 						url: "/bin/getFARData",
-						data: {action: "FAR_USER_DATA",userID:userValue},
+						data: {action: "FAR_USER_DATA",userID:userValue},*/
+				 url: window.location.origin + "/bin/fullertonProxy",
+				 type: 'GET',
+				 data: {
+				     path: "getFARData",
+				     action: "FAR_USER_DATA",userID:userValue
+				 },
 						dataType: 'json',
 						success: function(myresopnse) {
 						  
@@ -529,10 +535,16 @@ logUser.value = userValue;
 
   $.ajax({
 
-  type: 'GET',
+  /*type: 'GET',
 
   url: "/bin/getEvaluationFormData",
-    data : {action : "EMP_DETAILS"},
+    data : {action : "EMP_DETAILS"},*/
+  url: window.location.origin + "/bin/fullertonProxy",
+  type: 'GET',
+  data: {
+      path: "getEvaluationFormData",
+      action : "EMP_DETAILS"
+  },
   dataType: 'json',
   success: function(myresopnse) {
     var preByValue = myresopnse[0].EMP_NAME;
@@ -702,9 +714,16 @@ if (StageIndicator.value === null) {
     var gifModal = document.getElementById('gifModal');
     gifModal.style.display = "block";
     $.ajax({
-      type: 'GET',
+      /*type: 'GET',
       url: "/bin/getEvaluationFormData",
       data: {       
+        cwid: cwid,
+        action:"EMP_DETAILS_CWID"
+      },*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+        path: "getEvaluationFormData",
         cwid: cwid,
         action:"EMP_DETAILS_CWID"
       },
@@ -826,9 +845,16 @@ if (StageIndicator.value === null && formSavedStatus.value != "1") {
   if (posNo !== null) {
 
     $.ajax({
-      type: 'GET',
+      /*type: 'GET',
       url: "/bin/getSubstituteFacultyData",
       data: {
+        action: "SUB_FACULTY_POSITION_LOOKUP",
+        position_nbr: posNo
+      },*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+        path: "getSubstituteFacultyData",
         action: "SUB_FACULTY_POSITION_LOOKUP",
         position_nbr: posNo
       },
@@ -880,9 +906,17 @@ function getJobCode(){
   var depID = DeptId.value;
 
   $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFARData",
     data: {
+      cwid: cwid,
+      depID: depID,
+      action: "FULL_COLLEGE_DATA"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFARData",
       cwid: cwid,
       depID: depID,
       action: "FULL_COLLEGE_DATA"
@@ -985,9 +1019,16 @@ faculty_action_request_faculty_action_request.generated_EnterLastNameText_valueC
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -1038,9 +1079,16 @@ faculty_action_request_faculty_action_request.generated_OptionalReviewerDropDown
         OptionalReviewerName.value = approverName;
         //BudgetAnalystName_1.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -1069,9 +1117,16 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === null || StageIndicator.value=="ToRequestor")  {
         if (approverEmplId !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: approverEmplId
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
                 },
@@ -1143,9 +1198,17 @@ faculty_action_request_faculty_action_request.generated_Division_valueCommit0 = 
             if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
 
   $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFAERData",
     data: {
+      action: "FAER_DEAN_DATA",
+      division: Division.value,
+      union_cd: "M80"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFAERData",
       action: "FAER_DEAN_DATA",
       division: Division.value,
       union_cd: "M80"
@@ -1232,9 +1295,17 @@ faculty_action_request_faculty_action_request.generated_DeptId_valueCommit0 = fu
   var depID = DeptId.value;
 
   $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getFARData",
     data: {
+      cwid: cwid,
+      depID: depID,
+      action: "FULL_COLLEGE_DATA"
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+      path: "getFARData",
       cwid: cwid,
       depID: depID,
       action: "FULL_COLLEGE_DATA"
@@ -1362,9 +1433,15 @@ faculty_action_request_faculty_action_request.generated_NewDeptID_valueCommit0 =
             var depIDVal = NewDeptID.value;
 if(StageIndicator.value === null || StageIndicator.value == "ToRequestor"){
   $.ajax({
-				 type: 'GET',
+				 /*type: 'GET',
 						url: "/bin/getFARData",
-						data: {action: "FAR_CHAIR_DEAN_DATA",depID:depIDVal},
+						data: {action: "FAR_CHAIR_DEAN_DATA",depID:depIDVal},*/
+				 url: window.location.origin + "/bin/fullertonProxy",
+				 type: 'GET',
+				 data: {
+				     path: "getFARData",
+				     action: "FAR_CHAIR_DEAN_DATA",depID:depIDVal
+				 },
 						dataType: 'json',
 						success: function(myresopnse) {
                           if(myresopnse.length !== 0){
@@ -1533,9 +1610,14 @@ faculty_action_request_faculty_action_request.generated_HRCB_valueCommit0 = func
 
     $.ajax({
 
-      type: 'GET',
+      /*type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      url: "/bin/getLoggedInUserDetailsFromDB",*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+          path: "getLoggedInUserDetailsFromDB"
+      },
       dataType: 'json',
       success: function (myresopnse) {
         var userValue = myresopnse[0].FULL_NAME;
@@ -1626,9 +1708,14 @@ faculty_action_request_faculty_action_request.generated_DeanCB_valueCommit0 = fu
     DeanDate.enabled = false;
     $.ajax({
 
-      type: 'GET',
+      /*type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      url: "/bin/getLoggedInUserDetailsFromDB",*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+          path: "getLoggedInUserDetailsFromDB"
+      },
       dataType: 'json',
       success: function (myresopnse) {
         var userValue = myresopnse[0].FULL_NAME;
@@ -1719,9 +1806,14 @@ faculty_action_request_faculty_action_request.generated_DeptChairCB_valueCommit0
     DeptChairDate.enabled = false;
     $.ajax({
 
-      type: 'GET',
+      /*type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      url: "/bin/getLoggedInUserDetailsFromDB",*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+          path: "getLoggedInUserDetailsFromDB"
+      },
       dataType: 'json',
       success: function (myresopnse) {
         var userValue = myresopnse[0].FULL_NAME;
@@ -1815,9 +1907,14 @@ faculty_action_request_faculty_action_request.generated_RequestorCB_valueCommit0
 
     $.ajax({
 
-      type: 'GET',
+      /*type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      url: "/bin/getLoggedInUserDetailsFromDB",*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+          path: "getLoggedInUserDetailsFromDB"
+      },
       dataType: 'json',
       success: function (myresopnse) {
         var userValue = myresopnse[0].FULL_NAME;
@@ -1959,9 +2056,14 @@ faculty_action_request_faculty_action_request.generated_PayrollCB_valueCommit0 =
 
     $.ajax({
 
-      type: 'GET',
+      /*type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      url: "/bin/getLoggedInUserDetailsFromDB",*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+          path: "getLoggedInUserDetailsFromDB"
+      },
       dataType: 'json',
       success: function (myresopnse) {
         var userValue = myresopnse[0].FULL_NAME;

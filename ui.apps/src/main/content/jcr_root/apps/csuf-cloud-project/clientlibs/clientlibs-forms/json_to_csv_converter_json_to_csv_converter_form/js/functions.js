@@ -9,9 +9,15 @@ json_to_csv_converter_json_to_csv_converter_form.generated_button1688125094091_c
             debugger;
 
  $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTestAllWorkitems",
         data: {
+            TYPE: type.value,
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTestAllWorkitems",
             TYPE: type.value,
         },
         dataType: 'json',

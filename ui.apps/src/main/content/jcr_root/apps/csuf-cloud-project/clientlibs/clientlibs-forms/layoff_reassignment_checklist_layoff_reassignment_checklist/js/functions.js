@@ -9,9 +9,16 @@ layoff_reassignment_checklist_layoff_reassignment_checklist.generated_guideRootP
             var userID = "rpurohit";
   
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCatastrophicLeaveRequest",
         data: {
+            //cwid: cwid123,
+            userID: userID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCatastrophicLeaveRequest",
             //cwid: cwid123,
             userID: userID
         },
@@ -152,9 +159,16 @@ if(cwid !== null  && emplid_lookup.value != cwid){
   var gifModal = document.getElementById('gifModal');
               gifModal.style.display = "block";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getLayoffChecklist",
             data: {
+                cwid: cwid
+              	//userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getLayoffChecklist",
                 cwid: cwid
               	//userID : userID
             },
@@ -450,9 +464,16 @@ var empId = EmplId.value;
 var depId = this.value;
 if(empId !== null && depId !== null){
 $.ajax({
-	type: 'GET',
+	/*type: 'GET',
 	url: "/bin/getLayoffAppAdmin",
 	data: {
+		depId: depId,
+		cwid: empId
+	},*/
+	url: window.location.origin + "/bin/fullertonProxy",
+	type: 'GET',
+	data: {
+		path: "getLayoffAppAdmin",
 		depId: depId,
 		cwid: empId
 	},
@@ -568,9 +589,16 @@ layoff_reassignment_checklist_layoff_reassignment_checklist.generated_EmplID_val
             var cwid = this.value;
 if(cwid !== null){
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPersonnelActiveNotice",
             data: {
+                cwid: cwid
+              	//userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPersonnelActiveNotice",
                 cwid: cwid
               	//userID : userID
             },

@@ -112,9 +112,17 @@ function getStudentDetails() {
                 workflow_initiator.value = userId;
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getPetitionInformation",
                     data: {
+                        action: "USER_DETAILS",
+                        userID: userId
+
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getPetitionInformation",
                         action: "USER_DETAILS",
                         userID: userId
 
@@ -1035,7 +1043,7 @@ petitions_petitions.generated_petitionA_term_valueCommit0 = function (scope) {
 
         $.ajax({
 
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPetitionInformation",
             dataType: 'json',
 
@@ -1043,7 +1051,16 @@ petitions_petitions.generated_petitionA_term_valueCommit0 = function (scope) {
                 action: "COURSE_DETAILS",
                 term: term,
                 cwid: cwid
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPetitionInformation",
+                action: "COURSE_DETAILS",
+                term: term,
+                cwid: cwid
             },
+            dataType: 'json',
 
             success: function(courseDetails) {
                 if (courseDetails.length !== 0) {
@@ -1313,9 +1330,17 @@ if (StageIndicator.value === null) {
 
                 $.ajax({
 
-                    type: 'GET',
+                    /*type: 'GET',
                     url: '/bin/getPetitionInformation',
                     data: {
+                        action: "CLASSNUMBER_DETAILS",
+                        classNumber: classNumberValue,
+                        strm: strmVal
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getPetitionInformation",
                         action: "CLASSNUMBER_DETAILS",
                         classNumber: classNumberValue,
                         strm: strmVal
@@ -1794,7 +1819,7 @@ if (StageIndicator.value === null) {
 	
 	$.ajax({
 		
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getPetitionInformation",
 		dataType: 'json',
 		
@@ -1802,7 +1827,16 @@ if (StageIndicator.value === null) {
 				action: "COURSE_DETAILS",
 				term: term,
 				cwid: cwid
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+				path: "getPetitionInformation",
+				action: "COURSE_DETAILS",
+				term: term,
+				cwid: cwid
 		},
+		dataType: 'json',
 		
 		success: function(courseDetails) {          	
 			if (courseDetails.length > 0 && courseDetails[0] !== null) {              
@@ -2026,7 +2060,7 @@ if (StageIndicator.value === null) {
 	
 	$.ajax({
 		
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getPetitionInformation",
 		dataType: 'json',
 		
@@ -2034,7 +2068,16 @@ if (StageIndicator.value === null) {
 				action: "COURSE_DETAILS",
 				term: term,
 				cwid: cwid
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+				path: "getPetitionInformation",
+				action: "COURSE_DETAILS",
+				term: term,
+				cwid: cwid
 		},
+		dataType: 'json',
 		
 		success: function(courseDetails) {
 			if (courseDetails.length > 0 && courseDetails[0] !== null) {								
@@ -2197,7 +2240,7 @@ petitions_petitions.generated_petitionC_term_taken_valueCommit0 = function (scop
   
 	$.ajax({
 		
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getPetitionInformation",
 		dataType: 'json',
 		
@@ -2205,7 +2248,16 @@ petitions_petitions.generated_petitionC_term_taken_valueCommit0 = function (scop
 				action: "COURSE_DETAILS",
 				term: term,
 				cwid: cwid
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+				path: "getPetitionInformation",
+				action: "COURSE_DETAILS",
+				term: term,
+				cwid: cwid
 		},
+		dataType: 'json',
 		
 		success: function(courseDetails) {
 			if (courseDetails.length > 0 && courseDetails[0] !== null) {								
@@ -3013,9 +3065,18 @@ petitions_petitions.generated_DeptCourse_valueCommit0 = function (scope) {
   			var cwid = CWID.value;
   			var course = DeptCourse.value;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getInstructorData",
                 data: {
+                    cwid: cwid,
+                    course: course,
+                    term: term                   
+                    
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getInstructorData",
                     cwid: cwid,
                     course: course,
                     term: term                   
@@ -3069,9 +3130,17 @@ petitions_petitions.generated_college_code_valueCommit0 = function (scope) {
     var collageCode = this.value;
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPetitionInformation",
         data: {
+            action: "DEAN_DETAILS",
+            collegeCode: collageCode
+
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPetitionInformation",
             action: "DEAN_DETAILS",
             collegeCode: collageCode
 

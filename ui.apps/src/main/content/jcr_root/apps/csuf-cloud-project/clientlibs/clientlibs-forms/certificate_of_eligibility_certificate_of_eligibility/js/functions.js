@@ -9,9 +9,16 @@ certificate_of_eligibility_certificate_of_eligibility.generated_guideRootPanel_i
             var userID = "rpurohit";
   
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCatastrophicLeaveRequest",
         data: {
+            //cwid: cwid123,
+            userID: userID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCatastrophicLeaveRequest",
             //cwid: cwid123,
             userID: userID
         },
@@ -76,9 +83,16 @@ certificate_of_eligibility_certificate_of_eligibility.generated_EmplID_valueComm
             var cwid = this.value;
 if(cwid !== null){
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCertEligibility",
             data: {
+                cwid: cwid
+              	//userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCertEligibility",
                 cwid: cwid
               	//userID : userID
             },
@@ -255,9 +269,16 @@ certificate_of_eligibility_certificate_of_eligibility.generated_StudentID_valueC
 //var userID = logUser.value;
         //alert("userID="+userID);
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCertEligibility",
             data: {
+                cwid: cwid
+              	//userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCertEligibility",
                 cwid: cwid
               	//userID : userID
             },
@@ -567,9 +588,16 @@ certificate_of_eligibility_certificate_of_eligibility.generated_StudentID2_value
 //var userID = logUser.value;
         //alert("userID="+userID);
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCertEligibility",
             data: {
+                cwid: cwid
+              	//userID : userID
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCertEligibility",
                 cwid: cwid
               	//userID : userID
             },

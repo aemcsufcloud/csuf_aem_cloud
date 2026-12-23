@@ -151,9 +151,16 @@ classCodeVal = classCodeVal.substring(0,4);
  if(StageIndicator.value === null && ClassCodeDraft.value !== classCodeVal){   
    if(classCodeVal !== null && cwid !== null){
      $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getConfirmationTicket",
             data: {
+                cwid: cwid,
+              	classCode : classCodeVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getConfirmationTicket",
                 cwid: cwid,
               	classCode : classCodeVal
             },
@@ -342,9 +349,17 @@ classCodeVal = classCodeVal.substring(0,4);
 function getDivisionData(deptId,cwid){
 if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getDivisionData",
             data: {
+                deptId: deptId,
+              	cwid: cwid
+               
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getDivisionData",
                 deptId: deptId,
               	cwid: cwid
                
@@ -385,9 +400,16 @@ classCodeVal = classCodeVal.substring(0,4);
    if(classCodeVal !== null){
      
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getConfirmationTicket",
             data: {
+                cwid: cwid,
+              	classCode : classCodeVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getConfirmationTicket",
                 cwid: cwid,
               	classCode : classCodeVal
             },
@@ -610,9 +632,17 @@ if (this.value !== null) {
 function getDivisionData(deptId,cwid){
 if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getDivisionData",
             data: {
+                deptId: deptId,
+              	cwid: cwid
+               
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getDivisionData",
                 deptId: deptId,
               	cwid: cwid
                
@@ -889,9 +919,14 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_HiringD
             HiringDeptDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -939,9 +974,14 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_AuthDep
             AuthDeptDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -989,9 +1029,14 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_Financi
             FinancialDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -1039,9 +1084,14 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_Payroll
             PayrollDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

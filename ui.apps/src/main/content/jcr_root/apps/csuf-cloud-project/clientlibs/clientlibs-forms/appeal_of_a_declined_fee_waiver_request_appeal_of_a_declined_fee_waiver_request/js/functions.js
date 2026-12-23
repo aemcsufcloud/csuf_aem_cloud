@@ -85,9 +85,16 @@ function getFeeWaiverHolderDetails(userValue) {
 
 function getFacultyOrStaffStatus(cwid) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            cwid: cwid,
+            action: "FS_EMP_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             cwid: cwid,
             action: "FS_EMP_DATA"
         },

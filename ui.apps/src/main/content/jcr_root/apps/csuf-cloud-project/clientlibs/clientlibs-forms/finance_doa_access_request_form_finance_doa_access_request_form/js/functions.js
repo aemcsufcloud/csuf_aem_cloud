@@ -24,9 +24,15 @@ if(StageIndicator.value === null){
              
 
 				$.ajax({
-				 type: 'GET',
+				 /*type: 'GET',
 						url: "/bin/getFARData",
-						data: {action: "FAR_USER_DATA",userID:userValue},
+						data: {action: "FAR_USER_DATA",userID:userValue},*/
+				 url: window.location.origin + "/bin/fullertonProxy",
+				 type: 'GET',
+				 data: {
+				     path: "getFARData",
+				     action: "FAR_USER_DATA",userID:userValue
+				 },
 						dataType: 'json',
 						success: function(myresopnse) {
 						  
@@ -235,9 +241,15 @@ finance_doa_access_request_form_finance_doa_access_request_form.generated_guideR
         with(scope) {
             if(StageIndicator.value === null){
 $.ajax({
-          type: 'GET',
+          /*type: 'GET',
           url:"/bin/getEvaluationFormData",
-          data: {action: "EMP_DETAILS"},
+          data: {action: "EMP_DETAILS"},*/
+          url: window.location.origin + "/bin/fullertonProxy",
+          type: 'GET',
+          data: {
+              path: "getEvaluationFormData",
+              action: "EMP_DETAILS"
+          },
           dataType: 'json',
           success: function(myresopnse) {
             var userValue = myresopnse[0].EMP_NAME;
@@ -1056,9 +1068,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -1319,9 +1338,17 @@ searchButton.onclick = function(event) {
     var depName = document.getElementById('deptName').value;
     //var cwidVal = "806225686";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -1750,9 +1777,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -2017,9 +2051,17 @@ searchButton.onclick = function(event) {
     var depName = document.getElementById('deptNameAPOthers').value;
     //var cwidVal = "806225686";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -2445,9 +2487,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -2708,9 +2757,17 @@ searchButton.onclick = function(event) {
     var depName = document.getElementById('deptNameTravelOthers').value;
     //var cwidVal = "806225686";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -3214,9 +3271,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -3471,9 +3535,20 @@ searchButton.onclick = function(event) {
   		var div = DivisionID.value;
         //var cwidVal = "806225686";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFinancialARFData",
             data: {
+                divID: div,
+                lastName: lName,
+                firstName: fName,
+                empId: empId,
+                divType:"In",
+                action: "FS_ARF_REQ_DIV"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFinancialARFData",
                 divID: div,
                 lastName: lName,
                 firstName: fName,
@@ -3714,9 +3789,17 @@ searchButton.onclick = function(event) {
     var depName = document.getElementById('deptNameTravelReqOthers').value;
     //var cwidVal = "806225686";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -4168,9 +4251,16 @@ if (StageIndicator.value === null) {
                     var cwidVal = CWID.value;
 				    
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getFinancialARFData",
                         data: {
+                            cwid: cwidVal,
+                            action: "FS_EMP_DATA"
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getFinancialARFData",
                             cwid: cwidVal,
                             action: "FS_EMP_DATA"
                         },
@@ -4678,12 +4768,19 @@ finance_doa_access_request_form_finance_doa_access_request_form.generated_Divisi
               if(StageIndicator.value === null){
 $.ajax({
 
-type: 'GET',
+/*type: 'GET',
 url:"/bin/getFinancialARFData",
 dataType: 'json',
   data:{
     action:"BUDGET_CONTACT",userId:EmployeeUserID.value,divID:this.value
-  },
+  },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getFinancialARFData",
+    action:"BUDGET_CONTACT",userId:EmployeeUserID.value,divID:this.value
+},
+dataType: 'json',
 
 success: function(myresponse){
   debugger;
@@ -5002,9 +5099,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -5262,9 +5366,17 @@ searchButton.onclick = function(event) {
     var depID = document.getElementById('deptId').value;
     var depName = document.getElementById('deptName').value;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -5630,9 +5742,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -5897,9 +6016,17 @@ searchButton.onclick = function(event) {
     var depName = document.getElementById('deptNameAPOthers').value;
     //var cwidVal = "806225686";
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -6357,9 +6484,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -6603,9 +6737,17 @@ searchButton.onclick = function(event) {
     var depID = document.getElementById('deptId2').value;
     var depName = document.getElementById('deptName2').value;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -6991,9 +7133,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -7238,9 +7387,17 @@ searchButton.onclick = function(event) {
     var depID = document.getElementById('deptId3').value;
     var depName = document.getElementById('deptName3').value;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -7616,9 +7773,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -7876,9 +8040,17 @@ searchButton.onclick = function(event) {
     var depID = document.getElementById('deptIdCSUBuyOthers').value;
     var depName = document.getElementById('deptNameCSUBuyOthers').value;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -8260,9 +8432,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -8520,9 +8699,17 @@ searchButton.onclick = function(event) {
     var depID = document.getElementById('deptIdTravelOthers').value;
     var depName = document.getElementById('deptNameTravelOthers').value;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -8981,9 +9168,16 @@ if(myresponse.Status == "Success"){
 var userValue=myresponse.userId;
  
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            action : "FS_ARF_DEPT_LOOKUP",
+            divID: DivisionID.value 
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             action : "FS_ARF_DEPT_LOOKUP",
             divID: DivisionID.value 
         },
@@ -9238,9 +9432,20 @@ searchButton.onclick = function(event) {
   		var div = DivisionID.value;
         //var cwidVal = "806225686";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFinancialARFData",
             data: {
+                divID: div,
+                lastName: lName,
+                firstName: fName,
+                empId: empId,
+                divType:"In",
+                action: "FS_ARF_REQ_DIV"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFinancialARFData",
                 divID: div,
                 lastName: lName,
                 firstName: fName,
@@ -9478,9 +9683,17 @@ searchButton.onclick = function(event) {
     var depID = document.getElementById('deptIdTravelReqOthers').value;
     var depName = document.getElementById('deptNameTravelReqOthers').value;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFinancialARFData",
         data: {
+            depID: depID,
+            depName: depName,
+            action: "FS_ARF_DEPT_OTHER_DIV"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFinancialARFData",
             depID: depID,
             depName: depName,
             action: "FS_ARF_DEPT_OTHER_DIV"
@@ -9839,9 +10052,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -9917,9 +10135,14 @@ if (this.value == "1") {
             
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -9998,9 +10221,14 @@ if (this.value == "1") {
             BudgetOfficeDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -10083,9 +10311,14 @@ if (this.value == "1") {
             FinancialServicesDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -10168,9 +10401,14 @@ if (this.value == "1") {
             EmployeeDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -10253,9 +10491,14 @@ if (this.value == "1") {
             AdminDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -10338,9 +10581,14 @@ if (this.value == "1") {
             FiscalMangDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;
@@ -10446,9 +10694,14 @@ if (this.value == "1") {
             InitiatorDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

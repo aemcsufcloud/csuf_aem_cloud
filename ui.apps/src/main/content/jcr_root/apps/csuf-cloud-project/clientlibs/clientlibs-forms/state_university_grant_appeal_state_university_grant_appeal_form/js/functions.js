@@ -37,10 +37,17 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCitizenShipData",
 
         data: {
+            action: "CV_USER_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCitizenShipData",
             action: "CV_USER_DETAILS",
             userID: userValue
         },
@@ -86,9 +93,16 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentCWID) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: studentCWID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTaxFilingStatementDetails",
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
         },
@@ -294,10 +308,17 @@ function getCDAFinancialAidYear(financialAidYear) {
 
 function getCurrentMajor(cwid) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/SAPAppealServlet",
 
         data: {
+            cwid: cwid,
+            action: "SAP_MAJOR_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "SAPAppealServlet",
             cwid: cwid,
             action: "SAP_MAJOR_DATA"
         },
@@ -325,9 +346,23 @@ function checkforDuplicateSubmissions(formCodeVal) {
     var financialAidYearColumn = "FINANCIAL_AID_YEAR";
     if (StageIndicator.value === null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
+                action: 'CV_UPDATED_DUPLICATE_CHECK',
+                cwid: cwid.value,
+                faDecisionColumnName: financialAidDecisionColumnName,
+                tableName: tableName,
+                formCodeColumnName: formCodeColumnName,
+                formCode: formCodeVal,
+                faDecision: faDecision,
+                financialAidYearColumn: financialAidYearColumn,
+                financialAidYear: financialAidYear.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCitizenShipData",
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
                 cwid: cwid.value,
                 faDecisionColumnName: financialAidDecisionColumnName,
@@ -481,10 +516,17 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCitizenShipData",
 
         data: {
+            action: "CV_USER_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCitizenShipData",
             action: "CV_USER_DETAILS",
             userID: userValue
         },
@@ -530,9 +572,16 @@ function getStudentDetails(userValue) {
 
 function getStudentAidYearDetails(studentCWID) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTaxFilingStatementDetails",
         data: {
+            action: 'STUDENT_DETAILS',
+            cwid: studentCWID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTaxFilingStatementDetails",
             action: 'STUDENT_DETAILS',
             cwid: studentCWID
         },
@@ -728,10 +777,17 @@ function getCDAFinancialAidYear(financialAidYear) {
 
 function getCurrentMajor(cwid) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/SAPAppealServlet",
 
         data: {
+            cwid: cwid,
+            action: "SAP_MAJOR_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "SAPAppealServlet",
             cwid: cwid,
             action: "SAP_MAJOR_DATA"
         },
@@ -759,9 +815,23 @@ function checkforDuplicateSubmissions(formCodeVal, financialAidYearVal) {
     var financialAidYearColumn = "FINANCIAL_AID_YEAR";
     if (StageIndicator.value === null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getCitizenShipData",
             data: {
+                action: 'CV_UPDATED_DUPLICATE_CHECK',
+                cwid: cwid.value,
+                faDecisionColumnName: financialAidDecisionColumnName,
+                tableName: tableName,
+                formCodeColumnName: formCodeColumnName,
+                formCode: formCodeVal,
+                faDecision: faDecision,
+                financialAidYearColumn: financialAidYearColumn,
+                financialAidYear: financialAidYear.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getCitizenShipData",
                 action: 'CV_UPDATED_DUPLICATE_CHECK',
                 cwid: cwid.value,
                 faDecisionColumnName: financialAidDecisionColumnName,
@@ -1087,9 +1157,16 @@ state_university_grant_appeal_state_university_grant_appeal_form.generated_EOPLa
     var appResult = [];
     if (EOPLastName.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: EOPLastName.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: EOPLastName.value
             },
@@ -1151,9 +1228,16 @@ state_university_grant_appeal_state_university_grant_appeal_form.generated_EOPNa
         approverName = approverName.substr(0, approverName.indexOf(' - '));
         EOPCounselorName.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -1179,9 +1263,16 @@ function getEmployeeDetails(EMPLID) {
     if (StageIndicator.value === null) {
         if (EOPEmpID.value !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: EOPEmpID.value
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: EOPEmpID.value
                 },

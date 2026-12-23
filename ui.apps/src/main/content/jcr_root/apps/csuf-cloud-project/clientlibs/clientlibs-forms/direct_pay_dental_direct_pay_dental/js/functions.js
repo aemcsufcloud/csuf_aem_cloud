@@ -52,9 +52,15 @@ direct_pay_dental_direct_pay_dental.generated_SSN_valueCommit0 = function (scope
     gifModal.style.display = "block";
     var enteredSsn = this.value;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getDirectPayDentalEmpDetails",
         data: {
+            ssn: enteredSsn
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getDirectPayDentalEmpDetails",
             ssn: enteredSsn
         },
         dataType: 'json',

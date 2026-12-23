@@ -9,9 +9,16 @@ catastrophic_leave_request_catastrophic_leave_request.generated_guideRootPanel_i
             var userID = "rpurohit";
   
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getCatastrophicLeaveRequest",
         data: {
+            //cwid: cwid123,
+            userID: userID
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCatastrophicLeaveRequest",
             //cwid: cwid123,
             userID: userID
         },
@@ -68,9 +75,16 @@ var userValue=myresponse.userId;
 logUser.value = userValue;
  //userValue ='nvadlakunta';
 $.ajax({
- type: 'GET',
+ /*type: 'GET',
         url: "/bin/getCatastrophicLeaveRequest",
         data: {
+            //cwid: cwid123,
+            userID: userValue
+        },*/
+ url: window.location.origin + "/bin/fullertonProxy",
+ type: 'GET',
+ data: {
+            path: "getCatastrophicLeaveRequest",
             //cwid: cwid123,
             userID: userValue
         },
@@ -2277,9 +2291,14 @@ catastrophic_leave_request_catastrophic_leave_request.generated_HRCB_valueCommit
           }
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

@@ -86,9 +86,15 @@ if(StageIndicator.value === null && formSavedStatus.value != "1"){
 			//console.log("workflow_initiator.value= " + workflow_initiator.value);
 		 
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getSTD682OvertimeDistributedDetailsWithUserIDLookUp",
 				data: {
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getSTD682OvertimeDistributedDetailsWithUserIDLookUp",
 					userID: userID
 				},
 				dataType: 'json',
@@ -301,9 +307,15 @@ function getTimekeeperData(deptId,division,agencyUnit,fieldVal){
 }
 if(StageIndicator.value === null){
 $.ajax({
-type: 'GET',
+/*type: 'GET',
 url:"/bin/getEvaluationFormData",
-data: {action: "EMP_DETAILS"},
+data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormData",
+    action: "EMP_DETAILS"
+},
 dataType: 'json',
 success: function(myresopnse) {
 var userValue = myresopnse[0].EMP_NAME;
@@ -547,9 +559,18 @@ function getManager(empId,deptId,union_cd){
         manager_name.value = "";
 		
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getHourlyINTManagerUpdatedDetails",
             data: {
+                empId: empId,
+              	union_cd : union_cd,
+                deptId: deptId,
+                action: "MANAGER_DETAILS_EMPLID"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getHourlyINTManagerUpdatedDetails",
                 empId: empId,
               	union_cd : union_cd,
                 deptId: deptId,
@@ -580,9 +601,17 @@ function getPayrollTimekeeperData(deptId,division,fieldVal){
         time_keeper_email.value = "";
         time_keeper_userID.value = "";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPayrollTimekeeperDetails",
             data: {
+                deptId: deptId,
+              	division : division,
+				fieldVal:fieldVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPayrollTimekeeperDetails",
                 deptId: deptId,
               	division : division,
 				fieldVal:fieldVal
@@ -630,9 +659,15 @@ function getTimekeeperData(deptId,division,agencyUnit,fieldVal){
 }
 if(StageIndicator.value === null){
 $.ajax({
-type: 'GET',
+/*type: 'GET',
 url:"/bin/getEvaluationFormData",
-data: {action: "EMP_DETAILS"},
+data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormData",
+    action: "EMP_DETAILS"
+},
 dataType: 'json',
 success: function(myresopnse) {
 var userValue = myresopnse[0].EMP_NAME;
@@ -2166,9 +2201,18 @@ function getManager(empId,deptId,union_cd){
         manager_name.value = "";
 		
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getHourlyINTManagerUpdatedDetails",
             data: {
+                empId: empId,
+              	union_cd : union_cd,
+                deptId: deptId,
+                action: "MANAGER_DETAILS_EMPLID"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getHourlyINTManagerUpdatedDetails",
                 empId: empId,
               	union_cd : union_cd,
                 deptId: deptId,
@@ -2199,9 +2243,17 @@ function getPayrollTimekeeperData(deptId,division,fieldVal){
         time_keeper_email.value = "";
         time_keeper_userID.value = "";
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getPayrollTimekeeperDetails",
             data: {
+                deptId: deptId,
+              	division : division,
+				fieldVal:fieldVal
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getPayrollTimekeeperDetails",
                 deptId: deptId,
               	division : division,
 				fieldVal:fieldVal
@@ -2312,9 +2364,16 @@ if(StageIndicator.value === null){
 
         $.ajax({
 
-            type: 'GET', 
+            /*type: 'GET', 
             url: '/bin/getSTD682OvertimeDistributedDetailsWithEmployeeLookUp', 
             data: {
+                    Cwid: userValue,
+                    userId: userId
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                    path: "getSTD682OvertimeDistributedDetailsWithEmployeeLookUp",
                     Cwid: userValue,
                     userId: userId
             },

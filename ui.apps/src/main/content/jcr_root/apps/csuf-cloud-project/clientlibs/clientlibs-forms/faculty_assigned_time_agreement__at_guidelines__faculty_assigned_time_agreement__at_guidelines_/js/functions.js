@@ -50,9 +50,15 @@ faculty_assigned_time_agreement__at_guidelines__faculty_assigned_time_agreement_
             workflow_initiator.value = userValue;
             InitiatorUserId.value = userValue;
           $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getEvaluationFormData",
                     data: {
+                        action: "EMP_DETAILS"
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getEvaluationFormData",
                         action: "EMP_DETAILS"
                     },
                     dataType: 'json',
@@ -148,9 +154,15 @@ faculty_assigned_time_agreement__at_guidelines__faculty_assigned_time_agreement_
             if (StageIndicator.value === null) {
     var userValue;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFacultyAssignedTimeAgreement",
         data: {
+            action: "COLLEGE_DEPARTMENT_LOOKUP"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFacultyAssignedTimeAgreement",
             action: "COLLEGE_DEPARTMENT_LOOKUP"
         },
         dataType: 'json',
@@ -223,9 +235,16 @@ faculty_assigned_time_agreement__at_guidelines__faculty_assigned_time_agreement_
   val = val.slice(0, 5);
   FullCollege.value = val;
    $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getFacultyAssignedTimeAgreement",
                     data: {
+                        action: "DEAN_DATA_LOOKUP",
+                        collegeCode:val
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getFacultyAssignedTimeAgreement",
                         action: "DEAN_DATA_LOOKUP",
                         collegeCode:val
                     },
@@ -304,9 +323,17 @@ resArr.push(val);
   DeptIdArray.value = JSON.stringify(resArr);
 }
   $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getFacultyAssignedTimeAgreement",
         data: {
+            action: "COLLEGE_WISE_DATA_LOOKUP",
+            deptId: resArr.toString(),
+            term: Term.value
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getFacultyAssignedTimeAgreement",
             action: "COLLEGE_WISE_DATA_LOOKUP",
             deptId: resArr.toString(),
             term: Term.value

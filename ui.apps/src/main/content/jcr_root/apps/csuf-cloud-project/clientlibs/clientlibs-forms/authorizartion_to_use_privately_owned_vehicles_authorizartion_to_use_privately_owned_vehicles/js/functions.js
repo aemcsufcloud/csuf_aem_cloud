@@ -27,9 +27,15 @@ if ((StageIndicator.value === null)){
 						action: "EMP_DETAILS"
 					},*/
                $.ajax({
-					type: 'GET',
+					/*type: 'GET',
 					url: "/bin/getEvaluationFormDataCHRSID",
 					data: {
+						action: "EMP_DETAILS"
+					},*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "getEvaluationFormDataCHRSID",
 						action: "EMP_DETAILS"
 					},
 					dataType: 'json',
@@ -864,9 +870,18 @@ var dept1 = DeptID.value;
 var union = unionCD.value;
 
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getEvaluationFormDataCHRSID",
     data: {
+        action: "SPE_MANAGER_DETAILS",
+        cwid: cwid1,
+        deptID: dept1,
+        union_cd: union
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getEvaluationFormDataCHRSID",
         action: "SPE_MANAGER_DETAILS",
         cwid: cwid1,
         deptID: dept1,
@@ -963,10 +978,17 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
                     var cwid = CWID.value;
 
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getSubstituteFacultyData",
                         data: {
+                            action: "SUB_FACULTY_CWID_LOOKUP",
+                            cwid: cwid
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getSubstituteFacultyData",
                             action: "SUB_FACULTY_CWID_LOOKUP",
                             cwid: cwid
                         },

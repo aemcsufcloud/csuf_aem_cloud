@@ -31,10 +31,17 @@ var userValue=myresponse.userId;
 //alert("userValue="+userValue);
 logUser.value = userValue;
 $.ajax({
- type: 'GET',
+ /*type: 'GET',
        // url: "/bin/getCatastrophicLeaveRequest",
   		 url: "/bin/getCatastrophicLeaveDonation",
         data: {
+            //cwid: cwid123,
+            userID: userValue
+        },*/
+ url: window.location.origin + "/bin/fullertonProxy",
+ type: 'GET',
+ data: {
+            path: "getCatastrophicLeaveDonation",
             //cwid: cwid123,
             userID: userValue
         },
@@ -275,11 +282,17 @@ var userValue=myresponse.userId;
 logUser.value = userValue;
  // logUser.value = 'rpurohit';
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         //url: "/bin/getCatastrophicLeaveRequest",
         url: "/bin/getCatastrophicLeaveDonation",
         data: {
             
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getCatastrophicLeaveDonation",
             userID: userValue
         },
         dataType: 'json',
@@ -1107,9 +1120,14 @@ catastrophic_leave_donation_catastrophic_leave_donation.generated_checkbox159894
             PayrollDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                url: "/bin/getLoggedInUserDetailsFromDB",*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getLoggedInUserDetailsFromDB"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].FULL_NAME;

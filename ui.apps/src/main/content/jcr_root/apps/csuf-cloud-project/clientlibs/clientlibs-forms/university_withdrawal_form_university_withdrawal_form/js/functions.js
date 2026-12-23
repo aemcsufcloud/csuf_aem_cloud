@@ -27,9 +27,16 @@ if (StageIndicator.value === null) {
 debugger;
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getVerificationRequestData",
         data: {
+            action: "VERIFICATION_USER_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getVerificationRequestData",
             action: "VERIFICATION_USER_DETAILS",
             userID: userValue
         },
@@ -90,9 +97,16 @@ if (StageIndicator.value === null) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getUniversityWithdrawalData",
         data: {
+            action: "UNIVERSITY_WITHDRAWAL_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getUniversityWithdrawalData",
             action: "UNIVERSITY_WITHDRAWAL_DETAILS",
             userID: userValue
         },

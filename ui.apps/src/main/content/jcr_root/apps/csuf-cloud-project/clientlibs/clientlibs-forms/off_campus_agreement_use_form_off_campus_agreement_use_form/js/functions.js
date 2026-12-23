@@ -29,9 +29,16 @@ off_campus_agreement_use_form_off_campus_agreement_use_form.generated_guideRootP
 
  function getFacultyDetails(userValue) {
      $.ajax({
-         type: 'GET',
+         /*type: 'GET',
          url: "/bin/getVolunteerData",
          data: {
+             action: "VOLUNTEER_DETAILS",
+             userID: userValue
+         },*/
+         url: window.location.origin + "/bin/fullertonProxy",
+         type: 'GET',
+         data: {
+             path: "getVolunteerData",
              action: "VOLUNTEER_DETAILS",
              userID: userValue
          },
@@ -472,9 +479,16 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 
         $.ajax({
 
-            type: 'GET',
+            /*type: 'GET',
             url: '/bin/getOffCampusAgreementUse',
             data: {
+                action: "OFF_CAMPUS_AGREEMENT_CWID",
+                cwid: userValue
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getOffCampusAgreementUse",
                 action: "OFF_CAMPUS_AGREEMENT_CWID",
                 cwid: userValue
             },
@@ -645,10 +659,17 @@ function getAddminData(division){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ADMIN_DATA', 
+          division: division
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ADMIN_DATA', 
           division: division
 		},
@@ -728,10 +749,17 @@ function getAddminData(division){
 	gifModal.style.display = "block";
 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/propertyManagementServlet",
 
 		data: {
+			action: 'DEPT_ADMIN_DATA', 
+          division: division
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "propertyManagementServlet",
 			action: 'DEPT_ADMIN_DATA', 
           division: division
 		},
@@ -1000,9 +1028,16 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 
 
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/propertyManagementServlet",
     data: {
+        action: "ASSET_DETAILS",
+        tagNumber: tagNo
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "propertyManagementServlet",
         action: "ASSET_DETAILS",
         tagNumber: tagNo
     },
@@ -1029,9 +1064,16 @@ $.ajax({
         } else if (response.length === 0 || (Description.value === "")) {
             
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getAssetManagementPropertyAssetData",
                 data: {
+                    action: "ASSET_API_LOOKUP",
+                    assetId: tagNo
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getAssetManagementPropertyAssetData",
                     action: "ASSET_API_LOOKUP",
                     assetId: tagNo
                 },
@@ -1299,9 +1341,18 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
         gifModal.style.display = "block";
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getOffCampusAgreementUse",
             data: {
+                equipBorrowedDate: equipmentBorrowedDate,
+                userID: userId,
+                propertyTagNo: propertyTN,
+                action: actionType
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getOffCampusAgreementUse",
                 equipBorrowedDate: equipmentBorrowedDate,
                 userID: userId,
                 propertyTagNo: propertyTN,
@@ -1331,9 +1382,16 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
 
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/propertyManagementServlet",
             data: {
+                action: "ASSET_DETAILS",
+                tagNumber: tagNo
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "propertyManagementServlet",
                 action: "ASSET_DETAILS",
                 tagNumber: tagNo
             },
@@ -1355,9 +1413,16 @@ if ((StageIndicator.value === null && AssetPanel.visible === false) || (StageInd
                 } else if (response.length === 0 || (Description.value === "")) {
 
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
                         url: "/bin/getAssetManagementPropertyAssetData",
                         data: {
+                            action: "ASSET_API_LOOKUP",
+                            assetId: tagNo
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getAssetManagementPropertyAssetData",
                             action: "ASSET_API_LOOKUP",
                             assetId: tagNo
                         },
@@ -1478,9 +1543,15 @@ off_campus_agreement_use_form_off_campus_agreement_use_form.generated_EmployeeCB
         if (InitiatorDate.value === null) {           
             InitiatorDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;               
@@ -1564,9 +1635,15 @@ off_campus_agreement_use_form_off_campus_agreement_use_form.generated_RequestorC
         if (RequestorSignDate.value === null) {           
             RequestorSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1625,9 +1702,15 @@ if (this.value == 1) {
         if (AdminDate.value === null) {           
             AdminDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1688,9 +1771,15 @@ off_campus_agreement_use_form_off_campus_agreement_use_form.generated_AssetCB_va
         if (AssetDate.value === null) {           
             AssetDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;

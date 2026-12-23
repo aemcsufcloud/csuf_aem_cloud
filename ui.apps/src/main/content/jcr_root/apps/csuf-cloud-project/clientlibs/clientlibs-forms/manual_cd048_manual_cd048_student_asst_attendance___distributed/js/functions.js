@@ -24,9 +24,16 @@ if (StageIndicator.value === null && DeptID.value === null && formSavedStatus.va
                 //logUser.value = userValue;
 				workflow_initiator.value = logUser.value;
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getManualCD",
                     data: {
+						action: 'DEPT_DETAILS',
+                        userID: logUser.value
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+						path: "getManualCD",
 						action: 'DEPT_DETAILS',
                         userID: logUser.value
                     },
@@ -256,9 +263,16 @@ function getUserDetails(){
 	EmpUnionCD.value = "";
 	empl_id.value = "";	
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getManualCD",
 		data: {
+			userID: logUser.value,
+			action : "USER_DETAILS"
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getManualCD",
 			userID: logUser.value,
 			action : "USER_DETAILS"
 		},
@@ -282,9 +296,17 @@ function getPayrollAuthApproverData(){
 	//AuthApproverName.value = "";
 	//AuthApproverEmailId.value = "";
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/getPayrollTimekeeperDetails",
 		data: {
+			deptId: DeptID.value,
+			division : Ful_Division.value,
+			fieldVal:Field_Value_2.value
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "getPayrollTimekeeperDetails",
 			deptId: DeptID.value,
 			division : Ful_Division.value,
 			fieldVal:Field_Value_2.value
@@ -353,9 +375,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -544,9 +574,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -721,9 +759,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -898,9 +944,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -1076,9 +1130,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -1253,9 +1315,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -1428,9 +1498,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -1604,9 +1682,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -1781,9 +1867,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -1958,9 +2052,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -2136,9 +2238,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -2314,9 +2424,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -2491,9 +2609,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -2669,9 +2795,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -2846,9 +2980,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -3023,9 +3165,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -3200,9 +3350,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID
@@ -3377,9 +3535,17 @@ manual_cd048_manual_cd048_student_asst_attendance___distributed.generated_emplId
 			var gifModal = document.getElementById('gifModal');
 			gifModal.style.display = "block";
 			$.ajax({
-				type: 'GET',
+				/*type: 'GET',
 				url: "/bin/getManualCD",
 				data: {
+					action: 'EMP_DETAILS',
+					cwid: cwid,
+					userID: userID
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getManualCD",
 					action: 'EMP_DETAILS',
 					cwid: cwid,
 					userID: userID

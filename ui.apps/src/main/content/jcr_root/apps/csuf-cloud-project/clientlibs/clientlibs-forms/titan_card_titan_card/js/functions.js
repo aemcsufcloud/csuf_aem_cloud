@@ -111,9 +111,16 @@ titan_card_titan_card.generated_guideRootPanel_init1 = function (scope) {
 
 function getStudentDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getTitanCardData",
         data: {
+            action: "STUDENT_DETAILS",
+            userID: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getTitanCardData",
             action: "STUDENT_DETAILS",
             userID: userValue
         },

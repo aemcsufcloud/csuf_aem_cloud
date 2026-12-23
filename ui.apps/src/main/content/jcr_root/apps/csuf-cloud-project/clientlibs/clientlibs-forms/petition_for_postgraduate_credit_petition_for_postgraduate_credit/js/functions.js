@@ -54,9 +54,17 @@ if (StageIndicator.value === null) {
                 workflow_initiator.value = userId;
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/PetitionFormsServlet",
                     data: {
+                        action: "STUDENT_DATA",
+                        userID: userId
+
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "PetitionFormsServlet",
                         action: "STUDENT_DATA",
                         userID: userId
 

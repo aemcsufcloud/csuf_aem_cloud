@@ -449,9 +449,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_guideR
                 workflow_initiator.value = userValue;
                 //var cwid = CWID.value;
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getEvaluationFormData",
                     data: {
+                        action: "EMP_DETAILS"
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getEvaluationFormData",
                         action: "EMP_DETAILS"
                     },
                     dataType: 'json',
@@ -743,9 +749,16 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_CWID_v
                 var cwid = CWID.value;
                 //InitiatorPanel.visible = true;
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getSubstituteFacultyData",
                     data: {
+                        action: "SUB_FACULTY_CWID_LOOKUP",
+                        cwid: cwid
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getSubstituteFacultyData",
                         action: "SUB_FACULTY_CWID_LOOKUP",
                         cwid: cwid
                     },
@@ -920,9 +933,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_CWID_v
 function ChairDeanInfo(deptId) {
     var dept_id = this.value;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getChairDeanInfo",
         data: {
+            dept_id: dept_id
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getChairDeanInfo",
             dept_id: dept_id
         },
         dataType: 'json',
@@ -969,9 +988,15 @@ function ChairDeanInfo(deptId){
 		
        var dept_id = this.value;
   $.ajax({
-                                type: 'GET',
+                                /*type: 'GET',
                                 url: "/bin/getChairDeanInfo",
-								data:{dept_id:dept_id},
+								data:{dept_id:dept_id},*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "getChairDeanInfo",
+                                    dept_id:dept_id
+                                },
                                 dataType: 'json',
 
                                 success: function(myresponse) {
@@ -1006,9 +1031,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_CWID_v
 		
        var dept_id = this.value;
   $.ajax({
-                                type: 'GET',
+                                /*type: 'GET',
                                 url: "/bin/getChairDeanInfo",
-								data:{dept_id:dept_id},
+								data:{dept_id:dept_id},*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "getChairDeanInfo",
+                                    dept_id:dept_id
+                                },
                                 dataType: 'json',
 
                                 success: function(chairInfoResult) {
@@ -1093,9 +1124,16 @@ debugger;
 var cwid = EmplId.value;
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getSubstituteFacultyData",
                     data: {
+                        action: "SUB_FACULTY_CWID_LOOKUP",
+                        cwid: cwid
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getSubstituteFacultyData",
                         action: "SUB_FACULTY_CWID_LOOKUP",
                         cwid: cwid
                     },
@@ -1343,9 +1381,16 @@ if (StageIndicator.value === null || StageIndicator.value == "ToFaculty" || Stag
     }
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/facultyAgreementServlet",
         data: {
+            TERM_DESCR: startTerm,
+            action: "TERM_DETAILS"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "facultyAgreementServlet",
             TERM_DESCR: startTerm,
             action: "TERM_DETAILS"
         },
@@ -1423,9 +1468,16 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_EndTer
     }
 
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/facultyAgreementServlet",
         data: {
+            TERM_DESCR: endTerm,
+            action: "TERM_DETAILS"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "facultyAgreementServlet",
             TERM_DESCR: endTerm,
             action: "TERM_DETAILS"
         },
@@ -1453,9 +1505,16 @@ function getTermStartDateofNextTerm(termVal) {
         term = term.replace("Fall", "Spring");
     }
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/facultyAgreementServlet",
         data: {
+            TERM_DESCR: term,
+            action: "TERM_DETAILS"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "facultyAgreementServlet",
             TERM_DESCR: term,
             action: "TERM_DETAILS"
         },
@@ -1497,9 +1556,16 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_textbo
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -1549,9 +1615,16 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_Additi
         AdditionalReviewerName.value = approverName;
         //BudgetAnalystName_1.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -1576,9 +1649,16 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === null) {
         if (approverEmplId !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: approverEmplId
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
                 },
@@ -1927,9 +2007,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_Initia
         if (Initiator1Date.value === null) {
             Initiator1Date.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getEvaluationFormData",
                 data: {
+                    action: "EMP_DETAILS"
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
                     action: "EMP_DETAILS"
                 },
                 dataType: 'json',
@@ -2452,9 +2538,15 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_DeptId
             if (StageIndicator.value === null) {
     var dept_id = this.value;
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getChairDeanInfo",
         data: {
+            dept_id: dept_id
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getChairDeanInfo",
             dept_id: dept_id
         },
         dataType: 'json',
@@ -2480,9 +2572,16 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_FulCol
         with(scope) {
             if (StageIndicator.value === null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getPreRetirementData",
         data: {
+            fulCollege: this.value,
+            action: "PR_DEAN_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getPreRetirementData",
             fulCollege: this.value,
             action: "PR_DEAN_DATA"
         },
@@ -2547,9 +2646,18 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_StartT
         var startTerm = StartTerm.value;
         var endTerm = EndTerm.value;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/facultyAgreementServlet",
             data: {
+                CWID: cwid,
+                START_TERM: startTerm,
+                END_TERM: endTerm,
+                action: "FACULTY_AGREEMENT_DATA"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "facultyAgreementServlet",
                 CWID: cwid,
                 START_TERM: startTerm,
                 END_TERM: endTerm,
@@ -2585,9 +2693,18 @@ faculty_assigned_time_agreement_faculty_assigned_time_agreement.generated_EndTer
         var startTerm = StartTerm.value;
         var endTerm = EndTerm.value;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/facultyAgreementServlet",
             data: {
+                CWID: cwid,
+                START_TERM: startTerm,
+                END_TERM: endTerm,
+                action: "FACULTY_AGREEMENT_DATA"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "facultyAgreementServlet",
                 CWID: cwid,
                 START_TERM: startTerm,
                 END_TERM: endTerm,

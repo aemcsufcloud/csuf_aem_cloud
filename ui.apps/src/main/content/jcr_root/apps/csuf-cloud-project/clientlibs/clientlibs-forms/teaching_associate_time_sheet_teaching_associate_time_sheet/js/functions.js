@@ -168,9 +168,16 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_guideRootP
 
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getSubstituteFacultyData",
                     data: {
+                        action: "SUB_FACULTY_USER_DATA",
+                        userID: userValue
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getSubstituteFacultyData",
                         action: "SUB_FACULTY_USER_DATA",
                         userID: userValue
                     },
@@ -348,9 +355,15 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_guideRootP
 }
 if(StageIndicator.value === null){
 $.ajax({
-type: 'GET',
+/*type: 'GET',
 url:"/bin/getEvaluationFormData",
-data: {action: "EMP_DETAILS"},
+data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormData",
+    action: "EMP_DETAILS"
+},
 dataType: 'json',
 success: function(myresopnse) {
 var userValue = myresopnse[0].EMP_NAME;
@@ -377,9 +390,15 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_guideRootP
         with(scope) {
             if(StageIndicator.value === null){
 $.ajax({
-type: 'GET',
+/*type: 'GET',
 url:"/bin/getEvaluationFormData",
-data: {action: "EMP_DETAILS"},
+data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormData",
+    action: "EMP_DETAILS"
+},
 dataType: 'json',
 success: function(myresopnse) {
 var userValue = myresopnse[0].EMP_NAME;
@@ -680,9 +699,16 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_EmplId_val
                 var cwid = EmplId.value;
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/getSubstituteFacultyData",
                     data: {
+                        action: "SUB_FACULTY_CWID_LOOKUP",
+                        cwid: cwid
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "getSubstituteFacultyData",
                         action: "SUB_FACULTY_CWID_LOOKUP",
                         cwid: cwid
                     },
@@ -932,9 +958,16 @@ debugger;
     if (posNo !== null) {
         
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getSubstituteFacultyData",
             data: {
+                action: "SUB_FACULTY_POSITION_LOOKUP",
+                position_nbr: posNo
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getSubstituteFacultyData",
                 action: "SUB_FACULTY_POSITION_LOOKUP",
                 position_nbr: posNo
             },
@@ -1015,9 +1048,16 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_textbox169
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -1067,9 +1107,16 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_OptionalRe
         OptionalReviewerName.value = approverName;
         //BudgetAnalystName_1.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -1096,9 +1143,16 @@ function getEmployeeDetails(approverEmplId ) {
     if (StageIndicator.value === null || StageIndicator.value == "ToRequestor") {
         if (approverEmplId !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: approverEmplId
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
                 },
@@ -1252,9 +1306,15 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_PayrollCB_
             if (this.value == 1) {
     if (StageIndicator.value == "ToPayroll") {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                action: "EMP_DETAILS"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 action: "EMP_DETAILS"
             },
             dataType: 'json',
@@ -1315,10 +1375,16 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_ChairCB_va
             ChairDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1379,10 +1445,16 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_EmpCB_valu
             EmployeeDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1438,9 +1510,15 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_OptionalRe
             if (this.value == 1) {
     if (StageIndicator.value == "ToOptionalReviewer") {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                action: "EMP_DETAILS"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 action: "EMP_DETAILS"
             },
             dataType: 'json',
@@ -1502,10 +1580,16 @@ if (this.value == 1) {
             DeptCooDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1598,9 +1682,15 @@ teaching_associate_time_sheet_teaching_associate_time_sheet.generated_DeptId_val
             if(StageIndicator.value === null){
   var dept_id = this.value;
   $.ajax({
-                                type: 'GET',
+                                /*type: 'GET',
                                 url: "/bin/getChairDeanInfo",
-								data:{dept_id:dept_id},
+								data:{dept_id:dept_id},*/
+                                url: window.location.origin + "/bin/fullertonProxy",
+                                type: 'GET',
+                                data: {
+                                    path: "getChairDeanInfo",
+                                    dept_id:dept_id
+                                },
                                 dataType: 'json',
 
                                 success: function(chairInfoResult) {

@@ -523,9 +523,15 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_guideRootPanel_i
             if(StageIndicator.value === null && formSavedStatus.value === null){
   debugger;
   $.ajax({
-type: 'GET', 
+/*type: 'GET', 
 url:"/bin/getEvaluationFormData",
-data: {action: "EMP_DETAILS"},
+data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormData",
+    action: "EMP_DETAILS"
+},
 dataType: 'json',
  
 success: function(myresopnse){
@@ -621,9 +627,15 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_guideRootPanel_i
             if(StageIndicator.value === null && formSavedStatus.value === null){
 
   $.ajax({
-type: 'GET', 
+/*type: 'GET', 
 url:"/bin/getEvaluationFormDataCHRSID",
-data: {action: "EMP_DETAILS"},
+data: {action: "EMP_DETAILS"},*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+    path: "getEvaluationFormDataCHRSID",
+    action: "EMP_DETAILS"
+},
 dataType: 'json',
  
 success: function(myresopnse){
@@ -681,9 +693,17 @@ window.guideBridge.getDataXML({
 
         var data = JSON.stringify(sheet);
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                action: "SAVE_EVAL_DATA",
+                jsonData: data,
+                cwid: EmpID.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 action: "SAVE_EVAL_DATA",
                 jsonData: data,
                 cwid: EmpID.value
@@ -1112,9 +1132,19 @@ debugger;
           
             var actionType = "MPP_COPY_DATA";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getEvaluationFormData",
                 data: {
+                    cwid: cwid,
+                    reviewPeriodFrom: reviewPeriodFrom,
+                    reviewPeriodTo: reviewPeriodTo,
+                    //evalType: evalType,
+                    action: actionType
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
                     cwid: cwid,
                     reviewPeriodFrom: reviewPeriodFrom,
                     reviewPeriodTo: reviewPeriodTo,
@@ -1354,9 +1384,17 @@ debugger;
 
 function getEmpEmail(cwid, userId) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getEvaluationFormData",
         data: {
+            cwid: cwid,
+            userID: userId,
+            action: "MPP_EMP_DETAILS"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getEvaluationFormData",
             cwid: cwid,
             userID: userId,
             action: "MPP_EMP_DETAILS"
@@ -1512,9 +1550,19 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_Copy_button_clic
           
             var actionType = "MPP_COPY_DATA";
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getEvaluationFormDataCHRSID",
                 data: {
+                    chrsId: CHRSID,
+                    reviewPeriodFrom: reviewPeriodFrom,
+                    reviewPeriodTo: reviewPeriodTo,
+                    //evalType: evalType,
+                    action: actionType
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormDataCHRSID",
                     chrsId: CHRSID,
                     reviewPeriodFrom: reviewPeriodFrom,
                     reviewPeriodTo: reviewPeriodTo,
@@ -1760,9 +1808,17 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_Copy_button_clic
 
 function getEmpEmail(cwid, userId) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getEvaluationFormData",
         data: {
+            cwid: cwid,
+            userID: userId,
+            action: "MPP_EMP_DETAILS"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getEvaluationFormData",
             cwid: cwid,
             userID: userId,
             action: "MPP_EMP_DETAILS"
@@ -1938,9 +1994,17 @@ if (StageIndicator.value === null &&   EmpIdFlag.value != this.value && (this.va
         var userID = LogUser.value;
 		workflow_initiator.value = userID;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormDataCHRSID",
             data: {
+                cwid: empId,
+                userID: userID,
+                action:"MPP_EMP_DETAILS"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormDataCHRSID",
                 cwid: empId,
                 userID: userID,
                 action:"MPP_EMP_DETAILS"
@@ -2366,9 +2430,17 @@ if (StageIndicator.value === null &&   EmpIdFlag.value != this.value && (this.va
         var userID = LogUser.value;
 		workflow_initiator.value = userID;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                cwid: empId,
+                userID: userID,
+                action:"MPP_EMP_DETAILS"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 cwid: empId,
                 userID: userID,
                 action:"MPP_EMP_DETAILS"
@@ -2856,9 +2928,17 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_DeptID_valueComm
         var deptid = this.value;
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {                
+                cwid: empId,
+                deptID: deptid,
+                action:"MPP_MANAGER_DATA"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 cwid: empId,
                 deptID: deptid,
                 action:"MPP_MANAGER_DATA"
@@ -2920,9 +3000,17 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_DeptID_valueComm
         var deptid = this.value;
 
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormDataCHRSID",
             data: {                
+                cwid: chrsID,
+                deptID: deptid,
+                action:"MPP_MANAGER_DATA"
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormDataCHRSID",
                 cwid: chrsID,
                 deptID: deptid,
                 action:"MPP_MANAGER_DATA"
@@ -3228,10 +3316,18 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_division_valueCo
   
 $.ajax({
 
-type: 'GET', 
+/*type: 'GET', 
 
 url:"/bin/getEvaluationFormData",
   data: {
+                division: divisionVal,
+    			action:"HR_COO_DATA"
+                
+            },*/
+url: window.location.origin + "/bin/fullertonProxy",
+type: 'GET',
+data: {
+                path: "getEvaluationFormData",
                 division: divisionVal,
     			action:"HR_COO_DATA"
                 
@@ -3817,10 +3913,16 @@ selfEvalSupDocsPanel.visible = true;
 var instance = instanceId.value;
 $.ajax({
 
-    type: 'GET',
+    /*type: 'GET',
 
     url: "/bin/getSelfEvalSupDoc",
     data: {
+        instanceId: instance
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getSelfEvalSupDoc",
         instanceId: instance
     },
     success: function(myresopnse) {
@@ -3873,10 +3975,16 @@ selfEvalSupDocsPanel.visible = true;
 var instance = instanceId.value;
 $.ajax({
 
-    type: 'GET',
+    /*type: 'GET',
 
     url: "/bin/getSelfEvalSupDoc",
     data: {
+        instanceId: instance
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getSelfEvalSupDoc",
         instanceId: instance
     },
     success: function(myresopnse) {
@@ -4205,9 +4313,15 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_UPDCB_valueCommi
         if (UPDSignDate.value === null) {
            
           $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url:"/bin/getEvaluationFormData",
-            data: {action: "EMP_DETAILS"},
+            data: {action: "EMP_DETAILS"},*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
+                action: "EMP_DETAILS"
+            },
             dataType: 'json',
             success: function(myresopnse) {
               var userValue = myresopnse[0].EMP_NAME;
@@ -4555,10 +4669,16 @@ if (this.value !== null) {
          // EvalCB.value = "1";
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -4646,10 +4766,16 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_HRCooCB_valueCom
           
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
                     HRCoordinatorSign.value = userValue;
@@ -4780,10 +4906,16 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_EmpCB_valueCommi
           
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -4875,10 +5007,16 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_AdminCB_valueCom
           
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -4998,10 +5136,16 @@ mpp_perfromance_evaluation_mpp_performance_evaluation.generated_HRDICB_valueComm
             HRDIDate.enabled = false;
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
 
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -5379,9 +5523,17 @@ if(ReviewPeriodFrom.value !== null && ReviewPeriodTo.value !== null){
 
         var data = JSON.stringify(sheet);
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getEvaluationFormData",
             data: {
+                action: "SAVE_EVAL_DATA",
+                jsonData: data,
+                cwid: EmpID.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getEvaluationFormData",
                 action: "SAVE_EVAL_DATA",
                 jsonData: data,
                 cwid: EmpID.value

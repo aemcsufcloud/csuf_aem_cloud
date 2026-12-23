@@ -51,9 +51,17 @@ if (StageIndicator.value === null) {
                             
 
                 $.ajax({
-                    type: 'GET',
+                    /*type: 'GET',
                     url: "/bin/PetitionFormsServlet",
                     data: {
+                        action: "STUDENT_DATA",
+                        userID: userId
+
+                    },*/
+                    url: window.location.origin + "/bin/fullertonProxy",
+                    type: 'GET',
+                    data: {
+                        path: "PetitionFormsServlet",
                         action: "STUDENT_DATA",
                         userID: userId
 
@@ -533,9 +541,17 @@ petition_for_general_education_variation_petition_for_general_education_variatio
             debugger;
 if(StageIndicator.value === null){ 
 $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/requestforTimeConflictApprovalServlet",
             data: {
+                action: "TC_COURSE_LIST",
+                term: TermCode.value,
+                courseName: this.value,
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "requestforTimeConflictApprovalServlet",
                 action: "TC_COURSE_LIST",
                 term: TermCode.value,
                 courseName: this.value,
@@ -596,9 +612,17 @@ petition_for_general_education_variation_petition_for_general_education_variatio
         with(scope) {
             if (StageIndicator.value === null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/PetitionFormsServlet",
         data: {
+            deptNo: DeptCourseNo.value,
+            term: TermCode.value,
+            action: "MAJOR_DEAN_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "PetitionFormsServlet",
             deptNo: DeptCourseNo.value,
             term: TermCode.value,
             action: "MAJOR_DEAN_DATA"
@@ -889,9 +913,16 @@ if (StageIndicator.value === "ToGrad") {
     var appResult = [];
     if (this.value !== null) {
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_SEARCH_APPROVER",
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_SEARCH_APPROVER",
                 lastName: this.value
             },
@@ -940,9 +971,16 @@ petition_for_general_education_variation_petition_for_general_education_variatio
         approverName = approverName.substr(0, approverName.indexOf(' - '));
         AcademicAdvisorName.value = approverName;
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/getFAERData",
             data: {
+                action: "FAER_APPROVER_EMPID",
+                approverName: approverName
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "getFAERData",
                 action: "FAER_APPROVER_EMPID",
                 approverName: approverName
             },
@@ -969,9 +1007,16 @@ function getEmployeeDetails(approverEmplId) {
     if (StageIndicator.value === "ToGrad") {
         if (approverEmplId !== null) {
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url: "/bin/getFAERData",
                 data: {
+                    action: "FAER_APPROVER_DETAILS",
+                    approverEmplID: approverEmplId
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getFAERData",
                     action: "FAER_APPROVER_DETAILS",
                     approverEmplID: approverEmplId
                 },
@@ -1434,9 +1479,17 @@ petition_for_general_education_variation_petition_for_general_education_variatio
         with(scope) {
             if (StageIndicator.value === null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/PetitionFormsServlet",
         data: {
+            college: this.value,
+            deptID: deptId.value,
+            action: "MAJOR_DEAN_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "PetitionFormsServlet",
             college: this.value,
             deptID: deptId.value,
             action: "MAJOR_DEAN_DATA"
@@ -1463,9 +1516,17 @@ petition_for_general_education_variation_petition_for_general_education_variatio
         with(scope) {
             if (StageIndicator.value === null) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/PetitionFormsServlet",
         data: {
+            deptNo: DeptCourseNo.value,
+            term: TermCode.value,
+            action: "MAJOR_DEAN_DATA"
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "PetitionFormsServlet",
             deptNo: DeptCourseNo.value,
             term: TermCode.value,
             action: "MAJOR_DEAN_DATA"

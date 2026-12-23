@@ -554,10 +554,17 @@ function getStudentDetails() {
 
             $.ajax({
 
-                type: 'GET',
+                /*type: 'GET',
                 //url: '/bin/getExcessUnitDetails',
                 url: '/bin/getExcessUnitsDataUpdated',
                 data: {
+                    userID: userValue,
+                    action: 'STUDENT_DETAILS'
+                },*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getExcessUnitsDataUpdated",
                     userID: userValue,
                     action: 'STUDENT_DETAILS'
                 },

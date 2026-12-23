@@ -326,9 +326,15 @@ if ((StageIndicator.value === null)){
 				workflow_initiator.value = userValue;
 
 				$.ajax({
-					type: 'GET',
+					/*type: 'GET',
 					url: "/bin/getEvaluationFormData",
 					data: {
+						action: "EMP_DETAILS"
+					},*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "getEvaluationFormData",
 						action: "EMP_DETAILS"
 					},
 					dataType: 'json',
@@ -390,9 +396,15 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
 				workflow_initiator.value = userValue;
 
 				$.ajax({
-					type: 'GET',
+					/*type: 'GET',
 					url: "/bin/getEvaluationFormData",
 					data: {
+						action: "EMP_DETAILS"
+					},*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "getEvaluationFormData",
 						action: "EMP_DETAILS"
 					},
 					dataType: 'json',
@@ -644,10 +656,17 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
                     var cwid = Cwid.value;
 
                     $.ajax({
-                        type: 'GET',
+                        /*type: 'GET',
 
                         url: "/bin/getSubstituteFacultyData",
                         data: {
+                            action: "SUB_FACULTY_CWID_LOOKUP",
+                            cwid: cwid
+                        },*/
+                        url: window.location.origin + "/bin/fullertonProxy",
+                        type: 'GET',
+                        data: {
+                            path: "getSubstituteFacultyData",
                             action: "SUB_FACULTY_CWID_LOOKUP",
                             cwid: cwid
                         },
@@ -897,10 +916,17 @@ function getCashHandingData(division){
 	//gifModal.style.display = "block";
 debugger; 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/DesignationServlet",
 
 		data: {
+			action: 'CASH_HANDLER_DETAILS', 
+            division: division
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "DesignationServlet",
 			action: 'CASH_HANDLER_DETAILS', 
             division: division
 		},
@@ -947,10 +973,17 @@ function getCashHandingTwoData(division){
 //	gifModal.style.display = "block";
 debugger; 
 	$.ajax({
-		type: 'GET',
+		/*type: 'GET',
 		url: "/bin/DesignationServlet",
 
 		data: {
+			action: 'CASH_HANDLER_DETAILS', 
+            division: division
+		},*/
+		url: window.location.origin + "/bin/fullertonProxy",
+		type: 'GET',
+		data: {
+			path: "DesignationServlet",
 			action: 'CASH_HANDLER_DETAILS', 
             division: division
 		},
@@ -1052,9 +1085,17 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
    if (this.value !== null) {
     
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/DesignationServlet",
             data: {
+                action: "RESPONSIBLE_MANAGER_DETAILS",
+                division: Division.value,
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "DesignationServlet",
                 action: "RESPONSIBLE_MANAGER_DETAILS",
                 division: Division.value,
                 lastName: this.value
@@ -1187,9 +1228,17 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
    if (this.value !== null) {
       
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/DesignationServlet",
             data: {
+                action: "CASH_HANDLER_DETAILS",
+                division: Division.value ,
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "DesignationServlet",
                 action: "CASH_HANDLER_DETAILS",
                 division: Division.value ,
                 lastName: this.value
@@ -1327,9 +1376,17 @@ if( (StageIndicator.value === null) || (StageIndicator.value === "ToInitiator"))
    if (this.value !== null) {
    
         $.ajax({
-            type: 'GET',
+            /*type: 'GET',
             url: "/bin/DesignationServlet",
             data: {
+                action: "CASH_HANDLER_DETAILS",
+                division: Division.value,
+                lastName: this.value
+            },*/
+            url: window.location.origin + "/bin/fullertonProxy",
+            type: 'GET',
+            data: {
+                path: "DesignationServlet",
                 action: "CASH_HANDLER_DETAILS",
                 division: Division.value,
                 lastName: this.value
@@ -1462,9 +1519,15 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
         if (InitiatorSign.value === null) {           
             InitiatorSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1522,9 +1585,15 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
         if (ResponsibleManagerSign.value === null) {           
             ResponsibleManagerSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1583,9 +1652,15 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
         if (CashHandlingPersonnelOneSign.value === null) {           
             CashHandlingPersonnelOneSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1644,9 +1719,15 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
         if (CashHandlingPersonnelTwoSign.value === null) {           
             CashHandlingPersonnelTwoSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1705,9 +1786,15 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
         if (DirectorSFSSign.value === null) {           
             DirectorSFSSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;
@@ -1767,9 +1854,15 @@ designation_as_university_cash_collection_point_designation_as_university_cash_c
         if (ControllerSign.value === null) {           
             ControllerSignDate.enabled = false;
             $.ajax({
-                type: 'GET',
+                /*type: 'GET',
                 url:"/bin/getEvaluationFormData",
-				data: {action: "EMP_DETAILS"},
+				data: {action: "EMP_DETAILS"},*/
+                url: window.location.origin + "/bin/fullertonProxy",
+                type: 'GET',
+                data: {
+                    path: "getEvaluationFormData",
+                    action: "EMP_DETAILS"
+                },
                 dataType: 'json',
                 success: function(myresopnse) {
                     var userValue = myresopnse[0].EMP_NAME;

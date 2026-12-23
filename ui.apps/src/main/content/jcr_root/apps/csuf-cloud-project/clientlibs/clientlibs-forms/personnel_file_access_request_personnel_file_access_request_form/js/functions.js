@@ -31,10 +31,16 @@ $.ajax({
 		  
 		  $.ajax({
 		  
-				type: 'GET',   
+				/*type: 'GET',   
 				url: '/bin/getPersonalFileAccessRequestUserLookUp',   
 				data: {
 				  
+					userID: userValue
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getPersonalFileAccessRequestUserLookUp",
 					userID: userValue
 				}, 
 		  
@@ -268,9 +274,16 @@ $.ajax({
 		  
 		  Email.value = userValue.concat("@exchange.fullerton.edu");
 		   $.ajax({
-			type: 'GET', 
+			/*type: 'GET', 
 			url:"/bin/checkTheUserIsAnAuthorizableMember",
 			data: {
+			userId: userValue,
+			  groupId : "HR-Compensation-Review"
+			 },*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+			path: "checkTheUserIsAnAuthorizableMember",
 			userId: userValue,
 			  groupId : "HR-Compensation-Review"
 			 },
@@ -291,10 +304,16 @@ $.ajax({
 				}
 		  $.ajax({
 		  
-				type: 'GET',   
+				/*type: 'GET',   
 				url: '/bin/getPersonalFileAccessRequestUserLookUp',   
 				data: {
 				  
+					userID: userValue
+				},*/
+				url: window.location.origin + "/bin/fullertonProxy",
+				type: 'GET',
+				data: {
+					path: "getPersonalFileAccessRequestUserLookUp",
 					userID: userValue
 				}, 
 		  
@@ -508,9 +527,16 @@ $.ajax({
 		// Email.value = "yjayaram@fullerton.edu";
          
 		   $.ajax({
-			type: 'GET', 
+			/*type: 'GET', 
 			url:"/bin/checkTheUserIsAnAuthorizableMember",
 			data: {
+			userId: userValue,
+			  groupId : "HR-Compensation-Review"
+			 },*/
+			url: window.location.origin + "/bin/fullertonProxy",
+			type: 'GET',
+			data: {
+			path: "checkTheUserIsAnAuthorizableMember",
 			userId: userValue,
 			  groupId : "HR-Compensation-Review"
 			 },
@@ -982,9 +1008,15 @@ if(StageIndicator.value === null){
         var gifModal = document.getElementById('gifModal');
         gifModal.style.display = "block";
   		$.ajax({
-				 type: 'GET',
+				 /*type: 'GET',
 						url: "/bin/getPersonnelAccessData",
-						data: {action: "PER_FILE_EMP_DATA",cwid:cwid},
+						data: {action: "PER_FILE_EMP_DATA",cwid:cwid},*/
+				 url: window.location.origin + "/bin/fullertonProxy",
+				 type: 'GET',
+				 data: {
+				     path: "getPersonnelAccessData",
+				     action: "PER_FILE_EMP_DATA",cwid:cwid
+				 },
 						dataType: 'json',
 						success: function(myresponse) {
 						  

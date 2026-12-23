@@ -19,9 +19,15 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
 				var userValue = myresponse.userId;
 				workflow_initiator.value = userValue;
                   $.ajax({
-					type: 'GET',
+					/*type: 'GET',
 					url: "/bin/getEvaluationFormDataCHRSID",
 					data: {
+						action: "EMP_DETAILS"
+					},*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "getEvaluationFormDataCHRSID",
 						action: "EMP_DETAILS"
 					},
 					dataType: 'json',
@@ -231,9 +237,16 @@ if (StageIndicator.value === null) {
       var cwidValue = CWID.value;
       if (cwidValue !== null) {
         $.ajax({          
-          type: 'GET',
+          /*type: 'GET',
           url: "/bin/getFinancialARFData",
           data: {
+            cwid: cwidValue,
+            action: "FS_EMP_DATA"
+          },*/
+          url: window.location.origin + "/bin/fullertonProxy",
+          type: 'GET',
+          data: {
+            path: "getFinancialARFData",
             cwid: cwidValue,
             action: "FS_EMP_DATA"
           },
@@ -481,9 +494,16 @@ authorization_to_drive_a_vehicle_on_university_business_authorization_to_drive_a
   if (cwidValue !== null) {
   
     $.ajax({
-      type: 'GET',
+      /*type: 'GET',
       url: "/bin/getFinancialARFData",
       data: {
+        cwid: cwidValue,
+        action: "FS_EMP_DATA"
+      },*/
+      url: window.location.origin + "/bin/fullertonProxy",
+      type: 'GET',
+      data: {
+        path: "getFinancialARFData",
         cwid: cwidValue,
         action: "FS_EMP_DATA"
       },
@@ -1042,9 +1062,15 @@ if (this.value == 1) {
 
         // Second AJAX call to get job title/description
         $.ajax({
-          type: 'GET',
+          /*type: 'GET',
           url: "/bin/getEvaluationFormDataCHRSID",
           data: {
+            action: "EMP_DETAILS"
+          },*/
+          url: window.location.origin + "/bin/fullertonProxy",
+          type: 'GET',
+          data: {
+            path: "getEvaluationFormDataCHRSID",
             action: "EMP_DETAILS"
           },
           dataType: 'json',
@@ -1207,9 +1233,18 @@ var cwid1 = EmplId.value;
 var dept1 = DeptId.value;
 var union = unionCD.value;
 $.ajax({
-    type: 'GET',
+    /*type: 'GET',
     url: "/bin/getEvaluationFormDataCHRSID",
     data: {
+        action: "SPE_MANAGER_DETAILS",
+        cwid: cwid1,
+        deptID: dept1,
+        union_cd: union
+    },*/
+    url: window.location.origin + "/bin/fullertonProxy",
+    type: 'GET',
+    data: {
+        path: "getEvaluationFormDataCHRSID",
         action: "SPE_MANAGER_DETAILS",
         cwid: cwid1,
         deptID: dept1,
