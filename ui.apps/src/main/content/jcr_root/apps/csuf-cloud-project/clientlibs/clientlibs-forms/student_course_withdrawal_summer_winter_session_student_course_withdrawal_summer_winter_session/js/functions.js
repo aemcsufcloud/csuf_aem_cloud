@@ -4314,6 +4314,9 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
             if(stepRef.value === null){
  // Get the modal
 var modal = document.getElementById("myModal");
+if (modal && modal.parentNode !== document.body) {
+  document.body.appendChild(modal);
+}
 // Get the button that opens the modal
 // Get the <span> element that closes the modal
 var span = document.getElementsByClassName("close")[0];
@@ -8684,6 +8687,9 @@ mainSubmit.visible = true;
 if(stepRef.value === null){
  // Get the modal
 var modal = document.getElementById("myModal");
+if (modal && modal.parentNode !== document.body) {
+  document.body.appendChild(modal);
+}
 // Get the button that opens the modal
 // Get the <span> element that closes the modal
 var span = document.getElementsByClassName("close")[0];

@@ -54,17 +54,16 @@ public class UserManager extends SlingSafeMethodsServlet {
 		Session session = resolver.adaptTo(Session.class);
 		LocalDate serverDate = LocalDate.now();
 
-		// Session session = globalService.getAdminSession();
-		String userId = session.getUserID();
-
-		if (userId != null && userId.endsWith("@fullerton.edu")) {
-			userId.substring(0, userId.indexOf("@"));
+		String email = session.getUserID();
+		String userId = email;
+		if (StringUtils.isNotBlank(userId) && userId.contains("@")) {
+			userId = userId.substring(0, userId.indexOf("@"));
 		}
 		userDetails.put("userId", userId);
 		userDetails.put("Status", "Success");
 		userDetails.put("SERVER_DATE", serverDate);
-		userDetails.put("email", session.getUserID());
-		String username = userService.getUserName(session, session.getUserID());
+		userDetails.put("email", email);
+		String username = userService.getUserName(session, email);
 		if (StringUtils.isBlank(username)) {
 			username = userId;
 		}
