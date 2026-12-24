@@ -170,8 +170,8 @@ public class CSUFSTD682OvertimeDistributedFileNet implements WorkflowProcess {
 						log.info("Onbase json=" + json.toString());
 						
 						
-						//String resultVal = sendToOnBase(json.toString());
-						String resultVal = "";
+						String resultVal = sendToOnBase(json.toString());
+						//String resultVal = "";
 						log.info("Result Value returned from onbase in STD682OvertsimeDistributedOnbase : {}",
 								resultVal);
 					} else {
@@ -228,14 +228,14 @@ public class CSUFSTD682OvertimeDistributedFileNet implements WorkflowProcess {
 	private JsonObject prepareOnbaseJson(Element eElement, String params,
 			com.adobe.aemfd.docmanager.Document dorDocument, FilenetUtil oUtil) throws IOException {
 		
-		log.info("Bengaluru prepareOnbaseJson method");
+		log.info("Production prepareOnbaseJson method");
 		
 		String[] keyArray = { "CHRS_ID-8", "Employee_ID-8", "First_Name-8", "Last_Name-8",
 				"Doc_Type_-_Faculty_and_Staff-8", "SCO_Position_Number-8", "Month-1", "Unit-8", "Year-1" };
 		
 		String monthSelected = XMLUtils.getChildNodeContent(eElement, "pay_period_month");
 		
-		log.info("Bengaluru monthSelected = " +monthSelected);
+		log.info("Production monthSelected = " +monthSelected);
 
 		try {
 			Date date = new SimpleDateFormat("MMMM").parse(monthSelected);
@@ -262,20 +262,20 @@ public class CSUFSTD682OvertimeDistributedFileNet implements WorkflowProcess {
 
 		JsonObject json = new JsonObject();
 		json.add("keywordTypes", oUtil.getKeywords(keyArray, KeyValueArray));
-		log.info("Bengaluru keywordTypes = " );
+		log.info("Production keywordTypes = " );
 		
 		byte[] bytes = CSUFUtils.toByteArrayFromInputStream(dorDocument.getInputStream());
-		log.info("Bengaluru bytes = " +bytes.length);
+		log.info("Production bytes = " +bytes.length);
 		
 		json.addProperty("attachment", Base64.getEncoder().encodeToString(bytes));
 		//String aa = Base64.getEncoder().encodeToString(bytes);
-		//log.info("Bengaluru attachment = " +aa);
+		//log.info("Production attachment = " +aa);
 		
 		json.addProperty("attachmentMimeType", "application/pdf");
 		json.addProperty("attachmentType", "FinalDOR");
 		json.addProperty("Document_Type", "HR Faculty and Staff Payroll Documents");
 		
-		//log.info("Bengaluru Onbase prepareOnbaseJson end="+json.toString());
+		//log.info("Production Onbase prepareOnbaseJson end="+json.toString());
 		
 		return json;
 	}
