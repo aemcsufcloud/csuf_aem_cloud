@@ -59,7 +59,7 @@ public class CSUFSTD682OvertimeDistributedFileNet implements WorkflowProcess {
 	private static final String FORM_PATH = "/content/forms/af/std-682-overtime-distributed/std-682-overtime-distributed";
 	private static final String DOR_FILE_NAME = "STD682OvertimeDistributed.pdf";
 	private static final String FORM_NAME = "STD 682 Overtime Distributed";
-	private final String ONBASE_URL = "https://onbaseweb.fullerton.edu/aem/OnBaseDocumentUpload";
+	private final String ONBASE_URL = "https://onbaseweb-ng.fullerton.edu/aem/OnBaseDocumentUpload";
 
 	public void execute(WorkItem workItem, WorkflowSession workflowSession, MetaDataMap args)
 			throws com.adobe.granite.workflow.WorkflowException {
