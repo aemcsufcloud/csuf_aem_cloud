@@ -1,10 +1,6 @@
 package com.csuf.cloud.core.onbase;
 
-import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.Base64;
 import java.util.Iterator;
 
@@ -15,8 +11,10 @@ import javax.xml.xpath.XPathExpressionException;
 import javax.xml.xpath.XPathFactory;
 
 import org.apache.commons.lang3.StringUtils;
+import org.apache.jackrabbit.vault.util.MimeTypes;
 import org.apache.sling.api.resource.Resource;
 import org.apache.sling.api.resource.ResourceResolver;
+import org.apache.sling.api.resource.ValueMap;
 import org.osgi.service.component.annotations.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -109,8 +107,8 @@ public class ReadStaffSupportDoc implements WorkflowProcess {
 				Iterator<Resource> attFiles = attachmentsFolder.listChildren();
 				while (attFiles.hasNext()) {
 					Resource supDoc = attFiles.next();
-					String mimeType = resolveMimeType(supDoc);
 					Resource contentRes = resolver.getResource(supDoc.getPath() + "/jcr:content");
+					String mimeType = resolveMimeType(contentRes, supDoc);
 					Node subNode = contentRes != null ? contentRes.adaptTo(Node.class) : null;
 					if (subNode != null && subNode.hasProperty("jcr:data")) {
 						try (InputStream sd = subNode.getProperty("jcr:data").getBinary().getStream()) {
@@ -135,23 +133,17 @@ public class ReadStaffSupportDoc implements WorkflowProcess {
 		}
 	}
 
-	private String resolveMimeType(Resource supDoc) {
-		try {
-			Path source = Paths.get(supDoc.getPath());
-			String probed = Files.probeContentType(source);
-			if (StringUtils.isNotBlank(probed)) {
-				return probed;
+	private String resolveMimeType(Resource contentRes, Resource supDoc) {
+		if (contentRes != null) {
+			ValueMap properties = contentRes.getValueMap();
+			String mimeFromJcr = properties.get("jcr:mimeType", String.class);
+			if (StringUtils.isNotBlank(mimeFromJcr)) {
+				return mimeFromJcr;
 			}
-		} catch (IOException e) {
-			log.warn("Could not probe content type for {}", supDoc.getPath(), e);
 		}
-		String fileName = supDoc.getName().toLowerCase();
-		if (fileName.endsWith(".jpg") || fileName.endsWith(".jpeg")) {
-			return "image/jpeg";
-		} else if (fileName.endsWith(".png")) {
-			return "image/png";
-		} else if (fileName.endsWith(".tiff")) {
-			return "image/tiff";
+		String fileName = supDoc.getName();
+		if (StringUtils.isNotBlank(fileName)) {
+			return MimeTypes.getMimeType(fileName, "application/pdf");
 		}
 		return "application/pdf";
 	}
