@@ -101,7 +101,7 @@ public class CourseWithdrawalDORFilenet implements WorkflowProcess {
 										resultVal);
 							} else if (filenet_onbase.equalsIgnoreCase("onbase")) {
 								json = prepareOnbaseJson(element, params, dorDocument, fUtil);
-								String resultVal = fUtil.sendToOnbase(json.toString(), url, conn, FORM_NAME,
+								String resultVal = fUtil.sendToOnbaseOld(json.toString(), url, conn, FORM_NAME,
 										workflowInstanceId, "", doctype,
 										XMLUtils.getChildNodeContent(element, "StudentID"),
 										XMLUtils.getChildNodeContent(element, "caseId"),

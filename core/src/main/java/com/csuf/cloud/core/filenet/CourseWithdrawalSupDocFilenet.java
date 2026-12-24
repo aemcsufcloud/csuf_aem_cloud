@@ -199,7 +199,7 @@ public class CourseWithdrawalSupDocFilenet implements WorkflowProcess {
 										FilenetUtil oUtil = new FilenetUtil();
 										JsonObject finalJson = prepareOnbaseSupDocKeyWordJson(workflowSession, elem,
 												element, oUtil, encodedFile, attachmentMimeType);
-										String resultVal = oUtil.sendToOnbase(finalJson.toString(), url, conn,
+										String resultVal = oUtil.sendToOnbaseOld(finalJson.toString(), url, conn,
 												FORM_NAME, workflowInstanceId, "", "Attachments",
 												XMLUtils.getChildNodeContent(element, "StudentID"),
 												XMLUtils.getChildNodeContent(element, "caseId"),

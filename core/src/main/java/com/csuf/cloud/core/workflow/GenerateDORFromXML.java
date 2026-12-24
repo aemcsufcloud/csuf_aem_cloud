@@ -283,7 +283,7 @@ public class GenerateDORFromXML implements WorkflowProcess {
 									Element element = XMLUtils.getChildNode(afBoundDataElement, "GradeChange");
 									json = prepareOnbaseJson(element, params, dorDocument, fUtil);
 
-									resultVal = fUtil.sendToOnbase(json.toString(), url, conn, FORM_NAME,
+									resultVal = fUtil.sendToOnbaseOld(json.toString(), url, conn, FORM_NAME,
 											workflowInstanceId, "", "Final_DOR",
 											XMLUtils.getChildNodeContent(element, "SID"),
 											XMLUtils.getChildNodeContent(element, "caseID"),

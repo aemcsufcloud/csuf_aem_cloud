@@ -29,7 +29,8 @@ public class FilenetUtil {
 	private static final Logger log = LoggerFactory.getLogger(FilenetUtil.class);
 	@Reference
 	private EmailService emailService;
-
+	private final String ONBASE_URL = "https://onbaseweb-ng.fullerton.edu/aem/OnBaseDocumentUpload";
+	
 	public String sendToFilenet(String responseJson, String filenetUrl, Connection conn, String FORM_NAME) {
 		log.debug("Inside sendToFilenet Class");
 		DatabaseUtils dbUtil = new DatabaseUtils();
@@ -183,7 +184,7 @@ public class FilenetUtil {
 		return resValue;
 	}
 
-	public String sendToOnbase(String responseJson, String onbaseUrl, Connection conn, String FORM_NAME, String wID,
+	public String sendToOnbaseOld(String responseJson, String onbaseUrl, Connection conn, String FORM_NAME, String wID,
 			String docHandler, String type, String cwid, String caseId, String firstName, String lastName) {
 		log.debug("Inside sendToOnbase Class");
 		DatabaseUtils dbUtil = new DatabaseUtils();
@@ -317,6 +318,98 @@ public class FilenetUtil {
 			con.disconnect();
 		}
 		return resValue;
+	}
+	
+	public String sendToOnbase(String responseJson) {
+		log.info("Inside sendToOnbase Class");
+		String resValue = null;
+		StringBuffer response = new StringBuffer();
+		URL url = null;
+
+		try {
+			String oURL = ONBASE_URL;
+			url = new URL(oURL);
+			log.info("URL Ok");
+		} catch (MalformedURLException e) {
+			e.printStackTrace();
+			resValue = "Failed";
+			log.error("MalformedURLException: {}", e.getMessage());
+		}
+
+		HttpURLConnection con = null;
+		try {
+			con = (HttpURLConnection) url.openConnection();
+			log.info("Connection Ok");
+		} catch (IOException e1) {
+			e1.printStackTrace();
+			resValue = "Failed";
+			log.error("IOException opening connection: {}", e1.getMessage());
+		}
+
+		try {
+			con.setRequestMethod("POST");
+			con.setRequestProperty("Content-Type", "application/json");
+			log.info("Request Ok");
+		} catch (ProtocolException e) {
+			e.printStackTrace();
+			resValue = "Failed";
+			log.error("ProtocolException: {}", e.getMessage());
+		}
+
+		con.setDoOutput(true);
+		try (OutputStream os = con.getOutputStream()) {
+			os.write(responseJson.getBytes("utf-8"));
+			os.close();
+			int responseCode = con.getResponseCode();
+			log.info("Response Ok" + responseCode);
+			log.info("POST Response Code to Onbase :: " + responseCode);
+
+			BufferedReader in = new BufferedReader(new InputStreamReader(con.getInputStream()));
+			String inputLine;
+			while ((inputLine = in.readLine()) != null) {
+				response.append(inputLine);
+			}
+			in.close();
+			log.info("Response from Onbase =============" + response.toString());
+			log.error("Response from Onbase =============" + response.toString());
+
+			String responseToString = response.toString();
+			String docHandler = "";
+			int indexDocHandle = responseToString.indexOf("\"documentHandle\":") + "\"documentHandle\":".length();
+			int indexCheckDocHandler = responseToString.indexOf(",", indexDocHandle);
+			docHandler = responseToString.substring(indexDocHandle, indexCheckDocHandler);
+			docHandler = docHandler.replaceAll("\"", "");
+			log.debug("Response from Onbase to check DocumentHandle value =============" + docHandler);
+			log.error("Response from Onbase to check DocumentHandle value =============" + docHandler);
+
+			int indexIsSuccess = responseToString.indexOf("\"isSuccess\":") + "\"isSuccess\":".length();
+			int indexCheckFalse = responseToString.indexOf(",", indexIsSuccess);
+			String isSuccessValue = responseToString.substring(indexIsSuccess, indexCheckFalse);
+			log.debug("Response from Onbase to check isSuccess value =============" + isSuccessValue);
+
+			if (responseCode == HttpURLConnection.HTTP_OK) {
+				if (isSuccessValue.contains("false")) {
+					resValue = "Failed";
+					log.error("OnBase returned isSuccess:false - {}", response.toString());
+				} else {
+					resValue = "Success";
+					log.info("OnBase upload successful with docHandler: {}", docHandler);
+				}
+				log.info("Response from Onbase HTTP_OK =============" + response);
+			} else {
+				resValue = "Failed";
+				log.error("HTTP Error {} - {}", responseCode, response.toString());
+			}
+		} catch (IOException e1) {
+			e1.printStackTrace();
+			resValue = "Failed";
+			log.error("IOException during request: {}", e1.getMessage());
+		} finally {
+			con.disconnect();
+		}
+
+		return resValue;
+
 	}
 
 }
