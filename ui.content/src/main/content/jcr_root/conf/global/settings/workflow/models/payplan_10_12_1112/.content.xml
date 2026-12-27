@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2024-08-14T04:02:40.903-07:00"
+        cq:lastModified="{Date}2025-02-27T00:08:33.279-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-08-14T04:02:42.940-07:00"
+        cq:lastReplicated="{Date}2025-02-27T00:08:35.843-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -13,7 +13,7 @@
         jcr:mixinTypes="[mix:versionable]"
         jcr:primaryType="cq:PageContent"
         jcr:title="10/12 11/12 Pay Plan"
-        jcr:uuid="166b2c1f-3ce9-47bc-9fc4-1a65d2bbb510"
+        jcr:uuid="bda349b1-319c-4852-adaf-7c065f8ab7f4"
         sling:resourceType="cq/workflow/components/pages/model">
         <flow
             jcr:primaryType="nt:unstructured"
@@ -28,7 +28,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.csuf.database.SaveInstanceHistory"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c>
@@ -42,22 +42,22 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="managerUserId=afData/afBoundData/payPlan/managerUserId,managerName=afData/afBoundData/payPlan/managerName,managerEmailId=afData/afBoundData/payPlan/managerEmailId,StaffFirstName=afData/afBoundData/payPlan/first_Name,StaffLastName=afData/afBoundData/payPlan/last_Name,empEmailId=afData/afBoundData/payPlan/empEmailId,emailSubject=afData/afBoundData/payPlan/emailSubject"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_622318501_co>
             <process_186065388_co
                 jcr:created="{Date}2020-08-27T04:44:07.017-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2024-08-12T08:10:04.101-07:00"
+                jcr:lastModified="{Date}2021-04-29T23:35:54.789-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set Email Address (Emails)"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetMetadataValue"
-                    PROCESS_ARGS="fromEmail=hrcc@fullerton.edu,HREmail=soumya.ravindra@thoughtfocus.com,BCCEmail=shreyas.manjunatha@thoughtfocus.com"
+                    PROCESS="com.csuf.cloud.core.workflow.SetMetadataValue"
+                    PROCESS_ARGS="fromEmail=hrcc@fullerton.edu,HREmail=hrcc@fullerton.edu,BCCEmail=csuf@fullerton.edu"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_186065388_co>
             <process_copy_copy
@@ -70,7 +70,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/payPlan/StageIndicator,ToManager"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy>
@@ -84,7 +84,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="stage=afData/afBoundData/payPlan/StageIndicator"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_667600248_co>
@@ -92,7 +92,7 @@
                 jcr:created="{Date}2020-07-29T06:06:12.453-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2024-05-22T02:27:42.542-07:00"
+                jcr:lastModified="{Date}2021-04-28T23:05:11.649-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Manager"
@@ -113,8 +113,8 @@
                     subjectType="Metadata"
                     templatemetadatatype="[Metadata,Metadata,Metadata]"
                     templatePath="/etc/notification/email/csuf/10_12_11_12_PayPlan_Templates/10_12_11_12_PayPlan_Manager.txt"
-                    toAddressType="Literal"
-                    toAddressValue="soumya.ravindra@thoughtfocus.com"
+                    toAddressType="Metadata"
+                    toAddressValue="managerEmailId"
                     urlPath="[,,]"
                     Value="[managerName,StaffFirstName,StaffLastName]"/>
             </sendemail_copy_copy>
@@ -128,7 +128,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c>
@@ -196,7 +196,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_417043813>
@@ -210,7 +210,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/payPlan/StageIndicator,ToHR"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co_1011842597>
@@ -224,7 +224,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="stage=afData/afBoundData/payPlan/StageIndicator"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_667600248_co_331175562>
@@ -268,7 +268,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_1182499478>
@@ -276,10 +276,10 @@
                 jcr:created="{Date}2020-08-26T21:57:58.012-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Employee Info:"
-                jcr:lastModified="{Date}2021-04-29T20:35:14.410-07:00"
+                jcr:lastModified="{Date}2025-02-27T00:08:33.268-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
-                jcr:title="HRDI Compensation Review"
+                jcr:title="HRIE Compensation Review"
                 sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
                 <metaData
                     jcr:primaryType="nt:unstructured"
@@ -289,7 +289,6 @@
                     allowInboxSharing="false"
                     DELEGATE_TO="assignee"
                     DUEDATE_UNIT="OFF"
-                    DUEDATE_VALUE="[,]"
                     DYNAMIC_ASSIGNEE="[,]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
@@ -301,6 +300,7 @@
                     IS_COMMENT_ALLOWED="true"
                     IS_NEXT_STEP_DATA_ALLOWED="true"
                     IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                    IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
                     PARTICIPANT="HR-Compensation-Review"
@@ -308,6 +308,7 @@
                     PROCESS_AUTO_ADVANCE="false"
                     PROCESS_PARTICIPANT_TYPE="static"
                     PROVIDE_METADATA="true"
+                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                     ROUTE_PROPERTYNAME="actionTaken"
                     SHOW_ACTION="true"
                     SHOW_ASSIGNEE="true"
@@ -335,7 +336,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_1540483670>
@@ -369,7 +370,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUF10_12_11_12PayPlanFilenet"
+                    PROCESS="com.csuf.cloud.core.filenet.CSUF10_12_11_12PayPlanFilenet"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_985847650_co>
             <process_copy
@@ -382,7 +383,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFPayPlan_10_12_11_12_DB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFPayPlan_10_12_11_12_DB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy>
             <process_942584511_co
@@ -395,7 +396,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="End of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_942584511_co>
@@ -403,7 +404,7 @@
                 jcr:created="{Date}2020-07-29T06:06:12.453-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2024-05-22T02:28:07.816-07:00"
+                jcr:lastModified="{Date}2021-04-28T23:04:30.626-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Employee"
@@ -427,8 +428,8 @@
                     subjectType="Metadata"
                     templatemetadatatype="[Metadata,Metadata]"
                     templatePath="/etc/notification/email/csuf/10_12_11_12_PayPlan_Templates/10_12_11_12_PayPlan_Completed.txt"
-                    toAddressType="Literal"
-                    toAddressValue="soumya.ravindra@thoughtfocus.com"
+                    toAddressType="Metadata"
+                    toAddressValue="empEmailId"
                     urlPath="[,]"
                     Value="[StaffFirstName,StaffLastName]"/>
             </sendemail_copy>

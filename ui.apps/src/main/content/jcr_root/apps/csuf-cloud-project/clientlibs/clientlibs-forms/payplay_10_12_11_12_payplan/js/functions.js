@@ -385,18 +385,25 @@ if(StageIndicator.value === null){
       dataType: 'json',
       success: function(myresopnse){
       var userID = myresopnse.userId;
-      //var userID = 'rpurohit';
+      var userID = 'nvadlakunta';
       LogUser.value = userID; 
       workflow_initiator.value = userID;
 
 			$.ajax({
-					type: 'GET',
+					/*type: 'GET',
 					url: "/bin/chrsIDUpdateServlet",
 				  
 					data: {
                         action: "PAY_PLAN_1012_1112_LOOKUP",
 						userId: userID
 						
+					},*/
+					url: window.location.origin + "/bin/fullertonProxy",
+					type: 'GET',
+					data: {
+						path: "chrsIDUpdateServlet",
+                        action: "PAY_PLAN_1012_1112_LOOKUP",
+						userId: userID
 					},
 					dataType: 'json',
 				
