@@ -28,7 +28,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.csuf.database.SaveInstanceHistory"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c>
@@ -42,7 +42,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="managerUserId=afData/afBoundData/payPlan/managerUserId,managerName=afData/afBoundData/payPlan/managerName,managerEmailId=afData/afBoundData/payPlan/managerEmailId,StaffFirstName=afData/afBoundData/payPlan/first_Name,StaffLastName=afData/afBoundData/payPlan/last_Name,empEmailId=afData/afBoundData/payPlan/empEmailId,emailSubject=afData/afBoundData/payPlan/emailSubject"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_622318501_co>
@@ -56,7 +56,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetMetadataValue"
+                    PROCESS="com.csuf.cloud.core.workflow.SetMetadataValue"
                     PROCESS_ARGS="fromEmail=hrcc@fullerton.edu,HREmail=hrcc@fullerton.edu,BCCEmail=csuf@fullerton.edu"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_186065388_co>
@@ -70,7 +70,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/payPlan/StageIndicator,ToManager"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy>
@@ -84,7 +84,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="stage=afData/afBoundData/payPlan/StageIndicator"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_667600248_co>
@@ -128,7 +128,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c>
@@ -150,7 +150,7 @@
                     DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
                     DUEDATE_VALUE="[,]"
-                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.CSUF10_12_11_12_Pay_PlanParticipantChooser,com.aem.web.models.workflow.CSUF10_12_11_12_Pay_PlanParticipantChooser]"
+                    DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.CSUF10_12_11_12_Pay_PlanParticipantChooser,com.csuf.cloud.core.participantchooser.CSUF10_12_11_12_Pay_PlanParticipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -196,7 +196,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_417043813>
@@ -210,7 +210,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/payPlan/StageIndicator,ToHR"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co_1011842597>
@@ -224,7 +224,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="stage=afData/afBoundData/payPlan/StageIndicator"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_667600248_co_331175562>
@@ -268,7 +268,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_1182499478>
@@ -336,7 +336,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1697703493_c_1540483670>
@@ -370,7 +370,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUF10_12_11_12PayPlanFilenet"
+                    PROCESS="com.csuf.cloud.core.onbase.CSUF10_12_11_12PayPlanFilenet"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_985847650_co>
             <process_copy
@@ -383,7 +383,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFPayPlan_10_12_11_12_DB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFPayPlan_10_12_11_12_DB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy>
             <process_942584511_co
@@ -396,7 +396,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="End of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_942584511_co>
