@@ -35,7 +35,7 @@ public class PetitionGEVariationChooser implements ParticipantStepChooser{
 
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("FacultyUserID")) {
-					participant = metaDataMap.get("FacultyUserID").toString();
+					participant = metaDataMap.get("FacultyUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("FacultyUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -44,7 +44,7 @@ public class PetitionGEVariationChooser implements ParticipantStepChooser{
 			
 			if (stage.equalsIgnoreCase("ToAdvisor")) {
 				if (metaDataMap.containsKey("AcademicAdvisorUserId")) {
-					participant = metaDataMap.get("AcademicAdvisorUserId").toString();
+					participant = metaDataMap.get("AcademicAdvisorUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("AcademicAdvisorUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -53,7 +53,7 @@ public class PetitionGEVariationChooser implements ParticipantStepChooser{
 			
 			if (stage.equalsIgnoreCase("ToDean")) {
 				if (metaDataMap.containsKey("DeanUserID")) {
-					participant = metaDataMap.get("DeanUserID").toString();
+					participant = metaDataMap.get("DeanUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DeanUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

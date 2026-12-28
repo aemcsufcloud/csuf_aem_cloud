@@ -35,7 +35,7 @@ public class ManualCDPartcipantChooser implements ParticipantStepChooser {
 
 			if (stage.equalsIgnoreCase("ToApprovingOfficial")) {
 				if (metaDataMap.containsKey("AuthApproverUserId")) {
-					participant = metaDataMap.get("AuthApproverUserId").toString();
+					participant = metaDataMap.get("AuthApproverUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("AuthApproverUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

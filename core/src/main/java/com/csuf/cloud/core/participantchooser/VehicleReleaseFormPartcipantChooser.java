@@ -35,7 +35,7 @@ public class VehicleReleaseFormPartcipantChooser implements ParticipantStepChoos
 
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("InitiatorUserID")) {
-					participant = metaDataMap.get("InitiatorUserID").toString();
+					participant = metaDataMap.get("InitiatorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InstructorUserIdDrop value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -44,7 +44,7 @@ public class VehicleReleaseFormPartcipantChooser implements ParticipantStepChoos
 			
 			if (stage.equalsIgnoreCase("ToRecordKeeper")) {
 				if (metaDataMap.containsKey("RecordKeeperUserId")) {
-					participant = metaDataMap.get("RecordKeeperUserId").toString();
+					participant = metaDataMap.get("RecordKeeperUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InstructorUserIdDrop value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -53,7 +53,7 @@ public class VehicleReleaseFormPartcipantChooser implements ParticipantStepChoos
 			
 			if (stage.equalsIgnoreCase("ToApprover")) {
 				if (metaDataMap.containsKey("DeptHeadUserID")) {
-					participant = metaDataMap.get("DeptHeadUserID").toString();
+					participant = metaDataMap.get("DeptHeadUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InstructorUserIdAdd value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -61,7 +61,7 @@ public class VehicleReleaseFormPartcipantChooser implements ParticipantStepChoos
 			}
 			else if (stage.equalsIgnoreCase("ToRequestor")) {
 				if (metaDataMap.containsKey("RequestorUserID")) {
-					participant = metaDataMap.get("RequestorUserID").toString();
+					participant = metaDataMap.get("RequestorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("RequestorUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

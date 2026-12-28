@@ -37,28 +37,28 @@ public class VolunteerFormParticipantChooser implements ParticipantStepChooser {
 
 			if (stage.equalsIgnoreCase("ToSupervisor")) {
 				if (metaDataMap.containsKey("SupervisorSearchUserId")) {
-					participant = metaDataMap.get("SupervisorSearchUserId").toString();
+					participant = metaDataMap.get("SupervisorSearchUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("SupervisorSearchUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToDepartmentCoordinator")) {
 				if (metaDataMap.containsKey("DeptCoSearchUserId")) {
-					participant = metaDataMap.get("DeptCoSearchUserId").toString();
+					participant = metaDataMap.get("DeptCoSearchUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DeptCoSearchUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("ChairSearchUserId")) {
-					participant = metaDataMap.get("ChairSearchUserId").toString();
+					participant = metaDataMap.get("ChairSearchUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ChairSearchUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToDean")) {
 				if (metaDataMap.containsKey("DeanSearchUserId")) {
-					participant = metaDataMap.get("DeanSearchUserId").toString();
+					participant = metaDataMap.get("DeanSearchUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DeanSearchUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -66,7 +66,7 @@ public class VolunteerFormParticipantChooser implements ParticipantStepChooser {
 			}
 			else if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("InitiatorUserId")) {
-					participant = metaDataMap.get("InitiatorUserId").toString();
+					participant = metaDataMap.get("InitiatorUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InitiatorUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

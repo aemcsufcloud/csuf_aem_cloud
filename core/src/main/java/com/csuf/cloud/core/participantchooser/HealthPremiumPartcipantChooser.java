@@ -35,7 +35,7 @@ public class HealthPremiumPartcipantChooser implements ParticipantStepChooser {
 
 			if (stage.equalsIgnoreCase("ToEmployee")) {
 				if (metaDataMap.containsKey("EmployeeUserID")) {
-					participant = metaDataMap.get("EmployeeUserID").toString();
+					participant = metaDataMap.get("EmployeeUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("EmployeeUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

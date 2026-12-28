@@ -35,7 +35,7 @@ public class PreRetirementTBPartcipantChooser implements ParticipantStepChooser 
 
 			if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("ChairUserID")) {
-					participant = metaDataMap.get("ChairUserID").toString();
+					participant = metaDataMap.get("ChairUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ChairUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -43,7 +43,7 @@ public class PreRetirementTBPartcipantChooser implements ParticipantStepChooser 
 			}	
 			else if (stage.equalsIgnoreCase("ToDean")) {
 				if (metaDataMap.containsKey("DeanUserID")) {
-					participant = metaDataMap.get("DeanUserID").toString();
+					participant = metaDataMap.get("DeanUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DeanUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -51,7 +51,7 @@ public class PreRetirementTBPartcipantChooser implements ParticipantStepChooser 
 			}
 			else if (stage.equalsIgnoreCase("ToRequestor")) {
 				if (metaDataMap.containsKey("PreparerUserId")) {
-					participant = metaDataMap.get("PreparerUserId").toString();
+					participant = metaDataMap.get("PreparerUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("PreparerUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -59,7 +59,7 @@ public class PreRetirementTBPartcipantChooser implements ParticipantStepChooser 
 			}
 			else if (stage.equalsIgnoreCase("ToFaculty")) {
 				if (metaDataMap.containsKey("FacultyUserID")) {
-					participant = metaDataMap.get("FacultyUserID").toString();
+					participant = metaDataMap.get("FacultyUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("FacultyUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

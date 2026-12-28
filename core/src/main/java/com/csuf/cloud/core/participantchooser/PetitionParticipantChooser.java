@@ -35,14 +35,14 @@ public class PetitionParticipantChooser implements ParticipantStepChooser {
 
 			if (stage.equalsIgnoreCase("ToInstructor")) {
 				if (metaDataMap.containsKey("instructorUserID")) {
-					participant = metaDataMap.get("instructorUserID").toString();
+					participant = metaDataMap.get("instructorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("instructorUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToAssociateDean")) {
 				if (metaDataMap.containsKey("DenaUserID")) {
-					participant = metaDataMap.get("DenaUserID").toString();
+					participant = metaDataMap.get("DenaUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DenaUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -50,7 +50,7 @@ public class PetitionParticipantChooser implements ParticipantStepChooser {
 			}
 			else if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("ChairUserID")) {
-					participant = metaDataMap.get("ChairUserID").toString();
+					participant = metaDataMap.get("ChairUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ChairUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

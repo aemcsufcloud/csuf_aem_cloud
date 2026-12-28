@@ -35,7 +35,7 @@ public class CSUFDockNoticeParticipantChooser implements ParticipantStepChooser 
 
 			if (stage.equalsIgnoreCase("ToSupervisor")) {
 				if (metaDataMap.containsKey("managerUserID")) {
-					participant = metaDataMap.get("managerUserID").toString();
+					participant = metaDataMap.get("managerUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ManagerUSerId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

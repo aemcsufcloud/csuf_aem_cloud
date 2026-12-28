@@ -37,7 +37,7 @@ public class DroneFlightRequestParticipantChooser implements ParticipantStepChoo
 
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("InitiatorUserId")) {
-					participant = metaDataMap.get("InitiatorUserId").toString();
+					participant = metaDataMap.get("InitiatorUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("InitiatorUserId == {}", participant);
 				} else {
 					logger.error("InitiatorUserId value is not set in metadataMap");

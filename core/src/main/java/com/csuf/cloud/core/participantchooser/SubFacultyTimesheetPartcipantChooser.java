@@ -37,7 +37,7 @@ public class SubFacultyTimesheetPartcipantChooser implements ParticipantStepChoo
 			if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("ChairUserID")) {
 					if (StringUtils.isNotBlank(metaDataMap.get("ChairUserID").toString())) {
-						participant = metaDataMap.get("ChairUserID").toString();
+						participant = metaDataMap.get("ChairUserID").toString().trim() + "@fullerton.edu";
 					} else {
 						logger.error("ChairUserID value is not set in metadataMap");
 						participant = fallBackUserService.fallbackUserId();
@@ -51,7 +51,7 @@ public class SubFacultyTimesheetPartcipantChooser implements ParticipantStepChoo
 			else if (stage.equalsIgnoreCase("ToRequestor")) {
 				if (metaDataMap.containsKey("DeptCooUserId")) {
 					if (StringUtils.isNotBlank(metaDataMap.get("DeptCooUserId").toString())) {
-						participant = metaDataMap.get("DeptCooUserId").toString();
+						participant = metaDataMap.get("DeptCooUserId").toString().trim() + "@fullerton.edu";
 					} else {
 						logger.error("DeptCooUserId value is not set in metadataMap");
 						participant = fallBackUserService.fallbackUserId();
@@ -64,14 +64,14 @@ public class SubFacultyTimesheetPartcipantChooser implements ParticipantStepChoo
 			else if (stage.equalsIgnoreCase("ToOptionalReviewer")) {
                 if (metaDataMap.containsKey("optionalReviewerUserID")) {
                     if (StringUtils.isNotBlank(metaDataMap.get("optionalReviewerUserID").toString())) {
-                        participant = metaDataMap.get("optionalReviewerUserID").toString();
+                        participant = metaDataMap.get("optionalReviewerUserID").toString().trim() + "@fullerton.edu";
                     } else {
                         logger.error("OptionalReviewerUserId value is not set in metadataMap");
                         participant = fallBackUserService.fallbackUserId();
                     }
                 } else if (metaDataMap.containsKey("OptionalReviewerUserID")) {
                 	if (StringUtils.isNotBlank(metaDataMap.get("OptionalReviewerUserID").toString())) {
-                        participant = metaDataMap.get("OptionalReviewerUserID").toString();
+                        participant = metaDataMap.get("OptionalReviewerUserID").toString().trim() + "@fullerton.edu";
                     } else {
                         logger.error("OptionalReviewerUserID value is not set in metadataMap");
                         participant = fallBackUserService.fallbackUserId();
@@ -86,7 +86,7 @@ public class SubFacultyTimesheetPartcipantChooser implements ParticipantStepChoo
 			else if (stage.equalsIgnoreCase("ToFaculty")) {
 				if (metaDataMap.containsKey("FacultyUserId")) {
 					if (StringUtils.isNotBlank(metaDataMap.get("FacultyUserId").toString())) {
-						participant = metaDataMap.get("FacultyUserId").toString();
+						participant = metaDataMap.get("FacultyUserId").toString().trim() + "@fullerton.edu";
 					} else {
 						logger.error("FacultyUserId value is not set in metadataMap");
 						participant = fallBackUserService.fallbackUserId();

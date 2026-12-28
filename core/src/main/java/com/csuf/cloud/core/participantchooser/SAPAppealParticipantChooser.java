@@ -36,7 +36,7 @@ private static final Logger logger = LoggerFactory.getLogger(SAPAppealParticipan
 
 			if (stage.equalsIgnoreCase("ToEOP")) {
 				if (metaDataMap.containsKey("EOPCounselorUserID")) {
-					participant = metaDataMap.get("EOPCounselorUserID").toString();
+					participant = metaDataMap.get("EOPCounselorUserID").toString().trim() + "@fullerton.edu";
 					logger.debug("EOPCounselorUserID == {}", participant);
 				} else {
 					logger.error("EOPCounselorUserID value is not set in metadataMap");

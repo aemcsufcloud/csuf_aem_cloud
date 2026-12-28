@@ -37,7 +37,7 @@ public class ChafeeStudentSuccessPlanParticipantChooser implements ParticipantSt
 
 			if (stage.equalsIgnoreCase("ToAcademicAdvisor")) {
 				if (metaDataMap.containsKey("AcademicAdvisorUserId")) {
-					participant = metaDataMap.get("AcademicAdvisorUserId").toString();
+					participant = metaDataMap.get("AcademicAdvisorUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("AcademicAdvisorUserId == {}", participant);
 				} else {
 					logger.error("AcademicAdvisorUserId value is not set in metadataMap");

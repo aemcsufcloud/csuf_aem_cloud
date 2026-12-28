@@ -35,7 +35,7 @@ public class TempFacultyReportParticipantChooser implements ParticipantStepChoos
 				if (valStr1.equals("ToChair")) {  
 					for (Map.Entry<String, Object> entry3 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry3.getKey().matches("ChairUserId")) {
-							valStr2 = entry3.getValue().toString();
+							valStr2 = entry3.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -43,7 +43,7 @@ public class TempFacultyReportParticipantChooser implements ParticipantStepChoos
 				if (valStr1.equals("ToDean")) {
 					for (Map.Entry<String, Object> entry4 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry4.getKey().matches("DeanUserId")) {
-							valStr2 = entry4.getValue().toString();
+							valStr2 = entry4.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -51,7 +51,7 @@ public class TempFacultyReportParticipantChooser implements ParticipantStepChoos
 				if (valStr1.equals("ToDeptCoo")) {
 					for (Map.Entry<String, Object> entry4 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry4.getKey().matches("DeptCooUserId")) {
-							valStr2 = entry4.getValue().toString();
+							valStr2 = entry4.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}

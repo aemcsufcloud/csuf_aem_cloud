@@ -35,7 +35,7 @@ private static final Logger logger = LoggerFactory.getLogger(PositionActionFormP
 
 			if (stage.equalsIgnoreCase("ToAppropriateRequestor")) {
 				if (metaDataMap.containsKey("AppropriateRequestorUserId")) {
-					participant = metaDataMap.get("AppropriateRequestorUserId").toString();
+					participant = metaDataMap.get("AppropriateRequestorUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("AppropriateRequestorUserId == {}", participant);
 				} else {
 					logger.error("AppropriateRequestorUserId value is not set in metadataMap");
@@ -45,7 +45,7 @@ private static final Logger logger = LoggerFactory.getLogger(PositionActionFormP
 			
 			if (stage.equalsIgnoreCase("ToAppropriateApprover")) {
 				if (metaDataMap.containsKey("AppropriateApproverUserId")) {
-					participant = metaDataMap.get("AppropriateApproverUserId").toString();
+					participant = metaDataMap.get("AppropriateApproverUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("AppropriateApproverUserId == {}", participant);
 				} else {
 					logger.error("AppropriateApproverUserId value is not set in metadataMap");
@@ -55,7 +55,7 @@ private static final Logger logger = LoggerFactory.getLogger(PositionActionFormP
 			
 			if (stage.equalsIgnoreCase("ToAppropriateReviewer")) {
 				if (metaDataMap.containsKey("AppropriateReviewerUserId")) {
-					participant = metaDataMap.get("AppropriateReviewerUserId").toString();
+					participant = metaDataMap.get("AppropriateReviewerUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("AppropriateReviewerUserId == {}", participant);
 				} else {
 					logger.error("AppropriateReviewerUserId value is not set in metadataMap");

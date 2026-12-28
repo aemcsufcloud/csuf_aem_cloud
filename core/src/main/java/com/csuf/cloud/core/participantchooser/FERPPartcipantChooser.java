@@ -37,7 +37,7 @@ public class FERPPartcipantChooser implements ParticipantStepChooser {
 			if (stage.equalsIgnoreCase("ToFaculty")) {
 				if (metaDataMap.containsKey("FacultyUserID")) {
 					if (StringUtils.isNotBlank(metaDataMap.get("FacultyUserID").toString())) {
-						participant = metaDataMap.get("FacultyUserID").toString();
+						participant = metaDataMap.get("FacultyUserID").toString().trim() + "@fullerton.edu";
 					} else {
 						logger.error("FacultyUserID value is not set in metadataMap");
 						participant = fallBackUserService.fallbackUserId();
@@ -51,7 +51,7 @@ public class FERPPartcipantChooser implements ParticipantStepChooser {
 			else if (stage.equalsIgnoreCase("ToDean")) {
 				if (metaDataMap.containsKey("DeanUserID")) {
 					if (StringUtils.isNotBlank(metaDataMap.get("DeanUserID").toString())) {
-						participant = metaDataMap.get("DeanUserID").toString();
+						participant = metaDataMap.get("DeanUserID").toString().trim() + "@fullerton.edu";
 					} else {
 						logger.error("DeanUserID value is not set in metadataMap");
 						participant = fallBackUserService.fallbackUserId();
@@ -63,7 +63,7 @@ public class FERPPartcipantChooser implements ParticipantStepChooser {
 			} else if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("ChairUserID")) {
 					if (StringUtils.isNotBlank(metaDataMap.get("ChairUserID").toString())) {
-						participant = metaDataMap.get("ChairUserID").toString();
+						participant = metaDataMap.get("ChairUserID").toString().trim() + "@fullerton.edu";
 					} else {
 						logger.error("ChairUserID value is not set in metadataMap");
 						participant = fallBackUserService.fallbackUserId();
@@ -76,7 +76,7 @@ public class FERPPartcipantChooser implements ParticipantStepChooser {
 			else if (stage.equalsIgnoreCase("ToRequestor")) {
 				if (metaDataMap.containsKey("PreparerUserId")) {
 					if (StringUtils.isNotBlank(metaDataMap.get("PreparerUserId").toString())) {
-						participant = metaDataMap.get("PreparerUserId").toString();
+						participant = metaDataMap.get("PreparerUserId").toString().trim() + "@fullerton.edu";
 					} else {
 						logger.error("PreparerUserId value is not set in metadataMap");
 						participant = fallBackUserService.fallbackUserId();

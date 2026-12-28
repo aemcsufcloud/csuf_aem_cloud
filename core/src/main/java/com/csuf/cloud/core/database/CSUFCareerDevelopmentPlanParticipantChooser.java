@@ -35,7 +35,7 @@ public class CSUFCareerDevelopmentPlanParticipantChooser implements ParticipantS
 				if (valStr1.equals("ToManager")) {  
 					for (Map.Entry<String, Object> entry3 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry3.getKey().matches("managerUserId")) {
-							valStr2 = entry3.getValue().toString();
+							valStr2 = entry3.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -43,7 +43,7 @@ public class CSUFCareerDevelopmentPlanParticipantChooser implements ParticipantS
 				if (valStr1.equals("ToAdmin")) {
 					for (Map.Entry<String, Object> entry4 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry4.getKey().matches("adminUserId")) {
-							valStr2 = entry4.getValue().toString();
+							valStr2 = entry4.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -51,7 +51,7 @@ public class CSUFCareerDevelopmentPlanParticipantChooser implements ParticipantS
 				if (valStr1.equals("ToVP")) {  
 					for (Map.Entry<String, Object> entry5 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry5.getKey().matches("VPruserId")) {
-							valStr2 = entry5.getValue().toString();
+							valStr2 = entry5.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}

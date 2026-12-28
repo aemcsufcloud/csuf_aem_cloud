@@ -30,7 +30,7 @@ public class PropertyTransferRequestParticipantChooser implements ParticipantSte
 			logger.debug("Stage value == {}", stage);
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("InitiatorUserID")) {
-					participant = metaDataMap.get("InitiatorUserID").toString();
+					participant = metaDataMap.get("InitiatorUserID").toString().trim() + "@fullerton.edu";
 					logger.debug("InitiatorUserID == {}", participant);
 				} else {
 					logger.error("InitiatorUserID value is not set in metadataMap");
@@ -38,7 +38,7 @@ public class PropertyTransferRequestParticipantChooser implements ParticipantSte
 				}
 			} else if (stage.equalsIgnoreCase("ToDepartmentAssetCoordinator")) {
 				if (metaDataMap.containsKey("DepartmentAssetCoordinatorUserID")) {
-					participant = metaDataMap.get("DepartmentAssetCoordinatorUserID").toString();
+					participant = metaDataMap.get("DepartmentAssetCoordinatorUserID").toString().trim() + "@fullerton.edu";
 					logger.debug("DepartmentAssetCoordinatorUserId == {}", participant);
 				} else {
 					logger.error("DepartmentAssetCoordinatorUserId value is not set in metadataMap");
@@ -46,7 +46,7 @@ public class PropertyTransferRequestParticipantChooser implements ParticipantSte
 				}
 			} else if (stage.equalsIgnoreCase("ToDepartmentAdministrator")) {
 				if (metaDataMap.containsKey("DepartmentAdministratorUserID")) {
-					participant = metaDataMap.get("DepartmentAdministratorUserID").toString();
+					participant = metaDataMap.get("DepartmentAdministratorUserID").toString().trim() + "@fullerton.edu";
 					logger.debug("DepartmentAdministratorUserId == {}", participant);
 				} else {
 					logger.error("DepartmentAdministratorUserId value is not set in metadataMap");
@@ -55,7 +55,7 @@ public class PropertyTransferRequestParticipantChooser implements ParticipantSte
 			}
 			if (stage.equalsIgnoreCase("ToNewCustodian")) {
 				if (metaDataMap.containsKey("NewCustodianUserID")) {
-					participant = metaDataMap.get("NewCustodianUserID").toString();
+					participant = metaDataMap.get("NewCustodianUserID").toString().trim() + "@fullerton.edu";
 					logger.debug("NewCustodianUserID == {}", participant);
 				} else {
 					logger.error("NewCustodianUserID value is not set in metadataMap");

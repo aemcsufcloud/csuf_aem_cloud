@@ -35,7 +35,7 @@ private static final Logger logger = LoggerFactory.getLogger(PilotWorkScheduleRe
 
 			if (stage.equalsIgnoreCase("ToEmployee")) {
 				if (metaDataMap.containsKey("EmployeeUserId")) {
-					participant = metaDataMap.get("EmployeeUserId").toString();
+					participant = metaDataMap.get("EmployeeUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("EmployeeUserId == {}", participant);
 				} else {
 					logger.error("EmployeeUserId value is not set in metadataMap");

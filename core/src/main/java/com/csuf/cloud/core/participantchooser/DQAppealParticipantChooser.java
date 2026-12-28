@@ -35,7 +35,7 @@ private static final Logger logger = LoggerFactory.getLogger(DQAppealParticipant
 
 			if (stage.equalsIgnoreCase("ToDean")) {
 				if (metaDataMap.containsKey("DeanUserID")) {
-					participant = metaDataMap.get("DeanUserID").toString();
+					participant = metaDataMap.get("DeanUserID").toString().trim() + "@fullerton.edu";
 					logger.debug("DeanUserID == {}", participant);
 				} else {
 					logger.error("DeanUserID value is not set in metadataMap");

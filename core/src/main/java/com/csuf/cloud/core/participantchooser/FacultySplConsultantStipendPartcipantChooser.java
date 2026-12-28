@@ -34,7 +34,7 @@ public class FacultySplConsultantStipendPartcipantChooser implements Participant
 				if (valStr1.equals("ToOptional")) {
 					for (Map.Entry<String, Object> entry4 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry4.getKey().matches("OptionalReviewerUserId")) {
-							valStr2 = entry4.getValue().toString();
+							valStr2 = entry4.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -42,7 +42,7 @@ public class FacultySplConsultantStipendPartcipantChooser implements Participant
 				if (valStr1.equals("ToManager")) {
 					for (Map.Entry<String, Object> entry4 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry4.getKey().matches("ManagerUserId")) {
-							valStr2 = entry4.getValue().toString();
+							valStr2 = entry4.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -50,7 +50,7 @@ public class FacultySplConsultantStipendPartcipantChooser implements Participant
 				if (valStr1.equals("ToRequestor")) {
 					for (Map.Entry<String, Object> entry4 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry4.getKey().matches("InitiatorUserID")) {
-							valStr2 = entry4.getValue().toString();
+							valStr2 = entry4.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}

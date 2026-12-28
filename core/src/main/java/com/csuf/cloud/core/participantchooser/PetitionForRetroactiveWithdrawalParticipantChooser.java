@@ -35,7 +35,7 @@ private static final Logger logger = LoggerFactory.getLogger(PetitionForRetroact
 
 			if (stage.equalsIgnoreCase("ToAssociateDean")) {
 				if (metaDataMap.containsKey("AssociateDeanUserId")) {
-					participant = metaDataMap.get("AssociateDeanUserId").toString();
+					participant = metaDataMap.get("AssociateDeanUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("AssociateDeanUserId == {}", participant);
 				} else {
 					logger.error("AssociateDeanUserId value is not set in metadataMap");

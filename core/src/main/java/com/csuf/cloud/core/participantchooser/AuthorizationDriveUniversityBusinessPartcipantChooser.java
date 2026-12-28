@@ -37,7 +37,7 @@ public class AuthorizationDriveUniversityBusinessPartcipantChooser implements Pa
 
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("DriverUserId")) {
-					participant = metaDataMap.get("DriverUserId").toString();
+					participant = metaDataMap.get("DriverUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DriverUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -45,7 +45,7 @@ public class AuthorizationDriveUniversityBusinessPartcipantChooser implements Pa
 			}
 			if (stage.equalsIgnoreCase("ToSupervisor")) {
 				if (metaDataMap.containsKey("SupervisorUsedId")) {
-					participant = metaDataMap.get("SupervisorUsedId").toString();
+					participant = metaDataMap.get("SupervisorUsedId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("SupervisorUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

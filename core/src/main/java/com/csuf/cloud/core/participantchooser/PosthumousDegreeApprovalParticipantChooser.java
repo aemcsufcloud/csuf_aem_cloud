@@ -35,7 +35,7 @@ private static final Logger logger = LoggerFactory.getLogger(PosthumousDegreeApp
 
 			if (stage.equalsIgnoreCase("ToDepartmentChair")) {
 				if (metaDataMap.containsKey("ChairUserId")) {
-					participant = metaDataMap.get("ChairUserId").toString();
+					participant = metaDataMap.get("ChairUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("ChairUserId == {}", participant);
 				} else {
 					logger.error("ChairUserId value is not set in metadataMap");
@@ -45,7 +45,7 @@ private static final Logger logger = LoggerFactory.getLogger(PosthumousDegreeApp
 			
 			if (stage.equalsIgnoreCase("ToCollegeDean")) {
 				if (metaDataMap.containsKey("DeanUserId")) {
-					participant = metaDataMap.get("DeanUserId").toString();
+					participant = metaDataMap.get("DeanUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("DeanUserId == {}", participant);
 				} else {
 					logger.error("DeanUserId value is not set in metadataMap");

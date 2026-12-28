@@ -40,7 +40,7 @@ public class NewPositionDescriptionManagerParticipantChooser implements Particip
 				if (valStr1.equals("ToMPPReview")) {
 					for (Map.Entry<String, Object> entry2 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {		
 						if (entry2.getKey().matches("staffMPPUserId")) {							
-							valStr2 = entry2.getValue().toString();
+							valStr2 = entry2.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;	
 						}
 					}
@@ -49,7 +49,7 @@ public class NewPositionDescriptionManagerParticipantChooser implements Particip
 				if (valStr1.equals("ToIncumbent")) {
 					for (Map.Entry<String, Object> entry2 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {		
 						if (entry2.getKey().matches("incumbentUserId")) {							
-							valStr2 = entry2.getValue().toString();
+							valStr2 = entry2.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;	
 						}
 					}
@@ -58,7 +58,7 @@ public class NewPositionDescriptionManagerParticipantChooser implements Particip
 				if (valStr1.equals("ToManagementSupervisor")) {					
 					for (Map.Entry<String, Object> entry2 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {						
 						if (entry2.getKey().matches("managementSupervisorUserId")) {							
-							valStr2 = entry2.getValue().toString();
+							valStr2 = entry2.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;							
 						}
 					}
@@ -67,7 +67,7 @@ public class NewPositionDescriptionManagerParticipantChooser implements Particip
 				if (valStr1.equals("ToDepartmentHead")) {					
 					for (Map.Entry<String, Object> entry2 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {						
 						if (entry2.getKey().matches("departmentHeadUserId")) {							
-							valStr2 = entry2.getValue().toString();
+							valStr2 = entry2.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;							
 						}
 					}
@@ -76,7 +76,7 @@ public class NewPositionDescriptionManagerParticipantChooser implements Particip
 				if (valStr1.equals("ToAppropriateAdmin")) {					
 					for (Map.Entry<String, Object> entry2 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {						
 						if (entry2.getKey().matches("appropriateAdminUserId")) {							
-							valStr2 = entry2.getValue().toString();
+							valStr2 = entry2.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;							
 						}
 					}
@@ -85,7 +85,7 @@ public class NewPositionDescriptionManagerParticipantChooser implements Particip
 				if (valStr1.equals("ToVP")) {					
 					for (Map.Entry<String, Object> entry2 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {						
 						if (entry2.getKey().matches("vpUserId")) {							
-							valStr2 = entry2.getValue().toString();
+							valStr2 = entry2.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;							
 						}
 					}

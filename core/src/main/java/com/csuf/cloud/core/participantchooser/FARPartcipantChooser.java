@@ -35,7 +35,7 @@ public class FARPartcipantChooser implements ParticipantStepChooser {
 			
 			if (stage.equalsIgnoreCase("ToOptional")) {
 				if (metaDataMap.containsKey("OptionalReviewerUserId")) {
-					participant = metaDataMap.get("OptionalReviewerUserId").toString();
+					participant = metaDataMap.get("OptionalReviewerUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("OptionalReviewerUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -44,7 +44,7 @@ public class FARPartcipantChooser implements ParticipantStepChooser {
 			
 			else if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("ChairUserID")) {
-					participant = metaDataMap.get("ChairUserID").toString();
+					participant = metaDataMap.get("ChairUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ChairUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -52,7 +52,7 @@ public class FARPartcipantChooser implements ParticipantStepChooser {
 			}	
 			else if (stage.equalsIgnoreCase("ToDean")) {
 				if (metaDataMap.containsKey("DeanDesigneeUserID")) {
-					participant = metaDataMap.get("DeanDesigneeUserID").toString();
+					participant = metaDataMap.get("DeanDesigneeUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DeanDesigneeUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -60,7 +60,7 @@ public class FARPartcipantChooser implements ParticipantStepChooser {
 			}
 			else if (stage.equalsIgnoreCase("ToRequestor")) {
 				if (metaDataMap.containsKey("logUser")) {
-					participant = metaDataMap.get("logUser").toString();
+					participant = metaDataMap.get("logUser").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("logUser value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

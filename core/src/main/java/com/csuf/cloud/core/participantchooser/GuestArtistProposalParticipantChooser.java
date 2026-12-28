@@ -35,7 +35,7 @@ public class GuestArtistProposalParticipantChooser implements ParticipantStepCho
 
 			if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("Chair_UserID")) {
-					participant = metaDataMap.get("Chair_UserID").toString();
+					participant = metaDataMap.get("Chair_UserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("Chair_UserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

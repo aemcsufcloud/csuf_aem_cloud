@@ -35,7 +35,7 @@ public class LostOrStolenpropertyPartcipantChooser implements ParticipantStepCho
 
 			if (stage.equalsIgnoreCase("ToEmployee")) {
 				if (metaDataMap.containsKey("InitiatorUserID")) {
-					participant = metaDataMap.get("InitiatorUserID").toString();
+					participant = metaDataMap.get("InitiatorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InitiatorUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -45,7 +45,7 @@ public class LostOrStolenpropertyPartcipantChooser implements ParticipantStepCho
 			else if (stage.equalsIgnoreCase("ToDeptHead")) {
 
 				if (metaDataMap.containsKey("DeptHeadUserID")) {
-					participant = metaDataMap.get("DeptHeadUserID").toString();
+					participant = metaDataMap.get("DeptHeadUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DeptHeadUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -54,7 +54,7 @@ public class LostOrStolenpropertyPartcipantChooser implements ParticipantStepCho
 
 			else if (stage.equalsIgnoreCase("ToRequestor")) {
 				if (metaDataMap.containsKey("RequestorUserID")) {
-					participant = metaDataMap.get("RequestorUserID").toString();
+					participant = metaDataMap.get("RequestorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("RequestorUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

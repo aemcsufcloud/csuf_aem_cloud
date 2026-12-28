@@ -35,7 +35,7 @@ public class TDAExceptionGradChooser implements ParticipantStepChooser{
 
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("FacultyUserID")) {
-					participant = metaDataMap.get("FacultyUserID").toString();
+					participant = metaDataMap.get("FacultyUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("FacultyUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

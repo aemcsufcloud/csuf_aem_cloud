@@ -36,7 +36,7 @@ private static final Logger logger = LoggerFactory.getLogger(UnitCapAppealPartic
 
 			if (stage.equalsIgnoreCase("ToAcademicDepartment")) {
 				if (metaDataMap.containsKey("AcademicDepartmentReviewerUserId")) {
-					participant = metaDataMap.get("AcademicDepartmentReviewerUserId").toString();
+					participant = metaDataMap.get("AcademicDepartmentReviewerUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("AcademicDepartmentReviewerUserId == {}", participant);
 				} else {
 					logger.error("AcademicDepartmentReviewerUserId value is not set in metadataMap");
@@ -46,7 +46,7 @@ private static final Logger logger = LoggerFactory.getLogger(UnitCapAppealPartic
 			
 			if (stage.equalsIgnoreCase("ToAcademicAdvisingOffice")) {
 				if (metaDataMap.containsKey("AcademicAdvisingOfficeReviewerUserId")) {
-					participant = metaDataMap.get("AcademicAdvisingOfficeReviewerUserId").toString();
+					participant = metaDataMap.get("AcademicAdvisingOfficeReviewerUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("AcademicAdvisingOfficeReviewerUserId == {}", participant);
 				} else {
 					logger.error("AcademicAdvisingOfficeReviewerUserId value is not set in metadataMap");

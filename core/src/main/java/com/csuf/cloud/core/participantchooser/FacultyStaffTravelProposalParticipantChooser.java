@@ -35,7 +35,7 @@ public class FacultyStaffTravelProposalParticipantChooser implements Participant
 
 			if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("Chair_UserId")) {
-					participant = metaDataMap.get("Chair_UserId").toString();
+					participant = metaDataMap.get("Chair_UserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("Chair_UserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -44,7 +44,7 @@ public class FacultyStaffTravelProposalParticipantChooser implements Participant
 			
 			if (stage.equalsIgnoreCase("ToDean")) {
 				if (metaDataMap.containsKey("DeanUserID")) {
-					participant = metaDataMap.get("DeanUserID").toString();
+					participant = metaDataMap.get("DeanUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DeanUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

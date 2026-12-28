@@ -35,21 +35,21 @@ public class CMS634DistPartcipantChooser implements ParticipantStepChooser {
 
 			if (stage.equalsIgnoreCase("ToTimeKeeper")) {
 				if (metaDataMap.containsKey("TimekeeperUserId")) {
-					participant = metaDataMap.get("TimekeeperUserId").toString();
+					participant = metaDataMap.get("TimekeeperUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("TimekeeperUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToManager")) {
 				if (metaDataMap.containsKey("ManagerUserID")) {
-					participant = metaDataMap.get("ManagerUserID").toString();
+					participant = metaDataMap.get("ManagerUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ManagerUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToDOAManager")) {
 				if (metaDataMap.containsKey("AuthApproverUserId")) {
-					participant = metaDataMap.get("AuthApproverUserId").toString();
+					participant = metaDataMap.get("AuthApproverUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("AuthApproverUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

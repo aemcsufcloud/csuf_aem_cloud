@@ -35,7 +35,7 @@ public class HourlyINTTimeshhetParticipantChooser implements ParticipantStepChoo
 				if (valStr1.equals("ToTimekeeper")) {  
 					for (Map.Entry<String, Object> entry3 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry3.getKey().matches("TimekeeperUserId")) {
-							valStr2 = entry3.getValue().toString();
+							valStr2 = entry3.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -43,7 +43,7 @@ public class HourlyINTTimeshhetParticipantChooser implements ParticipantStepChoo
 				if (valStr1.equals("ToAuthApprover")) {  
 					for (Map.Entry<String, Object> entry3 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry3.getKey().matches("AuthApproverUserId")) {
-							valStr2 = entry3.getValue().toString();
+							valStr2 = entry3.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -51,7 +51,7 @@ public class HourlyINTTimeshhetParticipantChooser implements ParticipantStepChoo
 				if (valStr1.equals("ToManager")) {
 					for (Map.Entry<String, Object> entry4 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry4.getKey().matches("ManagerUserId")) {
-							valStr2 = entry4.getValue().toString();
+							valStr2 = entry4.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -59,7 +59,7 @@ public class HourlyINTTimeshhetParticipantChooser implements ParticipantStepChoo
 				if (valStr1.equals("ToEmployee")) {  
 					for (Map.Entry<String, Object> entry3 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry3.getKey().matches("EmpUserId")) {
-							valStr2 = entry3.getValue().toString();
+							valStr2 = entry3.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}

@@ -35,7 +35,7 @@ public class DesignationPartcipantChooser implements ParticipantStepChooser {
 
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("InitiatorUserId")) {
-					participant = metaDataMap.get("InitiatorUserId").toString();
+					participant = metaDataMap.get("InitiatorUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InitiatorUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -44,21 +44,21 @@ public class DesignationPartcipantChooser implements ParticipantStepChooser {
 
 			else if (stage.equalsIgnoreCase("ToResponsibleManager")) {
 				if (metaDataMap.containsKey("ResponsibleManagerUserId")) {
-					participant = metaDataMap.get("ResponsibleManagerUserId").toString();
+					participant = metaDataMap.get("ResponsibleManagerUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ResponsibleManagerUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToCashHandlingPersonnelOne")) {
 				if (metaDataMap.containsKey("CashHandlingPersonnelOneUserId")) {
-					participant = metaDataMap.get("CashHandlingPersonnelOneUserId").toString();
+					participant = metaDataMap.get("CashHandlingPersonnelOneUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("CashHandlingPersonnelOneUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToCashHandlingPersonnelTwo")) {
 				if (metaDataMap.containsKey("CashHandlingPersonnelTwoUserId")) {
-					participant = metaDataMap.get("CashHandlingPersonnelTwoUserId").toString();
+					participant = metaDataMap.get("CashHandlingPersonnelTwoUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("CashHandlingPersonnelTwoUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

@@ -37,28 +37,28 @@ public class ChairDirectorAppointmentParticipantChooser implements ParticipantSt
 
 			if (stage.equalsIgnoreCase("ToElectionAdmin")) {
 				if (metaDataMap.containsKey("electionAdminUserID")) {
-					participant = metaDataMap.get("electionAdminUserID").toString();
+					participant = metaDataMap.get("electionAdminUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("electionAdminUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToFormFiller")) {
 				if (metaDataMap.containsKey("formFillerUserID")) {
-					participant = metaDataMap.get("formFillerUserID").toString();
+					participant = metaDataMap.get("formFillerUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("formFillerUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToDean")) {
 				if (metaDataMap.containsKey("deanUserID")) {
-					participant = metaDataMap.get("deanUserID").toString();
+					participant = metaDataMap.get("deanUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("deanUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToProvost")) {
 				if (metaDataMap.containsKey("provostUserID")) {
-					participant = metaDataMap.get("provostUserID").toString();
+					participant = metaDataMap.get("provostUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("provostUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

@@ -37,7 +37,7 @@ public class AuthorizationDriverRecordInformationPartcipantChooser implements Pa
 
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("InitiatorUserID")) {
-					participant = metaDataMap.get("InitiatorUserID").toString();
+					participant = metaDataMap.get("InitiatorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InitiatorUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

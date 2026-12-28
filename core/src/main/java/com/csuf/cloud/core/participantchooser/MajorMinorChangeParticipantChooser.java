@@ -38,28 +38,28 @@ public class MajorMinorChangeParticipantChooser implements ParticipantStepChoose
 
 			if (stage.equalsIgnoreCase("ToChairNewMajor")) {
 				if (metaDataMap.containsKey("newMajorChairUserId")) {
-					participant = metaDataMap.get("newMajorChairUserId").toString();					
+					participant = metaDataMap.get("newMajorChairUserId").toString().trim() + "@fullerton.edu";					
 				} else {
 					participant = fallBackUserService.fallbackUserId();
 				}
 			}
 			if (stage.equalsIgnoreCase("ToChairSecondMajor")) {
 				if (metaDataMap.containsKey("secondMajorChairUserId")) {
-					participant = metaDataMap.get("secondMajorChairUserId").toString();					
+					participant = metaDataMap.get("secondMajorChairUserId").toString().trim() + "@fullerton.edu";					
 				} else {
 					participant = fallBackUserService.fallbackUserId();
 				}
 			}
 			if (stage.equalsIgnoreCase("ToChairMinor")) {
 				if (metaDataMap.containsKey("minorChairUserID")) {
-					participant = metaDataMap.get("minorChairUserID").toString();					
+					participant = metaDataMap.get("minorChairUserID").toString().trim() + "@fullerton.edu";					
 				} else {
 					participant = fallBackUserService.fallbackUserId();
 				}
 			}
 			if (stage.equalsIgnoreCase("ToChairCertificate")) {
 				if (metaDataMap.containsKey("certificateChairUserID")) {
-					participant = metaDataMap.get("certificateChairUserID").toString();					
+					participant = metaDataMap.get("certificateChairUserID").toString().trim() + "@fullerton.edu";					
 				} else {
 					participant = fallBackUserService.fallbackUserId();
 				}

@@ -37,35 +37,35 @@ public class MPPJustificationParticipantChooser implements ParticipantStepChoose
 
 			if (stage.equalsIgnoreCase("ToMPPSupervisor")) {
 				if (metaDataMap.containsKey("mppSupervisorUserID")) {
-					participant = metaDataMap.get("mppSupervisorUserID").toString();
+					participant = metaDataMap.get("mppSupervisorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					participant = fallBackUserService.fallbackUserId();
 				}
 			}
 			if (stage.equalsIgnoreCase("ToAppropriateAdmin")) {
 				if (metaDataMap.containsKey("adminUserID")) {
-					participant = metaDataMap.get("adminUserID").toString();
+					participant = metaDataMap.get("adminUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					participant = fallBackUserService.fallbackUserId();
 				}
 			}
 			if (stage.equalsIgnoreCase("ToVP")) {
 				if (metaDataMap.containsKey("vpUserID")) {
-					participant = metaDataMap.get("vpUserID").toString();
+					participant = metaDataMap.get("vpUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					participant = fallBackUserService.fallbackUserId();
 				}
 			}
 			if (stage.equalsIgnoreCase("ToCampusDesignee")) {
 				if (metaDataMap.containsKey("campusDesigneeUserID")) {
-					participant = metaDataMap.get("campusDesigneeUserID").toString();
+					participant = metaDataMap.get("campusDesigneeUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					participant = fallBackUserService.fallbackUserId();
 				}
 			}
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("initiatorUserID")) {
-					participant = metaDataMap.get("initiatorUserID").toString();
+					participant = metaDataMap.get("initiatorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					participant = fallBackUserService.fallbackUserId();
 				}

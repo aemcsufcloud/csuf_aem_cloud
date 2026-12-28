@@ -35,7 +35,7 @@ private static final Logger logger = LoggerFactory.getLogger(PeopleSoftARFPartic
 
 			if (stage.equalsIgnoreCase("ToManager")) {
 				if (metaDataMap.containsKey("ManagerUserId")) {
-					participant = metaDataMap.get("ManagerUserId").toString();
+					participant = metaDataMap.get("ManagerUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("ManagerUserId == {}", participant);
 				} else {
 					logger.error("ManagerUserId value is not set in metadataMap");

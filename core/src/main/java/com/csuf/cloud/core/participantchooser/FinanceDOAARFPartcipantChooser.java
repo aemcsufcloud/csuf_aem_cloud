@@ -36,7 +36,7 @@ public class FinanceDOAARFPartcipantChooser implements ParticipantStepChooser {
 			if (stage.equalsIgnoreCase("ToManager")) {
 				if (metaDataMap.containsKey("ManagerUserID")) {
 					if (StringUtils.isNotBlank(metaDataMap.get("ManagerUserID").toString())) {
-						participant = metaDataMap.get("ManagerUserID").toString();
+						participant = metaDataMap.get("ManagerUserID").toString().trim() + "@fullerton.edu";
 					} else {
 						logger.error("ManagerUserID value is not set in metadataMap");
 						participant = fallBackUserService.fallbackUserId();
@@ -49,7 +49,7 @@ public class FinanceDOAARFPartcipantChooser implements ParticipantStepChooser {
 			else if (stage.equalsIgnoreCase("ToEmployee")) {
 				if (metaDataMap.containsKey("EmployeeUserID")) {
 					if (StringUtils.isNotBlank(metaDataMap.get("EmployeeUserID").toString())) {
-						participant = metaDataMap.get("EmployeeUserID").toString();
+						participant = metaDataMap.get("EmployeeUserID").toString().trim() + "@fullerton.edu";
 					} else {
 						logger.error("EmployeeUserID value is not set in metadataMap");
 						participant = fallBackUserService.fallbackUserId();
@@ -62,7 +62,7 @@ public class FinanceDOAARFPartcipantChooser implements ParticipantStepChooser {
 			else if (stage.equalsIgnoreCase("ToRequestor")) {
 				if (metaDataMap.containsKey("RequestorUserId")) {
 					if (StringUtils.isNotBlank(metaDataMap.get("RequestorUserId").toString())) {
-						participant = metaDataMap.get("RequestorUserId").toString();
+						participant = metaDataMap.get("RequestorUserId").toString().trim() + "@fullerton.edu";
 					} else {
 						logger.error("RequestorUserId value is not set in metadataMap");
 						participant = fallBackUserService.fallbackUserId();

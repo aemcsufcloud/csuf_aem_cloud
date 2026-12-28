@@ -35,7 +35,7 @@ public class FacultyReassignedTimePartcipantChooser implements ParticipantStepCh
 
 			if (stage.equalsIgnoreCase("ToFaculty")) {
 				if (metaDataMap.containsKey("FacultyUserID")) {
-					participant = metaDataMap.get("FacultyUserID").toString();
+					participant = metaDataMap.get("FacultyUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("FacultyUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -44,7 +44,7 @@ public class FacultyReassignedTimePartcipantChooser implements ParticipantStepCh
 			
 			if (stage.equalsIgnoreCase("ToEvalFaculty")) {
 				if (metaDataMap.containsKey("FacultyUserID")) {
-					participant = metaDataMap.get("FacultyUserID").toString();
+					participant = metaDataMap.get("FacultyUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("FacultyUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -53,7 +53,7 @@ public class FacultyReassignedTimePartcipantChooser implements ParticipantStepCh
 			
 			if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("ChairUserID")) {
-					participant = metaDataMap.get("ChairUserID").toString();
+					participant = metaDataMap.get("ChairUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ChairUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -62,7 +62,7 @@ public class FacultyReassignedTimePartcipantChooser implements ParticipantStepCh
 			
 			if (stage.equalsIgnoreCase("ToEvalChair")) {
 				if (metaDataMap.containsKey("ChairUserID")) {
-					participant = metaDataMap.get("ChairUserID").toString();
+					participant = metaDataMap.get("ChairUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ChairUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -71,7 +71,7 @@ public class FacultyReassignedTimePartcipantChooser implements ParticipantStepCh
 			
 			if (stage.equalsIgnoreCase("ToDean")) {
 				if (metaDataMap.containsKey("DeanUserID")) {
-					participant = metaDataMap.get("DeanUserID").toString();
+					participant = metaDataMap.get("DeanUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DeanUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -80,7 +80,7 @@ public class FacultyReassignedTimePartcipantChooser implements ParticipantStepCh
 			
 			if (stage.equalsIgnoreCase("ToEvalInitiator")) {
 				if (metaDataMap.containsKey("InitiatorUserID")) {
-					participant = metaDataMap.get("InitiatorUserID").toString();
+					participant = metaDataMap.get("InitiatorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InitiatorUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -89,7 +89,7 @@ public class FacultyReassignedTimePartcipantChooser implements ParticipantStepCh
 			
 			if (stage.equalsIgnoreCase("ToAdditionalReviewer") || stage.equalsIgnoreCase("ToEvalAdditionalReviewer")) {
 				if (metaDataMap.containsKey("AdditionalReviewerUserId")) {
-					participant = metaDataMap.get("AdditionalReviewerUserId").toString();
+					participant = metaDataMap.get("AdditionalReviewerUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("AdditionalReviewerUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

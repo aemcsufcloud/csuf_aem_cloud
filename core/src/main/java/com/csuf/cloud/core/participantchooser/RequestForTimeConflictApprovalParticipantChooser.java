@@ -36,7 +36,7 @@ private static final Logger logger = LoggerFactory.getLogger(RequestForTimeConfl
 
 			if (stage.equalsIgnoreCase("ToTimeConflictCourseInstructor")) {
 				if (metaDataMap.containsKey("TimeConflictCourseInstructorUserId")) {
-					participant = metaDataMap.get("TimeConflictCourseInstructorUserId").toString();
+					participant = metaDataMap.get("TimeConflictCourseInstructorUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("TimeConflictCourseInstructorUserId == {}", participant);
 				} else {
 					logger.error("TimeConflictCourseInstructorUserId value is not set in metadataMap");
@@ -46,7 +46,7 @@ private static final Logger logger = LoggerFactory.getLogger(RequestForTimeConfl
 			
 			if (stage.equalsIgnoreCase("ToRequestedCourseInstructor")) {
 				if (metaDataMap.containsKey("RequestedCourseInstructorUserId")) {
-					participant = metaDataMap.get("RequestedCourseInstructorUserId").toString();
+					participant = metaDataMap.get("RequestedCourseInstructorUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("RequestedCourseInstructorUserId == {}", participant);
 				} else {
 					logger.error("RequestedCourseInstructorUserId value is not set in metadataMap");

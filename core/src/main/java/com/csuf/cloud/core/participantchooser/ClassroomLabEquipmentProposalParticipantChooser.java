@@ -35,7 +35,7 @@ public class ClassroomLabEquipmentProposalParticipantChooser implements Particip
 
 			if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("CHAIR_USERID")) {
-					participant = metaDataMap.get("CHAIR_USERID").toString();
+					participant = metaDataMap.get("CHAIR_USERID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("CHAIR_USERID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

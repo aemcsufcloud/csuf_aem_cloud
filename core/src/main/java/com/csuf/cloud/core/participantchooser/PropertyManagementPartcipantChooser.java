@@ -36,7 +36,7 @@ public class PropertyManagementPartcipantChooser implements ParticipantStepChoos
 
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("InitiatorUserID")) {
-					participant = metaDataMap.get("InitiatorUserID").toString();
+					participant = metaDataMap.get("InitiatorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InitiatorUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -56,14 +56,14 @@ public class PropertyManagementPartcipantChooser implements ParticipantStepChoos
 			 */
 			else if (stage.equalsIgnoreCase("ToDepartmentAdministratorApprover")) {
 				if (metaDataMap.containsKey("DeptAdminApproverUserID")) {
-					participant = metaDataMap.get("DeptAdminApproverUserID").toString();
+					participant = metaDataMap.get("DeptAdminApproverUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DeptAdminApproverUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToAssetCoordinator")) {
 				if (metaDataMap.containsKey("DeptAssetRecordKeeperUserID")) {
-					participant = metaDataMap.get("DeptAssetRecordKeeperUserID").toString();
+					participant = metaDataMap.get("DeptAssetRecordKeeperUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DeptAssetRecordKeeperUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

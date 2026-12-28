@@ -36,21 +36,21 @@ public class TelecommuteAgreementPartcipantChooser implements ParticipantStepCho
 
 			if (stage.equalsIgnoreCase("ToAdmin")) {
 				if (metaDataMap.containsKey("AdminUserId")) {
-					participant = metaDataMap.get("AdminUserId").toString();
+					participant = metaDataMap.get("AdminUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("AdminUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToRequestor")) {
 				if (metaDataMap.containsKey("EmplUserId")) {
-					participant = metaDataMap.get("EmplUserId").toString();
+					participant = metaDataMap.get("EmplUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("EmplUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			}else if (stage.equalsIgnoreCase("ToDivisionApprover")) {
 				if (metaDataMap.containsKey("DivisionAppUserId")) {
-					participant = metaDataMap.get("DivisionAppUserId").toString();
+					participant = metaDataMap.get("DivisionAppUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("DivisionAppUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

@@ -35,7 +35,7 @@ public class PETPartcipantChooser implements ParticipantStepChooser{
 
 			if (stage.equalsIgnoreCase("ToApprover")) {
 				if (metaDataMap.containsKey("ApproverUserID_ToDept")) {
-					participant = metaDataMap.get("ApproverUserID_ToDept").toString();
+					participant = metaDataMap.get("ApproverUserID_ToDept").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ApproverUserID_ToDept value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -43,7 +43,7 @@ public class PETPartcipantChooser implements ParticipantStepChooser{
 			}	
 			else if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("InitiatorUserID")) {
-					participant = metaDataMap.get("InitiatorUserID").toString();
+					participant = metaDataMap.get("InitiatorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InitiatorUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

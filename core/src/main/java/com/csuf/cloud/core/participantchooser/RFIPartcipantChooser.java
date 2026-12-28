@@ -35,7 +35,7 @@ public class RFIPartcipantChooser implements ParticipantStepChooser {
 
 			if (stage.equalsIgnoreCase("ToInitiator")) {
 				if (metaDataMap.containsKey("RequestorUserId")) {
-					participant = metaDataMap.get("RequestorUserId").toString();
+					participant = metaDataMap.get("RequestorUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("RequestorUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -44,7 +44,7 @@ public class RFIPartcipantChooser implements ParticipantStepChooser {
 
 			else if (stage.equalsIgnoreCase("ToApprover")) {
 				if (metaDataMap.containsKey("ApproverUserId")) {
-					participant = metaDataMap.get("ApproverUserId").toString();
+					participant = metaDataMap.get("ApproverUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ApproverUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

@@ -35,7 +35,7 @@ public class CSUFTimebaseParticipantChooser implements ParticipantStepChooser {
 				if (valStr1.equals("ToSupervisor")) {  
 					for (Map.Entry<String, Object> entry5 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry5.getKey().matches("supervisoruserId")) {
-							valStr2 = entry5.getValue().toString();
+							valStr2 = entry5.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -43,7 +43,7 @@ public class CSUFTimebaseParticipantChooser implements ParticipantStepChooser {
 				if (valStr1.equals("ToAdmin")) {
 					for (Map.Entry<String, Object> entry6 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry6.getKey().matches("adminUserId")) {
-							valStr2 = entry6.getValue().toString();
+							valStr2 = entry6.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -51,7 +51,7 @@ public class CSUFTimebaseParticipantChooser implements ParticipantStepChooser {
 				if (valStr1.equals("ToEmployee")) {
 					for (Map.Entry<String, Object> entry7 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry7.getKey().matches("empUserId")) {
-							valStr2 = entry7.getValue().toString();
+							valStr2 = entry7.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}
@@ -59,7 +59,7 @@ public class CSUFTimebaseParticipantChooser implements ParticipantStepChooser {
 				if (valStr1.equals("ToHRCoo")) {
 					for (Map.Entry<String, Object> entry6 : workItem.getWorkflowData().getMetaDataMap().entrySet()) {
 						if (entry6.getKey().matches("HRDivUserID")) {
-							valStr2 = entry6.getValue().toString();
+							valStr2 = entry6.getValue().toString().trim() + "@fullerton.edu";
 							participant = valStr2;
 						}
 					}

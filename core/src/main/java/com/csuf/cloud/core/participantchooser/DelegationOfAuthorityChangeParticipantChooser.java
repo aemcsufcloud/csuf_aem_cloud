@@ -38,55 +38,55 @@ public class DelegationOfAuthorityChangeParticipantChooser implements Participan
 				
 				if (valStr1.equals("ToFaculty")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					valStr1 = participantUserIDValues.get("facultyUserID").toString();
+					valStr1 = participantUserIDValues.get("facultyUserID").toString().trim() + "@fullerton.edu";
 					participant = valStr1;
 				}
 				
 				if (valStr1.equals("ToStudent")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					valStr1 = participantUserIDValues.get("studentUserID").toString();
+					valStr1 = participantUserIDValues.get("studentUserID").toString().trim() + "@fullerton.edu";
 					participant = valStr1;
 				}
 				
 				if (valStr1.equals("ToPrimaryWarrant")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					valStr1 = participantUserIDValues.get("primaryWarrantUserID").toString();
+					valStr1 = participantUserIDValues.get("primaryWarrantUserID").toString().trim() + "@fullerton.edu";
 					participant = valStr1;
 				}
 				
 				if (valStr1.equals("ToAlternateWarrant")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					valStr1 = participantUserIDValues.get("alternateWarrantUserID").toString();
+					valStr1 = participantUserIDValues.get("alternateWarrantUserID").toString().trim() + "@fullerton.edu";
 					participant = valStr1;
 				}
 
 				if (valStr1.equals("ToPrimaryCMSStudent")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					valStr1 = participantUserIDValues.get("primaryCMSStudentUserID").toString();
+					valStr1 = participantUserIDValues.get("primaryCMSStudentUserID").toString().trim() + "@fullerton.edu";
 					participant = valStr1;
 				}
 				
 				if (valStr1.equals("ToAlternateCMSStudent")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					valStr1 = participantUserIDValues.get("alternateCMSStudentUserID").toString();
+					valStr1 = participantUserIDValues.get("alternateCMSStudentUserID").toString().trim() + "@fullerton.edu";
 					participant = valStr1;
 				}
 				
 				if (valStr1.equals("ToDivisionHead")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					valStr1 = participantUserIDValues.get("divisionHeadUserID").toString();
+					valStr1 = participantUserIDValues.get("divisionHeadUserID").toString().trim() + "@fullerton.edu";
 					participant = valStr1;
 				}
 
 				if (valStr1.equals("ToCollegeDean")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					valStr1 = participantUserIDValues.get("collegeDeanUserID").toString();
+					valStr1 = participantUserIDValues.get("collegeDeanUserID").toString().trim() + "@fullerton.edu";
 					participant = valStr1;
 				}
 				
 				if (valStr1.equals("ToDepartmentHead")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					valStr1 = participantUserIDValues.get("departmentHeadUserID").toString();
+					valStr1 = participantUserIDValues.get("departmentHeadUserID").toString().trim() + "@fullerton.edu";
 					participant = valStr1;
 				}				
 			}

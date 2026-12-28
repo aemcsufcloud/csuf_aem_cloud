@@ -35,7 +35,7 @@ private static final Logger logger = LoggerFactory.getLogger(ChallengeByExaminat
 
 			if (stage.equalsIgnoreCase("ToDeptChair")) {
 				if (metaDataMap.containsKey("DeptChairUserId")) {
-					participant = metaDataMap.get("DeptChairUserId").toString();
+					participant = metaDataMap.get("DeptChairUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("DeptChairUserId == {}", participant);
 				} else {
 					logger.error("DeptChairUserId value is not set in metadataMap");
@@ -44,7 +44,7 @@ private static final Logger logger = LoggerFactory.getLogger(ChallengeByExaminat
 			}	
 			if (stage.equalsIgnoreCase("ToInstructor")) {
 				if (metaDataMap.containsKey("InstructorUserId")) {
-					participant = metaDataMap.get("InstructorUserId").toString();
+					participant = metaDataMap.get("InstructorUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("InstructorUserId == {}", participant);
 				} else {
 					logger.error("InstructorUserId value is not set in metadataMap");

@@ -35,21 +35,21 @@ public class StudentTimesheetPartcipantChooser implements ParticipantStepChooser
 
 			if (stage.equalsIgnoreCase("ToTimekeeper")) {
 				if (metaDataMap.containsKey("TimekeeperUserId")) {
-					participant = metaDataMap.get("TimekeeperUserId").toString();
+					participant = metaDataMap.get("TimekeeperUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("TimekeeperUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToManager")) {
 				if (metaDataMap.containsKey("ManagerUserId")) {
-					participant = metaDataMap.get("ManagerUserId").toString();
+					participant = metaDataMap.get("ManagerUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ManagerUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToStudent")) {
 				if (metaDataMap.containsKey("StudentUserId")) {
-					participant = metaDataMap.get("StudentUserId").toString();
+					participant = metaDataMap.get("StudentUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("StudentUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

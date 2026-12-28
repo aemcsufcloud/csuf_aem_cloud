@@ -37,7 +37,7 @@ public class UniversityKeyControlParticipantChooser implements ParticipantStepCh
 
 			if (stage.equalsIgnoreCase("ToApprover")) {
 				if (metaDataMap.containsKey("ApproverUserId")) {
-					participant = metaDataMap.get("ApproverUserId").toString();
+					participant = metaDataMap.get("ApproverUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("ApproverUserId is not set in MetaDataMap");
 					participant = fallbackUserConfigService.fallbackUserId();

@@ -40,7 +40,7 @@ public class MPPPerfEvalParticipantChooser implements ParticipantStepChooser {
 					|| stage.equalsIgnoreCase("ToManagerFinalAcknowledge")
 					|| stage.equalsIgnoreCase("ToManagerAcknowledgeOnExpire")) {
 				if (metaDataMap.containsKey("managerUserId")) {
-					participant = metaDataMap.get("managerUserId").toString();
+					participant = metaDataMap.get("managerUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("managerUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -48,21 +48,21 @@ public class MPPPerfEvalParticipantChooser implements ParticipantStepChooser {
 			} else if (stage.equalsIgnoreCase("ToEmployee") || stage.equalsIgnoreCase("ToEmployeeAck")
 					|| stage.equalsIgnoreCase("ToEmployeeAckOnExpire")) {
 				if (metaDataMap.containsKey("empUserId")) {
-					participant = metaDataMap.get("empUserId").toString();
+					participant = metaDataMap.get("empUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("empUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToHRCoo")) {
 				if (metaDataMap.containsKey("reviewerUserId")) {
-					participant = metaDataMap.get("reviewerUserId").toString();
+					participant = metaDataMap.get("reviewerUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("reviewerUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToAdmin")) {
 				if (metaDataMap.containsKey("adminUID")) {
-					participant = metaDataMap.get("adminUID").toString();
+					participant = metaDataMap.get("adminUID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("adminUID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

@@ -37,35 +37,35 @@ public class SubstituteFacultyAppointmentParticipantChooser implements Participa
 
 			if (stage.equalsIgnoreCase("ToDeptCoordinator")) {
 				if (metaDataMap.containsKey("departmentCoordinatorUserID")) {
-					participant = metaDataMap.get("departmentCoordinatorUserID").toString();
+					participant = metaDataMap.get("departmentCoordinatorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("departmentCoordinatorUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("chairUserID")) {
-					participant = metaDataMap.get("chairUserID").toString();
+					participant = metaDataMap.get("chairUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("chairUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToDean")) {
 				if (metaDataMap.containsKey("deanUserID")) {
-					participant = metaDataMap.get("deanUserID").toString();
+					participant = metaDataMap.get("deanUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("deanUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToFaculty")) {
 				if (metaDataMap.containsKey("facultyUserID")) {
-					participant = metaDataMap.get("facultyUserID").toString();
+					participant = metaDataMap.get("facultyUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("facultyUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToOptionalReviewer")) {
 				if (metaDataMap.containsKey("optionalReviewerUserID")) {
-					participant = metaDataMap.get("optionalReviewerUserID").toString();
+					participant = metaDataMap.get("optionalReviewerUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("optionalReviewerUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

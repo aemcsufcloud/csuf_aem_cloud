@@ -35,7 +35,7 @@ public class ConfirmationTicketPartcipantChooser implements ParticipantStepChoos
 
 			if (stage.equalsIgnoreCase("ToAuthDept")) {
 				if (metaDataMap.containsKey("TimekeeperUserId")) {
-					participant = metaDataMap.get("TimekeeperUserId").toString();
+					participant = metaDataMap.get("TimekeeperUserId").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("TimekeeperUserId value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

@@ -36,24 +36,24 @@ public class STD682OvertimeDistributedarticipantChooser implements ParticipantSt
 				
 				if (metaDataMapVal1.equals("ToTimeKeeper")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					metaDataMapVal2 = participantUserIDValues.get("timeKeeperUserID").toString();
+					metaDataMapVal2 = participantUserIDValues.get("timeKeeperUserID").toString().trim() + "@fullerton.edu";
 					participant = metaDataMapVal2;
 				}
 				
 				if (metaDataMapVal1.equals("ToApprovingOfficial")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					metaDataMapVal2 = participantUserIDValues.get("approvingOfficialUserID").toString();
+					metaDataMapVal2 = participantUserIDValues.get("approvingOfficialUserID").toString().trim() + "@fullerton.edu";
 					participant = metaDataMapVal2;
 				}
 				
 				if (metaDataMapVal1.equals("ToManager")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					metaDataMapVal2 = participantUserIDValues.get("managerUserID").toString();
+					metaDataMapVal2 = participantUserIDValues.get("managerUserID").toString().trim() + "@fullerton.edu";
 					participant = metaDataMapVal2;
 				}
 				if (metaDataMapVal1.equals("ToRequestor")) {
 					Map<String, Object> participantUserIDValues =  workItem.getWorkflowData().getMetaDataMap();
-					metaDataMapVal2 = participantUserIDValues.get("RequestorUserId").toString();
+					metaDataMapVal2 = participantUserIDValues.get("RequestorUserId").toString().trim() + "@fullerton.edu";
 					participant = metaDataMapVal2;
 				}
 			}

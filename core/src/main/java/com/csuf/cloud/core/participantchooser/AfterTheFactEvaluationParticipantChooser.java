@@ -35,7 +35,7 @@ public class AfterTheFactEvaluationParticipantChooser implements ParticipantStep
 
 			if (stage.equalsIgnoreCase("ToFaculty")) {
 				if (metaDataMap.containsKey("FacultyUserId")) {
-					participant = metaDataMap.get("FacultyUserId").toString();
+					participant = metaDataMap.get("FacultyUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("FacultyUserId == {}", participant);
 				} else {
 					logger.error("FacultyUserId value is not set in metadataMap");
@@ -43,7 +43,7 @@ public class AfterTheFactEvaluationParticipantChooser implements ParticipantStep
 				}
 			} else if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("ChairUserId")) {
-					participant = metaDataMap.get("ChairUserId").toString();
+					participant = metaDataMap.get("ChairUserId").toString().trim() + "@fullerton.edu";
 					logger.debug("ChairUserId == {}", participant);
 				} else {
 					logger.error("ChairUserId value is not set in metadataMap");

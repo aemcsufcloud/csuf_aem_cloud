@@ -35,7 +35,7 @@ public class SectionChangePartcipantChooser implements ParticipantStepChooser{
 
 			if (stage.equalsIgnoreCase("ToDropCourseInstructor")) {
 				if (metaDataMap.containsKey("InstructorUserIdDrop")) {
-					participant = metaDataMap.get("InstructorUserIdDrop").toString();
+					participant = metaDataMap.get("InstructorUserIdDrop").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InstructorUserIdDrop value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -44,7 +44,7 @@ public class SectionChangePartcipantChooser implements ParticipantStepChooser{
 			
 			if (stage.equalsIgnoreCase("ToDropCourseInstructor")) {
 				if (metaDataMap.containsKey("InstructorUserIdDrop")) {
-					participant = metaDataMap.get("InstructorUserIdDrop").toString();
+					participant = metaDataMap.get("InstructorUserIdDrop").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InstructorUserIdDrop value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
@@ -53,7 +53,7 @@ public class SectionChangePartcipantChooser implements ParticipantStepChooser{
 			
 			if (stage.equalsIgnoreCase("ToAddCourseInstructor")) {
 				if (metaDataMap.containsKey("InstructorUserIdAdd")) {
-					participant = metaDataMap.get("InstructorUserIdAdd").toString();
+					participant = metaDataMap.get("InstructorUserIdAdd").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("InstructorUserIdAdd value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();

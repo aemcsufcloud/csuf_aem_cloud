@@ -37,14 +37,14 @@ public class GradExcessUnitsParticipantChooser implements ParticipantStepChooser
 
 			if (stage.equalsIgnoreCase("ToAdvisor")) {
 				if (metaDataMap.containsKey("advisorUserID")) {
-					participant = metaDataMap.get("advisorUserID").toString();
+					participant = metaDataMap.get("advisorUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("advisorUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
 				}
 			} else if (stage.equalsIgnoreCase("ToChair")) {
 				if (metaDataMap.containsKey("chairUserID")) {
-					participant = metaDataMap.get("chairUserID").toString();
+					participant = metaDataMap.get("chairUserID").toString().trim() + "@fullerton.edu";
 				} else {
 					logger.error("chairUserID value is not set in metadataMap");
 					participant = fallBackUserService.fallbackUserId();
