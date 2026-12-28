@@ -3,16 +3,16 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2026-07-13T06:20:40.106-07:00"
+        cq:lastModified="{Date}2026-10-02T00:49:20.582-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-07-13T06:20:44.007-07:00"
+        cq:lastReplicated="{Date}2026-10-02T00:49:23.121-07:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
         jcr:isCheckedOut="{Boolean}true"
         jcr:mixinTypes="[mix:versionable]"
         jcr:primaryType="cq:PageContent"
-        jcr:title="Blended Program"
+        jcr:title="Blended Program Major Switch"
         jcr:uuid="c6e1ac33-4349-4dc7-8806-20ac78edb97a"
         sling:resourceType="cq/workflow/components/pages/model">
         <flow
@@ -32,11 +32,55 @@
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co>
+            <process_copy_copy_co_1532968461
+                jcr:created="{Date}2020-03-27T04:25:32.715-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-09-07T08:04:44.154-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Get value from xml for New Major"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS_ARGS="studentEmail=afData/afBoundData/Blended_Program/StudentEmail,studentName=afData/afBoundData/Blended_Program/StudentFirstName,studentLastName=afData/afBoundData/Blended_Program/StudentLastName,newMajorCheckbox=afData/afBoundData/Blended_Program/CurrentMajorToNewMajorCHK,newMajorChairUserId=afData/afBoundData/Blended_Program/HiddenChairUserIDNewMajor,newMajorChairEmail=afData/afBoundData/Blended_Program/HiddenChairEmailNewMajor,newMajorChairName=afData/afBoundData/Blended_Program/HiddenChairNameNewMajor,studentCWID=afData/afBoundData/Blended_Program/StudentCWID,emaiSubject=afData/afBoundData/Blended_Program/HiddenEmailSubject,currentMajor=aData/afBoundData/Blended_Program/CurrentMajor,newMajor=afData/afBoundData/Blended_Program/NewMajor,newMajorCollegeCode=afData/afBoundData/Blended_Program/HiddenCollegeCodeNewMajor,emailDataStudentRequest=afData/afBoundData/Blended_Program/EmailDataStudentRequest,additionalMajorRecordsAction=afData/afBoundData/Blended_Program/AdditionalMajorRecordsAction,deptSigAddSecondMajorAction=afData/afBoundData/Blended_Program/DepartmentSignatureAddSecondMajorAction,deptSignNewMajorAction=afData/afBoundData/Blended_Program/DepartmentSignatureNewMajorAction,initiatedDate=afData/afBoundData/Blended_Program/StudentSignDate,additionalMajorCollegeCode=afData/afBoundData/Blended_Program/HiddenCollegeCodeSecondMajor,newAdditionalMajor=afData/afBoundData/Blended_Program/AddSecondMajor,hiddenCurrentMajorAcadPlanCode=afData/afBoundData/Blended_Program/HiddenCurrentMajorAcadCode"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_copy_co_1532968461>
+            <process_769047288_co
+                jcr:created="{Date}2020-02-26T00:06:57.544-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-10-02T00:38:04.724-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Set Metadata Value(Emails)"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.aem.web.models.workflow.SetMetadataValue"
+                    PROCESS_ARGS="gcFromEmail=arscworkflow@fullerton.edu,bccEmail=csuf@fullerton.edu"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_769047288_co>
+            <set_variable_copy_co
+                jcr:created="{Date}2022-06-06T23:57:19.735-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Set value of variables"
+                jcr:lastModified="{Date}2026-08-26T00:07:03.725-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Set Variable for ISSFlag"
+                sling:resourceType="cq/workflow/components/model/set_variable"
+                defaultValue="[,true,,,,true,,]">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                    PROCESS_AUTO_ADVANCE="true"
+                    variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;ISSFlag&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/Blended_Program/ISSFlag&quot;}]"/>
+            </set_variable_copy_co>
             <aftodorstep_copy_cop
                 jcr:created="{Date}2025-03-27T21:42:02.995-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Generate Document of Record"
-                jcr:lastModified="{Date}2026-07-13T05:55:57.108-07:00"
+                jcr:lastModified="{Date}2026-09-24T23:52:11.337-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Generate Document of Record"
@@ -44,7 +88,7 @@
                 <metaData
                     jcr:primaryType="nt:unstructured"
                     AF_PATH="/content/dam/formsanddocuments/blended-program/blended-program"
-                    DOR_PATH="RELATIVE_PLOAD:Blended Program.pdf"
+                    DOR_PATH="RELATIVE_PLOAD:Blended Program Major Switch.pdf"
                     FORM_RESOLUTION="PATH"
                     INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
                     INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
@@ -53,25 +97,300 @@
                     PROCESS_AUTO_ADVANCE="true"
                     WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
             </aftodorstep_copy_cop>
-            <set_variable_2070217
-                jcr:created="{Date}2024-11-10T19:39:41.422-08:00"
+            <process
+                jcr:created="{Date}2026-08-29T05:39:20.084-07:00"
                 jcr:createdBy="admin"
-                jcr:description="Set value of variables"
-                jcr:lastModified="{Date}2026-07-13T06:01:07.606-07:00"
+                jcr:lastModified="{Date}2026-08-30T06:35:06.625-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
-                jcr:title="Set Variable for DeptAdvisor Review"
-                sling:resourceType="cq/workflow/components/model/set_variable"
-                defaultValue="[,true,,,ToInitiator,,true,,,,true,,,,true,,]">
+                jcr:title="Initial OnBase Save"
+                sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.BlendedMajorSwitchOnBase"
+                    PROCESS_ARGS="StudentDOR"
                     PROCESS_AUTO_ADVANCE="true"/>
-            </set_variable_2070217>
+            </process>
+            <sendemail_copy_47496
+                jcr:created="{Date}2020-06-01T04:16:56.938-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2026-10-02T00:47:09.560-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Email to Student"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    attachmentFileNameType="Literal"
+                    attachmentName="Blended Program Major Switch.pdf"
+                    attachmentPath="MajorMinorChange.pdf"
+                    attachmentPathHiddenField="FOLDER_PAYLOAD:Blended Program Major Switch.pdf"
+                    attachmentPathType="FOLDER_PAYLOAD"
+                    bccAddressType="Metadata"
+                    bccAddressValue="bccEmail"
+                    ccAddressType="Literal"
+                    emailSubject="Blended Program Major Switch"
+                    fromAddressType="Metadata"
+                    fromAddressValue="gcFromEmail"
+                    hiddenCheckbox="[false,false]"
+                    hiddenIsFormsAsset="[false,false]"
+                    Key="[studentName,studentLastName]"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Literal"
+                    templatemetadatatype="[Metadata,Metadata]"
+                    templatePath="/etc/notification/email/csuf/Blended_Major_Switch_Email_Templates/Student_Initial_Notification.txt"
+                    toAddressType="Metadata"
+                    toAddressValue="studentEmail"
+                    urlPath="[,]"
+                    Value="[studentName,studentLastName]"/>
+            </sendemail_copy_47496>
+            <or
+                jcr:created="{Date}2026-08-25T23:04:19.274-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-08-27T00:33:03.954-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="For Internation Students"
+                sling:resourceType="cq/workflow/components/model/or"
+                branches="2"
+                branchName1="ISS"
+                branchName2="Non ISS"
+                branchOrder="[0,1]"
+                expression1="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;ISSFlag&quot;,&quot;displayName&quot;:&quot;ISSFlag&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/ISSFlag/&quot;,&quot;name&quot;:&quot;ISSFlag&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;Y&quot;}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+                orSplit="true">
+                <_x0031_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <process_1995000644_c
+                        jcr:created="{Date}2024-11-10T19:43:45.998-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-08-25T23:20:33.409-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="StageIndicator to To ISS Review"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS_ARGS="afData/afBoundData/Blended_Program/StageIndicator,ToISS"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_1995000644_c>
+                    <process_667600248_co
+                        jcr:created="{Date}2020-01-27T23:10:44.125-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-08-18T00:13:53.539-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Get value from xml and set Metadata"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                            PROCESS_ARGS="stage=afData/afBoundData/Blended_Program/StageIndicator"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_667600248_co>
+                    <sendemail_copy_47496
+                        jcr:created="{Date}2020-06-01T04:16:56.938-07:00"
+                        jcr:createdBy="admin"
+                        jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                        jcr:lastModified="{Date}2026-10-02T00:47:24.907-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Send Email to ISS"
+                        sling:resourceType="fd/workflow/components/email/sendemail">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            attachmentPath="MajorMinorChange.pdf"
+                            attachmentPathType="FOLDER_PAYLOAD"
+                            bccAddressType="Metadata"
+                            bccAddressValue="bccEmail"
+                            ccAddressType="Literal"
+                            emailSubject="Blended Program Major Switch"
+                            fromAddressType="Metadata"
+                            fromAddressValue="gcFromEmail"
+                            PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                            PROCESS_AUTO_ADVANCE="true"
+                            subjectType="Literal"
+                            templatePath="/etc/notification/email/csuf/Blended_Major_Switch_Email_Templates/ISS_Notification.txt"
+                            toAddressType="Variable"
+                            toAddressValue="ISSEmail"/>
+                    </sendemail_copy_47496>
+                    <process_1697703493_c
+                        jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-08-26T00:29:04.215-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Before ISS Review WF History"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                            PROCESS_ARGS="Before Assign Task"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_1697703493_c>
+                    <afparticipantstep_co
+                        jcr:created="{Date}2025-02-13T04:38:21.192-08:00"
+                        jcr:createdBy="admin"
+                        jcr:description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+                        jcr:lastModified="{Date}2026-09-23T00:35:17.281-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="ISS Office Review"
+                        sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            AF_PATH="/content/dam/formsanddocuments/blended-program/blended-program"
+                            ALLOW_OUT_OF_OFFICE="false"
+                            allowExplicitSharing="false"
+                            allowInboxSharing="false"
+                            DELEGATE_TO="assignee"
+                            DUEDATE_UNIT="OFF"
+                            DYNAMIC_ASSIGNEE="[,]"
+                            FORM_RESOLUTION="PATH"
+                            FORM_TYPE="AF"
+                            HISTORY_DOR="READONLY_AF"
+                            HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                            icDataSourceType="PROVIDEDATADOCUMENT"
+                            INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                            INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                            IS_ATTACHMENT_ALLOWED="false"
+                            IS_COMMENT_ALLOWED="true"
+                            IS_NEXT_STEP_DATA_ALLOWED="true"
+                            IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                            IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                            OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                            OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                            PARTICIPANT="International-Office-Reviewers"
+                            PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                            PROCESS_AUTO_ADVANCE="false"
+                            PROCESS_PARTICIPANT_TYPE="static"
+                            PROVIDE_METADATA="true"
+                            RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                            ROUTE_PROPERTYNAME="actionTaken"
+                            SHOW_ACTION="true"
+                            SHOW_ASSIGNEE="true"
+                            SHOW_COMMENT="true"
+                            SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                            SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                            SHOW_RESET="false"
+                            SHOW_SAVE="false"
+                            SHOW_SUBMIT="true"
+                            STATIC_ASSIGNEE="International-Office-Reviewers"
+                            SUBTYPE="forms:assigntask"
+                            TASK_PRIORITY="MEDIUM"
+                            TIMEOUT_HANDLER="[,]"
+                            USER_METADATA_RESOURCE="[,]"
+                            WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                            workflowStage="[,]"/>
+                    </afparticipantstep_co>
+                    <process_1697703493_c_289084070
+                        jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-08-26T00:29:13.422-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="After ISS Review WF History"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                            PROCESS_ARGS="After Assign Task"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_1697703493_c_289084070>
+                    <process_667600248_co_334533863
+                        jcr:created="{Date}2020-01-27T23:10:44.125-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-08-27T00:35:12.608-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Get value from xml and set Metadata"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                            PROCESS_ARGS="issDecision=afData/afBoundData/Blended_Program/IssDecision"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_667600248_co_334533863>
+                    <or
+                        jcr:created="{Date}2026-08-27T00:35:22.234-07:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-08-27T00:37:23.001-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/workflow/components/model/or"
+                        branches="2"
+                        branchName1="Deny"
+                        branchName2="Approve"
+                        branchOrder="[0,1]"
+                        orSplit="true"
+                        script1="function check() {&#xd;&#xa;    var issDecision= workflowData.getMetaDataMap().get(&quot;issDecision&quot;);&#xd;&#xa;    log.info(&quot;issDecisionvalue is = &quot; + issDecision);&#xd;&#xa;    if (issDecision== &quot;0&quot;) {&#xd;&#xa;        log.info(&quot;From workflow, inside ISS Denial&quot;)&#xd;&#xa;        return true;&#xd;&#xa;    } else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}"
+                        script2="function check() {&#xd;&#xa;    var issDecision= workflowData.getMetaDataMap().get(&quot;issDecision&quot;);&#xd;&#xa;    log.info(&quot;issDecisionvalue is = &quot; + issDecision);&#xd;&#xa;    if (issDecision== &quot;1&quot;) {&#xd;&#xa;        log.info(&quot;From workflow, inside ISS Approval&quot;)&#xd;&#xa;        return true;&#xd;&#xa;    } else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}">
+                        <_x0031_
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="cq/flow/components/parsys">
+                            <goto
+                                jcr:created="{Date}2026-08-27T00:37:49.887-07:00"
+                                jcr:createdBy="admin"
+                                jcr:description="Goto Step"
+                                jcr:lastModified="{Date}2026-08-27T00:38:28.402-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Goto Step"
+                                sling:resourceType="cq/workflow/components/model/goto">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                                    PROCESS_AUTO_ADVANCE="false"
+                                    script="function check() {&#xd;&#xa;    var issDecision= workflowData.getMetaDataMap().get(&quot;issDecision&quot;);&#xd;&#xa;    log.info(&quot;issDecisionvalue is = &quot; + issDecision);&#xd;&#xa;    if (issDecision== &quot;0&quot;) {&#xd;&#xa;        log.info(&quot;From workflow, inside ISS Denial&quot;)&#xd;&#xa;        return true;&#xd;&#xa;    } else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}"
+                                    TARGET_NODE_PATH="/conf/global/settings/workflow/models/BlendedProgram/jcr:content/flow/process_1697703493_c"/>
+                            </goto>
+                        </_x0031_>
+                        <_x0032_
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="cq/flow/components/parsys">
+                            <noopprocess
+                                jcr:created="{Date}2026-08-27T00:37:55.352-07:00"
+                                jcr:createdBy="admin"
+                                jcr:description="A no operation process"
+                                jcr:lastModified="{Date}2026-08-27T00:37:55.352-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="No Operation"
+                                sling:resourceType="cq/workflow/components/workflow/noopprocess">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    PROCESS="/libs/workflow/scripts/noop.ecma"
+                                    PROCESS_AUTO_ADVANCE="true"/>
+                            </noopprocess>
+                        </_x0032_>
+                    </or>
+                </_x0031_>
+                <_x0032_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <noopprocess
+                        jcr:created="{Date}2026-08-25T23:04:35.395-07:00"
+                        jcr:createdBy="admin"
+                        jcr:description="A no operation process"
+                        jcr:lastModified="{Date}2026-08-25T23:04:35.395-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="No Operation"
+                        sling:resourceType="cq/workflow/components/workflow/noopprocess">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="/libs/workflow/scripts/noop.ecma"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </noopprocess>
+                </_x0032_>
+            </or>
             <process_1995000644_c
                 jcr:created="{Date}2024-11-10T19:43:45.998-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-07-13T06:00:36.769-07:00"
+                jcr:lastModified="{Date}2026-07-30T03:15:23.041-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="StageIndicator to To DeptAdvisor Review"
@@ -79,14 +398,82 @@
                 <metaData
                     jcr:primaryType="nt:unstructured"
                     PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
-                    PROCESS_ARGS="afData/afBoundData/BlendedProgram/StageIndicator,ToDeptAdvisor"
+                    PROCESS_ARGS="afData/afBoundData/Blended_Program/StageIndicator,ToDeptAdvisor"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1995000644_c>
+            <process_667600248_co
+                jcr:created="{Date}2020-01-27T23:10:44.125-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-08-18T00:13:53.539-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Get value from xml and set Metadata"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS_ARGS="stage=afData/afBoundData/Blended_Program/StageIndicator"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_667600248_co>
+            <process_667600248_co_1979032295
+                jcr:created="{Date}2020-01-27T23:10:44.125-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-10-01T23:40:26.271-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Get value from xml and set Metadata for Advisor Email"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS_ARGS="deptAdvisorEmail=afData/afBoundData/Blended_Program/DeptAdvisorEmail"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_667600248_co_1979032295>
+            <sendemail_copy_47496_356767801
+                jcr:created="{Date}2020-06-01T04:16:56.938-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2026-10-02T00:47:42.551-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Email to Department Advisor"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    attachmentPath="MajorMinorChange.pdf"
+                    attachmentPathType="FOLDER_PAYLOAD"
+                    bccAddressType="Metadata"
+                    bccAddressValue="bccEmail"
+                    ccAddressType="Literal"
+                    emailSubject="Blended Program Major Switch"
+                    fromAddressType="Metadata"
+                    fromAddressValue="gcFromEmail"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Literal"
+                    templatePath="/etc/notification/email/csuf/Blended_Major_Switch_Email_Templates/Dept_Advisor_Notification.txt"
+                    toAddressType="Metadata"
+                    toAddressValue="deptAdvisorEmail"/>
+            </sendemail_copy_47496_356767801>
+            <process_1697703493_c_1389547156
+                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-08-12T00:25:21.891-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Before Advisor Review WF History"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                    PROCESS_ARGS="Before Assign Task"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1697703493_c_1389547156>
             <afparticipantstep_co
                 jcr:created="{Date}2025-02-13T04:38:21.192-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
-                jcr:lastModified="{Date}2026-07-13T05:58:58.886-07:00"
+                jcr:lastModified="{Date}2026-09-23T00:35:36.692-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Department Advisor Review"
@@ -99,7 +486,7 @@
                     allowInboxSharing="false"
                     DELEGATE_TO="assignee"
                     DUEDATE_UNIT="OFF"
-                    DYNAMIC_ASSIGNEE="[,]"
+                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.BlendedMajorSwitchParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.BlendedMajorSwitchParticipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -114,13 +501,12 @@
                     IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    PARTICIPANT="smartinez"
                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                     PROCESS_AUTO_ADVANCE="false"
-                    PROCESS_PARTICIPANT_TYPE="static"
+                    PROCESS_PARTICIPANT_TYPE="dynamic"
                     PROVIDE_METADATA="true"
                     RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
-                    ROUTE_PROPERTYNAME="actionTakenByDeptAdvisor"
+                    ROUTE_PROPERTYNAME="actionTaken"
                     SHOW_ACTION="true"
                     SHOW_ASSIGNEE="true"
                     SHOW_COMMENT="true"
@@ -137,95 +523,897 @@
                     WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                     workflowStage="[,]"/>
             </afparticipantstep_co>
-            <set_variable_2070217_1790817488
-                jcr:created="{Date}2024-11-10T19:39:41.422-08:00"
+            <process_1697703493_c_50371143
+                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
                 jcr:createdBy="admin"
-                jcr:description="Set value of variables"
-                jcr:lastModified="{Date}2026-07-13T06:17:50.728-07:00"
+                jcr:lastModified="{Date}2026-08-12T00:25:50.007-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
-                jcr:title="Set Variable for Records Review"
-                sling:resourceType="cq/workflow/components/model/set_variable"
-                defaultValue="[,true,,,ToInitiator,,true,,,,true,,,,true,,]">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                    PROCESS_AUTO_ADVANCE="true"/>
-            </set_variable_2070217_1790817488>
-            <process_1995000644_c_1154265632
-                jcr:created="{Date}2024-11-10T19:43:45.998-08:00"
-                jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-07-13T06:19:22.166-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="StageIndicator to ToRecords Review"
+                jcr:title="After Advisor Review WF History"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
-                    PROCESS_ARGS="afData/afBoundData/BlendedProgram/StageIndicator,ToRecords"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                    PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
-            </process_1995000644_c_1154265632>
-            <afparticipantstep_co_1506556462
-                jcr:created="{Date}2020-06-01T04:19:39.266-07:00"
+            </process_1697703493_c_50371143>
+            <or_copy
+                jcr:created="{Date}2020-06-01T04:15:00.412-07:00"
                 jcr:createdBy="admin"
-                jcr:description=" "
-                jcr:lastModified="{Date}2026-07-13T06:20:05.584-07:00"
+                jcr:lastModified="{Date}2026-07-30T03:14:36.785-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
-                jcr:title="Records Review"
-                sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
+                jcr:title="Current Major To New Major"
+                sling:resourceType="cq/workflow/components/model/or"
+                branches="2"
+                branchName1="Branch 1"
+                branchName2="Branch 2"
+                branchOrder="[0,1]"
+                default1="true"
+                orSplit="true"
+                script1="function check(){&#xd;&#xa;var newMajor = workflowData.getMetaDataMap().get(&quot;newMajorCheckbox&quot;);&#xd;&#xa;log.info(&quot;From workflow, New Major checkbox value is = &quot;+newMajor );&#xd;&#xa;if(newMajor == &quot;1&quot;){&#xd;&#xa;log.info(&quot;From workflow, inside if New Major &quot;)&#xd;&#xa;return true;&#xd;&#xa;}else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}">
+                <_x0031_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <process_copy_1555632
+                        jcr:created="{Date}2020-01-27T23:06:20.130-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-07-30T02:55:12.181-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Set value of Stage Indicator To Chair"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS_ARGS="afData/afBoundData/Blended_Program/StageIndicator,ToChairNewMajor"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_copy_1555632>
+                    <process_667600248_co
+                        jcr:created="{Date}2020-01-27T23:10:44.125-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-07-30T03:14:58.964-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Get value from xml and set Metadata"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                            PROCESS_ARGS="stage=afData/afBoundData/Blended_Program/StageIndicator"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_667600248_co>
+                    <process
+                        jcr:created="{Date}2023-11-02T22:35:50.922-07:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2023-11-02T22:36:24.906-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Is Assignee a Group"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.thoughtfocus.aem.csu.core.workflow.CheckIsUserAGroup"
+                            PROCESS_ARGS="newMajorChairUserId"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process>
+                    <or_849634324
+                        jcr:created="{Date}2023-11-02T22:36:32.915-07:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2023-11-02T22:37:24.259-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/workflow/components/model/or"
+                        branches="2"
+                        branchName1="Is Group"
+                        branchName2="Is Not a Group"
+                        branchOrder="[0,1]"
+                        orSplit="true"
+                        script1="function check(){&#xd;&#xa;var isGroup = workflowData.getMetaDataMap().get(&quot;isGroup&quot;);&#xd;&#xa;log.info(&quot;From workflow, isGroup value is = &quot;+isGroup);&#xd;&#xa;if(isGroup == &quot;Y&quot;){&#xd;&#xa;return true;&#xd;&#xa;}else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+                        script2="function check(){&#xd;&#xa;var isGroup = workflowData.getMetaDataMap().get(&quot;isGroup&quot;);&#xd;&#xa;log.info(&quot;From workflow, isGroup value is = &quot;+isGroup);&#xd;&#xa;if(isGroup != &quot;Y&quot;){&#xd;&#xa;return true;&#xd;&#xa;}else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}">
+                        <_x0031_
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="cq/flow/components/parsys">
+                            <sendemail_copy_20771
+                                jcr:created="{Date}2020-06-01T04:16:56.938-07:00"
+                                jcr:createdBy="admin"
+                                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                                jcr:lastModified="{Date}2026-10-02T00:48:00.427-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Send Email To Chair"
+                                sling:resourceType="fd/workflow/components/email/sendemail">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    attachmentPathType="FOLDER_PAYLOAD"
+                                    bccAddressType="Metadata"
+                                    bccAddressValue="bccEmail"
+                                    ccAddressType="Literal"
+                                    emailSubject="Blended Program Major Switch"
+                                    fromAddressType="Metadata"
+                                    fromAddressValue="gcFromEmail"
+                                    hiddenCheckbox="false"
+                                    hiddenIsFormsAsset="false"
+                                    Key="newMajorChairName"
+                                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                                    PROCESS_AUTO_ADVANCE="true"
+                                    subjectType="Literal"
+                                    templatemetadatatype="Metadata"
+                                    templatePath="/etc/notification/email/csuf/Blended_Major_Switch_Email_Templates/NewMajor_Chair_Notification.txt"
+                                    toAddressType="Metadata"
+                                    toAddressValue="newMajorChairEmail"
+                                    Value="newMajorChairName"/>
+                            </sendemail_copy_20771>
+                            <process_1697703493_c
+                                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                                jcr:createdBy="admin"
+                                jcr:lastModified="{Date}2026-08-12T00:26:42.299-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Before Chair Review WF History"
+                                sling:resourceType="cq/workflow/components/model/process">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                                    PROCESS_ARGS="Before Assign Task"
+                                    PROCESS_AUTO_ADVANCE="true"/>
+                            </process_1697703493_c>
+                            <afparticipantstep
+                                jcr:created="{Date}2020-06-01T04:19:39.266-07:00"
+                                jcr:createdBy="admin"
+                                jcr:description=" "
+                                jcr:lastModified="{Date}2026-09-23T00:35:48.162-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Department Chair Review"
+                                sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    AF_PATH="/content/dam/formsanddocuments/blended-program/blended-program"
+                                    ALLOW_OUT_OF_OFFICE="false"
+                                    allowExplicitSharing="false"
+                                    allowInboxSharing="false"
+                                    DELEGATE_TO="assignee"
+                                    DUEDATE_UNIT="OFF"
+                                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser]"
+                                    FORM_RESOLUTION="PATH"
+                                    FORM_TYPE="AF"
+                                    HISTORY_DOR="READONLY_AF"
+                                    icDataSourceType="PROVIDEDATADOCUMENT"
+                                    INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                                    INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                                    IS_ATTACHMENT_ALLOWED="false"
+                                    IS_COMMENT_ALLOWED="true"
+                                    IS_NEXT_STEP_DATA_ALLOWED="true"
+                                    IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                                    IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                                    OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                                    OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                                    PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                                    PROCESS_AUTO_ADVANCE="false"
+                                    PROCESS_PARTICIPANT_TYPE="dynamic"
+                                    PROVIDE_METADATA="true"
+                                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                                    ROUTE_PROPERTYNAME="actionTaken"
+                                    SHOW_ACTION="true"
+                                    SHOW_ASSIGNEE="true"
+                                    SHOW_COMMENT="true"
+                                    SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                                    SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                                    SHOW_RESET="false"
+                                    SHOW_SAVE="false"
+                                    SHOW_SUBMIT="true"
+                                    STATIC_ASSIGNEE="admin"
+                                    SUBTYPE="forms:assigntask"
+                                    TASK_PRIORITY="MEDIUM"
+                                    TIMEOUT_HANDLER="[,]"
+                                    USER_METADATA_RESOURCE="[,]"
+                                    WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                                    workflowStage="[,]"/>
+                            </afparticipantstep>
+                            <process_1697703493_c_509495132
+                                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                                jcr:createdBy="admin"
+                                jcr:lastModified="{Date}2026-08-12T00:26:55.203-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="After Chair Review WF History"
+                                sling:resourceType="cq/workflow/components/model/process">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                                    PROCESS_ARGS="After Assign Task"
+                                    PROCESS_AUTO_ADVANCE="true"/>
+                            </process_1697703493_c_509495132>
+                        </_x0031_>
+                        <_x0032_
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="cq/flow/components/parsys">
+                            <sendemail_copy_20771
+                                jcr:created="{Date}2020-06-01T04:16:56.938-07:00"
+                                jcr:createdBy="admin"
+                                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                                jcr:lastModified="{Date}2026-10-02T00:48:10.638-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Send Email To Chair"
+                                sling:resourceType="fd/workflow/components/email/sendemail">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    attachmentPathType="FOLDER_PAYLOAD"
+                                    bccAddressType="Metadata"
+                                    bccAddressValue="bccEmail"
+                                    ccAddressType="Literal"
+                                    emailSubject="Blended Program Major Switch"
+                                    fromAddressType="Metadata"
+                                    fromAddressValue="gcFromEmail"
+                                    hiddenCheckbox="false"
+                                    hiddenIsFormsAsset="false"
+                                    Key="newMajorChairName"
+                                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                                    PROCESS_AUTO_ADVANCE="true"
+                                    subjectType="Literal"
+                                    templatemetadatatype="Metadata"
+                                    templatePath="/etc/notification/email/csuf/Blended_Major_Switch_Email_Templates/NewMajor_Chair_Notification.txt"
+                                    toAddressType="Metadata"
+                                    toAddressValue="newMajorChairEmail"
+                                    Value="newMajorChairName"/>
+                            </sendemail_copy_20771>
+                            <process_1697703493_c
+                                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                                jcr:createdBy="admin"
+                                jcr:lastModified="{Date}2026-08-12T00:27:10.841-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Before Chair Review WF History"
+                                sling:resourceType="cq/workflow/components/model/process">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                                    PROCESS_ARGS="Before Assign Task"
+                                    PROCESS_AUTO_ADVANCE="true"/>
+                            </process_1697703493_c>
+                            <afparticipantstep_co
+                                jcr:created="{Date}2020-06-01T04:19:39.266-07:00"
+                                jcr:createdBy="admin"
+                                jcr:description=" "
+                                jcr:lastModified="{Date}2026-09-23T00:36:02.647-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Department Chair Review"
+                                sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    AF_PATH="/content/dam/formsanddocuments/blended-program/blended-program"
+                                    ALLOW_OUT_OF_OFFICE="false"
+                                    allowExplicitSharing="false"
+                                    allowInboxSharing="false"
+                                    DELEGATE_TO="workflow-users"
+                                    DUEDATE_UNIT="OFF"
+                                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser]"
+                                    FORM_RESOLUTION="PATH"
+                                    FORM_TYPE="AF"
+                                    HISTORY_DOR="READONLY_AF"
+                                    icDataSourceType="PROVIDEDATADOCUMENT"
+                                    INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                                    INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                                    IS_ATTACHMENT_ALLOWED="false"
+                                    IS_COMMENT_ALLOWED="true"
+                                    IS_NEXT_STEP_DATA_ALLOWED="true"
+                                    IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                                    IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                                    OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                                    OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                                    PARTICIPANT="workflow-users"
+                                    PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                                    PROCESS_AUTO_ADVANCE="false"
+                                    PROCESS_PARTICIPANT_TYPE="dynamic"
+                                    PROVIDE_METADATA="true"
+                                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                                    ROUTE_PROPERTYNAME="actionTaken"
+                                    SHOW_ACTION="true"
+                                    SHOW_ASSIGNEE="true"
+                                    SHOW_COMMENT="true"
+                                    SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                                    SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                                    SHOW_RESET="false"
+                                    SHOW_SAVE="false"
+                                    SHOW_SUBMIT="true"
+                                    STATIC_ASSIGNEE="admin"
+                                    SUBTYPE="forms:assigntask"
+                                    TASK_PRIORITY="MEDIUM"
+                                    TIMEOUT_HANDLER="[,]"
+                                    USER_METADATA_RESOURCE="[,]"
+                                    WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                                    workflowStage="[,]"/>
+                            </afparticipantstep_co>
+                            <process_1697703493_c_2144302013
+                                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                                jcr:createdBy="admin"
+                                jcr:lastModified="{Date}2026-08-12T00:27:47.185-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="After Chair Review WF History"
+                                sling:resourceType="cq/workflow/components/model/process">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                                    PROCESS_ARGS="After Assign Task"
+                                    PROCESS_AUTO_ADVANCE="true"/>
+                            </process_1697703493_c_2144302013>
+                        </_x0032_>
+                    </or_849634324>
+                </_x0031_>
+                <_x0032_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <noopprocess
+                        jcr:created="{Date}2020-06-03T02:54:23.324-07:00"
+                        jcr:createdBy="admin"
+                        jcr:description="A no operation process"
+                        jcr:lastModified="{Date}2020-06-03T02:54:23.324-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="No Operation"
+                        sling:resourceType="cq/workflow/components/workflow/noopprocess">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="/libs/workflow/scripts/noop.ecma"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </noopprocess>
+                </_x0032_>
+            </or_copy>
+            <process_copy_copy_co_977115279
+                jcr:created="{Date}2020-03-27T04:25:32.715-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-09-07T08:02:58.876-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Get value from xml for Add Second Major"
+                sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    AF_PATH="/content/dam/formsanddocuments/blended-program/blended-program"
-                    ALLOW_OUT_OF_OFFICE="false"
-                    allowExplicitSharing="false"
-                    allowInboxSharing="false"
-                    DELEGATE_TO="assignee"
-                    DUEDATE_UNIT="OFF"
-                    DYNAMIC_ASSIGNEE="[,]"
-                    FORM_RESOLUTION="PATH"
-                    FORM_TYPE="AF"
-                    HISTORY_DOR="READONLY_AF"
-                    icDataSourceType="PROVIDEDATADOCUMENT"
-                    INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
-                    INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
-                    IS_ATTACHMENT_ALLOWED="false"
-                    IS_COMMENT_ALLOWED="true"
-                    IS_NEXT_STEP_DATA_ALLOWED="true"
-                    IS_PREVIOUS_STEP_DATA_ALLOWED="true"
-                    IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
-                    OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
-                    OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
-                    PARTICIPANT="Records-Office-Reviewers"
-                    PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
-                    PROCESS_AUTO_ADVANCE="false"
-                    PROCESS_PARTICIPANT_TYPE="static"
-                    PROVIDE_METADATA="true"
-                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
-                    ROUTE_PROPERTYNAME="actionTaken"
-                    ROUTES="\{&quot;Route_Label&quot;:&quot;Complete&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
-                    SHOW_ACTION="true"
-                    SHOW_ASSIGNEE="true"
-                    SHOW_COMMENT="true"
-                    SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
-                    SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
-                    SHOW_RESET="false"
-                    SHOW_SAVE="false"
-                    SHOW_SUBMIT="true"
-                    STATIC_ASSIGNEE="Records-Office-Reviewers"
-                    SUBTYPE="forms:assigntask"
-                    TASK_PRIORITY="MEDIUM"
-                    TIMEOUT_HANDLER="[,]"
-                    USER_METADATA_RESOURCE="[,]"
-                    WORK_ITEM_TYPE="AF_ASSIGN_STEP"
-                    workflowStage="[,]"/>
-            </afparticipantstep_co_1506556462>
+                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS_ARGS="secondMajorCheckbox=afData/afBoundData/Blended_Program/AddSecondMajorCHK,secondMajorChairUserId=afData/afBoundData/Blended_Program/HiddenChairUserIDSecondMajor,secondMajorChairEmail=afData/afBoundData/Blended_Program/HiddenChairEmailSecondMajor,secondMajorsChairName=afData/afBoundData/Blended_Program/HiddenChairNameSecondMajor,additionalMajorCollegeCode=afData/afBoundData/Blended_Program/HiddenCollegeCodeSecondMajor,newAdditionalMajor=afData/afBoundData/Blended_Program/AddSecondMajor,emailDataStudentRequest=afData/afBoundData/Blended_Program/EmailDataStudentRequest"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_copy_co_977115279>
+            <or_copy_copy
+                jcr:created="{Date}2020-06-01T04:15:00.412-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-07-30T03:17:12.272-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Add Second Major"
+                sling:resourceType="cq/workflow/components/model/or"
+                branches="2"
+                branchName1="Branch 1"
+                branchName2="Branch 2"
+                branchOrder="[0,1]"
+                default1="true"
+                orSplit="true"
+                script1="function check(){&#xd;&#xa;var secondMajor = workflowData.getMetaDataMap().get(&quot;secondMajorCheckbox&quot;);&#xd;&#xa;log.info(&quot;From workflow, Second Major checkbox value is = &quot;+secondMajor );&#xd;&#xa;if(secondMajor == &quot;1&quot;){&#xd;&#xa;log.info(&quot;From workflow, inside if Second Major&quot;)&#xd;&#xa;return true;&#xd;&#xa;}else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}">
+                <_x0031_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <process_copy_1555632
+                        jcr:created="{Date}2020-01-27T23:06:20.130-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-07-30T03:03:22.833-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Set value of Stage Indicator To Chair"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS_ARGS="afData/afBoundData/Blended_Program/StageIndicator,ToChairSecondMajor"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_copy_1555632>
+                    <process_667600248_co
+                        jcr:created="{Date}2020-01-27T23:10:44.125-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-07-30T03:03:31.163-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Get value from xml and set Metadata"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                            PROCESS_ARGS="stage=afData/afBoundData/Blended_Program/StageIndicator"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_667600248_co>
+                    <process_copy
+                        jcr:created="{Date}2023-11-02T22:35:50.922-07:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2023-11-02T22:39:31.731-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Is Assignee a Group"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.thoughtfocus.aem.csu.core.workflow.CheckIsUserAGroup"
+                            PROCESS_ARGS="secondMajorChairUserId"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_copy>
+                    <or_849634324_copy
+                        jcr:created="{Date}2023-11-02T22:36:32.915-07:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2023-11-02T22:37:24.259-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        sling:resourceType="cq/workflow/components/model/or"
+                        branches="2"
+                        branchName1="Is Group"
+                        branchName2="Is Not a Group"
+                        branchOrder="[0,1]"
+                        orSplit="true"
+                        script1="function check(){&#xd;&#xa;var isGroup = workflowData.getMetaDataMap().get(&quot;isGroup&quot;);&#xd;&#xa;log.info(&quot;From workflow, isGroup value is = &quot;+isGroup);&#xd;&#xa;if(isGroup == &quot;Y&quot;){&#xd;&#xa;return true;&#xd;&#xa;}else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+                        script2="function check(){&#xd;&#xa;var isGroup = workflowData.getMetaDataMap().get(&quot;isGroup&quot;);&#xd;&#xa;log.info(&quot;From workflow, isGroup value is = &quot;+isGroup);&#xd;&#xa;if(isGroup != &quot;Y&quot;){&#xd;&#xa;return true;&#xd;&#xa;}else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}">
+                        <_x0031_
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="cq/flow/components/parsys">
+                            <sendemail_copy_copy
+                                jcr:created="{Date}2020-06-01T04:16:56.938-07:00"
+                                jcr:createdBy="admin"
+                                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                                jcr:lastModified="{Date}2026-10-02T00:48:29.694-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Send Email To Chair"
+                                sling:resourceType="fd/workflow/components/email/sendemail">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    attachmentPathType="FOLDER_PAYLOAD"
+                                    bccAddressType="Metadata"
+                                    bccAddressValue="bccEmail"
+                                    ccAddressType="Literal"
+                                    emailSubject="Blended Program Major Switch"
+                                    fromAddressType="Metadata"
+                                    fromAddressValue="gcFromEmail"
+                                    hiddenCheckbox="[false,false]"
+                                    hiddenIsFormsAsset="[false,false]"
+                                    Key="[secondMajorsChairName,emailDataStudentRequest]"
+                                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                                    PROCESS_AUTO_ADVANCE="true"
+                                    subjectType="Literal"
+                                    templatemetadatatype="[Metadata,Metadata]"
+                                    templatePath="/etc/notification/email/csuf/Blended_Major_Switch_Email_Templates/SecondMajor_Chair_Notification.txt"
+                                    toAddressType="Metadata"
+                                    toAddressValue="secondMajorChairEmail"
+                                    urlPath="[,]"
+                                    Value="[secondMajorsChairName,emailDataStudentRequest]"/>
+                            </sendemail_copy_copy>
+                            <process_1697703493_c
+                                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                                jcr:createdBy="admin"
+                                jcr:lastModified="{Date}2026-08-12T00:28:16.282-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Before Chair Review WF History"
+                                sling:resourceType="cq/workflow/components/model/process">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                                    PROCESS_ARGS="Before Assign Task"
+                                    PROCESS_AUTO_ADVANCE="true"/>
+                            </process_1697703493_c>
+                            <afparticipantstep
+                                jcr:created="{Date}2020-06-01T04:19:39.266-07:00"
+                                jcr:createdBy="admin"
+                                jcr:description=" "
+                                jcr:lastModified="{Date}2026-09-23T00:36:21.885-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Department Chair Review"
+                                sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    AF_PATH="/content/dam/formsanddocuments/blended-program/blended-program"
+                                    ALLOW_OUT_OF_OFFICE="false"
+                                    allowExplicitSharing="false"
+                                    allowInboxSharing="false"
+                                    DELEGATE_TO="assignee"
+                                    DUEDATE_UNIT="OFF"
+                                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser]"
+                                    FORM_RESOLUTION="PATH"
+                                    FORM_TYPE="AF"
+                                    HISTORY_DOR="READONLY_AF"
+                                    icDataSourceType="PROVIDEDATADOCUMENT"
+                                    INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                                    INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                                    IS_ATTACHMENT_ALLOWED="false"
+                                    IS_COMMENT_ALLOWED="true"
+                                    IS_NEXT_STEP_DATA_ALLOWED="true"
+                                    IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                                    IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                                    OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                                    OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                                    PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                                    PROCESS_AUTO_ADVANCE="false"
+                                    PROCESS_PARTICIPANT_TYPE="dynamic"
+                                    PROVIDE_METADATA="true"
+                                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                                    ROUTE_PROPERTYNAME="actionTaken"
+                                    SHOW_ACTION="true"
+                                    SHOW_ASSIGNEE="true"
+                                    SHOW_COMMENT="true"
+                                    SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                                    SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                                    SHOW_RESET="false"
+                                    SHOW_SAVE="false"
+                                    SHOW_SUBMIT="true"
+                                    STATIC_ASSIGNEE="admin"
+                                    SUBTYPE="forms:assigntask"
+                                    TASK_PRIORITY="MEDIUM"
+                                    TIMEOUT_HANDLER="[,]"
+                                    USER_METADATA_RESOURCE="[,]"
+                                    WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                                    workflowStage="[,]"/>
+                            </afparticipantstep>
+                            <process_1697703493_c_724108654
+                                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                                jcr:createdBy="admin"
+                                jcr:lastModified="{Date}2026-08-12T00:28:29.944-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="After Chair Review WF History"
+                                sling:resourceType="cq/workflow/components/model/process">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                                    PROCESS_ARGS="After Assign Task"
+                                    PROCESS_AUTO_ADVANCE="true"/>
+                            </process_1697703493_c_724108654>
+                        </_x0031_>
+                        <_x0032_
+                            jcr:primaryType="nt:unstructured"
+                            sling:resourceType="cq/flow/components/parsys">
+                            <sendemail_copy_copy
+                                jcr:created="{Date}2020-06-01T04:16:56.938-07:00"
+                                jcr:createdBy="admin"
+                                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                                jcr:lastModified="{Date}2026-10-02T00:48:44.619-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Send Email To Chair"
+                                sling:resourceType="fd/workflow/components/email/sendemail">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    attachmentPathType="FOLDER_PAYLOAD"
+                                    bccAddressType="Metadata"
+                                    bccAddressValue="bccEmail"
+                                    ccAddressType="Literal"
+                                    emailSubject="Blended Program Major Switch"
+                                    fromAddressType="Metadata"
+                                    fromAddressValue="gcFromEmail"
+                                    hiddenCheckbox="[false,false]"
+                                    hiddenIsFormsAsset="[false,false]"
+                                    Key="[secondMajorsChairName,emailDataStudentRequest]"
+                                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                                    PROCESS_AUTO_ADVANCE="true"
+                                    subjectType="Literal"
+                                    templatemetadatatype="[Metadata,Metadata]"
+                                    templatePath="/etc/notification/email/csuf/Blended_Major_Switch_Email_Templates/SecondMajor_Chair_Notification.txt"
+                                    toAddressType="Metadata"
+                                    toAddressValue="secondMajorChairEmail"
+                                    urlPath="[,]"
+                                    Value="[secondMajorsChairName,emailDataStudentRequest]"/>
+                            </sendemail_copy_copy>
+                            <process_1697703493_c
+                                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                                jcr:createdBy="admin"
+                                jcr:lastModified="{Date}2026-08-12T00:28:40.920-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Before Chair Review WF History"
+                                sling:resourceType="cq/workflow/components/model/process">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                                    PROCESS_ARGS="Before Assign Task"
+                                    PROCESS_AUTO_ADVANCE="true"/>
+                            </process_1697703493_c>
+                            <afparticipantstep_co
+                                jcr:created="{Date}2020-06-01T04:19:39.266-07:00"
+                                jcr:createdBy="admin"
+                                jcr:description=" "
+                                jcr:lastModified="{Date}2026-09-15T07:28:52.585-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="Department Chair Review"
+                                sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    AF_PATH="/content/dam/formsanddocuments/blended-program/blended-program"
+                                    ALLOW_OUT_OF_OFFICE="false"
+                                    allowExplicitSharing="false"
+                                    allowInboxSharing="false"
+                                    DELEGATE_TO="workflow-users"
+                                    DUEDATE_UNIT="OFF"
+                                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.MajorMinorChangeParticipantChooser]"
+                                    FORM_RESOLUTION="PATH"
+                                    FORM_TYPE="AF"
+                                    HISTORY_DOR="READONLY_AF"
+                                    icDataSourceType="PROVIDEDATADOCUMENT"
+                                    INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                                    INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                                    IS_ATTACHMENT_ALLOWED="false"
+                                    IS_COMMENT_ALLOWED="true"
+                                    IS_NEXT_STEP_DATA_ALLOWED="true"
+                                    IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                                    IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                                    OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                                    OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                                    PARTICIPANT="workflow-users"
+                                    PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                                    PROCESS_AUTO_ADVANCE="false"
+                                    PROCESS_PARTICIPANT_TYPE="dynamic"
+                                    PROVIDE_METADATA="true"
+                                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                                    ROUTE_PROPERTYNAME="actionTaken"
+                                    SHOW_ACTION="true"
+                                    SHOW_ASSIGNEE="true"
+                                    SHOW_COMMENT="true"
+                                    SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                                    SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                                    SHOW_RESET="false"
+                                    SHOW_SAVE="false"
+                                    SHOW_SUBMIT="true"
+                                    STATIC_ASSIGNEE="admin"
+                                    SUBTYPE="forms:assigntask"
+                                    TASK_PRIORITY="MEDIUM"
+                                    TIMEOUT_HANDLER="[,]"
+                                    USER_METADATA_RESOURCE="[,]"
+                                    WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                                    workflowStage="[,]"/>
+                            </afparticipantstep_co>
+                            <process_1697703493_c_973511888
+                                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                                jcr:createdBy="admin"
+                                jcr:lastModified="{Date}2026-08-12T00:28:51.813-07:00"
+                                jcr:lastModifiedBy="admin"
+                                jcr:primaryType="nt:unstructured"
+                                jcr:title="After Chair Review WF History"
+                                sling:resourceType="cq/workflow/components/model/process">
+                                <metaData
+                                    jcr:primaryType="nt:unstructured"
+                                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                                    PROCESS_ARGS="After Assign Task"
+                                    PROCESS_AUTO_ADVANCE="true"/>
+                            </process_1697703493_c_973511888>
+                        </_x0032_>
+                    </or_849634324_copy>
+                </_x0031_>
+                <_x0032_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <noopprocess
+                        jcr:created="{Date}2020-06-03T02:54:23.324-07:00"
+                        jcr:createdBy="admin"
+                        jcr:description="A no operation process"
+                        jcr:lastModified="{Date}2020-06-03T02:54:23.324-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="No Operation"
+                        sling:resourceType="cq/workflow/components/workflow/noopprocess">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="/libs/workflow/scripts/noop.ecma"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </noopprocess>
+                </_x0032_>
+            </or_copy_copy>
+            <process_copy_copy_co_1201386908
+                jcr:created="{Date}2020-03-27T04:25:32.715-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-08-18T07:14:11.232-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Get value from xml for Records"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS_ARGS="caseID=afData/afBoundData/Blended_Program/caseId,emailDataStudentRequest=afData/afBoundData/Blended_Program/EmailDataStudentRequest,peoplesoftAction=afData/afBoundData/Blended_Program/PeopleSoftUpdateSelection"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_copy_co_1201386908>
+            <or_copy_copy_copy
+                jcr:created="{Date}2020-06-01T04:15:00.412-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2020-06-11T20:38:53.860-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Records"
+                sling:resourceType="cq/workflow/components/model/or"
+                branches="2"
+                default1="true"
+                orSplit="true"
+                script1="function check(){&#xd;&#xa;log.info(&quot;From Record Steps workflow&quot;)&#xd;&#xa;return true;&#xd;&#xa;}">
+                <_x0031_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <process_copy_1555632
+                        jcr:created="{Date}2020-01-27T23:06:20.130-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-07-30T10:58:28.699-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Set value of Stage Indicator To Records"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS_ARGS="afData/afBoundData/Blended_Program/StageIndicator,ToRecords"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_copy_1555632>
+                    <process_667600248_co
+                        jcr:created="{Date}2020-01-27T23:10:44.125-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-07-30T10:58:37.849-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Get value from xml and set Metadata"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                            PROCESS_ARGS="stage=afData/afBoundData/Blended_Program/StageIndicator"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_667600248_co>
+                    <sendemail_copy
+                        jcr:created="{Date}2020-06-01T04:16:56.938-07:00"
+                        jcr:createdBy="admin"
+                        jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                        jcr:lastModified="{Date}2026-10-02T00:49:00.519-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Send Email to Records"
+                        sling:resourceType="fd/workflow/components/email/sendemail">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            attachmentPathType="FOLDER_PAYLOAD"
+                            bccAddressType="Metadata"
+                            bccAddressValue="bccEmail"
+                            ccAddressType="Literal"
+                            emailSubject="Blended Program Major Switch"
+                            fromAddressType="Metadata"
+                            fromAddressValue="gcFromEmail"
+                            hiddenCheckbox="[false,false]"
+                            hiddenIsFormsAsset="[false,false]"
+                            Key="[caseID,emailDataStudentRequest]"
+                            PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                            PROCESS_AUTO_ADVANCE="true"
+                            subjectType="Literal"
+                            templatemetadatatype="[Metadata,Metadata]"
+                            templatePath="/etc/notification/email/csuf/Blended_Major_Switch_Email_Templates/Records_Office_Notification.txt"
+                            toAddressType="Literal"
+                            toAddressValue="arscworkflow@fullerton.edu"
+                            urlPath="[,]"
+                            Value="[caseID,emailDataStudentRequest]"/>
+                    </sendemail_copy>
+                    <process_1697703493_c
+                        jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-08-12T00:33:24.309-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Before Records Review WF History"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                            PROCESS_ARGS="Before Assign Task"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_1697703493_c>
+                    <afparticipantstep
+                        jcr:created="{Date}2020-06-01T04:19:39.266-07:00"
+                        jcr:createdBy="admin"
+                        jcr:description=" "
+                        jcr:lastModified="{Date}2026-09-23T00:37:09.853-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Records Review"
+                        sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            AF_PATH="/content/dam/formsanddocuments/blended-program/blended-program"
+                            ALLOW_OUT_OF_OFFICE="false"
+                            allowExplicitSharing="false"
+                            allowInboxSharing="false"
+                            DELEGATE_TO="assignee"
+                            DUEDATE_UNIT="OFF"
+                            DYNAMIC_ASSIGNEE="[,]"
+                            FORM_RESOLUTION="PATH"
+                            FORM_TYPE="AF"
+                            HISTORY_DOR="READONLY_AF"
+                            icDataSourceType="PROVIDEDATADOCUMENT"
+                            INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                            INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                            IS_ATTACHMENT_ALLOWED="false"
+                            IS_COMMENT_ALLOWED="true"
+                            IS_NEXT_STEP_DATA_ALLOWED="true"
+                            IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                            IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                            OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                            OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                            PARTICIPANT="Records-Office-Reviewers"
+                            PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                            PROCESS_AUTO_ADVANCE="false"
+                            PROCESS_PARTICIPANT_TYPE="static"
+                            PROVIDE_METADATA="true"
+                            RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                            ROUTE_PROPERTYNAME="actionTaken"
+                            ROUTES="\{&quot;Route_Label&quot;:&quot;Complete&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                            SHOW_ACTION="true"
+                            SHOW_ASSIGNEE="true"
+                            SHOW_COMMENT="true"
+                            SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                            SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                            SHOW_RESET="false"
+                            SHOW_SAVE="false"
+                            SHOW_SUBMIT="false"
+                            STATIC_ASSIGNEE="Records-Office-Reviewers"
+                            SUBTYPE="forms:assigntask"
+                            TASK_PRIORITY="MEDIUM"
+                            TIMEOUT_HANDLER="[,]"
+                            USER_METADATA_RESOURCE="[,]"
+                            WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                            workflowStage="[,]"/>
+                    </afparticipantstep>
+                    <process_1697703493_c_1590286465
+                        jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2026-08-17T23:23:01.405-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="After Records Review WF History"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchWFHistoryDB"
+                            PROCESS_ARGS="After Assign Task"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_1697703493_c_1590286465>
+                </_x0031_>
+                <_x0032_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <noopprocess
+                        jcr:created="{Date}2020-06-03T02:54:23.324-07:00"
+                        jcr:createdBy="admin"
+                        jcr:description="A no operation process"
+                        jcr:lastModified="{Date}2020-06-03T02:54:23.324-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="No Operation"
+                        sling:resourceType="cq/workflow/components/workflow/noopprocess">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="/libs/workflow/scripts/noop.ecma"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </noopprocess>
+                </_x0032_>
+            </or_copy_copy_copy>
+            <process_1697703493_c
+                jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-08-18T07:44:08.885-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save DB"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.BlendedMajorSwitchDB"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1697703493_c>
             <aftodorstep_copy_cop_1126970150
                 jcr:created="{Date}2025-03-27T21:42:02.995-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Generate Document of Record"
-                jcr:lastModified="{Date}2026-07-13T05:55:57.108-07:00"
+                jcr:lastModified="{Date}2026-08-18T07:08:38.109-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Generate Document of Record"
@@ -233,7 +1421,7 @@
                 <metaData
                     jcr:primaryType="nt:unstructured"
                     AF_PATH="/content/dam/formsanddocuments/blended-program/blended-program"
-                    DOR_PATH="RELATIVE_PLOAD:Blended Program.pdf"
+                    DOR_PATH="RELATIVE_PLOAD:Blended Program Major Switch.pdf"
                     FORM_RESOLUTION="PATH"
                     INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
                     INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
@@ -242,10 +1430,59 @@
                     PROCESS_AUTO_ADVANCE="true"
                     WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
             </aftodorstep_copy_cop_1126970150>
+            <process_copy
+                jcr:created="{Date}2026-08-29T05:39:20.084-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-08-30T06:35:20.870-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Final OnBase Save"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.BlendedMajorSwitchOnBase"
+                    PROCESS_ARGS="FinalDOR"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy>
+            <sendemail_copy_copy
+                jcr:created="{Date}2020-06-01T04:16:56.938-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2026-10-02T00:49:20.570-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Final Email"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    attachmentFileNameType="Literal"
+                    attachmentName="Blended Program Major Switch.pdf"
+                    attachmentPath="MajorMinorChange.pdf"
+                    attachmentPathHiddenField="FOLDER_PAYLOAD:Blended Program Major Switch.pdf"
+                    attachmentPathType="FOLDER_PAYLOAD"
+                    bccAddressType="Metadata"
+                    bccAddressValue="bccEmail"
+                    ccAddressType="Literal"
+                    emailSubject="Blended Program Major Switch"
+                    fromAddressType="Metadata"
+                    fromAddressValue="gcFromEmail"
+                    hiddenCheckbox="[false,false]"
+                    hiddenIsFormsAsset="[false,false]"
+                    Key="[studentName,studentLastName]"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Literal"
+                    templatemetadatatype="[Metadata,Metadata]"
+                    templatePath="/etc/notification/email/csuf/Blended_Major_Switch_Email_Templates/Final_Email_Notification.txt"
+                    toAddressType="Metadata"
+                    toAddressValue="studentEmail"
+                    urlPath="[,]"
+                    Value="[studentName,studentLastName]"/>
+            </sendemail_copy_copy>
             <process_copy_copy_11
                 jcr:created="{Date}2021-12-21T21:33:27.673-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2025-08-31T09:38:43.515-07:00"
+                jcr:lastModified="{Date}2026-08-24T22:58:35.639-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Save Workflow Instance History - End"
@@ -257,5 +1494,58 @@
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_11>
         </flow>
+        <variables jcr:primaryType="nt:unstructured">
+            <DeptAdvisorName
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                name="DeptAdvisorName"
+                type="java.lang.String"/>
+            <StageIndicator
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                name="StageIndicator"
+                type="java.lang.String"/>
+            <FormSubmittedData
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                name="FormSubmittedData"
+                type="org.w3c.dom.Document"/>
+            <DeptAdComputer
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                name="DeptAdComputer"
+                type="java.lang.String"/>
+            <DeptAdElectrical
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                name="DeptAdElectrical"
+                type="java.lang.String"/>
+            <DeptAdStat
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                name="DeptAdStat"
+                type="java.lang.String"/>
+            <DeptAdMech
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                name="DeptAdMech"
+                type="java.lang.String"/>
+            <DeptAdCivil
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                name="DeptAdCivil"
+                type="java.lang.String"/>
+            <ISSFlag
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                name="ISSFlag"
+                type="java.lang.String"/>
+            <ISSEmail
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                defaultValue="iss@fullerton.edu"
+                name="ISSEmail"
+                type="java.lang.String"/>
+        </variables>
     </jcr:content>
 </jcr:root>

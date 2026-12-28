@@ -3,17 +3,17 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2024-03-14T23:37:53.626-07:00"
+        cq:lastModified="{Date}2021-05-27T23:30:55.427-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-03-14T23:37:55.656-07:00"
-        cq:lastReplicatedBy="replication-service"
+        cq:lastReplicated="{Date}2021-05-27T23:31:46.785-07:00"
+        cq:lastReplicatedBy="admin"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
         jcr:isCheckedOut="{Boolean}true"
         jcr:mixinTypes="[mix:versionable]"
         jcr:primaryType="cq:PageContent"
         jcr:title="Confirmation Ticket"
-        jcr:uuid="607b02f9-4533-4f45-808d-06a59338da18"
+        jcr:uuid="86dce1e4-e859-4e67-977b-edc80c52c105"
         sling:resourceType="cq/workflow/components/pages/model">
         <flow
             jcr:primaryType="nt:unstructured"
@@ -49,15 +49,15 @@
             <process
                 jcr:created="{Date}2020-08-12T00:06:35.235-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2024-03-14T23:34:45.191-07:00"
+                jcr:lastModified="{Date}2021-05-27T23:30:55.411-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
-                jcr:title="Set Metadata Value"
+                jcr:title="Set Metadata Value (Emails)"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
                     PROCESS="com.aem.web.models.workflow.SetMetadataValue"
-                    PROCESS_ARGS="FromEmail=hrdievaluations@fullerton.edu,BccEmail=shreyas.manjunatha@thoughtfocus.com,PayrollEmail=shreyas.manjunatha@thoughtfocus.com,FinancialDeptEmail=shreyas.manjunatha@thoughtfocus.com&#xd;&#xa;"
+                    PROCESS_ARGS="FromEmail=payroll@fullerton.edu,BccEmail=csuf@fullerton.edu,PayrollEmail=payroll@fullerton.edu,FinancialDeptEmail=dhull@fullerton.edu"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process>
             <process_1448320938
@@ -92,7 +92,7 @@
                 jcr:created="{Date}2020-08-12T00:10:39.958-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2021-05-31T23:32:30.534-07:00"
+                jcr:lastModified="{Date}2021-05-26T14:54:35.532-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email"
@@ -114,7 +114,7 @@
                     templatemetadatatype="[Metadata,Metadata,Metadata]"
                     templatePath="/etc/notification/email/csuf/Confirmation_Ticket/AuthDept.txt"
                     toAddressType="Metadata"
-                    toAddressValue="TimekeeperEmailId"
+                    toAddressValue="AuthDeptEmail"
                     urlPath="[,,]"
                     Value="[TimekeeperName,FirstName,LastName]"/>
             </sendemail>
@@ -290,7 +290,7 @@
                         jcr:created="{Date}2020-08-12T00:43:06.668-07:00"
                         jcr:createdBy="admin"
                         jcr:description="Employee Info:"
-                        jcr:lastModified="{Date}2021-05-28T02:22:31.433-07:00"
+                        jcr:lastModified="{Date}2021-05-25T05:14:51.100-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Financial Department Review "
@@ -301,7 +301,7 @@
                             ALLOW_OUT_OF_OFFICE="false"
                             allowExplicitSharing="false"
                             allowInboxSharing="false"
-                            DELEGATE_TO="assignee"
+                            DELEGATE_TO="workflow-users"
                             DUEDATE_UNIT="OFF"
                             DUEDATE_VALUE="[,]"
                             DYNAMIC_ASSIGNEE="[,]"
@@ -318,7 +318,7 @@
                             IS_VIEW_ATTACHMENT_ALLOWED="false"
                             OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                             OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                            PARTICIPANT="Financial Aid Reviewers"
+                            PARTICIPANT="workflow-users"
                             PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                             PROCESS_AUTO_ADVANCE="false"
                             PROCESS_PARTICIPANT_TYPE="static"
@@ -451,7 +451,7 @@
                 jcr:created="{Date}2020-08-12T00:43:06.668-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Employee Info:"
-                jcr:lastModified="{Date}2021-05-28T02:22:56.960-07:00"
+                jcr:lastModified="{Date}2021-05-25T05:15:04.590-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Payroll Department Review"
@@ -462,7 +462,7 @@
                     ALLOW_OUT_OF_OFFICE="false"
                     allowExplicitSharing="false"
                     allowInboxSharing="false"
-                    DELEGATE_TO="assignee"
+                    DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
                     DUEDATE_VALUE="[,]"
                     DYNAMIC_ASSIGNEE="[,]"
@@ -479,7 +479,7 @@
                     IS_VIEW_ATTACHMENT_ALLOWED="false"
                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    PARTICIPANT="Payroll - Reviewers"
+                    PARTICIPANT="workflow-users"
                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                     PROCESS_AUTO_ADVANCE="false"
                     PROCESS_PARTICIPANT_TYPE="static"
@@ -562,19 +562,6 @@
                     PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUFConfirmationTicketFinalDORFilenet"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_640730011_co>
-            <process_640730011_co_244024696
-                jcr:created="{Date}2020-07-21T02:48:48.203-07:00"
-                jcr:createdBy="admin"
-                jcr:lastModified="{Date}2024-03-14T23:37:53.590-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Save DOR in Onbase"
-                sling:resourceType="cq/workflow/components/model/process">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.onbase.ConfirmationTicketFinalDOROnbase"
-                    PROCESS_AUTO_ADVANCE="true"/>
-            </process_640730011_co_244024696>
             <process_50760492_cop
                 jcr:created="{Date}2021-02-14T23:51:05.805-08:00"
                 jcr:createdBy="admin"

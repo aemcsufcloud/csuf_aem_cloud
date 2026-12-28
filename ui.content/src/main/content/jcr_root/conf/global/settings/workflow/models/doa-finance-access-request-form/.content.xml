@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2026-07-09T07:08:34.668-07:00"
+        cq:lastModified="{Date}2026-10-23T17:40:13.762-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-07-09T07:09:02.011-07:00"
+        cq:lastReplicated="{Date}2026-10-23T17:40:17.288-07:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -370,7 +370,7 @@
                                 jcr:created="{Date}2020-08-27T04:45:15.890-07:00"
                                 jcr:createdBy="admin"
                                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                                jcr:lastModified="{Date}2023-05-18T23:42:08.942-07:00"
+                                jcr:lastModified="{Date}2026-10-23T17:40:13.744-07:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Send Final Email to Employee "
@@ -3192,11 +3192,25 @@
                     urlPath="[,]"
                     Value="[FormID,EmployeeName]"/>
             </sendemail>
+            <process_143402521
+                jcr:created="{Date}2026-07-20T07:09:41.369-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-07-20T07:13:03.413-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Workflow History Before FS Business Analyst Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.FinanceDOAARFFHistoryDB"
+                    PROCESS_ARGS="Before"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_143402521>
             <afparticipantstep
                 jcr:created="{Date}2026-06-29T06:37:11.702-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
-                jcr:lastModified="{Date}2026-06-29T06:44:59.167-07:00"
+                jcr:lastModified="{Date}2026-10-15T22:34:36.110-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="FS Business Analyst Review"
@@ -3231,6 +3245,7 @@
                     PROVIDE_METADATA="true"
                     RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                     ROUTE_PROPERTYNAME="actionTakenByFSBusinessAnalystReviewers"
+                    ROUTES="[{&quot;Route_Label&quot;:&quot;Reject&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
                     SHOW_ACTION="true"
                     SHOW_ASSIGNEE="true"
                     SHOW_COMMENT="true"
@@ -3238,7 +3253,7 @@
                     SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
                     SHOW_RESET="false"
                     SHOW_SAVE="false"
-                    SHOW_SUBMIT="true"
+                    SHOW_SUBMIT="false"
                     STATIC_ASSIGNEE="Business-Analyst-DOA-ARF"
                     SUBTYPE="forms:assigntask"
                     TASK_PRIORITY="MEDIUM"
@@ -3247,6 +3262,132 @@
                     WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                     workflowStage="[,]"/>
             </afparticipantstep>
+            <process_2111862298
+                jcr:created="{Date}2026-07-20T07:10:20.189-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-07-20T07:13:37.756-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Workflow History After FS Business Analyst Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.FinanceDOAARFFHistoryDB"
+                    PROCESS_ARGS="After"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_2111862298>
+            <process_2041257790
+                jcr:created="{Date}2026-07-20T07:11:02.403-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-07-20T07:14:14.729-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Form Data After FS Business Analyst Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.FinanceDOAAccessRequestDB"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_2041257790>
+            <or_1168553650_copy_c
+                jcr:created="{Date}2021-11-19T02:22:46.381-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2026-10-15T22:38:46.888-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                sling:resourceType="cq/workflow/components/model/or"
+                branches="2"
+                branchName1="Branch 1"
+                branchName2="Branch 2"
+                branchOrder="[0,1]"
+                orSplit="true"
+                script1="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByFSBusinessAnalystReviewers&quot;);   &#xd;&#xa;&#x9;log.info(&quot;action Taken By FS Business Analyst Reviewers:&quot; + action);&#xd;&#xa;    if ((action == &quot;Reject&quot;)) {        &#xd;&#xa;        return true;&#xd;&#xa;    }&#xd;&#xa;    else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}"
+                script2="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByFSBusinessAnalystReviewers&quot;);   &#xd;&#xa;&#x9;log.info(&quot;action Taken By FS Business Analyst Reviewers:&quot; + action);&#xd;&#xa;    if ((action == &quot;Approve&quot;)) {        &#xd;&#xa;        return true;&#xd;&#xa;    }&#xd;&#xa;    else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}">
+                <_x0031_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <set_variable_copy_co
+                        jcr:created="{Date}2021-07-06T20:59:12.138-07:00"
+                        jcr:createdBy="admin"
+                        jcr:description="Set value of variables"
+                        jcr:lastModified="{Date}2023-02-22T04:44:51.200-08:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Set Variable"
+                        sling:resourceType="cq/workflow/components/model/set_variable"
+                        defaultValue="Yes">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                            PROCESS_AUTO_ADVANCE="true"
+                            variableMappings="\{&quot;variableName&quot;:&quot;SendBackToReqFlag&quot;,&quot;mappingType&quot;:&quot;LITERAL&quot;,&quot;mappingValue&quot;:&quot;Yes&quot;}"/>
+                    </set_variable_copy_co>
+                    <sendemail_copy_copy_
+                        jcr:created="{Date}2020-08-27T04:45:15.890-07:00"
+                        jcr:createdBy="admin"
+                        jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                        jcr:lastModified="{Date}2026-10-15T22:36:16.860-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Send Email to Preparer"
+                        sling:resourceType="fd/workflow/components/email/sendemail">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            bccAddressType="Variable"
+                            bccAddressValue="BCCEmailAddress"
+                            ccAddressType="Literal"
+                            emailSubject="EmailSubject"
+                            fromAddressType="Variable"
+                            fromAddressValue="FromEmailAddress"
+                            hiddenCheckbox="[false,false,false,false,false]"
+                            hiddenIsFormsAsset="[false,false,false,false,false]"
+                            Key="[RequestorName,formId,empname,rejectedBy,managername]"
+                            PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                            PROCESS_AUTO_ADVANCE="true"
+                            subjectType="Variable"
+                            templatemetadatatype="[Variable,Variable,Variable,Literal,Variable]"
+                            templatePath="/etc/notification/email/csuf/DOA_Finance_System_Access_Request/DOA_FS_Requestor.txt"
+                            toAddressType="Variable"
+                            toAddressValue="RequestorEmail"
+                            urlPath="[,,,,]"
+                            Value="[RequestorName,FormID,EmployeeName,FS Business Analyst Reviewers,ManagerName]"/>
+                    </sendemail_copy_copy_>
+                    <goto
+                        jcr:created="{Date}2021-11-19T02:25:54.576-08:00"
+                        jcr:createdBy="admin"
+                        jcr:description="Goto Initiator"
+                        jcr:lastModified="{Date}2026-10-15T22:37:06.307-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Goto Initiator"
+                        sling:resourceType="cq/workflow/components/model/goto">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                            PROCESS_AUTO_ADVANCE="false"
+                            script="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByFSBusinessAnalystReviewers&quot;);   &#xd;&#xa;&#x9;log.info(&quot;action Taken By FS Business Analyst Reviewers:&quot; + action);&#xd;&#xa;    if ((action == &quot;Reject&quot;)) {        &#xd;&#xa;        return true;&#xd;&#xa;    }&#xd;&#xa;    else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}"
+                            TARGET_NODE_PATH="/conf/global/settings/workflow/models/doa-finance-access-request-form/jcr:content/flow/set_variable_copy_co"/>
+                    </goto>
+                </_x0031_>
+                <_x0032_
+                    jcr:primaryType="nt:unstructured"
+                    sling:resourceType="cq/flow/components/parsys">
+                    <noopprocess
+                        jcr:created="{Date}2021-11-19T02:25:48.961-08:00"
+                        jcr:createdBy="admin"
+                        jcr:description="A no operation process"
+                        jcr:lastModified="{Date}2021-11-19T02:25:48.961-08:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="No Operation"
+                        sling:resourceType="cq/workflow/components/workflow/noopprocess">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="/libs/workflow/scripts/noop.ecma"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </noopprocess>
+                </_x0032_>
+            </or_1168553650_copy_c>
             <process_copy_copy_co_2007450773
                 jcr:created="{Date}2020-11-05T01:29:52.128-08:00"
                 jcr:createdBy="admin"
@@ -3296,6 +3437,40 @@
                     PROCESS_AUTO_ADVANCE="true"
                     WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
             </aftodorstep_copy_cop>
+            <sendemail_202606422
+                jcr:created="{Date}2026-08-26T07:25:46.510-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2026-08-26T07:33:38.690-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Final Approve Email"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    attachmentFileNameType="Literal"
+                    attachmentName="Finance_DOA_Access_Request_Form.pdf"
+                    attachmentPathHiddenField="FOLDER_PAYLOAD:Finance_DOA_Access_Request_Form.pdf"
+                    bccAddressType="[Variable,Variable]"
+                    bccAddressValue="[BCCEmailAddress,BCCEmailAddress2]"
+                    ccAddressType="Variable"
+                    ccAddressValue="RequestorEmail"
+                    emailSubject="FinalEmailSubject"
+                    fromAddressType="Variable"
+                    fromAddressValue="FromEmailAddress"
+                    hiddenCheckbox="[false,false,false]"
+                    hiddenIsFormsAsset="[false,false,false]"
+                    Key="[FName,LName,formId]"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Variable"
+                    templatemetadatatype="[Variable,Variable,Variable]"
+                    templatePath="/etc/notification/email/csuf/DOA_Finance_System_Access_Request/DOA_FS_Acknowledgement.txt"
+                    toAddressType="Variable"
+                    toAddressValue="EmployeeEmail"
+                    urlPath="[,,]"
+                    Value="[FName,LName,FormID]"/>
+            </sendemail_202606422>
             <process_copy
                 jcr:created="{Date}2023-05-18T05:30:56.965-07:00"
                 jcr:createdBy="admin"
@@ -3338,7 +3513,7 @@
             <BCCEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="csuf@fullerton.edu"
                 name="BCCEmailAddress"
                 type="java.lang.String"/>
             <ManagerUserID
@@ -3409,7 +3584,7 @@
             <BusinessAnalystEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="jcroom@FULLERTON.EDU"
+                defaultValue="FSARFDOAAnalyst@fullerton.edu"
                 name="BusinessAnalystEmail"
                 type="java.lang.String"/>
             <FromEmailAddress
@@ -3421,7 +3596,7 @@
             <BudgetOfficeEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="jcroom@FULLERTON.EDU"
+                defaultValue="DL-DOA-BudgetOffice@fullerton.edu"
                 name="BudgetOfficeEmail"
                 type="java.lang.String"/>
             <RequestorEmail
@@ -3453,7 +3628,7 @@
             <SecurityAdminEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="jcroom@FULLERTON.EDU"
+                defaultValue="HRARFSecurityAdmin@FULLERTON.EDU"
                 name="SecurityAdminEmail"
                 type="java.lang.String"/>
             <InactiveFlag
@@ -3500,13 +3675,13 @@
             <BCCEmailAddress2
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="cmssecurity@fullerton.edu"
                 name="BCCEmailAddress2"
                 type="java.lang.String"/>
             <FSBusinessAnalystEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="jcroom@FULLERTON.EDU"
+                defaultValue="FSARFDOAAnalyst@fullerton.edu"
                 name="FSBusinessAnalystEmail"
                 type="java.lang.String"/>
         </variables>

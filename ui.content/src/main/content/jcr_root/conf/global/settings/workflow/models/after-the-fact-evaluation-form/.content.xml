@@ -28,7 +28,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process>
@@ -42,7 +42,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AfterTheFactEvaluationDB"
+                    PROCESS="com.csuf.cloud.core.database.AfterTheFactEvaluationDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1326947626>
             <set_variable
@@ -87,7 +87,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/AfterTheFact/StageIndicator,ToFaculty"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1211594808>
@@ -130,7 +130,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AfterTheFactEvaluationWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.AfterTheFactEvaluationWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_535614639>
@@ -152,7 +152,7 @@
                     DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
                     DUEDATE_VALUE="[,]"
-                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.AfterTheFactEvaluationParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.AfterTheFactEvaluationParticipantChooser]"
+                    DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.AfterTheFactEvaluationParticipantChooser,com.csuf.cloud.core.participantchooser.AfterTheFactEvaluationParticipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -198,7 +198,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AfterTheFactEvaluationWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.AfterTheFactEvaluationWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_884163058>
@@ -212,7 +212,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AfterTheFactEvaluationDB"
+                    PROCESS="com.csuf.cloud.core.database.AfterTheFactEvaluationDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1102442037>
             <set_variable_1850704184
@@ -241,7 +241,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/AfterTheFact/StageIndicator,ToChair"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_2095110289>
@@ -284,7 +284,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AfterTheFactEvaluationWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.AfterTheFactEvaluationWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_70162504>
@@ -306,7 +306,7 @@
                     DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
                     DUEDATE_VALUE="[,]"
-                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.AfterTheFactEvaluationParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.AfterTheFactEvaluationParticipantChooser]"
+                    DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.AfterTheFactEvaluationParticipantChooser,com.csuf.cloud.core.participantchooser.AfterTheFactEvaluationParticipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -352,7 +352,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AfterTheFactEvaluationWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.AfterTheFactEvaluationWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1793497974>
@@ -366,7 +366,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AfterTheFactEvaluationDB"
+                    PROCESS="com.csuf.cloud.core.database.AfterTheFactEvaluationDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_954536599>
             <or
@@ -468,7 +468,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.AfterTheFactEvaluationDORFilenet"
+                    PROCESS="com.csuf.cloud.core.onbase.AfterTheFactEvaluationDORFilenet"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_131959190>
             <sendemail_1014446312
@@ -509,7 +509,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="End of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_113014716>

@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2024-07-02T22:51:11.034-07:00"
+        cq:lastModified="{Date}2023-02-16T21:42:35.673-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-07-02T22:51:13.066-07:00"
+        cq:lastReplicated="{Date}2023-02-16T21:42:37.694-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -28,7 +28,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c>
@@ -51,14 +51,14 @@
             <process_copy_copy_co_957923965
                 jcr:created="{Date}2022-03-08T03:01:48.795-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2022-06-22T02:58:29.963-07:00"
+                jcr:lastModified="{Date}2023-02-12T21:14:28.598-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set EvalFlag to True"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/FacultyAssignedTimeAgreement/EvalFlag,True"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co_957923965>
@@ -105,31 +105,15 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/FacultyAssignedTimeAgreement/StageIndicator,ToEvalInitiator"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_copy_co_1208215078>
-                    <set_variable
-                        jcr:created="{Date}2022-08-02T23:54:26.103-07:00"
-                        jcr:createdBy="admin"
-                        jcr:description="Set value of variables"
-                        jcr:lastModified="{Date}2024-07-02T22:47:01.153-07:00"
-                        jcr:lastModifiedBy="admin"
-                        jcr:primaryType="nt:unstructured"
-                        jcr:title="Hardcoded Emails"
-                        sling:resourceType="cq/workflow/components/model/set_variable"
-                        defaultValue="[shreyas.manjunatha@thoughtfocus.com,shreyas.manjunatha@thoughtfocus.com]">
-                        <metaData
-                            jcr:primaryType="nt:unstructured"
-                            PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                            PROCESS_AUTO_ADVANCE="true"
-                            variableMappings="[{&quot;variableName&quot;:&quot;InitiatorEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;}]"/>
-                    </set_variable>
                     <sendemail_copy_copy__123680246
                         jcr:created="{Date}2022-03-08T03:08:29.174-08:00"
                         jcr:createdBy="admin"
                         jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                        jcr:lastModified="{Date}2023-01-31T23:18:03.069-08:00"
+                        jcr:lastModified="{Date}2023-02-06T23:19:02.342-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Send Email to Initiator"
@@ -164,7 +148,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                            PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_99162941_cop>
                     <process_839925971_co
@@ -177,7 +161,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                            PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                             PROCESS_ARGS="Before Assign Task"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_839925971_co>
@@ -185,7 +169,7 @@
                         jcr:created="{Date}2022-03-08T01:02:21.189-08:00"
                         jcr:createdBy="admin"
                         jcr:description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
-                        jcr:lastModified="{Date}2022-09-01T23:00:43.890-07:00"
+                        jcr:lastModified="{Date}2022-08-25T22:56:19.357-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Initiator Review"
@@ -199,7 +183,7 @@
                             DELEGATE_TO="workflow-users"
                             DUEDATE_UNIT="OFF"
                             DUEDATE_VALUE="[,]"
-                            DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
+                            DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
                             FORM_RESOLUTION="PATH"
                             FORM_TYPE="AF"
                             HISTORY_DOR="READONLY_AF"
@@ -246,7 +230,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                            PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                             PROCESS_ARGS="After Assign Task"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_839925971_co_2145428964>
@@ -260,7 +244,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                            PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_99162941_cop_1472364771>
                 </_x0031_>
@@ -284,10 +268,10 @@
                 </_x0032_>
             </or_copy>
             <noopprocess
-                jcr:created="{Date}2023-02-16T00:41:18.472-08:00"
+                jcr:created="{Date}2023-02-16T21:40:46.559-08:00"
                 jcr:createdBy="admin"
                 jcr:description="A no operation process"
-                jcr:lastModified="{Date}2023-02-16T00:41:18.472-08:00"
+                jcr:lastModified="{Date}2023-02-16T21:40:46.559-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="No Operation"
@@ -323,31 +307,15 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/FacultyAssignedTimeAgreement/StageIndicator,ToEvalFaculty"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co>
-            <set_variable
-                jcr:created="{Date}2022-08-02T23:55:54.156-07:00"
-                jcr:createdBy="admin"
-                jcr:description="Set value of variables"
-                jcr:lastModified="{Date}2024-07-02T22:51:10.977-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Hardcoded Email"
-                sling:resourceType="cq/workflow/components/model/set_variable"
-                defaultValue="[shreyas.manjunatha@thoughtfocus.com,shreyas.manjunatha@thoughtfocus.com]">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                    PROCESS_AUTO_ADVANCE="true"
-                    variableMappings="[{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;ChairDeptEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;}]"/>
-            </set_variable>
             <sendemail_copy_copy__692252366
                 jcr:created="{Date}2022-03-08T03:08:29.174-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2023-01-31T23:18:38.693-08:00"
+                jcr:lastModified="{Date}2023-02-06T23:19:59.821-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Faculty"
@@ -382,7 +350,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                    PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_99162941_cop>
             <process_839925971_co
@@ -395,7 +363,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_839925971_co>
@@ -403,7 +371,7 @@
                 jcr:created="{Date}2022-03-08T01:02:21.189-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
-                jcr:lastModified="{Date}2022-09-01T23:00:56.872-07:00"
+                jcr:lastModified="{Date}2022-08-25T22:56:34.251-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Faculty Review"
@@ -417,7 +385,7 @@
                     DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
                     DUEDATE_VALUE="[,]"
-                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
+                    DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -464,7 +432,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_839925971_co_912739993>
@@ -478,7 +446,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                    PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_99162941_cop_965222102>
             <set_variable_copy_co
@@ -497,22 +465,6 @@
                     PROCESS_AUTO_ADVANCE="true"
                     variableMappings="[{&quot;variableName&quot;:&quot;formSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;EmailSubject&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/EmailSubject&quot;},{&quot;variableName&quot;:&quot;FacultyName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/Faculty2PrintName&quot;},{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/FacultyEmail&quot;},{&quot;variableName&quot;:&quot;ChairDeptName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/Chair1PrintName&quot;},{&quot;variableName&quot;:&quot;ChairDeptEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/ChairEmail&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToEvalChair&quot;},{&quot;variableName&quot;:&quot;ChairUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/ChairUserID&quot;},{&quot;variableName&quot;:&quot;FacultyUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/FacultyUserID&quot;},{&quot;variableName&quot;:&quot;AdditionalReviewerName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/AdditionalReviewerName&quot;},{&quot;variableName&quot;:&quot;AdditionalReviewerEmailId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/AdditionalReviewerEmailId&quot;},{&quot;variableName&quot;:&quot;AdditionalReviewerUserId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/AdditionalReviewerUserId&quot;}]"/>
             </set_variable_copy_co>
-            <set_variable_copy
-                jcr:created="{Date}2022-08-02T23:55:54.156-07:00"
-                jcr:createdBy="admin"
-                jcr:description="Set value of variables"
-                jcr:lastModified="{Date}2024-07-02T22:49:53.634-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Hardcoded Email"
-                sling:resourceType="cq/workflow/components/model/set_variable"
-                defaultValue="[shreyas.manjunatha@thoughtfocus.com,shreyas.manjunatha@thoughtfocus.com,shreyas.manjunatha@thoughtfocus.com]">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                    PROCESS_AUTO_ADVANCE="true"
-                    variableMappings="[{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;ChairDeptEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;AdditionalReviewerEmailId&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;}]"/>
-            </set_variable_copy>
             <process_copy_copy
                 jcr:created="{Date}2022-03-08T03:01:48.795-08:00"
                 jcr:createdBy="admin"
@@ -523,7 +475,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/FacultyAssignedTimeAgreement/StageIndicator,ToEvalChair"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy>
@@ -531,7 +483,7 @@
                 jcr:created="{Date}2022-03-08T03:08:29.174-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2023-01-31T23:19:33.325-08:00"
+                jcr:lastModified="{Date}2023-02-06T23:20:54.764-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Chair Department"
@@ -566,7 +518,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                    PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_99162941_cop_1177115599>
             <process_839925971_co_922111784
@@ -579,7 +531,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_839925971_co_922111784>
@@ -587,7 +539,7 @@
                 jcr:created="{Date}2022-03-08T01:02:21.189-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
-                jcr:lastModified="{Date}2023-02-16T00:35:42.939-08:00"
+                jcr:lastModified="{Date}2023-02-16T21:37:42.653-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Chair Review"
@@ -601,7 +553,7 @@
                     DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
                     DUEDATE_VALUE="[,]"
-                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
+                    DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -649,7 +601,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_839925971_co_1548313902>
@@ -663,13 +615,13 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                    PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_99162941_cop_1760703664>
-            <or_1931565163
-                jcr:created="{Date}2023-02-16T00:26:47.861-08:00"
+            <or_1932176907
+                jcr:created="{Date}2023-02-16T21:36:18.487-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2023-02-16T00:38:12.454-08:00"
+                jcr:lastModified="{Date}2023-02-16T21:39:29.987-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 sling:resourceType="cq/workflow/components/model/or"
@@ -684,10 +636,10 @@
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="cq/flow/components/parsys">
                     <noopprocess
-                        jcr:created="{Date}2023-02-16T00:28:34.554-08:00"
+                        jcr:created="{Date}2023-02-16T21:36:57.951-08:00"
                         jcr:createdBy="admin"
                         jcr:description="A no operation process"
-                        jcr:lastModified="{Date}2023-02-16T00:28:34.554-08:00"
+                        jcr:lastModified="{Date}2023-02-16T21:36:57.951-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="No Operation"
@@ -702,10 +654,10 @@
                     jcr:primaryType="nt:unstructured"
                     sling:resourceType="cq/flow/components/parsys">
                     <goto
-                        jcr:created="{Date}2023-02-16T00:28:40.532-08:00"
+                        jcr:created="{Date}2023-02-16T21:37:15.993-08:00"
                         jcr:createdBy="admin"
                         jcr:description="Goto Step"
-                        jcr:lastModified="{Date}2023-02-16T00:43:20.050-08:00"
+                        jcr:lastModified="{Date}2023-02-16T21:41:45.063-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Goto Step after Chair Rejection"
@@ -718,7 +670,7 @@
                             TARGET_NODE_PATH="/conf/global/settings/workflow/models/after-the-fact-evaluation/jcr:content/flow/noopprocess"/>
                     </goto>
                 </_x0032_>
-            </or_1931565163>
+            </or_1932176907>
             <or
                 jcr:created="{Date}2022-08-22T03:07:05.047-07:00"
                 jcr:createdBy="admin"
@@ -762,31 +714,15 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/FacultyAssignedTimeAgreement/StageIndicator,ToEvalAdditionalReviewer"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process>
-                    <set_variable_875867287
-                        jcr:created="{Date}2022-08-24T21:14:35.333-07:00"
-                        jcr:createdBy="admin"
-                        jcr:description="Set value of variables"
-                        jcr:lastModified="{Date}2024-07-02T22:49:00.257-07:00"
-                        jcr:lastModifiedBy="admin"
-                        jcr:primaryType="nt:unstructured"
-                        jcr:title="Hardcoded Email before Alternate Reviewer Step"
-                        sling:resourceType="cq/workflow/components/model/set_variable"
-                        defaultValue="shreyas.manjunatha@thoughtfocus.com">
-                        <metaData
-                            jcr:primaryType="nt:unstructured"
-                            PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                            PROCESS_AUTO_ADVANCE="true"
-                            variableMappings="\{&quot;variableName&quot;:&quot;AdditionalReviewerEmailId&quot;,&quot;mappingType&quot;:&quot;LITERAL&quot;,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;}"/>
-                    </set_variable_875867287>
                     <sendemail
                         jcr:created="{Date}2022-08-22T03:08:45.178-07:00"
                         jcr:createdBy="admin"
                         jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                        jcr:lastModified="{Date}2023-01-31T23:20:07.184-08:00"
+                        jcr:lastModified="{Date}2023-02-06T23:21:36.550-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Send Email to Additional Reviewer"
@@ -821,7 +757,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                            PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                             PROCESS_ARGS="Before Assign Task"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_205272775>
@@ -829,7 +765,7 @@
                         jcr:created="{Date}2022-08-22T03:08:53.708-07:00"
                         jcr:createdBy="admin"
                         jcr:description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
-                        jcr:lastModified="{Date}2023-02-16T00:36:27.827-08:00"
+                        jcr:lastModified="{Date}2023-02-16T21:38:22.148-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Alternate Approver Review"
@@ -843,7 +779,7 @@
                             DELEGATE_TO="workflow-users"
                             DUEDATE_UNIT="OFF"
                             DUEDATE_VALUE="[,]"
-                            DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
+                            DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
                             FORM_RESOLUTION="PATH"
                             FORM_TYPE="AF"
                             HISTORY_DOR="READONLY_AF"
@@ -890,7 +826,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                            PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                             PROCESS_ARGS="After Assign Task"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_713321737>
@@ -904,13 +840,13 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                            PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_732332426>
                     <or
-                        jcr:created="{Date}2023-02-16T00:27:36.399-08:00"
+                        jcr:created="{Date}2023-02-16T21:36:33.269-08:00"
                         jcr:createdBy="admin"
-                        jcr:lastModified="{Date}2023-02-16T00:39:55.639-08:00"
+                        jcr:lastModified="{Date}2023-02-16T21:40:23.746-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         sling:resourceType="cq/workflow/components/model/or"
@@ -925,10 +861,10 @@
                             jcr:primaryType="nt:unstructured"
                             sling:resourceType="cq/flow/components/parsys">
                             <noopprocess
-                                jcr:created="{Date}2023-02-16T00:28:53.685-08:00"
+                                jcr:created="{Date}2023-02-16T21:37:04.579-08:00"
                                 jcr:createdBy="admin"
                                 jcr:description="A no operation process"
-                                jcr:lastModified="{Date}2023-02-16T00:28:53.685-08:00"
+                                jcr:lastModified="{Date}2023-02-16T21:37:04.579-08:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="No Operation"
@@ -943,13 +879,13 @@
                             jcr:primaryType="nt:unstructured"
                             sling:resourceType="cq/flow/components/parsys">
                             <goto
-                                jcr:created="{Date}2023-02-16T00:29:00.238-08:00"
+                                jcr:created="{Date}2023-02-16T21:37:10.145-08:00"
                                 jcr:createdBy="admin"
                                 jcr:description="Goto Step"
-                                jcr:lastModified="{Date}2023-02-16T00:44:15.298-08:00"
+                                jcr:lastModified="{Date}2023-02-16T21:42:35.649-08:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
-                                jcr:title="Goto Step"
+                                jcr:title="Goto Step after Alternate Approver Rejection"
                                 sling:resourceType="cq/workflow/components/model/goto">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
@@ -980,22 +916,6 @@
                     </noopprocess>
                 </_x0032_>
             </or>
-            <set_variable_1072041510
-                jcr:created="{Date}2022-08-23T06:12:02.000-07:00"
-                jcr:createdBy="admin"
-                jcr:description="Set value of variables"
-                jcr:lastModified="{Date}2024-07-02T22:48:26.830-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Hardcoded Email"
-                sling:resourceType="cq/workflow/components/model/set_variable"
-                defaultValue="[shreyas.manjunatha@thoughtfocus.com,shreyas.manjunatha@thoughtfocus.com,shreyas.manjunatha@thoughtfocus.com]">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                    PROCESS_AUTO_ADVANCE="true"
-                    variableMappings="[{&quot;variableName&quot;:&quot;InitiatorEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;ChairDeptEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;}]"/>
-            </set_variable_1072041510>
             <aftodorstep_copy_cop
                 jcr:created="{Date}2021-11-24T02:54:44.253-08:00"
                 jcr:createdBy="admin"
@@ -1021,7 +941,7 @@
                 jcr:created="{Date}2022-08-23T01:53:05.849-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2023-01-31T23:20:45.216-08:00"
+                jcr:lastModified="{Date}2023-02-06T23:21:56.038-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Final Email to Initiator"
@@ -1033,7 +953,8 @@
                     attachmentPathHiddenField="FOLDER_PAYLOAD:Faculty_Assigned_Time_Agreement.pdf"
                     bccAddressType="Variable"
                     bccAddressValue="BCCEmailAddress"
-                    ccAddressType="Literal"
+                    ccAddressType="Variable"
+                    ccAddressValue="ChairDeptEmail"
                     emailSubject="EmailSubject"
                     fromAddressType="Variable"
                     fromAddressValue="SenderEmail"
@@ -1041,8 +962,8 @@
                     PROCESS_AUTO_ADVANCE="true"
                     subjectType="Variable"
                     templatePath="/etc/notification/email/csuf/Faculty_Reassigned_Time_After_The_Fact/Faculty_Reassigned_Time_After_The_Fact_Initiator_Final.txt"
-                    toAddressType="[Variable,Variable,Variable]"
-                    toAddressValue="[InitiatorEmail,FacultyEmail,ChairDeptEmail]"/>
+                    toAddressType="[Variable,Variable]"
+                    toAddressValue="[InitiatorEmail,FacultyEmail]"/>
             </sendemail_copy>
             <process
                 jcr:created="{Date}2022-08-23T23:08:07.241-07:00"
@@ -1054,7 +975,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.FacultyAssignedTimeAgreementDORFilenet"
+                    PROCESS="com.csuf.cloud.core.onbase.FacultyAssignedTimeAgreementDORFilenet"
                     PROCESS_ARGS="FATAAF"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process>
@@ -1068,7 +989,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="End of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c_742043608>
@@ -1112,13 +1033,13 @@
             <BCCEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="shreyas.manjunatha@thoughtfocus.com"
+                defaultValue="csuf@fullerton.edu"
                 name="BCCEmailAddress"
                 type="java.lang.String"/>
             <SenderEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="academichr@fullerton.edu"
+                defaultValue="csuf@fullerton.edu"
                 name="SenderEmail"
                 type="java.lang.String"/>
             <ChairUserID

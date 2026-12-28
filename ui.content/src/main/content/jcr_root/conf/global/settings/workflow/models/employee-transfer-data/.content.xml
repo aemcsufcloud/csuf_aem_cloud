@@ -3,17 +3,17 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2024-03-18T00:36:27.473-07:00"
+        cq:lastModified="{Date}2020-09-18T04:04:10.083-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-03-18T00:36:29.235-07:00"
-        cq:lastReplicatedBy="replication-service"
+        cq:lastReplicated="{Date}2021-05-10T05:24:28.459-07:00"
+        cq:lastReplicatedBy="admin"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
         jcr:isCheckedOut="{Boolean}true"
         jcr:mixinTypes="[mix:versionable]"
         jcr:primaryType="cq:PageContent"
         jcr:title="Employee Transfer Data"
-        jcr:uuid="5e64e621-d437-466b-9674-06fdd4c01e0b"
+        jcr:uuid="33a73204-a11b-420d-b53c-27aa3591c31f"
         sling:resourceType="cq/workflow/components/pages/model">
         <flow
             jcr:primaryType="nt:unstructured"
@@ -51,19 +51,6 @@
                     PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUFEmpTransferDataFilenet"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_476620955>
-            <process_476620955_co
-                jcr:created="{Date}2020-09-18T03:59:08.356-07:00"
-                jcr:createdBy="admin"
-                jcr:lastModified="{Date}2024-03-18T00:36:27.455-07:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Save DOR in Onbase"
-                sling:resourceType="cq/workflow/components/model/process">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.onbase.EmpTransferDataOnbase"
-                    PROCESS_AUTO_ADVANCE="true"/>
-            </process_476620955_co>
             <process
                 jcr:created="{Date}2020-09-17T23:47:12.044-07:00"
                 jcr:createdBy="admin"

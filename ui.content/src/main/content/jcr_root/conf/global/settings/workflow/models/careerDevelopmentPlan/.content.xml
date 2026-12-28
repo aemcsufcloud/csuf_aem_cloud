@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2026-02-23T04:09:50.392-08:00"
+        cq:lastModified="{Date}2025-02-27T02:02:39.641-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-02-23T04:10:05.691-08:00"
+        cq:lastReplicated="{Date}2025-02-27T02:02:42.019-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -35,7 +35,7 @@
             <process_copy
                 jcr:created="{Date}2020-07-31T03:15:52.666-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-02-23T04:09:06.505-08:00"
+                jcr:lastModified="{Date}2024-07-18T21:16:57.093-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set Metadata(emails)"
@@ -43,7 +43,7 @@
                 <metaData
                     jcr:primaryType="nt:unstructured"
                     PROCESS="com.thoughtfocus.aem.csu.core.workflow.SetMetadataValue"
-                    PROCESS_ARGS="HREmail=yjayaram@fullerton.edu,BCCEmail=yjayaram@fullerton.edu,FromEmail=DL-FeeWaiver@fullerton.edu"
+                    PROCESS_ARGS="HREmail=DL-FeeWaiver@fullerton.edu,BCCEmail=csuf@fullerton.edu,FromEmail=DL-FeeWaiver@fullerton.edu"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy>
             <process_667600248_co
@@ -64,7 +64,7 @@
                 jcr:created="{Date}2020-07-16T04:12:29.265-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2026-02-23T04:09:17.555-08:00"
+                jcr:lastModified="{Date}2024-07-18T21:41:35.494-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Employee"
@@ -85,8 +85,8 @@
                     subjectType="Metadata"
                     templatemetadatatype="[Metadata,Metadata]"
                     templatePath="/etc/notification/email/csuf/Career_Development_Plan_Templates/Career_Development_Plan_Emp.txt"
-                    toAddressType="Variable"
-                    toAddressValue="TestEmail"
+                    toAddressType="Metadata"
+                    toAddressValue="EmpEmail"
                     urlPath="[,]"
                     Value="[StaffFirstName,StaffLastName]"/>
             </sendemail_740252842__985073205>
@@ -122,7 +122,7 @@
                 jcr:created="{Date}2020-07-16T04:12:29.265-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2026-02-23T04:09:28.110-08:00"
+                jcr:lastModified="{Date}2021-04-09T00:40:56.674-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Manager"
@@ -143,8 +143,8 @@
                     subjectType="Metadata"
                     templatemetadatatype="[Metadata,Metadata,Metadata]"
                     templatePath="/etc/notification/email/csuf/Career_Development_Plan_Templates/Career_Development_Plan_Manager.txt"
-                    toAddressType="Variable"
-                    toAddressValue="TestEmail"
+                    toAddressType="Metadata"
+                    toAddressValue="managerEmailId"
                     urlPath="[,,]"
                     Value="[ManagerName,StaffFirstName,StaffLastName]"/>
             </sendemail_740252842_>
@@ -447,7 +447,7 @@
                 jcr:created="{Date}2020-07-29T06:06:12.453-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2026-02-23T04:09:50.384-08:00"
+                jcr:lastModified="{Date}2021-04-09T00:40:02.708-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Employee"
@@ -473,19 +473,11 @@
                     subjectType="Metadata"
                     templatemetadatatype="[Metadata,Metadata]"
                     templatePath="/etc/notification/email/csuf/Career_Development_Plan_Templates/Career_Development_Plan.txt"
-                    toAddressType="Variable"
-                    toAddressValue="TestEmail"
+                    toAddressType="Metadata"
+                    toAddressValue="EmpEmail"
                     urlPath="[,]"
                     Value="[StaffFirstName,StaffLastName]"/>
             </sendemail_copy_copy__112292856>
         </flow>
-        <variables jcr:primaryType="nt:unstructured">
-            <TestEmail
-                jcr:primaryType="nt:unstructured"
-                additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
-                name="TestEmail"
-                type="java.lang.String"/>
-        </variables>
     </jcr:content>
 </jcr:root>

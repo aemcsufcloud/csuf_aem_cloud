@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2025-12-26T02:53:35.684-08:00"
+        cq:lastModified="{Date}2026-08-26T22:50:33.507-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2025-12-26T02:54:04.897-08:00"
+        cq:lastReplicated="{Date}2026-08-26T22:50:36.137-07:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -103,7 +103,7 @@
                 jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2025-12-24T04:14:06.448-08:00"
+                jcr:lastModified="{Date}2025-12-18T23:08:19.064-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email To Dept Chair"
@@ -322,7 +322,7 @@
                         jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                         jcr:createdBy="admin"
                         jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                        jcr:lastModified="{Date}2025-12-24T04:14:52.510-08:00"
+                        jcr:lastModified="{Date}2025-12-18T23:07:45.357-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Send Final Deny Email To Student"
@@ -388,7 +388,7 @@
                 jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2025-12-24T04:15:25.914-08:00"
+                jcr:lastModified="{Date}2025-12-18T23:07:08.343-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email To Instructor"
@@ -557,7 +557,7 @@
                 jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2025-12-24T04:16:03.703-08:00"
+                jcr:lastModified="{Date}2025-12-18T23:06:29.446-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email To Records"
@@ -575,7 +575,7 @@
                     subjectType="Variable"
                     templatePath="/etc/notification/email/csuf/Challenge_by_Examination/Records_Review.txt"
                     toAddressType="Variable"
-                    toAddressValue="BCCEmailAddress"/>
+                    toAddressValue="RecordsEmailID"/>
             </sendemail_copy_copy__2052883107>
             <process_copy_copy_co_960349877
                 jcr:created="{Date}2024-07-24T23:52:19.580-07:00"
@@ -622,7 +622,7 @@
             <afparticipantstep_18_1809571088
                 jcr:created="{Date}2019-05-21T05:28:15.340-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2025-10-29T06:09:35.959-07:00"
+                jcr:lastModified="{Date}2025-12-25T23:13:49.112-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Records Review"
@@ -633,7 +633,7 @@
                     ALLOW_OUT_OF_OFFICE="false"
                     allowExplicitSharing="false"
                     allowInboxSharing="false"
-                    DELEGATE_TO="workflow-users"
+                    DELEGATE_TO="assignee"
                     DUEDATE_UNIT="OFF"
                     DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.CourseWithdrawalParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.CourseWithdrawalParticipantChooser]"
                     FORM_RESOLUTION="PATH"
@@ -650,7 +650,7 @@
                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
                     OUTPUT_STEP_COMBINED_ATTACHMENTS="FOLDER_PAYLOAD:StaffTaskAttachments"
-                    PARTICIPANT="workflow-users"
+                    PARTICIPANT="Records-Office-Reviewers"
                     PARTICIPANTS="[p8tstadmin,cmstraining21,admin]"
                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                     PROCESS_AUTO_ADVANCE="false"
@@ -761,7 +761,7 @@
                         jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                         jcr:createdBy="admin"
                         jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                        jcr:lastModified="{Date}2025-12-24T04:16:25.244-08:00"
+                        jcr:lastModified="{Date}2025-12-18T23:05:43.691-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Send Final Approval Email To Student"
@@ -818,7 +818,7 @@
                         jcr:created="{Date}2019-05-24T05:14:48.252-07:00"
                         jcr:createdBy="admin"
                         jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                        jcr:lastModified="{Date}2025-12-24T04:16:40.732-08:00"
+                        jcr:lastModified="{Date}2025-12-18T23:06:05.213-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Send Final Deny Email To Student"
@@ -851,7 +851,7 @@
             <process_179694997_co
                 jcr:created="{Date}2024-12-10T02:34:16.823-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2025-12-26T02:53:35.629-08:00"
+                jcr:lastModified="{Date}2026-01-04T21:15:05.080-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="OnBase Save"
@@ -902,7 +902,7 @@
             <BCCEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
+                defaultValue="csuf@fullerton.edu"
                 name="BCCEmailAddress"
                 type="java.lang.String"/>
             <InitiatorUserId
@@ -989,6 +989,12 @@
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
                 name="InstructorLname"
+                type="java.lang.String"/>
+            <RecordsEmailID
+                jcr:primaryType="nt:unstructured"
+                additionalProperties="\{}"
+                defaultValue="arscworkflow@fullerton.edu"
+                name="RecordsEmailID"
                 type="java.lang.String"/>
         </variables>
     </jcr:content>

@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2024-10-01T04:28:49.299-07:00"
+        cq:lastModified="{Date}2021-11-15T10:14:34.527-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-10-01T04:29:26.093-07:00"
+        cq:lastReplicated="{Date}2021-11-15T10:14:36.575-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -49,7 +49,7 @@
             <process_769047288_co
                 jcr:created="{Date}2020-02-26T00:06:57.544-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2024-06-13T03:21:40.853-07:00"
+                jcr:lastModified="{Date}2021-05-20T23:38:01.210-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set Metadata Value(Emails)"
@@ -57,7 +57,7 @@
                 <metaData
                     jcr:primaryType="nt:unstructured"
                     PROCESS="com.aem.web.models.workflow.SetMetadataValue"
-                    PROCESS_ARGS="doaFromEmail=payroll@fullerton.edu,doaBCCEmail=soumya.ravindra@thoughtfocus.com"
+                    PROCESS_ARGS="doaFromEmail=payroll@fullerton.edu,doaBCCEmail=csuf@fullerton.edu,PayrollEmail=payroll@fullerton.edu"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_769047288_co>
             <or
@@ -108,7 +108,7 @@
                         jcr:created="{Date}2019-12-01T05:16:09.703-08:00"
                         jcr:createdBy="admin"
                         jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                        jcr:lastModified="{Date}2021-05-18T00:11:44.063-07:00"
+                        jcr:lastModified="{Date}2021-11-15T10:14:34.479-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Send Email"
@@ -1724,7 +1724,7 @@
                 jcr:created="{Date}2019-12-01T05:16:09.703-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2021-04-04T12:48:57.053-07:00"
+                jcr:lastModified="{Date}2021-05-20T23:30:55.898-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email"
@@ -1742,7 +1742,7 @@
                     subjectType="Metadata"
                     templatePath="/etc/notification/email/csuf/Delegation_of_authority_change_Email_Templates/Payroll_Email_Notification.txt"
                     toAddressType="Metadata"
-                    toAddressValue="doaBCCEmail"/>
+                    toAddressValue="PayrollEmail"/>
             </sendemail_copy_copy_>
             <process_1697703493_c
                 jcr:created="{Date}2020-07-14T06:06:39.470-07:00"
@@ -1865,10 +1865,10 @@
             <process_710062911
                 jcr:created="{Date}2021-05-18T03:06:08.272-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2024-10-01T04:28:49.275-07:00"
+                jcr:lastModified="{Date}2021-05-18T03:06:30.878-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
-                jcr:title="Filenet Save"
+                jcr:title="FileNet Save"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
@@ -1893,17 +1893,14 @@
                 jcr:created="{Date}2019-12-01T05:16:09.703-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2021-05-10T11:40:12.948-07:00"
+                jcr:lastModified="{Date}2021-05-20T23:31:26.690-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Final Email"
                 sling:resourceType="fd/workflow/components/email/sendemail">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    attachmentFileNameType="Literal"
-                    attachmentName="delegation_of_authority_change.pdf"
                     attachmentPath="delegation_of_authority_change.pdf"
-                    attachmentPathHiddenField="FOLDER_PAYLOAD:delegation_of_authority_change.pdf"
                     attachmentPathType="FOLDER_PAYLOAD"
                     bccAddressType="Metadata"
                     bccAddressValue="doaBCCEmail"

@@ -17,7 +17,7 @@
             type="java.lang.String"/>
         <BCCEmailAddress
             jcr:primaryType="nt:unstructured"
-            defaultValue="shreyas.manjunatha@thoughtfocus.com"
+            defaultValue="csuf@fullerton.edu"
             name="BCCEmailAddress"
             type="java.lang.String"/>
         <FacultyUserID
@@ -82,7 +82,7 @@
             type="java.lang.String"/>
         <SenderEmail
             jcr:primaryType="nt:unstructured"
-            defaultValue="academichr@fullerton.edu"
+            defaultValue="csuf@fullerton.edu"
             name="SenderEmail"
             type="java.lang.String"/>
         <AdditionalReviewerUserId
@@ -92,7 +92,7 @@
     </variables>
     <metaData
         cq:generatingPage="/conf/global/settings/workflow/models/after-the-fact-evaluation/jcr:content"
-        cq:lastModified="{Long}1719985891930"
+        cq:lastModified="{Long}1676612557002"
         cq:lastModifiedBy="admin"
         jcr:primaryType="nt:unstructured"/>
     <nodes jcr:primaryType="nt:unstructured">
@@ -108,7 +108,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                 PROCESS_ARGS="Start of the Workflow Instance"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node1>
@@ -129,7 +129,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/FacultyAssignedTimeAgreement/EvalFlag,True"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node3>
@@ -162,22 +162,11 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/FacultyAssignedTimeAgreement/StageIndicator,ToEvalInitiator"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node7>
         <node8
-            jcr:primaryType="cq:WorkflowNode"
-            description="Set value of variables"
-            title="Hardcoded Emails"
-            type="PROCESS">
-            <metaData
-                jcr:primaryType="nt:unstructured"
-                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                PROCESS_AUTO_ADVANCE="true"
-                variableMappings="[{&quot;variableName&quot;:&quot;InitiatorEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;}]"/>
-        </node8>
-        <node9
             jcr:primaryType="cq:WorkflowNode"
             description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
             title="Send Email to Initiator"
@@ -201,27 +190,27 @@
                 toAddressType="Variable"
                 toAddressValue="InitiatorEmail"
                 Value="InitiatorName"/>
-        </node9>
-        <node10
+        </node8>
+        <node9
             jcr:primaryType="cq:WorkflowNode"
             title="DB Save Before Initiator Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node10>
-        <node11
+        </node9>
+        <node10
             jcr:primaryType="cq:WorkflowNode"
             title="Workflow History Save Before Initiator Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                 PROCESS_ARGS="Before Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node11>
-        <node12
+        </node10>
+        <node11
             jcr:primaryType="cq:WorkflowNode"
             description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
             title="Initiator Review"
@@ -235,7 +224,7 @@
                 DELEGATE_TO="workflow-users"
                 DUEDATE_UNIT="OFF"
                 DUEDATE_VALUE="[,]"
-                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
+                DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
                 FORM_RESOLUTION="PATH"
                 FORM_TYPE="AF"
                 HISTORY_DOR="READONLY_AF"
@@ -271,24 +260,34 @@
                 USER_METADATA_RESOURCE="[,]"
                 WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                 workflowStage="[,]"/>
-        </node12>
-        <node13
+        </node11>
+        <node12
             jcr:primaryType="cq:WorkflowNode"
             title="Workflow History Save After Initiator Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                 PROCESS_ARGS="After Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node13>
-        <node14
+        </node12>
+        <node13
             jcr:primaryType="cq:WorkflowNode"
             title="DB Save After Initiator Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node14>
         <node15
@@ -303,16 +302,6 @@
         </node15>
         <node16
             jcr:primaryType="cq:WorkflowNode"
-            description="A no operation process"
-            title="No Operation"
-            type="PROCESS">
-            <metaData
-                jcr:primaryType="nt:unstructured"
-                PROCESS="/libs/workflow/scripts/noop.ecma"
-                PROCESS_AUTO_ADVANCE="true"/>
-        </node16>
-        <node17
-            jcr:primaryType="cq:WorkflowNode"
             description="Set value of variables"
             title="Set Variable for Faculty Review"
             type="PROCESS">
@@ -321,29 +310,18 @@
                 PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
                 PROCESS_AUTO_ADVANCE="true"
                 variableMappings="[{&quot;variableName&quot;:&quot;formSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToEvalFaculty&quot;},{&quot;variableName&quot;:&quot;EmailSubject&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/EmailSubject&quot;},{&quot;variableName&quot;:&quot;FacultyName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/FacultyName&quot;},{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/FacultyEmail&quot;},{&quot;variableName&quot;:&quot;FacultyUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/FacultyUserID&quot;},{&quot;variableName&quot;:&quot;InitiatorName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/InitiatorName&quot;},{&quot;variableName&quot;:&quot;InitiatorUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/InitiatorUserId&quot;},{&quot;variableName&quot;:&quot;InitiatorEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/InitiatorEmail&quot;}]"/>
-        </node17>
-        <node18
+        </node16>
+        <node17
             jcr:primaryType="cq:WorkflowNode"
             title="Set StageIndicator to ToEvalFaculty"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/FacultyAssignedTimeAgreement/StageIndicator,ToEvalFaculty"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node18>
-        <node19
-            jcr:primaryType="cq:WorkflowNode"
-            description="Set value of variables"
-            title="Hardcoded Email"
-            type="PROCESS">
-            <metaData
-                jcr:primaryType="nt:unstructured"
-                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                PROCESS_AUTO_ADVANCE="true"
-                variableMappings="[{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;ChairDeptEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;}]"/>
-        </node19>
-        <node20
+        </node17>
+        <node18
             jcr:primaryType="cq:WorkflowNode"
             description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
             title="Send Email to Faculty"
@@ -367,27 +345,27 @@
                 toAddressType="Variable"
                 toAddressValue="FacultyEmail"
                 Value="FacultyName"/>
-        </node20>
-        <node21
+        </node18>
+        <node19
             jcr:primaryType="cq:WorkflowNode"
             title="DB Save Before Faculty Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node21>
-        <node22
+        </node19>
+        <node20
             jcr:primaryType="cq:WorkflowNode"
             title="Workflow History Save Before Faculty Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                 PROCESS_ARGS="Before Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node22>
-        <node23
+        </node20>
+        <node21
             jcr:primaryType="cq:WorkflowNode"
             description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
             title="Faculty Review"
@@ -401,7 +379,7 @@
                 DELEGATE_TO="workflow-users"
                 DUEDATE_UNIT="OFF"
                 DUEDATE_VALUE="[,]"
-                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
+                DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
                 FORM_RESOLUTION="PATH"
                 FORM_TYPE="AF"
                 HISTORY_DOR="READONLY_AF"
@@ -437,27 +415,27 @@
                 USER_METADATA_RESOURCE="[,]"
                 WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                 workflowStage="[,]"/>
-        </node23>
-        <node24
+        </node21>
+        <node22
             jcr:primaryType="cq:WorkflowNode"
             title="Workflow History Save After Faculty Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                 PROCESS_ARGS="After Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node24>
-        <node25
+        </node22>
+        <node23
             jcr:primaryType="cq:WorkflowNode"
             title="DB Save After Faculty Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node25>
-        <node26
+        </node23>
+        <node24
             jcr:primaryType="cq:WorkflowNode"
             description="Set value of variables"
             title="Set Variable for Chair Department Review"
@@ -467,29 +445,18 @@
                 PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
                 PROCESS_AUTO_ADVANCE="true"
                 variableMappings="[{&quot;variableName&quot;:&quot;formSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;EmailSubject&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/EmailSubject&quot;},{&quot;variableName&quot;:&quot;FacultyName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/Faculty2PrintName&quot;},{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/FacultyEmail&quot;},{&quot;variableName&quot;:&quot;ChairDeptName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/Chair1PrintName&quot;},{&quot;variableName&quot;:&quot;ChairDeptEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/ChairEmail&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToEvalChair&quot;},{&quot;variableName&quot;:&quot;ChairUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/ChairUserID&quot;},{&quot;variableName&quot;:&quot;FacultyUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/FacultyUserID&quot;},{&quot;variableName&quot;:&quot;AdditionalReviewerName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/AdditionalReviewerName&quot;},{&quot;variableName&quot;:&quot;AdditionalReviewerEmailId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/AdditionalReviewerEmailId&quot;},{&quot;variableName&quot;:&quot;AdditionalReviewerUserId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/FacultyAssignedTimeAgreement/AdditionalReviewerUserId&quot;}]"/>
-        </node26>
-        <node27
-            jcr:primaryType="cq:WorkflowNode"
-            description="Set value of variables"
-            title="Hardcoded Email"
-            type="PROCESS">
-            <metaData
-                jcr:primaryType="nt:unstructured"
-                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                PROCESS_AUTO_ADVANCE="true"
-                variableMappings="[{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;ChairDeptEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;AdditionalReviewerEmailId&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;}]"/>
-        </node27>
-        <node28
+        </node24>
+        <node25
             jcr:primaryType="cq:WorkflowNode"
             title="Set StageIndicator to ToEvalChair"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/FacultyAssignedTimeAgreement/StageIndicator,ToEvalChair"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node28>
-        <node29
+        </node25>
+        <node26
             jcr:primaryType="cq:WorkflowNode"
             description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
             title="Send Email to Chair Department"
@@ -513,27 +480,27 @@
                 toAddressType="Variable"
                 toAddressValue="ChairDeptEmail"
                 Value="ChairDeptName"/>
-        </node29>
-        <node30
+        </node26>
+        <node27
             jcr:primaryType="cq:WorkflowNode"
             title="DB Save Before Chair Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node30>
-        <node31
+        </node27>
+        <node28
             jcr:primaryType="cq:WorkflowNode"
             title="Workflow History Save Before Chair Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                 PROCESS_ARGS="Before Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node31>
-        <node32
+        </node28>
+        <node29
             jcr:primaryType="cq:WorkflowNode"
             description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
             title="Chair Review"
@@ -547,7 +514,7 @@
                 DELEGATE_TO="workflow-users"
                 DUEDATE_UNIT="OFF"
                 DUEDATE_VALUE="[,]"
-                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
+                DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
                 FORM_RESOLUTION="PATH"
                 FORM_TYPE="AF"
                 HISTORY_DOR="READONLY_AF"
@@ -584,39 +551,39 @@
                 USER_METADATA_RESOURCE="[,]"
                 WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                 workflowStage="[,]"/>
-        </node32>
-        <node33
+        </node29>
+        <node30
             jcr:primaryType="cq:WorkflowNode"
             title="Workflow History Save After Chair Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                 PROCESS_ARGS="After Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node33>
-        <node34
+        </node30>
+        <node31
             jcr:primaryType="cq:WorkflowNode"
             title="DB Save After Chair Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node34>
-        <node35
+        </node31>
+        <node32
             jcr:primaryType="cq:WorkflowNode"
             title="OR_SPLIT"
             type="OR_SPLIT">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node35>
-        <node36
+        </node32>
+        <node33
             jcr:primaryType="cq:WorkflowNode"
             title="OR_JOIN"
             type="OR_JOIN">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node36>
-        <node37
+        </node33>
+        <node34
             jcr:primaryType="cq:WorkflowNode"
             description="A no operation process"
             title="No Operation"
@@ -625,8 +592,8 @@
                 jcr:primaryType="nt:unstructured"
                 PROCESS="/libs/workflow/scripts/noop.ecma"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node37>
-        <node38
+        </node34>
+        <node35
             jcr:primaryType="cq:WorkflowNode"
             description="Goto Step"
             title="Goto Step after Chair Rejection"
@@ -636,22 +603,22 @@
                 expression="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;sendBackFlag&quot;,&quot;displayName&quot;:&quot;sendBackFlag&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/sendBackFlag/&quot;,&quot;name&quot;:&quot;sendBackFlag&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_EMPTY&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
                 PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
                 PROCESS_AUTO_ADVANCE="false"
-                TARGET_NODE_ID="node16"
+                TARGET_NODE_ID="node15"
                 TARGET_NODE_PATH="/conf/global/settings/workflow/models/after-the-fact-evaluation/jcr:content/flow/noopprocess"/>
-        </node38>
-        <node39
+        </node35>
+        <node36
             jcr:primaryType="cq:WorkflowNode"
             title="OR_SPLIT"
             type="OR_SPLIT">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node39>
-        <node40
+        </node36>
+        <node37
             jcr:primaryType="cq:WorkflowNode"
             title="OR_JOIN"
             type="OR_JOIN">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node40>
-        <node41
+        </node37>
+        <node38
             jcr:primaryType="cq:WorkflowNode"
             description="Set value of variables"
             title="Set Variable for Additional Review"
@@ -661,29 +628,18 @@
                 PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
                 PROCESS_AUTO_ADVANCE="true"
                 variableMappings="\{&quot;variableName&quot;:&quot;StageIndicator&quot;,&quot;mappingType&quot;:&quot;LITERAL&quot;,&quot;mappingValue&quot;:&quot;ToEvalAdditionalReviewer&quot;}"/>
-        </node41>
-        <node42
+        </node38>
+        <node39
             jcr:primaryType="cq:WorkflowNode"
             title="Set Variable for Additional Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/FacultyAssignedTimeAgreement/StageIndicator,ToEvalAdditionalReviewer"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node42>
-        <node43
-            jcr:primaryType="cq:WorkflowNode"
-            description="Set value of variables"
-            title="Hardcoded Email before Alternate Reviewer Step"
-            type="PROCESS">
-            <metaData
-                jcr:primaryType="nt:unstructured"
-                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                PROCESS_AUTO_ADVANCE="true"
-                variableMappings="\{&quot;variableName&quot;:&quot;AdditionalReviewerEmailId&quot;,&quot;mappingType&quot;:&quot;LITERAL&quot;,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;}"/>
-        </node43>
-        <node44
+        </node39>
+        <node40
             jcr:primaryType="cq:WorkflowNode"
             description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
             title="Send Email to Additional Reviewer"
@@ -707,18 +663,18 @@
                 toAddressType="Variable"
                 toAddressValue="AdditionalReviewerEmailId"
                 Value="AdditionalReviewerName"/>
-        </node44>
-        <node45
+        </node40>
+        <node41
             jcr:primaryType="cq:WorkflowNode"
             title="Workflow History Save Before Additional Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                 PROCESS_ARGS="Before Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node45>
-        <node46
+        </node41>
+        <node42
             jcr:primaryType="cq:WorkflowNode"
             description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
             title="Alternate Approver Review"
@@ -732,7 +688,7 @@
                 DELEGATE_TO="workflow-users"
                 DUEDATE_UNIT="OFF"
                 DUEDATE_VALUE="[,]"
-                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
+                DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser,com.csuf.cloud.core.participantchooser.FacultyReassignedTimePartcipantChooser]"
                 FORM_RESOLUTION="PATH"
                 FORM_TYPE="AF"
                 HISTORY_DOR="READONLY_AF"
@@ -768,39 +724,39 @@
                 USER_METADATA_RESOURCE="[,]"
                 WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                 workflowStage="[,]"/>
-        </node46>
-        <node47
+        </node42>
+        <node43
             jcr:primaryType="cq:WorkflowNode"
             title="Workflow History Save After Additional Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementWFHistoryDB"
                 PROCESS_ARGS="After Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node47>
-        <node48
+        </node43>
+        <node44
             jcr:primaryType="cq:WorkflowNode"
             title="Saving Data into DB after additional Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.FacultyAssignedTimeAgreementDB"
+                PROCESS="com.csuf.cloud.core.database.FacultyAssignedTimeAgreementDB"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node48>
-        <node49
+        </node44>
+        <node45
             jcr:primaryType="cq:WorkflowNode"
             title="OR_SPLIT"
             type="OR_SPLIT">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node49>
-        <node50
+        </node45>
+        <node46
             jcr:primaryType="cq:WorkflowNode"
             title="OR_JOIN"
             type="OR_JOIN">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node50>
-        <node51
+        </node46>
+        <node47
             jcr:primaryType="cq:WorkflowNode"
             description="A no operation process"
             title="No Operation"
@@ -809,21 +765,21 @@
                 jcr:primaryType="nt:unstructured"
                 PROCESS="/libs/workflow/scripts/noop.ecma"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node51>
-        <node52
+        </node47>
+        <node48
             jcr:primaryType="cq:WorkflowNode"
             description="Goto Step"
-            title="Goto Step"
+            title="Goto Step after Alternate Approver Rejection"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
                 expression="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;sendBackFlag&quot;,&quot;displayName&quot;:&quot;sendBackFlag&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/sendBackFlag/&quot;,&quot;name&quot;:&quot;sendBackFlag&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_EMPTY&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
                 PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
                 PROCESS_AUTO_ADVANCE="false"
-                TARGET_NODE_ID="node16"
+                TARGET_NODE_ID="node15"
                 TARGET_NODE_PATH="/conf/global/settings/workflow/models/after-the-fact-evaluation/jcr:content/flow/noopprocess"/>
-        </node52>
-        <node53
+        </node48>
+        <node49
             jcr:primaryType="cq:WorkflowNode"
             description="A no operation process"
             title="No Operation"
@@ -832,19 +788,8 @@
                 jcr:primaryType="nt:unstructured"
                 PROCESS="/libs/workflow/scripts/noop.ecma"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node53>
-        <node54
-            jcr:primaryType="cq:WorkflowNode"
-            description="Set value of variables"
-            title="Hardcoded Email"
-            type="PROCESS">
-            <metaData
-                jcr:primaryType="nt:unstructured"
-                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
-                PROCESS_AUTO_ADVANCE="true"
-                variableMappings="[{&quot;variableName&quot;:&quot;InitiatorEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;FacultyEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;},{&quot;variableName&quot;:&quot;ChairDeptEmail&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;}]"/>
-        </node54>
-        <node55
+        </node49>
+        <node50
             jcr:primaryType="cq:WorkflowNode"
             description="Generate Document of Record"
             title="Generate Document of Record"
@@ -860,8 +805,8 @@
                 PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
                 PROCESS_AUTO_ADVANCE="true"
                 WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
-        </node55>
-        <node56
+        </node50>
+        <node51
             jcr:primaryType="cq:WorkflowNode"
             description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
             title="Send Final Email to Initiator"
@@ -873,7 +818,8 @@
                 attachmentPathHiddenField="FOLDER_PAYLOAD:Faculty_Assigned_Time_Agreement.pdf"
                 bccAddressType="Variable"
                 bccAddressValue="BCCEmailAddress"
-                ccAddressType="Literal"
+                ccAddressType="Variable"
+                ccAddressValue="ChairDeptEmail"
                 emailSubject="EmailSubject"
                 fromAddressType="Variable"
                 fromAddressValue="SenderEmail"
@@ -881,35 +827,35 @@
                 PROCESS_AUTO_ADVANCE="true"
                 subjectType="Variable"
                 templatePath="/etc/notification/email/csuf/Faculty_Reassigned_Time_After_The_Fact/Faculty_Reassigned_Time_After_The_Fact_Initiator_Final.txt"
-                toAddressType="[Variable,Variable,Variable]"
-                toAddressValue="[InitiatorEmail,FacultyEmail,ChairDeptEmail]"/>
-        </node56>
-        <node57
+                toAddressType="[Variable,Variable]"
+                toAddressValue="[InitiatorEmail,FacultyEmail]"/>
+        </node51>
+        <node52
             jcr:primaryType="cq:WorkflowNode"
             title="Save DOR To Filenet"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.filenet.FacultyAssignedTimeAgreementDORFilenet"
+                PROCESS="com.csuf.cloud.core.onbase.FacultyAssignedTimeAgreementDORFilenet"
                 PROCESS_ARGS="FATAAF"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node57>
-        <node58
+        </node52>
+        <node53
             jcr:primaryType="cq:WorkflowNode"
             title="Save Workflow Instance History - End"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                 PROCESS_ARGS="End of the Workflow Instance"
                 PROCESS_AUTO_ADVANCE="true"/>
-        </node58>
-        <node59
+        </node53>
+        <node54
             jcr:primaryType="cq:WorkflowNode"
             title="End"
             type="END">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node59>
+        </node54>
     </nodes>
     <transitions jcr:primaryType="nt:unstructured">
         <node0_x0023_node1
@@ -997,41 +943,41 @@
             to="node13">
             <metaData jcr:primaryType="nt:unstructured"/>
         </node12_x0023_node13>
-        <node13_x0023_node14
+        <node13_x0023_node5
             jcr:primaryType="cq:WorkflowTransition"
             from="node13"
-            rule=""
-            to="node14">
+            to="node5">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node13_x0023_node14>
+        </node13_x0023_node5>
+        <node4_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;InitiatorFlag&quot;,&quot;displayName&quot;:&quot;InitiatorFlag&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/InitiatorFlag/&quot;,&quot;name&quot;:&quot;InitiatorFlag&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;false&quot;}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node14">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node4_x0023_node14>
         <node14_x0023_node5
             jcr:primaryType="cq:WorkflowTransition"
             from="node14"
             to="node5">
             <metaData jcr:primaryType="nt:unstructured"/>
         </node14_x0023_node5>
-        <node4_x0023_node15
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node4"
-            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;InitiatorFlag&quot;,&quot;displayName&quot;:&quot;InitiatorFlag&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/InitiatorFlag/&quot;,&quot;name&quot;:&quot;InitiatorFlag&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;false&quot;}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
-            to="node15">
-            <metaData
-                jcr:primaryType="nt:unstructured"
-                isDefault="false"/>
-        </node4_x0023_node15>
-        <node15_x0023_node5
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node15"
-            to="node5">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node15_x0023_node5>
-        <node5_x0023_node16
+        <node5_x0023_node15
             jcr:primaryType="cq:WorkflowTransition"
             from="node5"
             rule=""
+            to="node15">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5_x0023_node15>
+        <node15_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            rule=""
             to="node16">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node5_x0023_node16>
+        </node15_x0023_node16>
         <node16_x0023_node17
             jcr:primaryType="cq:WorkflowTransition"
             from="node16"
@@ -1140,75 +1086,75 @@
         <node31_x0023_node32
             jcr:primaryType="cq:WorkflowTransition"
             from="node31"
-            rule=""
             to="node32">
             <metaData jcr:primaryType="nt:unstructured"/>
         </node31_x0023_node32>
-        <node32_x0023_node33
+        <node32_x0023_node34
             jcr:primaryType="cq:WorkflowTransition"
             from="node32"
-            rule=""
-            to="node33">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node32_x0023_node33>
-        <node33_x0023_node34
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node33"
-            rule=""
-            to="node34">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node33_x0023_node34>
-        <node34_x0023_node35
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node34"
-            to="node35">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node34_x0023_node35>
-        <node35_x0023_node37
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node35"
             rule="&#x9;function check() {&#xd;&#xa;    var adminAction = workflowData.getMetaDataMap().get(&quot;actionTakenByChair&quot;);&#xd;&#xa;&#x9;if (adminAction == &quot;Submit&quot;) {&#xd;&#xa;        log.info(&quot;true&quot;);&#xd;&#xa;        return true;&#xd;&#xa;    }else{&#xd;&#xa;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;&#x9;}"
-            to="node37">
+            to="node34">
             <metaData
                 jcr:primaryType="nt:unstructured"
                 isDefault="false"/>
-        </node35_x0023_node37>
-        <node37_x0023_node36
+        </node32_x0023_node34>
+        <node34_x0023_node33
             jcr:primaryType="cq:WorkflowTransition"
-            from="node37"
-            to="node36">
+            from="node34"
+            to="node33">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node37_x0023_node36>
-        <node35_x0023_node38
+        </node34_x0023_node33>
+        <node32_x0023_node35
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node32"
+            rule="function check() {&#xd;&#xa;    var adminAction = workflowData.getMetaDataMap().get(&quot;actionTakenByChair&quot;);&#xd;&#xa;&#x9;if (adminAction == &quot;Send Back to Faculty&quot;) {&#xd;&#xa;        log.info(&quot;true&quot;);&#xd;&#xa;        return true;&#xd;&#xa;    }else{&#xd;&#xa;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;&#x9;}"
+            to="node35">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node32_x0023_node35>
+        <node35_x0023_node33
             jcr:primaryType="cq:WorkflowTransition"
             from="node35"
-            rule="function check() {&#xd;&#xa;    var adminAction = workflowData.getMetaDataMap().get(&quot;actionTakenByChair&quot;);&#xd;&#xa;&#x9;if (adminAction == &quot;Send Back to Faculty&quot;) {&#xd;&#xa;        log.info(&quot;true&quot;);&#xd;&#xa;        return true;&#xd;&#xa;    }else{&#xd;&#xa;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;&#x9;}"
+            to="node33">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node35_x0023_node33>
+        <node33_x0023_node36
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node33"
+            to="node36">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node33_x0023_node36>
+        <node36_x0023_node38
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node36"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;displayName&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/AdditionalReviewerUserId/&quot;,&quot;name&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_NOT_EMPTY&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
             to="node38">
             <metaData
                 jcr:primaryType="nt:unstructured"
                 isDefault="false"/>
-        </node35_x0023_node38>
-        <node38_x0023_node36
+        </node36_x0023_node38>
+        <node38_x0023_node39
             jcr:primaryType="cq:WorkflowTransition"
             from="node38"
-            to="node36">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node38_x0023_node36>
-        <node36_x0023_node39
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node36"
+            rule=""
             to="node39">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node36_x0023_node39>
-        <node39_x0023_node41
+        </node38_x0023_node39>
+        <node39_x0023_node40
             jcr:primaryType="cq:WorkflowTransition"
             from="node39"
-            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;displayName&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/AdditionalReviewerUserId/&quot;,&quot;name&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_NOT_EMPTY&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            rule=""
+            to="node40">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node39_x0023_node40>
+        <node40_x0023_node41
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node40"
+            rule=""
             to="node41">
-            <metaData
-                jcr:primaryType="nt:unstructured"
-                isDefault="false"/>
-        </node39_x0023_node41>
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node40_x0023_node41>
         <node41_x0023_node42
             jcr:primaryType="cq:WorkflowTransition"
             from="node41"
@@ -1233,128 +1179,93 @@
         <node44_x0023_node45
             jcr:primaryType="cq:WorkflowTransition"
             from="node44"
-            rule=""
             to="node45">
             <metaData jcr:primaryType="nt:unstructured"/>
         </node44_x0023_node45>
-        <node45_x0023_node46
+        <node45_x0023_node47
             jcr:primaryType="cq:WorkflowTransition"
             from="node45"
-            rule=""
-            to="node46">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node45_x0023_node46>
-        <node46_x0023_node47
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node46"
-            rule=""
+            rule="function check() {&#xd;&#xa;    var adminAction = workflowData.getMetaDataMap().get(&quot;actionTakenByAdditionalReviewer&quot;);&#xd;&#xa;&#x9;if (adminAction == &quot;Submit&quot;) {&#xd;&#xa;        log.info(&quot;true&quot;);&#xd;&#xa;        return true;&#xd;&#xa;    }else{&#xd;&#xa;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;&#x9;}"
             to="node47">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node46_x0023_node47>
-        <node47_x0023_node48
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node45_x0023_node47>
+        <node47_x0023_node46
             jcr:primaryType="cq:WorkflowTransition"
             from="node47"
-            rule=""
-            to="node48">
+            to="node46">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node47_x0023_node48>
-        <node48_x0023_node49
+        </node47_x0023_node46>
+        <node45_x0023_node48
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node45"
+            rule="function check() {&#xd;&#xa;    var adminAction = workflowData.getMetaDataMap().get(&quot;actionTakenByAdditionalReviewer&quot;);&#xd;&#xa;&#x9;if (adminAction == &quot;Send Back to Faculty&quot;) {&#xd;&#xa;        log.info(&quot;true&quot;);&#xd;&#xa;        return true;&#xd;&#xa;    }else{&#xd;&#xa;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;&#x9;}"
+            to="node48">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node45_x0023_node48>
+        <node48_x0023_node46
             jcr:primaryType="cq:WorkflowTransition"
             from="node48"
+            to="node46">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node48_x0023_node46>
+        <node46_x0023_node37
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node46"
+            to="node37">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node46_x0023_node37>
+        <node36_x0023_node49
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node36"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;displayName&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/AdditionalReviewerUserId/&quot;,&quot;name&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_EMPTY&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
             to="node49">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node48_x0023_node49>
-        <node49_x0023_node51
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node49"
-            rule="function check() {&#xd;&#xa;    var adminAction = workflowData.getMetaDataMap().get(&quot;actionTakenByAdditionalReviewer&quot;);&#xd;&#xa;&#x9;if (adminAction == &quot;Submit&quot;) {&#xd;&#xa;        log.info(&quot;true&quot;);&#xd;&#xa;        return true;&#xd;&#xa;    }else{&#xd;&#xa;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;&#x9;}"
-            to="node51">
             <metaData
                 jcr:primaryType="nt:unstructured"
                 isDefault="false"/>
-        </node49_x0023_node51>
-        <node51_x0023_node50
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node51"
-            to="node50">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node51_x0023_node50>
-        <node49_x0023_node52
+        </node36_x0023_node49>
+        <node49_x0023_node37
             jcr:primaryType="cq:WorkflowTransition"
             from="node49"
-            rule="function check() {&#xd;&#xa;    var adminAction = workflowData.getMetaDataMap().get(&quot;actionTakenByAdditionalReviewer&quot;);&#xd;&#xa;&#x9;if (adminAction == &quot;Send Back to Faculty&quot;) {&#xd;&#xa;        log.info(&quot;true&quot;);&#xd;&#xa;        return true;&#xd;&#xa;    }else{&#xd;&#xa;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;&#x9;}"
-            to="node52">
-            <metaData
-                jcr:primaryType="nt:unstructured"
-                isDefault="false"/>
-        </node49_x0023_node52>
-        <node52_x0023_node50
+            to="node37">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node49_x0023_node37>
+        <node37_x0023_node50
             jcr:primaryType="cq:WorkflowTransition"
-            from="node52"
+            from="node37"
+            rule=""
             to="node50">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node52_x0023_node50>
-        <node50_x0023_node40
+        </node37_x0023_node50>
+        <node50_x0023_node51
             jcr:primaryType="cq:WorkflowTransition"
             from="node50"
-            to="node40">
+            rule=""
+            to="node51">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node50_x0023_node40>
-        <node39_x0023_node53
+        </node50_x0023_node51>
+        <node51_x0023_node52
             jcr:primaryType="cq:WorkflowTransition"
-            from="node39"
-            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;displayName&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/AdditionalReviewerUserId/&quot;,&quot;name&quot;:&quot;AdditionalReviewerUserId&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_EMPTY&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            from="node51"
+            rule=""
+            to="node52">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node51_x0023_node52>
+        <node52_x0023_node53
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node52"
+            rule=""
             to="node53">
-            <metaData
-                jcr:primaryType="nt:unstructured"
-                isDefault="false"/>
-        </node39_x0023_node53>
-        <node53_x0023_node40
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node52_x0023_node53>
+        <node53_x0023_node54
             jcr:primaryType="cq:WorkflowTransition"
             from="node53"
-            to="node40">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node53_x0023_node40>
-        <node40_x0023_node54
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node40"
-            rule=""
             to="node54">
             <metaData jcr:primaryType="nt:unstructured"/>
-        </node40_x0023_node54>
-        <node54_x0023_node55
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node54"
-            rule=""
-            to="node55">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node54_x0023_node55>
-        <node55_x0023_node56
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node55"
-            rule=""
-            to="node56">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node55_x0023_node56>
-        <node56_x0023_node57
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node56"
-            rule=""
-            to="node57">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node56_x0023_node57>
-        <node57_x0023_node58
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node57"
-            rule=""
-            to="node58">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node57_x0023_node58>
-        <node58_x0023_node59
-            jcr:primaryType="cq:WorkflowTransition"
-            from="node58"
-            to="node59">
-            <metaData jcr:primaryType="nt:unstructured"/>
-        </node58_x0023_node59>
+        </node53_x0023_node54>
     </transitions>
 </jcr:root>

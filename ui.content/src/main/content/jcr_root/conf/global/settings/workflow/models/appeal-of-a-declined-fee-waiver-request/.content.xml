@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2024-09-19T04:48:01.811-07:00"
+        cq:lastModified="{Date}2025-03-05T12:41:33.541-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-09-19T04:48:03.845-07:00"
+        cq:lastReplicated="{Date}2025-03-05T12:41:36.000-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -28,7 +28,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process>
@@ -58,7 +58,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AppealofaDeclinedFeeWaiverRequestDB"
+                    PROCESS="com.csuf.cloud.core.database.AppealofaDeclinedFeeWaiverRequestDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1352209563>
             <aftodorstep
@@ -140,7 +140,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/ADFW/StageIndicator,ToAppealsCommittee"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1762392721>
@@ -148,7 +148,7 @@
                 jcr:created="{Date}2023-11-24T02:02:58.779-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2023-11-27T01:59:40.663-08:00"
+                jcr:lastModified="{Date}2025-03-05T12:41:10.669-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Appeal Committee Reviewers"
@@ -165,8 +165,8 @@
                     PROCESS_AUTO_ADVANCE="true"
                     subjectType="Variable"
                     templatePath="/etc/notification/email/csuf/Appeal_of_a_Declined_Fee_Waiver_Request_Templates/Appeal_of_a_Declined_Fee_Waiver_Request_Appeals_Committee.txt"
-                    toAddressType="Variable"
-                    toAddressValue="AppealsCommitteeEmailAddress"/>
+                    toAddressType="[Variable,Literal]"
+                    toAddressValue="[AppealsCommitteeEmailAddress,sbsfeewaiver@fullerton.edu]"/>
             </sendemail>
             <process_1805512953
                 jcr:created="{Date}2024-08-27T01:15:06.221-07:00"
@@ -178,7 +178,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AppealofaDeclinedFeeWaiverRequestWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.AppealofaDeclinedFeeWaiverRequestWFHistoryDB"
                     PROCESS_ARGS="Before Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1805512953>
@@ -248,7 +248,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AppealofaDeclinedFeeWaiverRequestWFHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.AppealofaDeclinedFeeWaiverRequestWFHistoryDB"
                     PROCESS_ARGS="After Assign Task"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_394973540>
@@ -262,7 +262,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.AppealofaDeclinedFeeWaiverRequestDB"
+                    PROCESS="com.csuf.cloud.core.database.AppealofaDeclinedFeeWaiverRequestDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1273016181>
             <aftodorstep_copy
@@ -285,19 +285,19 @@
                     PROCESS_AUTO_ADVANCE="true"
                     WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
             </aftodorstep_copy>
-            <process_1610966863
-                jcr:created="{Date}2024-09-19T04:47:34.373-07:00"
+            <process_460282992
+                jcr:created="{Date}2024-09-12T22:11:44.485-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2024-09-19T04:48:01.777-07:00"
+                jcr:lastModified="{Date}2024-09-12T22:12:39.505-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Save Final DOR in OnBase"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.AppealofaDeclinedFeeWaiverRequestOnBase"
+                    PROCESS="com.csuf.cloud.core.onbase.AppealofaDeclinedFeeWaiverRequestOnBase"
                     PROCESS_AUTO_ADVANCE="true"/>
-            </process_1610966863>
+            </process_460282992>
             <set_variable_1476491679
                 jcr:created="{Date}2024-05-06T07:45:10.624-07:00"
                 jcr:createdBy="admin"
@@ -404,7 +404,7 @@
                 jcr:created="{Date}2024-05-06T07:37:21.771-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2024-08-27T02:14:51.741-07:00"
+                jcr:lastModified="{Date}2025-03-05T12:41:33.532-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Final Email to Appeals Committee"
@@ -428,8 +428,8 @@
                     subjectType="Variable"
                     templatemetadatatype="[Variable,Variable,Variable]"
                     templatePath="/etc/notification/email/csuf/Appeal_of_a_Declined_Fee_Waiver_Request_Templates/Appeal_of_a_Declined_Fee_Waiver_Request_Appeals_Committee_Final.txt"
-                    toAddressType="Variable"
-                    toAddressValue="AppealsCommitteeEmailAddress"
+                    toAddressType="[Variable,Literal]"
+                    toAddressValue="[AppealsCommitteeEmailAddress,sbsfeewaiver@fullerton.edu]"
                     urlPath="[,,]"
                     Value="[FeeWaiverHolderName,Term,AppealsCommitteeDecision]"/>
             </sendemail_1233770187>
@@ -443,7 +443,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="End of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_449993776>
@@ -468,13 +468,13 @@
             <BCCEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="chaitanya.sai@thoughtfocus.com"
+                defaultValue="csuf@fullerton.edu"
                 name="BCCEmailAddress"
                 type="java.lang.String"/>
             <AppealsCommitteeEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="anupama.dhar@thoughtfocus.com"
+                defaultValue="jcross@fullerton.edu"
                 name="AppealsCommitteeEmailAddress"
                 type="java.lang.String"/>
             <StageIndicator

@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2024-10-06T23:55:18.896-07:00"
+        cq:lastModified="{Date}2021-04-29T14:55:55.332-07:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-10-06T23:55:34.936-07:00"
+        cq:lastReplicated="{Date}2021-04-29T14:55:57.347-07:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -21,7 +21,7 @@
             <process_902562944
                 jcr:created="{Date}2021-03-18T23:00:54.731-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2024-10-06T23:54:36.497-07:00"
+                jcr:lastModified="{Date}2021-04-09T00:55:12.710-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set Metadata(emails)"
@@ -29,7 +29,7 @@
                 <metaData
                     jcr:primaryType="nt:unstructured"
                     PROCESS="com.aem.web.models.workflow.SetMetadataValue"
-                    PROCESS_ARGS="HREmail=shreyas.manjunatha@thoughtfocus.com,FromEmail=DL-TotalWellness@FULLERTON.EDU,BccEmail=shreyas.manjunatha@thoughtfocus.com"
+                    PROCESS_ARGS="HREmail=DL-TotalWellness@FULLERTON.EDU,FromEmail=DL-TotalWellness@FULLERTON.EDU,BccEmail=csuf@fullerton.edu"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_902562944>
             <process_copy_copy_co
@@ -50,7 +50,7 @@
                 jcr:created="{Date}2021-02-08T02:50:24.753-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2024-07-02T02:14:14.682-07:00"
+                jcr:lastModified="{Date}2021-04-29T14:55:55.315-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email"
@@ -72,7 +72,7 @@
                     templatemetadatatype="[Metadata,Metadata]"
                     templatePath="/etc/notification/email/csuf/Cobra_Final_Notice_Email/Cobra_Final_Notice_Employee.txt"
                     toAddressType="Metadata"
-                    toAddressValue="soumya.ravindra@thoughtfocus.com"
+                    toAddressValue="empEmail"
                     urlPath="[,]"
                     Value="[EmpFirstName,EmpLastName]"/>
             </sendemail>
@@ -113,7 +113,7 @@
                 jcr:created="{Date}2020-07-03T03:47:11.859-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Sign Document"
-                jcr:lastModified="{Date}2024-10-06T23:55:18.885-07:00"
+                jcr:lastModified="{Date}2021-03-25T21:37:36.833-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Sign Document"
@@ -130,10 +130,9 @@
                     PROCESS_PERSIST_ANONYMOUS_WORKITEM="true"
                     reminderFrequency="DAILY_UNTIL_SIGNED"
                     signatureFlow="SEQUENTIAL"
-                    signConfig="/conf/global/settings/cloudconfigs/echosign/erpaempr65tst01_adobe_sign"
-                    signerDetails="Static"
-                    signersListScript="/apps/fd/workflow/scripts/adobesign/VSP_Cobra.ecma"
-                    staticSigners="\{&quot;email&quot;:&quot;shreyas.manjunatha@thoughtfocus.com&quot;,&quot;role&quot;:&quot;SIGNER&quot;,&quot;authenticationType&quot;:&quot;None&quot;,&quot;countryCode&quot;:&quot;&quot;,&quot;phoneNumber&quot;:&quot;&quot;}"
+                    signConfig="/conf/AdobeSignConfiguration/settings/cloudconfigs/echosign/hrdi-total-wellness"
+                    signerDetails="Dynamic"
+                    signersListScript="/apps/fd/workflow/scripts/adobesign/Cobra_Final_Notice.ecma"
                     variableForStatus="CFN_Status"/>
             </agreement_copy_copy_1239206538>
             <process_1620253352

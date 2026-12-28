@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jcr:root xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0" xmlns:mix="http://www.jcp.org/jcr/mix/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:sling="http://sling.apache.org/jcr/sling/1.0"
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:mix="http://www.jcp.org/jcr/mix/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2026-10-21T18:57:54.322+05:30"
+        cq:lastModified="{Date}2026-01-30T17:07:05.330-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-10-20T04:40:22.015-07:00"
+        cq:lastReplicated="{Date}2026-01-30T17:07:08.808-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -14,22 +14,21 @@
         jcr:primaryType="cq:PageContent"
         jcr:title="Campus Solution Access Request"
         jcr:uuid="272a39bf-c0f2-4d99-aa50-faae78b8844d"
-        sling:resourceType="cq/workflow/components/pages/model"
-        lastSynced="{Date}2026-10-21T18:57:58.461+05:30">
+        sling:resourceType="cq/workflow/components/pages/model">
         <flow
             jcr:primaryType="nt:unstructured"
             sling:resourceType="foundation/components/parsys">
             <process_1497834091_c
                 jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T15:54:12.258+05:30"
+                jcr:lastModified="{Date}2021-05-31T01:05:53.487-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Save Workflow Instance History"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1497834091_c>
@@ -54,6 +53,19 @@
                     PROCESS_AUTO_ADVANCE="true"
                     WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
             </aftodorstep_copy_cop>
+            <process_copy_1371037076
+                jcr:created="{Date}2022-08-17T04:10:16.969-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2023-05-22T04:50:40.327-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Final DOR To Filenet"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSARFDORFilenet"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_1371037076>
             <set_variable_copy_co_1346673144
                 jcr:created="{Date}2021-07-06T20:59:12.138-07:00"
                 jcr:createdBy="admin"
@@ -376,7 +388,7 @@
                                 jcr:created="{Date}2020-08-27T04:45:15.890-07:00"
                                 jcr:createdBy="admin"
                                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                                jcr:lastModified="{Date}2023-05-19T00:26:38.187-07:00"
+                                jcr:lastModified="{Date}2026-01-30T17:07:05.308-08:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Send Final Email to Employee "
@@ -543,21 +555,78 @@
             <process_copy_copy_co
                 jcr:created="{Date}2020-11-05T01:29:52.128-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T16:19:01.032+05:30"
+                jcr:lastModified="{Date}2021-12-02T23:57:25.772-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set value of SI to Manager"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/CampusSolARF/StageIndicator,ToManager"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co>
+            <sendemail_copy
+                jcr:created="{Date}2021-12-07T18:57:14.391-08:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2023-05-19T00:26:46.213-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Email to Manager"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    bccAddressType="Variable"
+                    bccAddressValue="BCCEmailAddress"
+                    ccAddressType="Literal"
+                    emailSubject="PendingReviewEmailSubject"
+                    fromAddressType="Variable"
+                    fromAddressValue="FromEmailAddress"
+                    hiddenCheckbox="[false,false,false,false]"
+                    hiddenIsFormsAsset="[false,false,false,false]"
+                    Key="[ManagerName,formId,empname,state]"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Variable"
+                    templatemetadatatype="[Variable,Variable,Variable,Variable]"
+                    templatePath="/etc/notification/email/csuf/Campus_Solution_Access_Request/Campus_Solution_Access_Request_Manager.txt"
+                    toAddressType="Variable"
+                    toAddressValue="ManagerEmail"
+                    urlPath="[,,,]"
+                    Value="[ManagerName,FormID,EmployeeName,ManagerEmailTemplateState]"/>
+            </sendemail_copy>
+            <process_copy
+                jcr:created="{Date}2021-12-07T02:53:19.688-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-12-07T02:56:17.578-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Form Data Before Manager Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy>
+            <process_1497834091_c_2040725527
+                jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-12-07T02:54:17.015-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Workflow History Before Manager Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                    PROCESS_ARGS="Before"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1497834091_c_2040725527>
             <afparticipantstep_co
                 jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T17:43:36.538+05:30"
+                jcr:lastModified="{Date}2023-04-11T00:18:04.774-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Manager Review"
@@ -570,7 +639,8 @@
                     allowInboxSharing="false"
                     DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
-                    DYNAMIC_ASSIGNEE="[,com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser]"
+                    DUEDATE_VALUE="[,]"
+                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -589,12 +659,10 @@
                     PARTICIPANT="workflow-users"
                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                     PROCESS_AUTO_ADVANCE="false"
-                    PROCESS_PARTICIPANT_TYPE="static"
+                    PROCESS_PARTICIPANT_TYPE="dynamic"
                     PROVIDE_METADATA="true"
-                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                     ROUTE_PROPERTYNAME="actionTakenByManager"
                     ROUTES="[{&quot;Route_Label&quot;:&quot;Send Back to Requestor&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
-                    SEND_EMAIL_NOTIFICATION="false"
                     SHOW_ACTION="true"
                     SHOW_ASSIGNEE="true"
                     SHOW_COMMENT="true"
@@ -611,17 +679,44 @@
                     WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                     workflowStage="[,]"/>
             </afparticipantstep_co>
+            <process_1497834091_c_347519675
+                jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2022-03-30T00:34:57.063-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Workflow History After Manager Review - CSARF"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                    PROCESS_ARGS="After"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1497834091_c_347519675>
+            <process_copy_copy_1884962395
+                jcr:created="{Date}2021-12-07T02:53:19.688-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2022-03-30T00:34:46.773-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Form Data After Manager Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_copy_1884962395>
             <process_copy_copy_co_1498851690
                 jcr:created="{Date}2020-11-05T01:29:52.128-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T17:40:19.563+05:30"
+                jcr:lastModified="{Date}2022-08-10T03:00:12.413-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set value of  Form Status "
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/CampusSolARF/ApprovalStatus,In Progress"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co_1498851690>
@@ -833,7 +928,7 @@
                             <afparticipantstep_co
                                 jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                                 jcr:createdBy="admin"
-                                jcr:lastModified="{Date}2023-05-16T22:20:55.738-07:00"
+                                jcr:lastModified="{Date}2025-07-11T02:53:09.219-07:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Business Analyst Review"
@@ -844,9 +939,8 @@
                                     ALLOW_OUT_OF_OFFICE="false"
                                     allowExplicitSharing="false"
                                     allowInboxSharing="false"
-                                    DELEGATE_TO="assignee"
+                                    DELEGATE_TO="workflow-users"
                                     DUEDATE_UNIT="OFF"
-                                    DUEDATE_VALUE="[,]"
                                     DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser]"
                                     FORM_RESOLUTION="PATH"
                                     FORM_TYPE="AF"
@@ -863,10 +957,12 @@
                                     IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                                    PARTICIPANT="workflow-users"
                                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                                     PROCESS_AUTO_ADVANCE="false"
                                     PROCESS_PARTICIPANT_TYPE="dynamic"
                                     PROVIDE_METADATA="true"
+                                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                                     ROUTE_PROPERTYNAME="actionTakenByBusinessAnalyst"
                                     ROUTES="[{&quot;Route_Label&quot;:&quot;Send Back to Requestor&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
                                     SHOW_ACTION="true"
@@ -1101,7 +1197,7 @@
                             <afparticipantstep_co_503846795
                                 jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                                 jcr:createdBy="admin"
-                                jcr:lastModified="{Date}2026-10-21T16:00:42.644+05:30"
+                                jcr:lastModified="{Date}2023-05-09T00:07:56.836-07:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Security Admin Review"
@@ -1114,7 +1210,8 @@
                                     allowInboxSharing="false"
                                     DELEGATE_TO="assignee"
                                     DUEDATE_UNIT="OFF"
-                                    DYNAMIC_ASSIGNEE="[,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
+                                    DUEDATE_VALUE="[,]"
+                                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
                                     FORM_RESOLUTION="PATH"
                                     FORM_TYPE="AF"
                                     HISTORY_DOR="READONLY_AF"
@@ -1130,15 +1227,13 @@
                                     IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                                    PARTICIPANT="admin"
+                                    PARTICIPANT="Security-Admin-Reviewers"
                                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                                     PROCESS_AUTO_ADVANCE="false"
                                     PROCESS_PARTICIPANT_TYPE="static"
                                     PROVIDE_METADATA="true"
-                                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                                     ROUTE_PROPERTYNAME="actionTakenBySecurityAdminRemoveAccess"
                                     ROUTES="\{&quot;Route_Label&quot;:&quot;Complete&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
-                                    SEND_EMAIL_NOTIFICATION="false"
                                     SHOW_ACTION="true"
                                     SHOW_ASSIGNEE="true"
                                     SHOW_COMMENT="true"
@@ -1147,7 +1242,7 @@
                                     SHOW_RESET="false"
                                     SHOW_SAVE="false"
                                     SHOW_SUBMIT="false"
-                                    STATIC_ASSIGNEE="admin"
+                                    STATIC_ASSIGNEE="Security-Admin-Reviewers"
                                     SUBTYPE="forms:assigntask"
                                     TASK_PRIORITY="MEDIUM"
                                     TIMEOUT_HANDLER="[,]"
@@ -1405,21 +1500,78 @@
             <process_copy_copy_co_859258268
                 jcr:created="{Date}2020-11-05T01:29:52.128-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T18:12:38.186+05:30"
+                jcr:lastModified="{Date}2021-11-19T04:13:34.715-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set value of SI to Employee"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/CampusSolARF/StageIndicator,ToEmployee"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co_859258268>
+            <sendemail_copy_copy
+                jcr:created="{Date}2021-12-07T18:57:14.391-08:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2023-05-19T00:27:41.168-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Email to Employee"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    bccAddressType="Variable"
+                    bccAddressValue="BCCEmailAddress"
+                    ccAddressType="Literal"
+                    emailSubject="PendingReviewEmailSubject"
+                    fromAddressType="Variable"
+                    fromAddressValue="FromEmailAddress"
+                    hiddenCheckbox="[false,false,false,false]"
+                    hiddenIsFormsAsset="[false,false,false,false]"
+                    Key="[FName,LName,formId,initiatorname]"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Variable"
+                    templatemetadatatype="[Variable,Variable,Variable,Variable]"
+                    templatePath="/etc/notification/email/csuf/Campus_Solution_Access_Request/Campus_Solution_Access_Request_Employee.txt"
+                    toAddressType="Variable"
+                    toAddressValue="EmployeeEmail"
+                    urlPath="[,,,]"
+                    Value="[EmpFirstName,EmpLastName,FormID,RequestorName]"/>
+            </sendemail_copy_copy>
+            <process_copy_86236108
+                jcr:created="{Date}2021-12-07T02:53:19.688-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-12-07T02:55:19.442-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Form Data Before Employee Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_86236108>
+            <process_1497834091_c_909812227
+                jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-12-07T02:56:05.911-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Workflow History Before Employee Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                    PROCESS_ARGS="Before"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1497834091_c_909812227>
             <afparticipantstep_co_1302012067
                 jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T18:22:47.279+05:30"
+                jcr:lastModified="{Date}2025-07-11T02:53:38.266-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Employee Review"
@@ -1430,9 +1582,9 @@
                     ALLOW_OUT_OF_OFFICE="false"
                     allowExplicitSharing="false"
                     allowInboxSharing="false"
-                    DELEGATE_TO="assignee"
+                    DELEGATE_TO="workflow-users"
                     DUEDATE_UNIT="OFF"
-                    DYNAMIC_ASSIGNEE="[,com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser]"
+                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -1448,15 +1600,14 @@
                     IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    PARTICIPANT="admin"
+                    PARTICIPANT="workflow-users"
                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                     PROCESS_AUTO_ADVANCE="false"
-                    PROCESS_PARTICIPANT_TYPE="static"
+                    PROCESS_PARTICIPANT_TYPE="dynamic"
                     PROVIDE_METADATA="true"
                     RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                     ROUTE_PROPERTYNAME="actionTakenByEmployee"
                     ROUTES="[{&quot;Route_Label&quot;:&quot;Reject&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
-                    SEND_EMAIL_NOTIFICATION="false"
                     SHOW_ACTION="true"
                     SHOW_ASSIGNEE="true"
                     SHOW_COMMENT="true"
@@ -1473,6 +1624,33 @@
                     WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                     workflowStage="[,]"/>
             </afparticipantstep_co_1302012067>
+            <process_1497834091_c_1061923027
+                jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2022-03-30T00:37:42.968-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Workflow History After Employee Review - CSARF"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                    PROCESS_ARGS="After"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1497834091_c_1061923027>
+            <process_copy_8623610
+                jcr:created="{Date}2021-12-07T02:53:19.688-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-12-07T03:13:17.729-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Form Data After Employee Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_8623610>
             <or_2022628711
                 jcr:created="{Date}2021-09-28T04:41:28.138-07:00"
                 jcr:createdBy="admin"
@@ -1547,21 +1725,78 @@
                     <process_copy_copy_co
                         jcr:created="{Date}2020-11-05T01:29:52.128-08:00"
                         jcr:createdBy="admin"
-                        jcr:lastModified="{Date}2026-10-21T18:32:07.649+05:30"
+                        jcr:lastModified="{Date}2021-12-01T23:19:01.830-08:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Set value of SI to Business Analyst"
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/CampusSolARF/StageIndicator,ToDynamicRole"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_copy_co>
+                    <sendemail_copy_copy_
+                        jcr:created="{Date}2021-12-07T18:57:14.391-08:00"
+                        jcr:createdBy="admin"
+                        jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                        jcr:lastModified="{Date}2023-05-19T00:27:49.812-07:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Send Email to BA"
+                        sling:resourceType="fd/workflow/components/email/sendemail">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            bccAddressType="Variable"
+                            bccAddressValue="BCCEmailAddress"
+                            ccAddressType="Literal"
+                            emailSubject="PendingReviewEmailSubject"
+                            fromAddressType="Variable"
+                            fromAddressValue="FromEmailAddress"
+                            hiddenCheckbox="[false,false]"
+                            hiddenIsFormsAsset="[false,false]"
+                            Key="[formId,empname]"
+                            PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                            PROCESS_AUTO_ADVANCE="true"
+                            subjectType="Variable"
+                            templatemetadatatype="[Variable,Variable]"
+                            templatePath="/etc/notification/email/csuf/Campus_Solution_Access_Request/Campus_Solution_Access_Request_Business_Analyst.txt"
+                            toAddressType="Variable"
+                            toAddressValue="BusinessAnalystEmail"
+                            urlPath="[,]"
+                            Value="[FormID,EmployeeName]"/>
+                    </sendemail_copy_copy_>
+                    <process_copy_copy
+                        jcr:created="{Date}2021-12-07T02:53:19.688-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2021-12-07T02:57:57.307-08:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Save Form Data Before BA Review"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_copy_copy>
+                    <process_1497834091_c
+                        jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2021-12-07T02:58:05.721-08:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Save Workflow History Before BA Review"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                            PROCESS_ARGS="Before"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_1497834091_c>
                     <afparticipantstep_co
                         jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                         jcr:createdBy="admin"
-                        jcr:lastModified="{Date}2026-10-21T18:32:31.514+05:30"
+                        jcr:lastModified="{Date}2025-07-11T02:54:21.234-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Business Analyst Review"
@@ -1572,9 +1807,9 @@
                             ALLOW_OUT_OF_OFFICE="false"
                             allowExplicitSharing="false"
                             allowInboxSharing="false"
-                            DELEGATE_TO="assignee"
+                            DELEGATE_TO="workflow-users"
                             DUEDATE_UNIT="OFF"
-                            DYNAMIC_ASSIGNEE="[,com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser]"
+                            DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FARFPartcipantChooser]"
                             FORM_RESOLUTION="PATH"
                             FORM_TYPE="AF"
                             HISTORY_DOR="READONLY_AF"
@@ -1590,15 +1825,14 @@
                             IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                             OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                             OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                            PARTICIPANT="admin"
+                            PARTICIPANT="workflow-users"
                             PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                             PROCESS_AUTO_ADVANCE="false"
-                            PROCESS_PARTICIPANT_TYPE="static"
+                            PROCESS_PARTICIPANT_TYPE="dynamic"
                             PROVIDE_METADATA="true"
                             RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                             ROUTE_PROPERTYNAME="actionTakenByBusinessAnalyst"
                             ROUTES="[{&quot;Route_Label&quot;:&quot;Send Back to Requestor&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
-                            SEND_EMAIL_NOTIFICATION="false"
                             SHOW_ACTION="true"
                             SHOW_ASSIGNEE="true"
                             SHOW_COMMENT="true"
@@ -1607,7 +1841,7 @@
                             SHOW_RESET="false"
                             SHOW_SAVE="false"
                             SHOW_SUBMIT="false"
-                            STATIC_ASSIGNEE="admin"
+                            STATIC_ASSIGNEE="business-analyst-campus-sol-arf"
                             SUBTYPE="forms:assigntask"
                             TASK_PRIORITY="MEDIUM"
                             TIMEOUT_HANDLER="[,]"
@@ -1615,6 +1849,33 @@
                             WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                             workflowStage="[,]"/>
                     </afparticipantstep_co>
+                    <process_1497834091_c_2085483460
+                        jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2021-12-07T03:12:27.313-08:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Save Workflow History After BA Review"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                            PROCESS_ARGS="After"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_1497834091_c_2085483460>
+                    <process_copy_copy_co_1234035562
+                        jcr:created="{Date}2021-12-07T02:53:19.688-08:00"
+                        jcr:createdBy="admin"
+                        jcr:lastModified="{Date}2021-12-07T03:12:34.934-08:00"
+                        jcr:lastModifiedBy="admin"
+                        jcr:primaryType="nt:unstructured"
+                        jcr:title="Save Form Data After BA Review"
+                        sling:resourceType="cq/workflow/components/model/process">
+                        <metaData
+                            jcr:primaryType="nt:unstructured"
+                            PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                            PROCESS_AUTO_ADVANCE="true"/>
+                    </process_copy_copy_co_1234035562>
                     <or_1168553650_copy
                         jcr:created="{Date}2021-11-19T02:22:46.381-08:00"
                         jcr:createdBy="admin"
@@ -1769,21 +2030,79 @@
             <process_copy_copy_co_428627796
                 jcr:created="{Date}2020-11-05T01:29:52.128-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T18:55:28.098+05:30"
+                jcr:lastModified="{Date}2022-01-26T23:52:54.767-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set value of SI to Trainers"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/CampusSolARF/StageIndicator,ToTrainer"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co_428627796>
+            <sendemail_copy_copy__1285170233
+                jcr:created="{Date}2020-08-27T04:45:15.890-07:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2023-05-19T00:28:07.451-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Email to Trainer"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    bccAddressType="Variable"
+                    bccAddressValue="BCCEmailAddress"
+                    ccAddressType="Literal"
+                    emailSubject="PendingReviewEmailSubject"
+                    fromAddressType="Variable"
+                    fromAddressValue="FromEmailAddress"
+                    hiddenCheckbox="[false,false]"
+                    hiddenIsFormsAsset="[false,false]"
+                    Key="[formId,empname]"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Variable"
+                    templatemetadatatype="[Variable,Variable]"
+                    templatePath="/etc/notification/email/csuf/Campus_Solution_Access_Request/Campus_Solution_Access_Request_Trainer.txt"
+                    toAddressType="Variable"
+                    toAddressValue="TrainerEmail"
+                    urlPath="[,]"
+                    Value="[FormID,EmployeeName]"/>
+            </sendemail_copy_copy__1285170233>
+            <process_copy_copy_77
+                jcr:created="{Date}2021-11-16T03:10:25.818-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2022-01-26T21:39:57.616-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Form Data In Database Before Trainer Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                    PROCESS_ARGS="Before"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_copy_77>
+            <process_1707772948_c
+                jcr:created="{Date}2021-11-18T23:31:08.682-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2022-01-26T21:37:26.454-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save WF History In DB Before Trainer Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                    PROCESS_ARGS="Before"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1707772948_c>
             <afparticipantstep_co_402238244
                 jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T18:55:45.817+05:30"
+                jcr:lastModified="{Date}2023-04-11T00:29:02.467-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Trainer Review"
@@ -1796,7 +2115,8 @@
                     allowInboxSharing="false"
                     DELEGATE_TO="assignee"
                     DUEDATE_UNIT="OFF"
-                    DYNAMIC_ASSIGNEE="[,]"
+                    DUEDATE_VALUE="[,]"
+                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -1812,15 +2132,13 @@
                     IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    PARTICIPANT="admin"
+                    PARTICIPANT="Trainer-Reviewers"
                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                     PROCESS_AUTO_ADVANCE="false"
                     PROCESS_PARTICIPANT_TYPE="static"
                     PROVIDE_METADATA="true"
-                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                     ROUTE_PROPERTYNAME="actionTakenByTrainer"
                     ROUTES="[{&quot;Route_Label&quot;:&quot;Send Back to Requestor&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
-                    SEND_EMAIL_NOTIFICATION="false"
                     SHOW_ACTION="true"
                     SHOW_ASSIGNEE="true"
                     SHOW_COMMENT="true"
@@ -1829,7 +2147,7 @@
                     SHOW_RESET="false"
                     SHOW_SAVE="false"
                     SHOW_SUBMIT="false"
-                    STATIC_ASSIGNEE="admin"
+                    STATIC_ASSIGNEE="Trainer-Reviewers"
                     SUBTYPE="forms:assigntask"
                     TASK_PRIORITY="MEDIUM"
                     TIMEOUT_HANDLER="[,]"
@@ -1837,6 +2155,34 @@
                     WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                     workflowStage="[,]"/>
             </afparticipantstep_co_402238244>
+            <process_1707772948_c_1399280910
+                jcr:created="{Date}2021-11-18T23:31:08.682-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2022-01-26T21:38:14.068-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save WF History In DB After Trainer Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                    PROCESS_ARGS="After"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1707772948_c_1399280910>
+            <process_copy_2050650
+                jcr:created="{Date}2021-11-16T03:10:25.818-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2022-01-26T21:39:26.337-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Form Data In Database After Trainer Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                    PROCESS_ARGS="After"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_2050650>
             <or_1168553650_copy
                 jcr:created="{Date}2021-11-19T02:22:46.381-08:00"
                 jcr:createdBy="admin"
@@ -1991,21 +2337,78 @@
             <process_copy_copy_co_1625355648
                 jcr:created="{Date}2020-11-05T01:29:52.128-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T18:56:07.920+05:30"
+                jcr:lastModified="{Date}2021-12-03T03:44:48.458-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set value of SI to Security Admin "
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/CampusSolARF/StageIndicator,ToSecurityAdminFromTrainer"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co_1625355648>
+            <sendemail_copy_copy_
+                jcr:created="{Date}2021-12-07T18:57:14.391-08:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2023-05-19T00:28:24.842-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Email to Security Admin"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    bccAddressType="Variable"
+                    bccAddressValue="BCCEmailAddress"
+                    ccAddressType="Literal"
+                    emailSubject="PendingReviewEmailSubject"
+                    fromAddressType="Variable"
+                    fromAddressValue="FromEmailAddress"
+                    hiddenCheckbox="[false,false]"
+                    hiddenIsFormsAsset="[false,false]"
+                    Key="[formId,empname]"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Variable"
+                    templatemetadatatype="[Variable,Variable]"
+                    templatePath="/etc/notification/email/csuf/Campus_Solution_Access_Request/Campus_Solution_Access_Request_Security_Admin.txt"
+                    toAddressType="Variable"
+                    toAddressValue="SecurityAdminEmail"
+                    urlPath="[,]"
+                    Value="[FormID,EmployeeName]"/>
+            </sendemail_copy_copy_>
+            <process_copy_copy
+                jcr:created="{Date}2021-12-07T02:53:19.688-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-12-07T02:58:29.916-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Form Data Before Sec Admin Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_copy>
+            <process_1497834091_c_1030607166
+                jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-12-07T02:58:38.144-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Workflow History Before Sec Admin Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                    PROCESS_ARGS="Before"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1497834091_c_1030607166>
             <afparticipantstep_co_1422203291
                 jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T18:56:22.400+05:30"
+                jcr:lastModified="{Date}2023-04-11T00:29:57.201-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Security Admin Review"
@@ -2018,7 +2421,8 @@
                     allowInboxSharing="false"
                     DELEGATE_TO="assignee"
                     DUEDATE_UNIT="OFF"
-                    DYNAMIC_ASSIGNEE="[,]"
+                    DUEDATE_VALUE="[,]"
+                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -2034,15 +2438,13 @@
                     IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    PARTICIPANT="admin"
+                    PARTICIPANT="Security-Admin-Reviewers"
                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                     PROCESS_AUTO_ADVANCE="false"
                     PROCESS_PARTICIPANT_TYPE="static"
                     PROVIDE_METADATA="true"
-                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                     ROUTE_PROPERTYNAME="actionTakenBySecurityAdminFromTrainer"
                     ROUTES="[{&quot;Route_Label&quot;:&quot;Send Back to Requestor&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
-                    SEND_EMAIL_NOTIFICATION="false"
                     SHOW_ACTION="true"
                     SHOW_ASSIGNEE="true"
                     SHOW_COMMENT="true"
@@ -2051,7 +2453,7 @@
                     SHOW_RESET="false"
                     SHOW_SAVE="false"
                     SHOW_SUBMIT="false"
-                    STATIC_ASSIGNEE="admin"
+                    STATIC_ASSIGNEE="Security-Admin-Reviewers"
                     SUBTYPE="forms:assigntask"
                     TASK_PRIORITY="MEDIUM"
                     TIMEOUT_HANDLER="[,]"
@@ -2059,6 +2461,33 @@
                     WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                     workflowStage="[,]"/>
             </afparticipantstep_co_1422203291>
+            <process_1497834091_c_138175308
+                jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-12-07T03:12:05.426-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Workflow History After Sec Admin Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                    PROCESS_ARGS="After"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1497834091_c_138175308>
+            <process_copy_copy_co_1563562352
+                jcr:created="{Date}2021-12-07T02:53:19.688-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2022-03-22T23:28:46.589-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Form Data After Sec Admin Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_copy_co_1563562352>
             <set_variable
                 jcr:created="{Date}2022-06-10T00:50:18.293-07:00"
                 jcr:createdBy="admin"
@@ -2243,22 +2672,22 @@
             <process_copy_copy_co_404585362
                 jcr:created="{Date}2020-11-05T01:29:52.128-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T18:57:06.336+05:30"
+                jcr:lastModified="{Date}2023-08-24T22:28:54.919-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set value of  Form Status "
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/CampusSolARF/FormStatus,SA Review Complete"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co_404585362>
-            <aftodorstep
-                jcr:created="{Date}2025-06-10T21:07:57.972-07:00"
+            <aftodorstep_copy_cop_183535803
+                jcr:created="{Date}2021-12-27T19:53:16.707-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Generate Document of Record"
-                jcr:lastModified="{Date}2025-06-10T21:09:58.740-07:00"
+                jcr:lastModified="{Date}2022-02-14T04:01:52.331-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Generate Document of Record"
@@ -2274,41 +2703,145 @@
                     PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
                     PROCESS_AUTO_ADVANCE="true"
                     WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
-            </aftodorstep>
+            </aftodorstep_copy_cop_183535803>
+            <process_copy_1816047445
+                jcr:created="{Date}2022-08-17T04:10:16.969-07:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2022-08-17T04:11:58.735-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Final DOR To Filenet"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSARFDORFilenet"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_1816047445>
+            <sendemail_copy_copy__539678627
+                jcr:created="{Date}2021-12-07T18:57:14.391-08:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2023-08-24T22:33:23.309-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Email to Employee"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    attachmentFileNameType="Literal"
+                    attachmentName="Campus_Solution_Form.pdf"
+                    attachmentPathHiddenField="FOLDER_PAYLOAD:Campus_Solution_Form.pdf"
+                    bccAddressType="[Variable,Variable]"
+                    bccAddressValue="[BCCEmailAddress,BCCEmailAddress2]"
+                    ccAddressType="Variable"
+                    ccAddressValue="RequestorEmail"
+                    emailSubject="PendingReviewEmailSubject"
+                    fromAddressType="Variable"
+                    fromAddressValue="FromEmailAddress"
+                    hiddenCheckbox="[false,false]"
+                    hiddenIsFormsAsset="[false,false]"
+                    Key="[formId,empname]"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Variable"
+                    templatemetadatatype="[Variable,Variable]"
+                    templatePath="/etc/notification/email/csuf/Campus_Solution_Access_Request/Campus_Solution_Access_Request_SA_Employee.txt"
+                    toAddressType="Variable"
+                    toAddressValue="EmployeeEmail"
+                    urlPath="[,]"
+                    Value="[FormID,EmployeeName]"/>
+            </sendemail_copy_copy__539678627>
             <set_variable_copy_co_132309950
                 jcr:created="{Date}2021-07-06T20:59:12.138-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Set value of variables"
-                jcr:lastModified="{Date}2026-10-21T18:57:18.899+05:30"
+                jcr:lastModified="{Date}2021-09-29T04:22:56.643-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set Variable for ISO Admin Review"
                 sling:resourceType="cq/workflow/components/model/set_variable"
-                defaultValue="[,true,,,ToISO,,true,,]">
+                defaultValue="[,true,,,ToISO]">
                 <metaData
                     jcr:primaryType="nt:unstructured"
                     PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
                     PROCESS_AUTO_ADVANCE="true"
-                    variableMappings="[{&quot;variableName&quot;:&quot;formSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToISO&quot;},{&quot;variableName&quot;:&quot;SpecialReview&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;formSubmittedData:afData/afBoundData/CampusSolARF/SpecialReview&quot;}]"/>
+                    variableMappings="[{&quot;variableName&quot;:&quot;formSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToISO&quot;}]"/>
             </set_variable_copy_co_132309950>
             <process_copy_copy_co_997446823
                 jcr:created="{Date}2020-11-05T01:29:52.128-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T18:57:29.617+05:30"
+                jcr:lastModified="{Date}2021-12-01T22:58:44.045-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set value of SI to ISO Admin"
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                    PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                     PROCESS_ARGS="afData/afBoundData/CampusSolARF/StageIndicator,ToISO"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy_co_997446823>
+            <sendemail_copy_copy__5507844
+                jcr:created="{Date}2021-12-07T18:57:14.391-08:00"
+                jcr:createdBy="admin"
+                jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+                jcr:lastModified="{Date}2023-05-19T00:28:44.128-07:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Send Email to ISO"
+                sling:resourceType="fd/workflow/components/email/sendemail">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    bccAddressType="Variable"
+                    bccAddressValue="BCCEmailAddress"
+                    ccAddressType="Literal"
+                    emailSubject="PendingReviewEmailSubject"
+                    fromAddressType="Variable"
+                    fromAddressValue="FromEmailAddress"
+                    hiddenCheckbox="[false,false]"
+                    hiddenIsFormsAsset="[false,false]"
+                    Key="[formId,empname]"
+                    PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                    PROCESS_AUTO_ADVANCE="true"
+                    subjectType="Variable"
+                    templatemetadatatype="[Variable,Variable]"
+                    templatePath="/etc/notification/email/csuf/Campus_Solution_Access_Request/Campus_Solution_Access_Request_ISO_Admin.txt"
+                    toAddressType="Variable"
+                    toAddressValue="ISOAdminEmail"
+                    urlPath="[,]"
+                    Value="[FormID,EmployeeName]"/>
+            </sendemail_copy_copy__5507844>
+            <process_copy_copy_1744648407
+                jcr:created="{Date}2021-12-07T02:53:19.688-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-12-07T02:58:58.857-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Form Data Before ISO Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionAccessRequestDB"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_copy_copy_1744648407>
+            <process_1497834091_c_135304516
+                jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
+                jcr:createdBy="admin"
+                jcr:lastModified="{Date}2021-12-07T02:59:18.382-08:00"
+                jcr:lastModifiedBy="admin"
+                jcr:primaryType="nt:unstructured"
+                jcr:title="Save Workflow History Before ISO Review"
+                sling:resourceType="cq/workflow/components/model/process">
+                <metaData
+                    jcr:primaryType="nt:unstructured"
+                    PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
+                    PROCESS_ARGS="Before"
+                    PROCESS_AUTO_ADVANCE="true"/>
+            </process_1497834091_c_135304516>
             <afparticipantstep_co_369236484
                 jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T18:57:49.066+05:30"
+                jcr:lastModified="{Date}2022-09-14T20:56:45.312-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="ISO Admin Review"
@@ -2321,7 +2854,8 @@
                     allowInboxSharing="false"
                     DELEGATE_TO="assignee"
                     DUEDATE_UNIT="OFF"
-                    DYNAMIC_ASSIGNEE="[,]"
+                    DUEDATE_VALUE="[,]"
+                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
                     HISTORY_DOR="READONLY_AF"
@@ -2337,15 +2871,13 @@
                     IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    PARTICIPANT="admin"
+                    PARTICIPANT="ISO-Admin-Reviewers"
                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                     PROCESS_AUTO_ADVANCE="false"
                     PROCESS_PARTICIPANT_TYPE="static"
                     PROVIDE_METADATA="true"
-                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                     ROUTE_PROPERTYNAME="actionTakenISOAdmin"
                     ROUTES="[{&quot;Route_Label&quot;:&quot;Reject&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
-                    SEND_EMAIL_NOTIFICATION="false"
                     SHOW_ACTION="true"
                     SHOW_ASSIGNEE="true"
                     SHOW_COMMENT="true"
@@ -2354,7 +2886,7 @@
                     SHOW_RESET="false"
                     SHOW_SAVE="false"
                     SHOW_SUBMIT="false"
-                    STATIC_ASSIGNEE="admin"
+                    STATIC_ASSIGNEE="ISO-Admin-Reviewers"
                     SUBTYPE="forms:assigntask"
                     TASK_PRIORITY="MEDIUM"
                     TIMEOUT_HANDLER="[,]"
@@ -2362,10 +2894,10 @@
                     WORK_ITEM_TYPE="AF_ASSIGN_STEP"
                     workflowStage="[,]"/>
             </afparticipantstep_co_369236484>
-            <process_2047727649
-                jcr:created="{Date}2026-10-21T18:57:54.304+05:30"
+            <process_1497834091_c_1060850376
+                jcr:created="{Date}2020-02-22T23:11:20.141-08:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-10-21T18:57:54.304+05:30"
+                jcr:lastModified="{Date}2021-12-07T03:09:26.930-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Save Workflow History After ISO Review"
@@ -2375,7 +2907,7 @@
                     PROCESS="com.thoughtfocus.aem.csu.core.database.CampusSolutionARFWFHistoryDB"
                     PROCESS_ARGS="After"
                     PROCESS_AUTO_ADVANCE="true"/>
-            </process_2047727649>
+            </process_1497834091_c_1060850376>
             <process_copy_copy_17
                 jcr:created="{Date}2021-12-07T02:53:19.688-08:00"
                 jcr:createdBy="admin"
@@ -2512,7 +3044,7 @@
                     <afparticipantstep_co
                         jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                         jcr:createdBy="admin"
-                        jcr:lastModified="{Date}2026-10-21T15:59:05.627+05:30"
+                        jcr:lastModified="{Date}2022-09-14T20:56:56.870-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="CISO Review"
@@ -2525,7 +3057,8 @@
                             allowInboxSharing="false"
                             DELEGATE_TO="assignee"
                             DUEDATE_UNIT="OFF"
-                            DYNAMIC_ASSIGNEE="[,]"
+                            DUEDATE_VALUE="[,]"
+                            DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
                             FORM_RESOLUTION="PATH"
                             FORM_TYPE="AF"
                             HISTORY_DOR="READONLY_AF"
@@ -2541,15 +3074,13 @@
                             IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                             OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                             OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                            PARTICIPANT="admin"
+                            PARTICIPANT="CISO-Admin-Reviewers"
                             PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                             PROCESS_AUTO_ADVANCE="false"
                             PROCESS_PARTICIPANT_TYPE="static"
                             PROVIDE_METADATA="true"
-                            RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                             ROUTE_PROPERTYNAME="actionTakenByCISO"
                             ROUTES="[{&quot;Route_Label&quot;:&quot;Reject&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
-                            SEND_EMAIL_NOTIFICATION="false"
                             SHOW_ACTION="true"
                             SHOW_ASSIGNEE="true"
                             SHOW_COMMENT="true"
@@ -2558,7 +3089,7 @@
                             SHOW_RESET="false"
                             SHOW_SAVE="false"
                             SHOW_SUBMIT="false"
-                            STATIC_ASSIGNEE="admin"
+                            STATIC_ASSIGNEE="CISO-Admin-Reviewers"
                             SUBTYPE="forms:assigntask"
                             TASK_PRIORITY="MEDIUM"
                             TIMEOUT_HANDLER="[,]"
@@ -2748,7 +3279,7 @@
                             <afparticipantstep_co
                                 jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                                 jcr:createdBy="admin"
-                                jcr:lastModified="{Date}2026-10-21T15:59:52.435+05:30"
+                                jcr:lastModified="{Date}2022-09-14T20:57:24.313-07:00"
                                 jcr:lastModifiedBy="admin"
                                 jcr:primaryType="nt:unstructured"
                                 jcr:title="Security Admin Review"
@@ -2761,7 +3292,8 @@
                                     allowInboxSharing="false"
                                     DELEGATE_TO="assignee"
                                     DUEDATE_UNIT="OFF"
-                                    DYNAMIC_ASSIGNEE="[,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
+                                    DUEDATE_VALUE="[,]"
+                                    DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
                                     FORM_RESOLUTION="PATH"
                                     FORM_TYPE="AF"
                                     HISTORY_DOR="READONLY_AF"
@@ -2777,14 +3309,12 @@
                                     IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                                    PARTICIPANT="admin"
+                                    PARTICIPANT="Security-Admin-Reviewers"
                                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                                     PROCESS_AUTO_ADVANCE="false"
                                     PROCESS_PARTICIPANT_TYPE="static"
                                     PROVIDE_METADATA="true"
-                                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                                     ROUTE_PROPERTYNAME="actionTakenBySecurityAdminFromCISO"
-                                    SEND_EMAIL_NOTIFICATION="false"
                                     SHOW_ACTION="true"
                                     SHOW_ASSIGNEE="true"
                                     SHOW_COMMENT="true"
@@ -2793,7 +3323,7 @@
                                     SHOW_RESET="false"
                                     SHOW_SAVE="false"
                                     SHOW_SUBMIT="true"
-                                    STATIC_ASSIGNEE="admin"
+                                    STATIC_ASSIGNEE="Security-Admin-Reviewers"
                                     SUBTYPE="forms:assigntask"
                                     TASK_PRIORITY="MEDIUM"
                                     TIMEOUT_HANDLER="[,]"
@@ -3079,7 +3609,7 @@
                     <afparticipantstep_co
                         jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                         jcr:createdBy="admin"
-                        jcr:lastModified="{Date}2026-10-21T15:59:21.368+05:30"
+                        jcr:lastModified="{Date}2022-09-14T20:57:12.207-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Security Admin Review"
@@ -3092,7 +3622,8 @@
                             allowInboxSharing="false"
                             DELEGATE_TO="assignee"
                             DUEDATE_UNIT="OFF"
-                            DYNAMIC_ASSIGNEE="[,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
+                            DUEDATE_VALUE="[,]"
+                            DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
                             FORM_RESOLUTION="PATH"
                             FORM_TYPE="AF"
                             HISTORY_DOR="READONLY_AF"
@@ -3108,14 +3639,12 @@
                             IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                             OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                             OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                            PARTICIPANT="admin"
+                            PARTICIPANT="Security-Admin-Reviewers"
                             PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                             PROCESS_AUTO_ADVANCE="false"
                             PROCESS_PARTICIPANT_TYPE="static"
                             PROVIDE_METADATA="true"
-                            RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                             ROUTE_PROPERTYNAME="actionTakenBySecurityAdminFromISO"
-                            SEND_EMAIL_NOTIFICATION="false"
                             SHOW_ACTION="true"
                             SHOW_ASSIGNEE="true"
                             SHOW_COMMENT="true"
@@ -3124,7 +3653,7 @@
                             SHOW_RESET="false"
                             SHOW_SAVE="false"
                             SHOW_SUBMIT="true"
-                            STATIC_ASSIGNEE="admin"
+                            STATIC_ASSIGNEE="Security-Admin-Reviewers"
                             SUBTYPE="forms:assigntask"
                             TASK_PRIORITY="MEDIUM"
                             TIMEOUT_HANDLER="[,]"
@@ -3419,7 +3948,7 @@
                     <afparticipantstep_co
                         jcr:created="{Date}2021-07-07T05:49:33.932-07:00"
                         jcr:createdBy="admin"
-                        jcr:lastModified="{Date}2026-10-21T16:00:14.543+05:30"
+                        jcr:lastModified="{Date}2022-09-14T20:58:00.551-07:00"
                         jcr:lastModifiedBy="admin"
                         jcr:primaryType="nt:unstructured"
                         jcr:title="Security Admin Review"
@@ -3432,7 +3961,8 @@
                             allowInboxSharing="false"
                             DELEGATE_TO="assignee"
                             DUEDATE_UNIT="OFF"
-                            DYNAMIC_ASSIGNEE="[,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
+                            DUEDATE_VALUE="[,]"
+                            DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.FERPPartcipantChooser]"
                             FORM_RESOLUTION="PATH"
                             FORM_TYPE="AF"
                             HISTORY_DOR="READONLY_AF"
@@ -3448,14 +3978,12 @@
                             IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                             OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                             OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                            PARTICIPANT="admin"
+                            PARTICIPANT="Security-Admin-Reviewers"
                             PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                             PROCESS_AUTO_ADVANCE="false"
                             PROCESS_PARTICIPANT_TYPE="static"
                             PROVIDE_METADATA="true"
-                            RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                             ROUTE_PROPERTYNAME="actionTakenBySecurityAdmin"
-                            SEND_EMAIL_NOTIFICATION="false"
                             SHOW_ACTION="true"
                             SHOW_ASSIGNEE="true"
                             SHOW_COMMENT="true"
@@ -3464,7 +3992,7 @@
                             SHOW_RESET="false"
                             SHOW_SAVE="false"
                             SHOW_SUBMIT="true"
-                            STATIC_ASSIGNEE="admin"
+                            STATIC_ASSIGNEE="Security-Admin-Reviewers"
                             SUBTYPE="forms:assigntask"
                             TASK_PRIORITY="MEDIUM"
                             TIMEOUT_HANDLER="[,]"
@@ -3571,7 +4099,7 @@
             <BCCEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="pushpa.kawadi@sparient.com"
+                defaultValue="csuf@fullerton.edu"
                 name="BCCEmailAddress"
                 type="java.lang.String"/>
             <ManagerUserID
@@ -3617,37 +4145,37 @@
             <BusinessAnalystEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="pushpa.kawadi@sparient.com"
+                defaultValue="CSARFBAEE@FULLERTON.EDU"
                 name="BusinessAnalystEmail"
                 type="java.lang.String"/>
             <TrainerEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="pushpa.kawadi@sparient.com"
+                defaultValue="HRARFTrainer@FULLERTON.EDU"
                 name="TrainerEmail"
                 type="java.lang.String"/>
             <BudgetOfficeEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="pushpa.kawadi@sparient.com"
+                defaultValue="DL-DOA-BudgetOffice@fullerton.edu"
                 name="BudgetOfficeEmail"
                 type="java.lang.String"/>
             <ISOAdminEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="pushpa.kawadi@sparient.com"
+                defaultValue="HRARFISOAdminAnalyst@FULLERTON.EDU"
                 name="ISOAdminEmail"
                 type="java.lang.String"/>
             <CISOEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="pushpa.kawadi@sparient.com"
+                defaultValue="btadesse@fullerton.edu"
                 name="CISOEmail"
                 type="java.lang.String"/>
             <SecurityAdminEmail
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="pushpa.kawadi@sparient.com"
+                defaultValue="HRARFSecurityAdmin@FULLERTON.EDU"
                 name="SecurityAdminEmail"
                 type="java.lang.String"/>
             <EmpFirstName
@@ -3756,13 +4284,8 @@
             <BCCEmailAddress2
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="pushpa.kawadi@sparient.com"
+                defaultValue="cmssecurity@fullerton.edu"
                 name="BCCEmailAddress2"
-                type="java.lang.String"/>
-            <SpecialReview
-                jcr:primaryType="nt:unstructured"
-                additionalProperties="\{}"
-                name="SpecialReview"
                 type="java.lang.String"/>
         </variables>
     </jcr:content>

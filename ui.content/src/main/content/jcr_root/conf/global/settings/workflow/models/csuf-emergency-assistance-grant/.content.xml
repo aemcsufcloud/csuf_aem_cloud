@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2024-03-05T07:49:56.271-08:00"
+        cq:lastModified="{Date}2021-12-12T21:48:05.383-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-03-05T07:49:58.295-08:00"
+        cq:lastReplicated="{Date}2021-12-12T21:48:07.583-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -38,7 +38,7 @@
                 jcr:created="{Date}2021-11-24T02:54:44.253-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Generate Document of Record"
-                jcr:lastModified="{Date}2021-11-24T23:02:44.486-08:00"
+                jcr:lastModified="{Date}2021-12-12T21:48:05.365-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Generate Document of Record"
@@ -59,7 +59,7 @@
                 jcr:created="{Date}2021-11-24T02:01:35.532-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2021-11-24T23:02:56.654-08:00"
+                jcr:lastModified="{Date}2021-12-12T20:44:31.422-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Student"
@@ -74,7 +74,7 @@
                     ccAddressType="Literal"
                     emailSubject="EmailSubject"
                     fromAddressType="Literal"
-                    fromAddressValue="csuf@fullerton.edu"
+                    fromAddressValue="financialaid@fullerton.edu"
                     hiddenCheckbox="false"
                     hiddenIsFormsAsset="false"
                     Key="StudentName"
@@ -100,19 +100,6 @@
                     PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFEmergencyAssistanceGrantDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process>
-            <process_530591127_co
-                jcr:created="{Date}2021-11-28T21:43:00.592-08:00"
-                jcr:createdBy="admin"
-                jcr:lastModified="{Date}2024-03-05T07:49:56.255-08:00"
-                jcr:lastModifiedBy="admin"
-                jcr:primaryType="nt:unstructured"
-                jcr:title="Save DOR in Onbase"
-                sling:resourceType="cq/workflow/components/model/process">
-                <metaData
-                    jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.onbase.CAGrantDOROnbase"
-                    PROCESS_AUTO_ADVANCE="true"/>
-            </process_530591127_co>
             <process_530591127
                 jcr:created="{Date}2021-11-28T21:43:00.592-08:00"
                 jcr:createdBy="admin"
@@ -141,7 +128,7 @@
             <BCCEmailAddress
                 jcr:primaryType="nt:unstructured"
                 additionalProperties="\{}"
-                defaultValue="shreyas.manjunatha@thoughtfocus.com"
+                defaultValue="csuf@fullerton.edu"
                 name="BCCEmailAddress"
                 type="java.lang.String"/>
             <formSubmittedData

@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2024-06-13T22:23:41.936-07:00"
+        cq:lastModified="{Date}2025-02-27T03:56:55.255-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2024-06-13T22:23:43.981-07:00"
+        cq:lastReplicated="{Date}2025-02-27T03:56:57.530-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -13,7 +13,7 @@
         jcr:mixinTypes="[mix:versionable]"
         jcr:primaryType="cq:PageContent"
         jcr:title="Domestic Partner Certification"
-        jcr:uuid="26d18f81-9149-4029-a5a9-6351a67f68cc"
+        jcr:uuid="d48414df-e6c8-4f4a-93c5-1b89c37d905b"
         sling:resourceType="cq/workflow/components/pages/model">
         <flow
             jcr:primaryType="nt:unstructured"
@@ -35,7 +35,7 @@
             <process_186065388_co
                 jcr:created="{Date}2020-08-27T04:44:07.017-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2024-03-06T23:31:58.088-08:00"
+                jcr:lastModified="{Date}2021-04-09T00:21:46.193-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set Email Address"
@@ -43,7 +43,7 @@
                 <metaData
                     jcr:primaryType="nt:unstructured"
                     PROCESS="com.aem.web.models.workflow.SetMetadataValue"
-                    PROCESS_ARGS="HREmail=shreyas.manjunatha@thoughtfocus.com,BCCEmail=shreyas.manjunatha@thoughtfocus.com,SBSEmail=shreyas.manjunatha@thoughtfocus.com,BenefitEmail1=shreyas.manjunatha@thoughtfocus.com,BenefitEmail2=shreyas.manjunatha@thoughtfocus.com,BenefitEmail3=shreyas.manjunatha@thoughtfocus.com,BenefitEmail4=shreyas.manjunatha@thoughtfocus.com,FromEmail=DL-TotalWellness@FULLERTON.EDU"
+                    PROCESS_ARGS="HREmail=DL-TotalWellness@fullerton.edu,BCCEmail=csuf@fullerton.edu,FromEmail=DL-TotalWellness@FULLERTON.EDU"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_186065388_co>
             <process_1269823456_c
@@ -64,7 +64,7 @@
                 jcr:created="{Date}2020-04-20T03:45:07.489-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2021-03-25T11:51:37.854-07:00"
+                jcr:lastModified="{Date}2021-04-09T02:17:09.703-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Employee"
@@ -76,7 +76,7 @@
                     ccAddressType="Literal"
                     emailSubject="EmailSubject"
                     fromAddressType="Literal"
-                    fromAddressValue="DL-TotalWellness@Exchange.FULLERTON.EDU"
+                    fromAddressValue="DL-TotalWellness@FULLERTON.EDU"
                     hiddenCheckbox="[false,false]"
                     hiddenIsFormsAsset="[false,false]"
                     Key="[StaffFirstName,StaffLastName]"
@@ -86,7 +86,7 @@
                     templatemetadatatype="[Metadata,Metadata]"
                     templatePath="/etc/notification/email/csuf/Domestic_Partner_Dependent_Certification/Domestic_Partner_Dependent_Certification_Benefits.txt"
                     toAddressType="Metadata"
-                    toAddressValue="BenefitEmail1"
+                    toAddressValue="employeeEmail"
                     urlPath="[,]"
                     Value="[StaffFirstName,StaffLastName]"/>
             </sendemail_copy_copy__850728698>
@@ -122,7 +122,7 @@
                 jcr:created="{Date}2020-08-27T04:45:15.890-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2021-03-25T11:51:45.561-07:00"
+                jcr:lastModified="{Date}2021-04-09T00:22:55.799-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to HR"
@@ -144,7 +144,7 @@
                     templatemetadatatype="[Metadata,Metadata]"
                     templatePath="/etc/notification/email/csuf/Domestic_Partner_Dependent_Certification/Domestic_Partner_Dependent_Certification.txt"
                     toAddressType="Metadata"
-                    toAddressValue="BenefitEmail1"
+                    toAddressValue="HREmail"
                     urlPath="[,]"
                     Value="[StaffFirstName,StaffLastName]"/>
             </sendemail_copy_copy_>
@@ -166,10 +166,10 @@
                 jcr:created="{Date}2020-08-26T21:57:58.012-07:00"
                 jcr:createdBy="admin"
                 jcr:description="Employee Info:"
-                jcr:lastModified="{Date}2021-03-10T23:44:37.218-08:00"
+                jcr:lastModified="{Date}2025-02-27T03:56:55.245-08:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
-                jcr:title="HRDI/Total Wellness Review"
+                jcr:title="HRIE/Total Wellness Review"
                 sling:resourceType="fd/workflow/components/dashboard/afParticipantStep">
                 <metaData
                     jcr:primaryType="nt:unstructured"
@@ -179,7 +179,6 @@
                     allowInboxSharing="false"
                     DELEGATE_TO="assignee"
                     DUEDATE_UNIT="OFF"
-                    DUEDATE_VALUE="[,]"
                     DYNAMIC_ASSIGNEE="[,]"
                     FORM_RESOLUTION="PATH"
                     FORM_TYPE="AF"
@@ -191,13 +190,15 @@
                     IS_COMMENT_ALLOWED="true"
                     IS_NEXT_STEP_DATA_ALLOWED="true"
                     IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                    IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
                     OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
                     OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
-                    PARTICIPANT="HRDI/Total Wellness Reviewers"
+                    PARTICIPANT="HRIE/Total-Wellness-Reviewers"
                     PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
                     PROCESS_AUTO_ADVANCE="false"
                     PROCESS_PARTICIPANT_TYPE="static"
                     PROVIDE_METADATA="true"
+                    RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                     ROUTE_PROPERTYNAME="actionTaken"
                     SHOW_ACTION="true"
                     SHOW_ASSIGNEE="true"
@@ -207,7 +208,7 @@
                     SHOW_RESET="false"
                     SHOW_SAVE="false"
                     SHOW_SUBMIT="true"
-                    STATIC_ASSIGNEE="HRDI/Total Wellness Reviewers"
+                    STATIC_ASSIGNEE="HRIE/Total-Wellness-Reviewers"
                     SUBTYPE="forms:assigntask"
                     TASK_PRIORITY="MEDIUM"
                     TIMEOUT_HANDLER="[,]"

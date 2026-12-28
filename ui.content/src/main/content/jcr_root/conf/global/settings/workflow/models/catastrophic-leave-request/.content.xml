@@ -3,9 +3,9 @@
     jcr:primaryType="cq:Page">
     <jcr:content
         cq:designPath="/libs/settings/wcm/designs/default"
-        cq:lastModified="{Date}2026-03-17T05:44:11.127-07:00"
+        cq:lastModified="{Date}2025-02-27T03:48:17.984-08:00"
         cq:lastModifiedBy="admin"
-        cq:lastReplicated="{Date}2026-03-17T05:44:15.179-07:00"
+        cq:lastReplicated="{Date}2025-02-27T03:48:20.298-08:00"
         cq:lastReplicatedBy="replication-service"
         cq:lastReplicationAction="Activate"
         cq:template="/libs/cq/workflow/templates/model"
@@ -35,7 +35,7 @@
             <process_copy_copy
                 jcr:created="{Date}2020-08-12T00:06:35.235-07:00"
                 jcr:createdBy="admin"
-                jcr:lastModified="{Date}2026-03-17T05:43:50.478-07:00"
+                jcr:lastModified="{Date}2021-04-09T00:15:51.846-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Set Metadata Value"
@@ -43,7 +43,7 @@
                 <metaData
                     jcr:primaryType="nt:unstructured"
                     PROCESS="com.aem.web.models.workflow.SetMetadataValue"
-                    PROCESS_ARGS="FromEmail=DL-TotalWellness@fullerton.edu,BccEmail=yjayaram@fullerton.edu,HREmail=yjayaram@fullerton.edu"
+                    PROCESS_ARGS="FromEmail=DL-TotalWellness@fullerton.edu,BccEmail=csuf@fullerton.edu,HREmail=DL-TotalWellness@fullerton.edu"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_copy_copy>
             <process_copy_1555632
@@ -78,7 +78,7 @@
                 jcr:created="{Date}2019-12-13T04:07:13.750-08:00"
                 jcr:createdBy="admin"
                 jcr:description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
-                jcr:lastModified="{Date}2026-03-17T05:44:11.118-07:00"
+                jcr:lastModified="{Date}2021-04-09T00:18:40.197-07:00"
                 jcr:lastModifiedBy="admin"
                 jcr:primaryType="nt:unstructured"
                 jcr:title="Send Email to Employee"
@@ -101,8 +101,8 @@
                     subjectType="Metadata"
                     templatemetadatatype="[Metadata,Metadata]"
                     templatePath="/etc/notification/email/csuf/Catastrophic_Leave_Request/CLR_Completed.txt"
-                    toAddressType="Variable"
-                    toAddressValue="TestEmail"
+                    toAddressType="Metadata"
+                    toAddressValue="empEmailAddress"
                     urlPath="[,]"
                     Value="[StaffFirstName,StaffLastName]"/>
             </sendemail_copy_copy>
@@ -279,13 +279,5 @@
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_942584511_co>
         </flow>
-        <variables jcr:primaryType="nt:unstructured">
-            <TestEmail
-                jcr:primaryType="nt:unstructured"
-                additionalProperties="\{}"
-                defaultValue="yjayaram@fullerton.edu"
-                name="TestEmail"
-                type="java.lang.String"/>
-        </variables>
     </jcr:content>
 </jcr:root>
