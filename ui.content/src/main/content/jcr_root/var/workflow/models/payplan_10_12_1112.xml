@@ -24,7 +24,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS="com.aem.csuf.database.SaveInstanceHistory"
                 PROCESS_ARGS="Start of the Workflow Instance"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node1>
@@ -34,7 +34,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
                 PROCESS_ARGS="managerUserId=afData/afBoundData/payPlan/managerUserId,managerName=afData/afBoundData/payPlan/managerName,managerEmailId=afData/afBoundData/payPlan/managerEmailId,StaffFirstName=afData/afBoundData/payPlan/first_Name,StaffLastName=afData/afBoundData/payPlan/last_Name,empEmailId=afData/afBoundData/payPlan/empEmailId,emailSubject=afData/afBoundData/payPlan/emailSubject"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node2>
@@ -44,7 +44,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.SetMetadataValue"
+                PROCESS="com.aem.web.models.workflow.SetMetadataValue"
                 PROCESS_ARGS="fromEmail=hrcc@fullerton.edu,HREmail=hrcc@fullerton.edu,BCCEmail=csuf@fullerton.edu"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node3>
@@ -54,7 +54,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/payPlan/StageIndicator,ToManager"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node4>
@@ -64,7 +64,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
                 PROCESS_ARGS="stage=afData/afBoundData/payPlan/StageIndicator"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node5>
@@ -100,7 +100,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                 PROCESS_ARGS="Before Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node7>
@@ -118,7 +118,7 @@
                 DELEGATE_TO="workflow-users"
                 DUEDATE_UNIT="OFF"
                 DUEDATE_VALUE="[,]"
-                DYNAMIC_ASSIGNEE="[com.csuf.cloud.core.participantchooser.CSUF10_12_11_12_Pay_PlanParticipantChooser,com.csuf.cloud.core.participantchooser.CSUF10_12_11_12_Pay_PlanParticipantChooser]"
+                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.CSUF10_12_11_12_Pay_PlanParticipantChooser,com.aem.web.models.workflow.CSUF10_12_11_12_Pay_PlanParticipantChooser]"
                 FORM_RESOLUTION="PATH"
                 FORM_TYPE="AF"
                 HISTORY_DOR="READONLY_AF"
@@ -160,7 +160,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                 PROCESS_ARGS="After Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node9>
@@ -170,7 +170,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
                 PROCESS_ARGS="afData/afBoundData/payPlan/StageIndicator,ToHR"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node10>
@@ -180,7 +180,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
                 PROCESS_ARGS="stage=afData/afBoundData/payPlan/StageIndicator"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node11>
@@ -216,7 +216,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                 PROCESS_ARGS="Before Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node13>
@@ -276,7 +276,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUF10_12_11_12_PayPlanWFHistoryDB"
                 PROCESS_ARGS="After Assign Task"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node15>
@@ -302,7 +302,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.filenet.CSUF10_12_11_12PayPlanFilenet"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUF10_12_11_12PayPlanFilenet"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node17>
         <node18
@@ -311,7 +311,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CSUFPayPlan_10_12_11_12_DB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFPayPlan_10_12_11_12_DB"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node18>
         <node19
@@ -320,7 +320,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
                 PROCESS_ARGS="End of the Workflow Instance"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node19>

@@ -1,0 +1,820 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="35203591-b3dd-4e1f-a56c-796624e5ad9e"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="Schedule Change Form (SCF)">
+    <variables jcr:primaryType="nt:unstructured">
+        <InitiatorEmailID
+            jcr:primaryType="nt:unstructured"
+            name="InitiatorEmailID"
+            type="java.lang.String"/>
+        <InitiatorUserID
+            jcr:primaryType="nt:unstructured"
+            name="InitiatorUserID"
+            type="java.lang.String"/>
+        <BCCEmailAddress
+            jcr:primaryType="nt:unstructured"
+            defaultValue="csuf@fullerton.edu"
+            name="BCCEmailAddress"
+            type="java.lang.String"/>
+        <DeanUserID
+            jcr:primaryType="nt:unstructured"
+            name="DeanUserID"
+            type="java.lang.String"/>
+        <StageIndicator
+            jcr:primaryType="nt:unstructured"
+            name="StageIndicator"
+            type="java.lang.String"/>
+        <ChairName
+            jcr:primaryType="nt:unstructured"
+            name="ChairName"
+            type="java.lang.String"/>
+        <DeanName
+            jcr:primaryType="nt:unstructured"
+            name="DeanName"
+            type="java.lang.String"/>
+        <InitiatorName
+            jcr:primaryType="nt:unstructured"
+            name="InitiatorName"
+            type="java.lang.String"/>
+        <Term
+            jcr:primaryType="nt:unstructured"
+            name="Term"
+            type="java.lang.String"/>
+        <DeanEmailID
+            jcr:primaryType="nt:unstructured"
+            name="DeanEmailID"
+            type="java.lang.String"/>
+        <EmailSubject
+            jcr:primaryType="nt:unstructured"
+            name="EmailSubject"
+            type="java.lang.String"/>
+        <SchedulingOfficeEmailID
+            jcr:primaryType="nt:unstructured"
+            defaultValue="scheduling@fullerton.edu"
+            name="SchedulingOfficeEmailID"
+            type="java.lang.String"/>
+        <FormSubmittedData
+            jcr:primaryType="nt:unstructured"
+            name="FormSubmittedData"
+            type="org.w3c.dom.Document"/>
+        <ChairEmailID
+            jcr:primaryType="nt:unstructured"
+            name="ChairEmailID"
+            type="java.lang.String"/>
+        <ChairUserID
+            jcr:primaryType="nt:unstructured"
+            name="ChairUserID"
+            type="java.lang.String"/>
+        <ExtensionOfficeEmailID
+            jcr:primaryType="nt:unstructured"
+            defaultValue="extensionscheduling@fullerton.edu"
+            name="ExtensionOfficeEmailID"
+            type="java.lang.String"/>
+        <SenderEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="csuf@fullerton.edu"
+            name="SenderEmail"
+            type="java.lang.String"/>
+        <Career
+            jcr:primaryType="nt:unstructured"
+            name="Career"
+            type="java.lang.String"/>
+    </variables>
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/ScheduleChangeForm-SCF/jcr:content"
+        cq:lastModified="{Long}1778242730688"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History - Start"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="Start of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set initial Variables"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;EmailSubject&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/EmailSubject&quot;},{&quot;variableName&quot;:&quot;InitiatorName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/InitiatorFullName&quot;},{&quot;variableName&quot;:&quot;InitiatorEmailID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/InitiatorEmail&quot;},{&quot;variableName&quot;:&quot;InitiatorUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/InitiatorUserID&quot;},{&quot;variableName&quot;:&quot;ChairName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/ChairName&quot;},{&quot;variableName&quot;:&quot;ChairEmailID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/ChairEmailId&quot;},{&quot;variableName&quot;:&quot;ChairUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/ChairUserId&quot;},{&quot;variableName&quot;:&quot;DeanName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/DeanName&quot;},{&quot;variableName&quot;:&quot;DeanEmailID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/DeanEmailId&quot;},{&quot;variableName&quot;:&quot;DeanUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/DeanUserId&quot;},{&quot;variableName&quot;:&quot;Term&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/Semester&quot;},{&quot;variableName&quot;:&quot;Career&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/ScheduleChangeFormSCF/Career&quot;}]"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/schedule-change-form/schedule-change-form"
+                DOR_PATH="RELATIVE_PLOAD:Schedule_Change_Form_SCF.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Initiator"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Schedule_Change_Form_SCF.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Schedule_Change_Form_SCF.pdf"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="initiatorName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Schedule_Change_Form_SCF_Templates/SCF_Initial.txt"
+                toAddressType="Variable"
+                toAddressValue="InitiatorEmailID"
+                Value="InitiatorName"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Chair Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="\{&quot;variableName&quot;:&quot;StageIndicator&quot;,&quot;mappingType&quot;:&quot;LITERAL&quot;,&quot;mappingValue&quot;:&quot;ToChair&quot;}"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToChair"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/ScheduleChangeFormSCF/StageIndicator,ToChair"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Chair"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="ChairName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Schedule_Change_Form_SCF_Templates/SCF_Chair.txt"
+                toAddressType="Variable"
+                toAddressValue="ChairEmailID"
+                Value="ChairName"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Chair Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/schedule-change-form/schedule-change-form"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="workflow-users"
+                DUEDATE_UNIT="OFF"
+                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.ScheduleChangeFormSCFParticipantChooser,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="workflow-users"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                ROUTE_PROPERTYNAME="actionTakenByChair"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Dean Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="\{&quot;variableName&quot;:&quot;StageIndicator&quot;,&quot;mappingType&quot;:&quot;LITERAL&quot;,&quot;mappingValue&quot;:&quot;ToDean&quot;}"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToDean"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/ScheduleChangeFormSCF/StageIndicator,ToDean"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Dean"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="DeanName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Schedule_Change_Form_SCF_Templates/SCF_Dean.txt"
+                toAddressType="Variable"
+                toAddressValue="DeanEmailID"
+                Value="DeanName"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Dean Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/schedule-change-form/schedule-change-form"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="workflow-users"
+                DUEDATE_UNIT="OFF"
+                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.ScheduleChangeFormSCFParticipantChooser,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="workflow-users"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                ROUTE_PROPERTYNAME="actionTakenByDean"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Scheduling Office Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="\{&quot;variableName&quot;:&quot;StageIndicator&quot;,&quot;mappingType&quot;:&quot;LITERAL&quot;,&quot;mappingValue&quot;:&quot;ToSchedulingOffice&quot;}"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToSchedulingOffice"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/ScheduleChangeFormSCF/StageIndicator,ToSchedulingOffice"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Scheduling Office Reviewers"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/Schedule_Change_Form_SCF_Templates/SCF_Scheduling_Office_Reviewers.txt"
+                toAddressType="Variable"
+                toAddressValue="SchedulingOfficeEmailID"/>
+        </node17>
+        <node18
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Scheduling Office Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/schedule-change-form/schedule-change-form"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="SCF-Scheduling-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                ROUTE_PROPERTYNAME="actionTakenBySchedulingOffice"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="SCF-Scheduling-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node18>
+        <node19
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Extension Office Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="\{&quot;variableName&quot;:&quot;StageIndicator&quot;,&quot;mappingType&quot;:&quot;LITERAL&quot;,&quot;mappingValue&quot;:&quot;ToExtensionOffice&quot;}"/>
+        </node19>
+        <node20
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToExtensionOffice"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/ScheduleChangeFormSCF/StageIndicator,ToExtensionOffice"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node20>
+        <node21
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Extensions Office Reviewers"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/Schedule_Change_Form_SCF_Templates/SCF_Extensions_Office_Reviewers.txt"
+                toAddressType="Variable"
+                toAddressValue="ExtensionOfficeEmailID"/>
+        </node21>
+        <node22
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Extension Office Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/schedule-change-form/schedule-change-form"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="SCF-Extension-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                ROUTE_PROPERTYNAME="actionTakenByExtensionsOffice"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="SCF-Extension-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node22>
+        <node23
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/schedule-change-form/schedule-change-form"
+                DOR_PATH="RELATIVE_PLOAD:Schedule_Change_Form_SCF.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node23>
+        <node24
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save FInal DOR and Attachements in OnBase"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.ScheduleChangeFormOnBase"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node24>
+        <node25
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Final Email to Initiator"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Schedule_Change_Form_SCF.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Schedule_Change_Form_SCF.pdf"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="initiatorName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Schedule_Change_Form_SCF_Templates/SCF_Final.txt"
+                toAddressType="Variable"
+                toAddressValue="InitiatorEmailID"
+                Value="InitiatorName"/>
+        </node25>
+        <node26
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History - End"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="End of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node26>
+        <node27
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node27>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            rule=""
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule=""
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node3>
+        <node3_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            rule=""
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            rule=""
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+        <node5_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule=""
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5_x0023_node6>
+        <node6_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            rule=""
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node7>
+        <node7_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            rule=""
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7_x0023_node8>
+        <node8_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule=""
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8_x0023_node9>
+        <node9_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            rule=""
+            to="node10">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9_x0023_node10>
+        <node10_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            rule=""
+            to="node11">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node11>
+        <node11_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule=""
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11_x0023_node12>
+        <node12_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            to="node13">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12_x0023_node13>
+        <node13_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            rule="function check() {&#xd;&#xa;    var term = workflowData.getMetaDataMap().get(&quot;Term&quot;).toString();&#xd;&#xa;    var career = workflowData.getMetaDataMap().get(&quot;Career&quot;).toString();&#xd;&#xa;    log.info(&quot;term = &quot; + term);&#xd;&#xa;&#x9;log.info(&quot;career = &quot; + career);&#xd;&#xa;    if (term != &quot;Winter&quot; &amp;&amp; term != &quot;Summer&quot; &amp;&amp; career != &quot;Self Support - EXED&quot;) {&#xd;&#xa;        return true;&#xd;&#xa;    } else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}"
+            to="node15">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node13_x0023_node15>
+        <node15_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            rule=""
+            to="node16">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node16>
+        <node16_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            rule=""
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16_x0023_node17>
+        <node17_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            rule=""
+            to="node18">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17_x0023_node18>
+        <node18_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node18"
+            to="node14">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18_x0023_node14>
+        <node13_x0023_node19
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            rule="function check() {&#xd;&#xa;    var term = workflowData.getMetaDataMap().get(&quot;Term&quot;).toString();&#xd;&#xa;    var career = workflowData.getMetaDataMap().get(&quot;Career&quot;).toString();&#xd;&#xa;    log.info(&quot;term = &quot; + term);&#xd;&#xa;&#x9;log.info(&quot;career = &quot; + career);&#xd;&#xa;    if (term == &quot;Winter&quot; || term == &quot;Summer&quot; || career == &quot;Self Support - EXED&quot;) {&#xd;&#xa;        return true;&#xd;&#xa;    } else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}"
+            to="node19">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node13_x0023_node19>
+        <node19_x0023_node20
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node19"
+            rule=""
+            to="node20">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node19_x0023_node20>
+        <node20_x0023_node21
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node20"
+            rule=""
+            to="node21">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node20_x0023_node21>
+        <node21_x0023_node22
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node21"
+            rule=""
+            to="node22">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node21_x0023_node22>
+        <node22_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            to="node14">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node22_x0023_node14>
+        <node14_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            rule=""
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14_x0023_node23>
+        <node23_x0023_node24
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node23"
+            rule=""
+            to="node24">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23_x0023_node24>
+        <node24_x0023_node25
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node24"
+            rule=""
+            to="node25">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node24_x0023_node25>
+        <node25_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            rule=""
+            to="node26">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node25_x0023_node26>
+        <node26_x0023_node27
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node26"
+            to="node27">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26_x0023_node27>
+    </transitions>
+</jcr:root>

@@ -1,0 +1,1044 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="dd23dd9e-1d09-4bf6-a99f-9be4c25f61c4"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="Request for Excess Units - Graduate">
+    <variables jcr:primaryType="nt:unstructured">
+        <flag
+            jcr:primaryType="nt:unstructured"
+            name="flag"
+            type="java.lang.String"/>
+        <advisorName
+            jcr:primaryType="nt:unstructured"
+            name="advisorName"
+            type="java.lang.String"/>
+        <advisorUserID
+            jcr:primaryType="nt:unstructured"
+            name="advisorUserID"
+            type="java.lang.String"/>
+        <chairUserID
+            jcr:primaryType="nt:unstructured"
+            name="chairUserID"
+            type="java.lang.String"/>
+        <chairEmail
+            jcr:primaryType="nt:unstructured"
+            name="chairEmail"
+            type="java.lang.String"/>
+        <emailSubject
+            jcr:primaryType="nt:unstructured"
+            name="emailSubject"
+            type="java.lang.String"/>
+        <advisorEmail
+            jcr:primaryType="nt:unstructured"
+            name="advisorEmail"
+            type="java.lang.String"/>
+        <studentEmail
+            jcr:primaryType="nt:unstructured"
+            name="studentEmail"
+            type="java.lang.String"/>
+        <arscEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="arscworkflow@fullerton.edu"
+            name="arscEmail"
+            type="java.lang.String"/>
+        <chairName
+            jcr:primaryType="nt:unstructured"
+            name="chairName"
+            type="java.lang.String"/>
+        <studentName
+            jcr:primaryType="nt:unstructured"
+            name="studentName"
+            type="java.lang.String"/>
+        <FormSubmittedData
+            jcr:primaryType="nt:unstructured"
+            name="FormSubmittedData"
+            type="org.w3c.dom.Document"/>
+        <FromEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="arscworkflow@fullerton.edu"
+            name="FromEmail"
+            type="java.lang.String"/>
+        <BccEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="csuf@fullerton.edu"
+            name="BccEmail"
+            type="java.lang.String"/>
+    </variables>
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/excess-units-graduate/jcr:content"
+        cq:lastModified="{Long}1698991006703"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="Start of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for All"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;advisorName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/GradRequestExcess/hidden_advisor_name&quot;},{&quot;variableName&quot;:&quot;advisorUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/GradRequestExcess/hidden_advisor_userID&quot;},{&quot;variableName&quot;:&quot;advisorEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/GradRequestExcess/hidden_advisor_email&quot;},{&quot;variableName&quot;:&quot;chairName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/GradRequestExcess/hidden_chair_name&quot;},{&quot;variableName&quot;:&quot;chairUserID&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/GradRequestExcess/hidden_chair_userID&quot;},{&quot;variableName&quot;:&quot;chairEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/GradRequestExcess/hidden_chair_email&quot;},{&quot;variableName&quot;:&quot;studentName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/GradRequestExcess/grad_name&quot;},{&quot;variableName&quot;:&quot;emailSubject&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/GradRequestExcess/EmailSubject&quot;},{&quot;variableName&quot;:&quot;studentEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/GradRequestExcess/grad_email&quot;}]"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-excess-units-graduate/graduate-request-for-excess-unit"
+                DOR_PATH="RELATIVE_PLOAD:Grad_Excess_Unit_Form.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            title="Initial DOR"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.RequestForExcessUnitsFormDORFilenet"
+                PROCESS_ARGS="Grad_Excess_Unit_Form.pdf~StudentDOR"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Email to Student"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Grad_Excess_Unit_Form.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Grad_Excess_Unit_Form.pdf"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="studentName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Grad_Excess_Unit_Email_Templates/Student_Initial.txt"
+                toAddressType="Variable"
+                toAddressValue="studentEmail"
+                Value="studentName"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                expression="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;flag&quot;,&quot;displayName&quot;:&quot;flag&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/flag/&quot;,&quot;name&quot;:&quot;flag&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_EMPTY&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                TARGET_NODE_ID="node13"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/excess-units-graduate/jcr:content/flow/process"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator Advisor"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/GradRequestExcess/StageIndicator,ToAdvisor"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get StageIndicator Advisor"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/GradRequestExcess/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Advisor"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[advisorName,studentName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="[Variable,Variable]"
+                templatePath="/etc/notification/email/csuf/Grad_Excess_Unit_Email_Templates/Advisor.txt"
+                toAddressType="Variable"
+                toAddressValue="advisorEmail"
+                urlPath="[,]"
+                Value="[advisorName,studentName]"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before Advisor Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForExcessUnitsWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            title="Advisor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-excess-units-graduate/graduate-request-for-excess-unit"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="workflow-users"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.GradExcessUnitsParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.GradExcessUnitsParticipantChooser]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="workflow-users"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="\{&quot;Route_Label&quot;:&quot;Send to ARSC&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="false"
+                STATIC_ASSIGNEE="Petition-Coordinator-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            title="After Advisor Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForExcessUnitsWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator Chair"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/GradRequestExcess/StageIndicator,ToChair"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get StageIndicator Chair"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/GradRequestExcess/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Chair"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[chairName,studentName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="[Variable,Variable]"
+                templatePath="/etc/notification/email/csuf/Grad_Excess_Unit_Email_Templates/Chair.txt"
+                toAddressType="Variable"
+                toAddressValue="chairEmail"
+                urlPath="[,]"
+                Value="[chairName,studentName]"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            title="Is Assignee a Group"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.workflow.CheckIsUserAGroup"
+                PROCESS_ARGS="chairUserID"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17>
+        <node18
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18>
+        <node19
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before Chair Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForExcessUnitsWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node19>
+        <node20
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Chair Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-excess-units-graduate/graduate-request-for-excess-unit"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.GradExcessUnitsParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.GradExcessUnitsParticipantChooser]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="\{&quot;Route_Label&quot;:&quot;Send to ARSC&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="false"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node20>
+        <node21
+            jcr:primaryType="cq:WorkflowNode"
+            title="After Chair Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForExcessUnitsWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node21>
+        <node22
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before Chair Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForExcessUnitsWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node22>
+        <node23
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Chair Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-excess-units-graduate/graduate-request-for-excess-unit"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="workflow-users"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.GradExcessUnitsParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.GradExcessUnitsParticipantChooser]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="workflow-users"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="\{&quot;Route_Label&quot;:&quot;Send to ARSC&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="false"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node23>
+        <node24
+            jcr:primaryType="cq:WorkflowNode"
+            title="After Chair Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForExcessUnitsWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node24>
+        <node25
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator ARSC"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/GradRequestExcess/StageIndicator,ToARSC"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node25>
+        <node26
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get StageIndicator ARSC"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/GradRequestExcess/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node26>
+        <node27
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to ARSC"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="studentName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Grad_Excess_Unit_Email_Templates/ARSC.txt"
+                toAddressType="Variable"
+                toAddressValue="arscEmail"
+                Value="studentName"/>
+        </node27>
+        <node28
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before ARSC Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForExcessUnitsWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node28>
+        <node29
+            jcr:primaryType="cq:WorkflowNode"
+            title="ARSC Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-excess-units-graduate/graduate-request-for-excess-unit"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.ChairDirectorAppointmentParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.ChairDirectorAppointmentParticipantChooser]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="ARSC-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTakenByArsc"
+                ROUTES="\{&quot;Route_Label&quot;:&quot;Complete&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="false"
+                STATIC_ASSIGNEE="ARSC-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node29>
+        <node30
+            jcr:primaryType="cq:WorkflowNode"
+            title="After ARSC Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForExcessUnitsWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node30>
+        <node31
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-excess-units-graduate/graduate-request-for-excess-unit"
+                DOR_PATH="RELATIVE_PLOAD:Grad_Excess_Unit_Form.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node31>
+        <node32
+            jcr:primaryType="cq:WorkflowNode"
+            title="Final DOR"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.RequestForExcessUnitsFormDORFilenet"
+                PROCESS_ARGS="Grad_Excess_Unit_Form.pdf~FinalDOR"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node32>
+        <node33
+            jcr:primaryType="cq:WorkflowNode"
+            title="DB Save"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForExcessUnitsDB"
+                PROCESS_ARGS="End of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node33>
+        <node34
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="End of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node34>
+        <node35
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get Value for ARSC Decision"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="arscDecision=afData/afBoundData/GradRequestExcess/grad_arscDecision"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node35>
+        <node36
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node36>
+        <node37
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node37>
+        <node38
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Final Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Grad_Excess_Unit_Form.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Grad_Excess_Unit_Form.pdf"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="studentName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Grad_Excess_Unit_Email_Templates/Student_Approval.txt"
+                toAddressType="Variable"
+                toAddressValue="studentEmail"
+                Value="studentName"/>
+        </node38>
+        <node39
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Final Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Grad_Excess_Unit_Form.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Grad_Excess_Unit_Form.pdf"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="studentName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Grad_Excess_Unit_Email_Templates/Student_Denial.txt"
+                toAddressType="Variable"
+                toAddressValue="studentEmail"
+                Value="studentName"/>
+        </node39>
+        <node40
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node40>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            rule=""
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule=""
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node3>
+        <node3_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            rule=""
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            rule=""
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+        <node5_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule=""
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5_x0023_node6>
+        <node6_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            rule=""
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node7>
+        <node7_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            rule=""
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7_x0023_node8>
+        <node8_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule=""
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8_x0023_node9>
+        <node9_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            rule=""
+            to="node10">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9_x0023_node10>
+        <node10_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            rule=""
+            to="node11">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node11>
+        <node11_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule=""
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11_x0023_node12>
+        <node12_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            rule=""
+            to="node13">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12_x0023_node13>
+        <node13_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            rule=""
+            to="node14">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13_x0023_node14>
+        <node14_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            rule=""
+            to="node15">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14_x0023_node15>
+        <node15_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            rule=""
+            to="node16">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node16>
+        <node16_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16_x0023_node17>
+        <node17_x0023_node19
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            rule="function check(){&#xd;&#xa;var isGroup = workflowData.getMetaDataMap().get(&quot;isGroup&quot;);&#xd;&#xa;log.info(&quot;From workflow, isGroup value is = &quot;+isGroup);&#xd;&#xa;if(isGroup == &quot;Y&quot;){&#xd;&#xa;return true;&#xd;&#xa;}else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node19">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node17_x0023_node19>
+        <node19_x0023_node20
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node19"
+            rule=""
+            to="node20">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node19_x0023_node20>
+        <node20_x0023_node21
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node20"
+            rule=""
+            to="node21">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node20_x0023_node21>
+        <node21_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node21"
+            to="node18">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node21_x0023_node18>
+        <node17_x0023_node22
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            rule="function check(){&#xd;&#xa;var isGroup = workflowData.getMetaDataMap().get(&quot;isGroup&quot;);&#xd;&#xa;log.info(&quot;From workflow, isGroup value is = &quot;+isGroup);&#xd;&#xa;if(isGroup != &quot;Y&quot;){&#xd;&#xa;return true;&#xd;&#xa;}else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node22">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node17_x0023_node22>
+        <node22_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            rule=""
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node22_x0023_node23>
+        <node23_x0023_node24
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node23"
+            rule=""
+            to="node24">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23_x0023_node24>
+        <node24_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node24"
+            to="node18">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node24_x0023_node18>
+        <node18_x0023_node25
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node18"
+            rule=""
+            to="node25">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18_x0023_node25>
+        <node25_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            rule=""
+            to="node26">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node25_x0023_node26>
+        <node26_x0023_node27
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node26"
+            rule=""
+            to="node27">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26_x0023_node27>
+        <node27_x0023_node28
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node27"
+            rule=""
+            to="node28">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node27_x0023_node28>
+        <node28_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            rule=""
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node29>
+        <node29_x0023_node30
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node29"
+            rule=""
+            to="node30">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node29_x0023_node30>
+        <node30_x0023_node31
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node30"
+            rule=""
+            to="node31">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node30_x0023_node31>
+        <node31_x0023_node32
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node31"
+            rule=""
+            to="node32">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node31_x0023_node32>
+        <node32_x0023_node33
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node32"
+            rule=""
+            to="node33">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node32_x0023_node33>
+        <node33_x0023_node34
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node33"
+            rule=""
+            to="node34">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node33_x0023_node34>
+        <node34_x0023_node35
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node34"
+            rule=""
+            to="node35">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node34_x0023_node35>
+        <node35_x0023_node36
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node35"
+            to="node36">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node35_x0023_node36>
+        <node36_x0023_node38
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node36"
+            rule="function check(){&#xd;&#xa;var arscAction = workflowData.getMetaDataMap().get(&quot;arscDecision&quot;);&#xd;&#xa;if(arscAction == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node38">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node36_x0023_node38>
+        <node38_x0023_node37
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node38"
+            to="node37">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node38_x0023_node37>
+        <node36_x0023_node39
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node36"
+            rule="function check(){&#xd;&#xa;var arscAction = workflowData.getMetaDataMap().get(&quot;arscDecision&quot;);&#xd;&#xa;if(arscAction != &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node39">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node36_x0023_node39>
+        <node39_x0023_node37
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node39"
+            to="node37">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node39_x0023_node37>
+        <node37_x0023_node40
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node37"
+            to="node40">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node37_x0023_node40>
+    </transitions>
+</jcr:root>

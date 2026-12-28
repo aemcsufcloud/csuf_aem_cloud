@@ -1,0 +1,845 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="f6eabfef-b3cb-4905-98fd-beaf28602f2c"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="Petition for Postgraduate Credit">
+    <variables jcr:primaryType="nt:unstructured">
+        <GradStudiesOfficeEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="gradunit@fullerton.edu"
+            name="GradStudiesOfficeEmail"
+            type="java.lang.String"/>
+        <PetitionCoordinatorEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="kwirth@FULLERTON.EDU"
+            name="PetitionCoordinatorEmail"
+            type="java.lang.String"/>
+        <StageIndicator
+            jcr:primaryType="nt:unstructured"
+            name="StageIndicator"
+            type="java.lang.String"/>
+        <EmailSubject
+            jcr:primaryType="nt:unstructured"
+            name="EmailSubject"
+            type="java.lang.String"/>
+        <FormSubmittedData
+            jcr:primaryType="nt:unstructured"
+            name="FormSubmittedData"
+            type="org.w3c.dom.Document"/>
+        <StudentEmail
+            jcr:primaryType="nt:unstructured"
+            name="StudentEmail"
+            type="java.lang.String"/>
+        <RecordsEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="arscworkflow@fullerton.edu"
+            name="RecordsEmail"
+            type="java.lang.String"/>
+        <FromEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="arscworkflow@fullerton.edu"
+            name="FromEmail"
+            type="java.lang.String"/>
+        <StudentName
+            jcr:primaryType="nt:unstructured"
+            name="StudentName"
+            type="java.lang.String"/>
+        <BccEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="csuf@fullerton.edu"
+            name="BccEmail"
+            type="java.lang.String"/>
+    </variables>
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/petition-for-postgraduate-credit/jcr:content"
+        cq:lastModified="{Long}1726523432235"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="Start of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Student Data"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;EmailSubject&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/PetitionPGCredit/EmailSubject&quot;},{&quot;variableName&quot;:&quot;StudentName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/PetitionPGCredit/Name&quot;},{&quot;variableName&quot;:&quot;StudentEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/PetitionPGCredit/StudentEmail&quot;}]"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/petition-for-postgraduate-credit/petition-for-postgraduate-credit"
+                DOR_PATH="RELATIVE_PLOAD:Petition_for_Postgraduate_Credit.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Students"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Petition_for_Postgraduate_Credit.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Petition_for_Postgraduate_Credit.pdf"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="StudentName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Petition_for_PG_Crediit_Templates/Petition_for_PG_Credit_Student_Initial.txt"
+                toAddressType="Variable"
+                toAddressValue="StudentEmail"
+                Value="StudentName"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Initial DOR to Filenet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.PetitionForPostGraduateCreditDORFilenet"
+                PROCESS_ARGS="StudentDOR"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Grad Unit Evaluators Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToGrad&quot;}]"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToGrad"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/PetitionPGCredit/StageIndicator,ToGrad"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Grad Unit Evaluators "
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/Petition_for_PG_Crediit_Templates/Petition_for_Postgraduate_Credit_Grad_Studies_Reviewers.txt"
+                toAddressType="Variable"
+                toAddressValue="GradStudiesOfficeEmail"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            title="Saving Data into DB before Grad Unit Evaluators Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before Grad Unit Evaluators Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            title="Grad Unit Evaluators Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/petition-for-postgraduate-credit/petition-for-postgraduate-credit"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="Grad-Unit-Evaluators"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTakenByGradUnitEvaluator"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Grad-Unit-Evaluators"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After Grad Unit Evaluators Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            title="Saving Data into DB after Grad Unit Evaluators Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Petition Coordinator Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToPetition&quot;}]"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToPetition"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/PetitionPGCredit/StageIndicator,ToPetition"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Petition Coordinator"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/Petition_for_PG_Crediit_Templates/Petition_for_Postgraduate_Credit_Petition_Coordinators.txt"
+                toAddressType="Variable"
+                toAddressValue="PetitionCoordinatorEmail"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            title="Saving Data into DB before Petition Coordinator Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node17>
+        <node18
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before Petition Coordinator Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node18>
+        <node19
+            jcr:primaryType="cq:WorkflowNode"
+            title="Petition Coordinator Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/petition-for-postgraduate-credit/petition-for-postgraduate-credit"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="Petition-Coordinator-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTakenByPetitionCoordinator"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Petition-Coordinator-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node19>
+        <node20
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After Petition Coordinator Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node20>
+        <node21
+            jcr:primaryType="cq:WorkflowNode"
+            title="Saving Data into DB after Petition Coordinator Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node21>
+        <node22
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToRecord&quot;}]"/>
+        </node22>
+        <node23
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToRecord"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/PetitionPGCredit/StageIndicator,ToRecord"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node23>
+        <node24
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Records"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/Petition_for_PG_Crediit_Templates/Petition_for_Postgraduate_Credit_Record_Reviewers.txt"
+                toAddressType="Variable"
+                toAddressValue="RecordsEmail"/>
+        </node24>
+        <node25
+            jcr:primaryType="cq:WorkflowNode"
+            title="Saving Data into DB before Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node25>
+        <node26
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node26>
+        <node27
+            jcr:primaryType="cq:WorkflowNode"
+            title="Records-Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/petition-for-postgraduate-credit/petition-for-postgraduate-credit"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="Records-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTakenByRecords"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Records-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node27>
+        <node28
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node28>
+        <node29
+            jcr:primaryType="cq:WorkflowNode"
+            title="Saving Data into DB after Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.PetitionforPGCreditDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node29>
+        <node30
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/petition-for-postgraduate-credit/petition-for-postgraduate-credit"
+                DOR_PATH="RELATIVE_PLOAD:Petition_for_Postgraduate_Credit.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node30>
+        <node31
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Students"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Petition_for_Postgraduate_Credit.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Petition_for_Postgraduate_Credit.pdf"
+                bccAddressType="Variable"
+                bccAddressValue="BccEmail"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="StudentName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Petition_for_PG_Crediit_Templates/Petition_for_PG_Credit_Student_Final.txt"
+                toAddressType="Variable"
+                toAddressValue="StudentEmail"
+                Value="StudentName"/>
+        </node31>
+        <node32
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Final DOR To Filenet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.PetitionForPostGraduateCreditDORFilenet"
+                PROCESS_ARGS="FinalDOR"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node32>
+        <node33
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="End of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node33>
+        <node34
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node34>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            rule=""
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule=""
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node3>
+        <node3_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            rule=""
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            rule=""
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+        <node5_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule=""
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5_x0023_node6>
+        <node6_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            rule=""
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node7>
+        <node7_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            rule=""
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7_x0023_node8>
+        <node8_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule=""
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8_x0023_node9>
+        <node9_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            rule=""
+            to="node10">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9_x0023_node10>
+        <node10_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            rule=""
+            to="node11">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node11>
+        <node11_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule=""
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11_x0023_node12>
+        <node12_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            rule=""
+            to="node13">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12_x0023_node13>
+        <node13_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            rule=""
+            to="node14">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13_x0023_node14>
+        <node14_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            rule=""
+            to="node15">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14_x0023_node15>
+        <node15_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            rule=""
+            to="node16">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node16>
+        <node16_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            rule=""
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16_x0023_node17>
+        <node17_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            rule=""
+            to="node18">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17_x0023_node18>
+        <node18_x0023_node19
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node18"
+            rule=""
+            to="node19">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18_x0023_node19>
+        <node19_x0023_node20
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node19"
+            rule=""
+            to="node20">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node19_x0023_node20>
+        <node20_x0023_node21
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node20"
+            rule=""
+            to="node21">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node20_x0023_node21>
+        <node21_x0023_node22
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node21"
+            rule=""
+            to="node22">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node21_x0023_node22>
+        <node22_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            rule=""
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node22_x0023_node23>
+        <node23_x0023_node24
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node23"
+            rule=""
+            to="node24">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23_x0023_node24>
+        <node24_x0023_node25
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node24"
+            rule=""
+            to="node25">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node24_x0023_node25>
+        <node25_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            rule=""
+            to="node26">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node25_x0023_node26>
+        <node26_x0023_node27
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node26"
+            rule=""
+            to="node27">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26_x0023_node27>
+        <node27_x0023_node28
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node27"
+            rule=""
+            to="node28">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node27_x0023_node28>
+        <node28_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            rule=""
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node29>
+        <node29_x0023_node30
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node29"
+            rule=""
+            to="node30">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node29_x0023_node30>
+        <node30_x0023_node31
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node30"
+            rule=""
+            to="node31">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node30_x0023_node31>
+        <node31_x0023_node32
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node31"
+            rule=""
+            to="node32">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node31_x0023_node32>
+        <node32_x0023_node33
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node32"
+            rule=""
+            to="node33">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node32_x0023_node33>
+        <node33_x0023_node34
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node33"
+            to="node34">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node33_x0023_node34>
+    </transitions>
+</jcr:root>

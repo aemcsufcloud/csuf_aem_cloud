@@ -1,0 +1,520 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="03adf95d-4917-4018-947d-5a69caf5cedf"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="Staff_Performance_Eval_WF">
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/staff_performanceevalwf/jcr:content"
+        cq:lastModified="{Long}1555041612293"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Manager"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/staff-performance-evaluation---2--5--7----9_test"
+                DELEGATE_TO="workflow-users"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/sampleEmail.txt"
+                INPUT_DATAXML="data"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="data"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="workflow-users"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="[{&quot;Route_Label&quot;:&quot;Send Employee&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Send Reviewer&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
+                SEND_EMAIL_NOTIFICATION="true"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Employee"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/staff-performance-evaluation---2--5--7----9_test"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/sampleEmail.txt"
+                INPUT_DATAXML="data"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="data"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="[{&quot;Route_Label&quot;:&quot;Send Manager&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Send Admin&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
+                SEND_EMAIL_NOTIFICATION="true"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check(){&#xd;&#xa;var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;if(action == &quot;Send Manager&quot;){&#xd;&#xa;   return true;&#xd;&#xa;}&#xd;&#xa;return false;&#xd;&#xa;}"
+                TARGET_NODE_ID="node1"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/staff_performanceevalwf/jcr:content/flow/afparticipantstep"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Admin"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/staff-performance-evaluation---2--5--7----9_test"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="data"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="data"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PARTICIPANTS="NVADLAKUNTA1-W7$"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="[{&quot;Route_Label&quot;:&quot;Send Manager&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Send HR&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check(){&#xd;&#xa;var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;if(action == &quot;Send Manager&quot;){&#xd;&#xa;   return true;&#xd;&#xa;}&#xd;&#xa;return false;&#xd;&#xa;}"
+                TARGET_NODE_ID="node1"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/staff_performanceevalwf/jcr:content/flow/afparticipantstep"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="HR"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/staff-performance-evaluation---2--5--7----9_test"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="data"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="data"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/staff-performance-evaluation---2--5--7----9_test"
+                DOR_PATH="RELATIVE_PLOAD:Staff Performance Evaluation - 2, 5, 7, &amp; 9_Test.pdf"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:data"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentPath="Staff Performance Evaluation - 2, 5, 7, &amp; 9_Test.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Staff Performance Evaluation - 2, 5, 7, &amp; 9_Test.pdf"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Literal"
+                ccAddressType="Literal"
+                ccAddressValue="yashovardhan.jayaram@thoughtfocus.com"
+                emailSubject="Staff Performance Evaluation"
+                fromAddressType="Literal"
+                fromAddressValue="pushpa.kawadi@gamail.com"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="workitem_url"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="Literal"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmailHR.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Reviewer"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/staff-performance-evaluation---2--5--7----9_test"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="data"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="data"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="\{&quot;Route_Label&quot;:&quot;Send Manager&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check(){&#xd;&#xa;var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;if(action == &quot;Send Manager&quot;){&#xd;&#xa;   return true;&#xd;&#xa;}&#xd;&#xa;return false;&#xd;&#xa;}"
+                TARGET_NODE_ID="node1"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/staff_performanceevalwf/jcr:content/flow/afparticipantstep"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule="function check(){&#xd;&#xa;var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;if(action == &quot;Send Employee&quot;){&#xd;&#xa;   return true;&#xd;&#xa;}&#xd;&#xa;return false;&#xd;&#xa;}"
+            to="node4">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node2_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+        <node5_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule="function check(){&#xd;&#xa;var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;if(action == &quot;Send Manager&quot;){&#xd;&#xa;   return true;&#xd;&#xa;}&#xd;&#xa;return false;&#xd;&#xa;}"
+            to="node7">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node5_x0023_node7>
+        <node7_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7_x0023_node6>
+        <node5_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule="function check(){&#xd;&#xa;var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;if(action == &quot;Send Admin&quot;){&#xd;&#xa;   return true;&#xd;&#xa;}&#xd;&#xa;return false;&#xd;&#xa;}"
+            to="node8">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node5_x0023_node8>
+        <node8_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8_x0023_node9>
+        <node9_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            rule="function check(){&#xd;&#xa;var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;if(action == &quot;Send Manager&quot;){&#xd;&#xa;   return true;&#xd;&#xa;}&#xd;&#xa;return false;&#xd;&#xa;}"
+            to="node11">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node9_x0023_node11>
+        <node11_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            to="node10">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11_x0023_node10>
+        <node9_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            rule="function check(){&#xd;&#xa;var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;if(action == &quot;Send HR&quot;){&#xd;&#xa;   return true;&#xd;&#xa;}&#xd;&#xa;return false;&#xd;&#xa;}"
+            to="node12">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node9_x0023_node12>
+        <node12_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            rule=""
+            to="node13">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12_x0023_node13>
+        <node13_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            rule=""
+            to="node14">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13_x0023_node14>
+        <node14_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            to="node10">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14_x0023_node10>
+        <node10_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node6>
+        <node6_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node3>
+        <node2_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule="function check(){&#xd;&#xa;var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;if(action == &quot;Send Reviewer&quot;){&#xd;&#xa;   return true;&#xd;&#xa;}&#xd;&#xa;return false;&#xd;&#xa;}"
+            to="node15">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node2_x0023_node15>
+        <node15_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            rule=""
+            to="node16">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node16>
+        <node16_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16_x0023_node3>
+        <node3_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node17>
+    </transitions>
+</jcr:root>

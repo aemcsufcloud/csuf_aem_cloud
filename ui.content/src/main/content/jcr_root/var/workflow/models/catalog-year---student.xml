@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="1ed2beda-8560-4064-8f78-2e9398e77f64"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="Standard Catalog Year Request">
+    <variables jcr:primaryType="nt:unstructured">
+        <gotoStepFlag
+            jcr:primaryType="nt:unstructured"
+            name="gotoStepFlag"
+            type="java.lang.String"/>
+    </variables>
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/catalog-year---student/jcr:content"
+        cq:lastModified="{Long}1766141478525"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="Start of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="StudentEmail=afData/afBoundData/Catalog/EmailAddress,StudentFname=afData/afBoundData/Catalog/FirstName,StudentLname=afData/afBoundData/Catalog/LastName,WF_Route=afData/afBoundData/Catalog/workflow_route,EmailSubject=afData/afBoundData/Catalog/EmailSubject"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set Email Address"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetMetadataValue"
+                PROCESS_ARGS="FromEmail=arscworkflow@fullerton.edu,BCCEmail=csuf@fullerton.edu,GradEvalEmail=gradunit@fullerton.edu,RecordsEmail=arscworkflow@fullerton.edu"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/change-of-catalog-year/change-of-catalog-year-student"
+                DOR_PATH="RELATIVE_PLOAD:Change_of_Catalog_Year.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Student DOR to Filenet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUFCatalogYearStudentDORFilenet"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Student"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Change_of_Catalog_Year.pdf"
+                attachmentPath="Change_of_Catalog_Year.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Change_of_Catalog_Year.pdf"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="BCCEmail"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[StudentFname,StudentLname]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Catalog_Year_Student_Form/Student_Acknowledgement.txt"
+                toAddressType="Metadata"
+                toAddressValue="StudentEmail"
+                urlPath="[,]"
+                Value="[StudentFname,StudentLname]"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of SI to Evaluator"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/Catalog/StageIndicator,ToEvaluator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/Catalog/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Evaluators"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Metadata"
+                bccAddressValue="BCCEmail"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[StudentFname,StudentLname]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Catalog_Year_Student_Form/Graduate_Eval_Review.txt"
+                toAddressType="Metadata"
+                toAddressValue="GradEvalEmail"
+                urlPath="[,]"
+                Value="[StudentFname,StudentLname]"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFCatalogYearWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            description="Student Details : "
+            title="Graduation Unit Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/change-of-catalog-year/change-of-catalog-year-student"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="Graduation Evaluators Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Graduation Evaluators Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFCatalogYearWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                expression="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;gotoStepFlag&quot;,&quot;displayName&quot;:&quot;gotoStepFlag&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/gotoStepFlag/&quot;,&quot;name&quot;:&quot;gotoStepFlag&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_EMPTY&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                TARGET_NODE_ID="node23"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/catalog-year---student/jcr:content/flow/aftodorstep_copy_cop"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of SI to Standard Records"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/Catalog/StageIndicator,ToRecords"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node17>
+        <node18
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/Catalog/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node18>
+        <node19
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Records"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Metadata"
+                bccAddressValue="BCCEmail"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[StudentFname,StudentLname]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Catalog_Year_Student_Form/Records_Office_Review.txt"
+                toAddressType="Metadata"
+                toAddressValue="RecordsEmail"
+                urlPath="[,]"
+                Value="[StudentFname,StudentLname]"/>
+        </node19>
+        <node20
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFCatalogYearWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node20>
+        <node21
+            jcr:primaryType="cq:WorkflowNode"
+            description="Student Details : "
+            title="Records Office Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/change-of-catalog-year/change-of-catalog-year-student"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="Attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="Attachments"
+                PARTICIPANT="Records-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTakenByRecords"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Records-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node21>
+        <node22
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFCatalogYearWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node22>
+        <node23
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/change-of-catalog-year/change-of-catalog-year-student"
+                DOR_PATH="RELATIVE_PLOAD:Change_of_Catalog_Year.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node23>
+        <node24
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Final DOR to Filenet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUFCatalogYearStudentFinalDORFilenet"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node24>
+        <node25
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="actionTakenByRecords=afData/afBoundData/Catalog/RecordsDecison,actionTakenByGraduationEvaluators=afData/afBoundData/Catalog/GradEvalDecison"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node25>
+        <node26
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26>
+        <node27
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node27>
+        <node28
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Student(Approve)"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Change_of_Catalog_Year.pdf"
+                attachmentPath="Change_of_Catalog_Year.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Change_of_Catalog_Year.pdf"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="BCCEmail"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[StudentFname,StudentLname]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Catalog_Year_Student_Form/Student_Approval.txt"
+                toAddressType="Metadata"
+                toAddressValue="StudentEmail"
+                urlPath="[,]"
+                Value="[StudentFname,StudentLname]"/>
+        </node28>
+        <node29
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Student(Deny)"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Change_of_Catalog_Year.pdf"
+                attachmentPath="Change_of_Catalog_Year.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Change_of_Catalog_Year.pdf"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="BCCEmail"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="FromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[StudentFname,StudentLname]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Catalog_Year_Student_Form/Student_Denial.txt"
+                toAddressType="Metadata"
+                toAddressValue="StudentEmail"
+                urlPath="[,]"
+                Value="[StudentFname,StudentLname]"/>
+        </node29>
+        <node30
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Form Data in DB"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFCatalogYearStudentDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node30>
+        <node31
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="End of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node31>
+        <node32
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node32>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            rule=""
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule=""
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node3>
+        <node3_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            rule=""
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            rule=""
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+        <node5_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule=""
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5_x0023_node6>
+        <node6_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node7>
+        <node7_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            rule=""
+            to="node9">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="true"/>
+        </node7_x0023_node9>
+        <node9_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            rule=""
+            to="node10">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9_x0023_node10>
+        <node10_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            rule=""
+            to="node11">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node11>
+        <node11_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule=""
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11_x0023_node12>
+        <node12_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            rule=""
+            to="node13">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12_x0023_node13>
+        <node13_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            rule=""
+            to="node14">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13_x0023_node14>
+        <node14_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14_x0023_node8>
+        <node7_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            rule=""
+            to="node15">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node7_x0023_node15>
+        <node15_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node8>
+        <node8_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule=""
+            to="node16">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8_x0023_node16>
+        <node16_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            rule=""
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16_x0023_node17>
+        <node17_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            rule=""
+            to="node18">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17_x0023_node18>
+        <node18_x0023_node19
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node18"
+            rule=""
+            to="node19">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18_x0023_node19>
+        <node19_x0023_node20
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node19"
+            rule=""
+            to="node20">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node19_x0023_node20>
+        <node20_x0023_node21
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node20"
+            rule=""
+            to="node21">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node20_x0023_node21>
+        <node21_x0023_node22
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node21"
+            rule=""
+            to="node22">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node21_x0023_node22>
+        <node22_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            rule=""
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node22_x0023_node23>
+        <node23_x0023_node24
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node23"
+            rule=""
+            to="node24">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23_x0023_node24>
+        <node24_x0023_node25
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node24"
+            rule=""
+            to="node25">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node24_x0023_node25>
+        <node25_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            to="node26">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node25_x0023_node26>
+        <node26_x0023_node28
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node26"
+            rule="function check(){&#xd;&#xa;&#xd;&#xa;var actionTakenByGraduationEvaluators= workflowData.getMetaDataMap().get(&quot;actionTakenByGraduationEvaluators&quot;);&#xd;&#xa;log.info(&quot;From workflow, Catalog year value is = &quot;+actionTakenByGraduationEvaluators);&#xd;&#xa;if(actionTakenByGraduationEvaluators== &quot;0&quot;){&#xd;&#xa;log.info(&quot;From workflow, inside if ToEval&quot;)&#xd;&#xa;return true;&#xd;&#xa;}else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node28">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node26_x0023_node28>
+        <node28_x0023_node27
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            to="node27">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node27>
+        <node26_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node26"
+            rule="function check(){&#xd;&#xa;&#xd;&#xa;var actionTakenByGraduationEvaluators= workflowData.getMetaDataMap().get(&quot;actionTakenByGraduationEvaluators&quot;);&#xd;&#xa;log.info(&quot;From workflow, Catalog year value is = &quot;+actionTakenByGraduationEvaluators);&#xd;&#xa;if(actionTakenByGraduationEvaluators== &quot;1&quot;){&#xd;&#xa;log.info(&quot;From workflow, inside if ToEval&quot;)&#xd;&#xa;return true;&#xd;&#xa;}else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node29">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node26_x0023_node29>
+        <node29_x0023_node27
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node29"
+            to="node27">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node29_x0023_node27>
+        <node27_x0023_node30
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node27"
+            rule=""
+            to="node30">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node27_x0023_node30>
+        <node30_x0023_node31
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node30"
+            rule=""
+            to="node31">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node30_x0023_node31>
+        <node31_x0023_node32
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node31"
+            to="node32">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node31_x0023_node32>
+    </transitions>
+</jcr:root>

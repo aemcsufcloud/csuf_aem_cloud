@@ -1,0 +1,997 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="e22e379a-7b9c-48c0-b3dc-2809ca04aa15"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="Request for Time Conflict Approval">
+    <variables jcr:primaryType="nt:unstructured">
+        <BCCEmailAddress
+            jcr:primaryType="nt:unstructured"
+            defaultValue="csuf@fullerton.edu"
+            name="BCCEmailAddress"
+            type="java.lang.String"/>
+        <StageIndicator
+            jcr:primaryType="nt:unstructured"
+            name="StageIndicator"
+            type="java.lang.String"/>
+        <TimeConflictCourseInstructorEmailId
+            jcr:primaryType="nt:unstructured"
+            name="TimeConflictCourseInstructorEmailId"
+            type="java.lang.String"/>
+        <RequestedCourseInstructorName
+            jcr:primaryType="nt:unstructured"
+            name="RequestedCourseInstructorName"
+            type="java.lang.String"/>
+        <TimeConflictInstructorName
+            jcr:primaryType="nt:unstructured"
+            name="TimeConflictInstructorName"
+            type="java.lang.String"/>
+        <TimeConflictCourseInstructorUserId
+            jcr:primaryType="nt:unstructured"
+            name="TimeConflictCourseInstructorUserId"
+            type="java.lang.String"/>
+        <EmailSubject
+            jcr:primaryType="nt:unstructured"
+            name="EmailSubject"
+            type="java.lang.String"/>
+        <FormSubmittedData
+            jcr:primaryType="nt:unstructured"
+            name="FormSubmittedData"
+            type="org.w3c.dom.Document"/>
+        <ARSCEmailId
+            jcr:primaryType="nt:unstructured"
+            defaultValue="arscworkflow@fullerton.edu"
+            name="ARSCEmailId"
+            type="java.lang.String"/>
+        <ARSCDecision
+            jcr:primaryType="nt:unstructured"
+            name="ARSCDecision"
+            type="java.lang.String"/>
+        <StudentEmail
+            jcr:primaryType="nt:unstructured"
+            name="StudentEmail"
+            type="java.lang.String"/>
+        <TimeConflictInstructorDecision
+            jcr:primaryType="nt:unstructured"
+            name="TimeConflictInstructorDecision"
+            type="java.lang.String"/>
+        <RequestedCourseInstructorEmailId
+            jcr:primaryType="nt:unstructured"
+            name="RequestedCourseInstructorEmailId"
+            type="java.lang.String"/>
+        <SenderEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="arscworkflow@fullerton.edu"
+            name="SenderEmail"
+            type="java.lang.String"/>
+        <RequestedCourseInstructorUserId
+            jcr:primaryType="nt:unstructured"
+            name="RequestedCourseInstructorUserId"
+            type="java.lang.String"/>
+        <StudentName
+            jcr:primaryType="nt:unstructured"
+            name="StudentName"
+            type="java.lang.String"/>
+    </variables>
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/request-for-time-conflict-approval/jcr:content"
+        cq:lastModified="{Long}1660281686600"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History - Start"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="Start of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Time Conflict Course Instructor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToTimeConflictCourseInstructor&quot;},{&quot;variableName&quot;:&quot;TimeConflictCourseInstructorEmailId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/TimeConflictCourseInstructorEmailId&quot;},{&quot;variableName&quot;:&quot;EmailSubject&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/EmailSubject&quot;},{&quot;variableName&quot;:&quot;RequestedCourseInstructorEmailId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/RequestedCourseInstructorEmailId&quot;},{&quot;variableName&quot;:&quot;RequestedCourseInstructorUserId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/RequestedCourseInstructorUserId&quot;},{&quot;variableName&quot;:&quot;TimeConflictCourseInstructorUserId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/TimeConflictCourseInstructorUserId&quot;},{&quot;variableName&quot;:&quot;RequestedCourseInstructorName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/RequestedCourseInstructorEmailName&quot;},{&quot;variableName&quot;:&quot;TimeConflictInstructorName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/TimeConflictInstructorEmailName&quot;},{&quot;variableName&quot;:&quot;StudentEmail&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/StudentEmailAddress&quot;},{&quot;variableName&quot;:&quot;StudentName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/StudentName&quot;}]"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToTimeConflictCourseInstructor"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/TimeConflict/StageIndicator,ToTimeConflictCourseInstructor"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            title="Saving Data into DB after initiating form"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForTimeConflictApprovalDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-time-conflict-approval/request-for-time-conflict-approval"
+                DOR_PATH="RELATIVE_PLOAD:Request_for_Time_Conflict_Approval.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Student DOR to Filenet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.RequestForTimeConflictApprovalDORFilenet"
+                PROCESS_ARGS="StudentDOR"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Acknowledgement Email to Student"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Request_for_Time_Conflict_Approval.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Request_for_Time_Conflict_Approval.pdf"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="StudentName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Request_For_Time_Conflict_Approval_Templates/Request_For_Time_Conflict_Approval_Time_Conflict_Student_Acknowledgement.txt"
+                toAddressType="Variable"
+                toAddressValue="StudentEmail"
+                Value="StudentName"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Time Conflict Course Instructor"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="TimeConflictInstructorName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Request_For_Time_Conflict_Approval_Templates/Request_For_Time_Conflict_Approval_Time_Conflict.txt"
+                toAddressType="Variable"
+                toAddressValue="TimeConflictCourseInstructorEmailId"
+                Value="TimeConflictInstructorName"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before Time Conflict Instructor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForTimeConflictApprovalWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Time Conflict Course Instructor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-time-conflict-approval/request-for-time-conflict-approval"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="workflow-users"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.RequestForTimeConflictApprovalParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.RequestForTimeConflictApprovalParticipantChooser]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="workflow-users"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTakenByTimeConflictInstructor"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="jluzzi"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After Time Conflict Instructor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForTimeConflictApprovalWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            title="Saving Data into DB after Time Conflict Instructor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForTimeConflictApprovalDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Time Conflict Instructor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;TimeConflictInstructorDecision&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/TimeConflictApprovalCB&quot;}]"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                expression="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;displayName&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/TimeConflictInstructorDecision/&quot;,&quot;name&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;NOT_EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;1&quot;}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                TARGET_NODE_ID="node32"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/request-for-time-conflict-approval/jcr:content/flow/aftodorstep"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node17>
+        <node18
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Requested Course instructor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="\{&quot;variableName&quot;:&quot;StageIndicator&quot;,&quot;mappingType&quot;:&quot;LITERAL&quot;,&quot;mappingValue&quot;:&quot;ToRequestedCourseInstructor&quot;}"/>
+        </node18>
+        <node19
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToRequestedCourseInstructor"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/TimeConflict/StageIndicator,ToRequestedCourseInstructor"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node19>
+        <node20
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Requested Course Instructor"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="RequestedCourseInstructorName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Request_For_Time_Conflict_Approval_Templates/Request_For_Time_Conflict_Approval_Time_Conflict_Request_Course.txt"
+                toAddressType="Variable"
+                toAddressValue="RequestedCourseInstructorEmailId"
+                Value="RequestedCourseInstructorName"/>
+        </node20>
+        <node21
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before Requested Course Instructor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForTimeConflictApprovalWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node21>
+        <node22
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Requested Course Instructor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-time-conflict-approval/request-for-time-conflict-approval"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="workflow-users"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.thoughtfocus.aem.csu.core.participantchooser.RequestForTimeConflictApprovalParticipantChooser,com.thoughtfocus.aem.csu.core.participantchooser.RequestForTimeConflictApprovalParticipantChooser]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="workflow-users"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTakenByRequestedCourseInstructor"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="jluzzi"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node22>
+        <node23
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After Requested Course Instructor Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForTimeConflictApprovalWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node23>
+        <node24
+            jcr:primaryType="cq:WorkflowNode"
+            title="Saving Data into DB after Requested Course Instructor Review "
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForTimeConflictApprovalDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node24>
+        <node25
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for ARSC Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="\{&quot;variableName&quot;:&quot;StageIndicator&quot;,&quot;mappingType&quot;:&quot;LITERAL&quot;,&quot;mappingValue&quot;:&quot;ToARSC&quot;}"/>
+        </node25>
+        <node26
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToARSC"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/TimeConflict/StageIndicator,ToARSC"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node26>
+        <node27
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to ARSC Department"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/Request_For_Time_Conflict_Approval_Templates/Request_For_Time_Conflict_Approval_Time_Conflict_Request_Course_ARSC.txt"
+                toAddressType="Variable"
+                toAddressValue="ARSCEmailId"/>
+        </node27>
+        <node28
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before ARSC Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForTimeConflictApprovalWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node28>
+        <node29
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="ARSC Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-time-conflict-approval/request-for-time-conflict-approval"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="ARSC-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTakenByASC"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="ARSC-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node29>
+        <node30
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After ARSC Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForTimeConflictApprovalWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node30>
+        <node31
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for ARSC Review Decision"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;ARSCDecision&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/TimeConflict/ARSCDecision&quot;}]"/>
+        </node31>
+        <node32
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/request-for-time-conflict-approval/request-for-time-conflict-approval"
+                DOR_PATH="RELATIVE_PLOAD:Request_for_Time_Conflict_Approval.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node32>
+        <node33
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node33>
+        <node34
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node34>
+        <node35
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Approved Email to Student"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Request_for_Time_Conflict_Approval.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Request_for_Time_Conflict_Approval.pdf"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="StudentName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Request_For_Time_Conflict_Approval_Templates/Request_For_Time_Conflict_Approval_Student_Final.txt"
+                toAddressType="Variable"
+                toAddressValue="StudentEmail"
+                Value="StudentName"/>
+        </node35>
+        <node36
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Deny Email to Student"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="SenderEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="StudentName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatemetadatatype="Variable"
+                templatePath="/etc/notification/email/csuf/Request_For_Time_Conflict_Approval_Templates/Request_For_Time_Conflict_Approval_Student_Reject.txt"
+                toAddressType="Variable"
+                toAddressValue="StudentEmail"
+                Value="StudentName"/>
+        </node36>
+        <node37
+            jcr:primaryType="cq:WorkflowNode"
+            title="Saving Data into DB after ARSC Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.RequestForTimeConflictApprovalDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node37>
+        <node38
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save DOR to filenet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.RequestForTimeConflictApprovalDORFilenet"
+                PROCESS_ARGS="FinalDOR"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node38>
+        <node39
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History - End"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="End of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node39>
+        <node40
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node40>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            rule=""
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule=""
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node3>
+        <node3_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            rule=""
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            rule=""
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+        <node5_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule=""
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5_x0023_node6>
+        <node6_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            rule=""
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node7>
+        <node7_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            rule=""
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7_x0023_node8>
+        <node8_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule=""
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8_x0023_node9>
+        <node9_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            rule=""
+            to="node10">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9_x0023_node10>
+        <node10_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            rule=""
+            to="node11">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node11>
+        <node11_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule=""
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11_x0023_node12>
+        <node12_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            rule=""
+            to="node13">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12_x0023_node13>
+        <node13_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            to="node14">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13_x0023_node14>
+        <node14_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;displayName&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/TimeConflictInstructorDecision/&quot;,&quot;name&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;NOT_EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;1&quot;}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node16">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node14_x0023_node16>
+        <node16_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            to="node15">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16_x0023_node15>
+        <node14_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;displayName&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/TimeConflictInstructorDecision/&quot;,&quot;name&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;1&quot;}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node17">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node14_x0023_node17>
+        <node17_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            to="node15">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17_x0023_node15>
+        <node15_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            rule=""
+            to="node18">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node18>
+        <node18_x0023_node19
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node18"
+            rule=""
+            to="node19">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18_x0023_node19>
+        <node19_x0023_node20
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node19"
+            rule=""
+            to="node20">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node19_x0023_node20>
+        <node20_x0023_node21
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node20"
+            rule=""
+            to="node21">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node20_x0023_node21>
+        <node21_x0023_node22
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node21"
+            rule=""
+            to="node22">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node21_x0023_node22>
+        <node22_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            rule=""
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node22_x0023_node23>
+        <node23_x0023_node24
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node23"
+            rule=""
+            to="node24">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23_x0023_node24>
+        <node24_x0023_node25
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node24"
+            rule=""
+            to="node25">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node24_x0023_node25>
+        <node25_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            rule=""
+            to="node26">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node25_x0023_node26>
+        <node26_x0023_node27
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node26"
+            rule=""
+            to="node27">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26_x0023_node27>
+        <node27_x0023_node28
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node27"
+            rule=""
+            to="node28">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node27_x0023_node28>
+        <node28_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            rule=""
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node29>
+        <node29_x0023_node30
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node29"
+            rule=""
+            to="node30">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node29_x0023_node30>
+        <node30_x0023_node31
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node30"
+            rule=""
+            to="node31">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node30_x0023_node31>
+        <node31_x0023_node32
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node31"
+            rule=""
+            to="node32">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node31_x0023_node32>
+        <node32_x0023_node33
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node32"
+            to="node33">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node32_x0023_node33>
+        <node33_x0023_node35
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node33"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;ARSCDecision&quot;,&quot;displayName&quot;:&quot;ARSCDecision&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/ARSCDecision/&quot;,&quot;name&quot;:&quot;ARSCDecision&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;1&quot;}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node35">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node33_x0023_node35>
+        <node35_x0023_node34
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node35"
+            to="node34">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node35_x0023_node34>
+        <node33_x0023_node36
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node33"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;BOOLEAN_BINARY_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;ARSCDecision&quot;,&quot;displayName&quot;:&quot;ARSCDecision&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/ARSCDecision/&quot;,&quot;name&quot;:&quot;ARSCDecision&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;NOT_EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;1&quot;}}]},&quot;nested&quot;:false},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;OR&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;displayName&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/TimeConflictInstructorDecision/&quot;,&quot;name&quot;:&quot;TimeConflictInstructorDecision&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;NOT_EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;1&quot;}}]},&quot;nested&quot;:false}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node36">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node33_x0023_node36>
+        <node36_x0023_node34
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node36"
+            to="node34">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node36_x0023_node34>
+        <node34_x0023_node37
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node34"
+            rule=""
+            to="node37">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node34_x0023_node37>
+        <node37_x0023_node38
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node37"
+            rule=""
+            to="node38">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node37_x0023_node38>
+        <node38_x0023_node39
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node38"
+            rule=""
+            to="node39">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node38_x0023_node39>
+        <node39_x0023_node40
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node39"
+            to="node40">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node39_x0023_node40>
+    </transitions>
+</jcr:root>

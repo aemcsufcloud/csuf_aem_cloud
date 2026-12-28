@@ -1,0 +1,1347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="4a1048d2-8f52-4cf7-a02b-0fb4a3904e13"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="Staff_Performance_Evaluation_Adobe-Sign">
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/staff_performanceevaluationadobe-sign/jcr:content"
+        cq:lastModified="{Long}1562214022013"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aemforms.setvalue.core.SetValueinXml"
+                PROCESS_ARGS="data/StageIndicator,Employee"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.community.aem.core.models.GetValueinXml"
+                PROCESS_ARGS="name=data/logUser,StaffFirstName=data/StaffFirstName,StaffLastName=data/StaffLastName,EmpUID=data/EmpUserID,StageIndicator=data/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Literal"
+                emailSubject="Staff performance Evaluation - Employee Review"
+                fromAddressType="Literal"
+                fromAddressValue="erpimaging@fullerton.edu"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[StaffFirstName,StaffLastName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmpEmail.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"
+                urlPath="[,]"
+                Value="[StaffFirstName,StaffLastName]"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Employee Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/adobe-sign-forms/staff_performance_eval_2_5_7_9"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[/apps/fd/dashboard/scripts/participantChooser/staffEval_2_5_7_9.ecma,/apps/fd/dashboard/scripts/participantChooser/participantChooser.ecma]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="\{&quot;Route_Label&quot;:&quot;Send To Manager&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="false"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/adobe-sign-forms/staff_performance_eval_2_5_7_9"
+                DOR_PATH="RELATIVE_PLOAD:STAFF_PERFORMANCE_EVALUATION.pdf"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            description="Sign Document"
+            title="Sign Document"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                FORM_WORK_ITEM_TYPE="ADOBESIGN_STEP"
+                inputpath="FOLDER_PAYLOAD:STAFF_PERFORMANCE_EVALUATION.pdf"
+                locale="en_US"
+                name="PushpaTest"
+                output="RELATIVE_PLOAD:Signed"
+                postSigningUrl="https://erpaeman64dev.fullerton.edu:8443/libs/adobesign/cloudservices/adobesign/createcloudconfigwizard/cloudservices.html/conf/AdobeSignConfig"
+                PROCESS="com.adobe.fd.workflow.adobesign.impl.AgreementCreation"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PERSIST_ANONYMOUS_WORKITEM="true"
+                reminderFrequency="DAILY_UNTIL_SIGNED"
+                signatureFlow="SEQUENTIAL"
+                signConfig="/conf/AdobeSignConfig/settings/cloudconfigs/echosign/csufadobesign"
+                signerDetails="Dynamic"
+                signersListScript="/apps/fd/workflow/scripts/adobesign/adobesign.ecma"
+                variableForStatus="TestSignPushpa"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aemforms.setvalue.core.SetValueinXml"
+                PROCESS_ARGS="data/StageIndicator,Initiator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.community.aem.core.models.GetValueinXml"
+                PROCESS_ARGS="name=data/logUser,EvaluatorsName=data/EvaluatorsName,ManagerUID=data/ManagerUserID,StageIndicator=data/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Literal"
+                emailSubject="Staff performance Evaluation - Manager Review"
+                fromAddressType="Literal"
+                fromAddressValue="erpimaging@fullerton.edu"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="EvaluatorsName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="Metadata"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmailManager.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"
+                Value="EvaluatorsName"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Manager Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/adobe-sign-forms/staff_performance_eval_2_5_7_9"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="[{&quot;Route_Label&quot;:&quot;Send To Employee&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Send To Reviewer&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Send To Admin&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="false"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Admin"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/adobe-sign-forms/staff_performance_eval_2_5_7_9"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="[{&quot;Route_Label&quot;:&quot;Send To Manager&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Send HR&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Employee"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/adobe-sign-forms/staff_performance_eval_2_5_7_9"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[/apps/fd/dashboard/scripts/participantChooser/staffEval_2_5_7_9.ecma,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="\{&quot;Route_Label&quot;:&quot;Send To Manager&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Reviewer"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/adobe-sign-forms/staff_performance_eval_2_5_7_9"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="\{&quot;Route_Label&quot;:&quot;Send To Manager&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17>
+        <node18
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aemforms.setvalue.core.SetValueinXml"
+                PROCESS_ARGS="data/StageIndicator,Admin"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node18>
+        <node19
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.community.aem.core.models.GetValueinXml"
+                PROCESS_ARGS="name=data/logUser"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node19>
+        <node20
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Literal"
+                ccAddressType="Literal"
+                ccAddressValue="pushpa.kawadi@thoughtfocus.com"
+                emailSubject="Staff performance Evaluation - Administrator Review"
+                fromAddressType="Literal"
+                fromAddressValue="erpimaging@fullerton.edu"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmailAdmin.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"/>
+        </node20>
+        <node21
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Appropriate Administrator Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/adobe-sign-forms/staff_performance_eval_2_5_7_9"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="[{&quot;Route_Label&quot;:&quot;Send To Manager&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Send To HR&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node21>
+        <node22
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node22>
+        <node23
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23>
+        <node24
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aemforms.setvalue.core.SetValueinXml"
+                PROCESS_ARGS="data/StageIndicator,Initiator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node24>
+        <node25
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.community.aem.core.models.GetValueinXml"
+                PROCESS_ARGS="name=data/logUser,EvaluatorsName=data/EvaluatorsName"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node25>
+        <node26
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Literal"
+                ccAddressType="Literal"
+                ccAddressValue="pushpa.kawadi@thoughtfocus.com"
+                emailSubject="Staff performance Evaluation - Manager Review"
+                fromAddressType="Literal"
+                fromAddressValue="erpimaging@fullerton.edu"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="EvaluatorsName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="Metadata"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmailManager.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"
+                Value="EvaluatorsName"/>
+        </node26>
+        <node27
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;   return action==&quot;Send To Manager&quot;;&#xd;&#xa;}"
+                TARGET_NODE_ID="node10"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/staff_performanceevaluationadobe-sign/jcr:content/flow/afparticipantstep_co"/>
+        </node27>
+        <node28
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aemforms.setvalue.core.SetValueinXml"
+                PROCESS_ARGS="data/StageIndicator,HR"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node28>
+        <node29
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.community.aem.core.models.GetValueinXml"
+                PROCESS_ARGS="name=data/logUser"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node29>
+        <node30
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Literal"
+                ccAddressType="Literal"
+                ccAddressValue="pushpa.kawadi@thoughtfocus.com"
+                emailSubject="Staff performance Evaluation - HR Review"
+                fromAddressType="Literal"
+                fromAddressValue="erpimaging@fullerton.edu"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmailToHR.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"/>
+        </node30>
+        <node31
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="HR Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/adobe-sign-forms/staff_performance_eval_2_5_7_9"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node31>
+        <node32
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Literal"
+                ccAddressType="Literal"
+                ccAddressValue="pushpa.kawadi@thoughtfocus.com"
+                emailSubject="Staff performance Evaluation - Completed"
+                fromAddressType="Literal"
+                fromAddressValue="erpimaging@fullerton.edu"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmailHR.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"/>
+        </node32>
+        <node33
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aemforms.setvalue.core.SetValueinXml"
+                PROCESS_ARGS="data/StageIndicator,Employee"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node33>
+        <node34
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.community.aem.core.models.GetValueinXml"
+                PROCESS_ARGS="name=data/logUser,StaffFirstName=data/StaffFirstName,StaffLastName=data/StaffLastName"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node34>
+        <node35
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Literal"
+                ccAddressType="Literal"
+                ccAddressValue="pushpa.kawadi@thoughtfocus.com"
+                emailSubject="Staff performance Evaluation - Employee Review"
+                fromAddressType="Literal"
+                fromAddressValue="erpimaging@fullerton.edu"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[StaffFirstName,StaffLastName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmpEmail.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"
+                urlPath="[,]"
+                Value="[StaffFirstName,StaffLastName]"/>
+        </node35>
+        <node36
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Employee Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/adobe-sign-forms/staff_performance_eval_2_5_7_9"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="\{&quot;Route_Label&quot;:&quot;Send To Manager&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node36>
+        <node37
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aemforms.setvalue.core.SetValueinXml"
+                PROCESS_ARGS="data/StageIndicator,Initiator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node37>
+        <node38
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.community.aem.core.models.GetValueinXml"
+                PROCESS_ARGS="name=data/logUser,EvaluatorsName=data/EvaluatorsName"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node38>
+        <node39
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Literal"
+                ccAddressType="Literal"
+                ccAddressValue="pushpa.kawadi@thoughtfocus.com"
+                emailSubject="Staff performance Evaluation - Manager Review"
+                fromAddressType="Literal"
+                fromAddressValue="erpimaging@fullerton.edu"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="EvaluatorsName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="Metadata"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmailManager.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"
+                Value="EvaluatorsName"/>
+        </node39>
+        <node40
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;   return action==&quot;Send To Manager&quot;;&#xd;&#xa;}"
+                TARGET_NODE_ID="node10"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/staff_performanceevaluationadobe-sign/jcr:content/flow/afparticipantstep_co"/>
+        </node40>
+        <node41
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aemforms.setvalue.core.SetValueinXml"
+                PROCESS_ARGS="data/StageIndicator,Reviewer"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node41>
+        <node42
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.community.aem.core.models.GetValueinXml"
+                PROCESS_ARGS="name=data/logUser"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node42>
+        <node43
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Literal"
+                ccAddressType="Literal"
+                ccAddressValue="pushpa.kawadi@thoughtfocus.com"
+                emailSubject="Staff performance Evaluation - Employee Review"
+                fromAddressType="Literal"
+                fromAddressValue="erpimaging@fullerton.edu"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmailReviewer.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"/>
+        </node43>
+        <node44
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Reviewer Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/adobe-sign-forms/staff_performance_eval_2_5_7_9"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                ROUTES="\{&quot;Route_Label&quot;:&quot;Send To Manager&quot;,&quot;Route_Icon_Name&quot;:&quot;&quot;}"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node44>
+        <node45
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aemforms.setvalue.core.SetValueinXml"
+                PROCESS_ARGS="data/StageIndicator,Initiator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node45>
+        <node46
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.community.aem.core.models.GetValueinXml"
+                PROCESS_ARGS="name=data/logUser,EvaluatorsName=data/EvaluatorsName"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node46>
+        <node47
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                bccAddressType="Literal"
+                ccAddressType="Literal"
+                ccAddressValue="pushpa.kawadi@thoughtfocus.com"
+                emailSubject="Staff performance Evaluation - Manager Review"
+                fromAddressType="Literal"
+                fromAddressValue="erpimaging@fullerton.edu"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="EvaluatorsName"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="Metadata"
+                templatePath="/libs/fd/dashboard/templates/email/SampleEmailManager.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"
+                Value="EvaluatorsName"/>
+        </node47>
+        <node48
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;   return action==&quot;Send To Manager&quot;;&#xd;&#xa;}"
+                TARGET_NODE_ID="node10"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/staff_performanceevaluationadobe-sign/jcr:content/flow/afparticipantstep_co"/>
+        </node48>
+        <node49
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node49>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            rule=""
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule=""
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node3>
+        <node3_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            rule=""
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            rule=""
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+        <node5_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule=""
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5_x0023_node6>
+        <node6_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            rule=""
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node7>
+        <node7_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            rule=""
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7_x0023_node8>
+        <node8_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule=""
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8_x0023_node9>
+        <node9_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            rule=""
+            to="node10">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9_x0023_node10>
+        <node10_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            to="node11">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node11>
+        <node11_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule="function check(){&#xd;&#xa;   return false;&#xd;&#xa;}"
+            to="node13">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node11_x0023_node13>
+        <node13_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13_x0023_node12>
+        <node11_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule="/etc/workflow/scripts/workflowCheck.ecma"
+            to="node14">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node11_x0023_node14>
+        <node14_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14_x0023_node12>
+        <node11_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule="function check(){&#xd;&#xa;  return true;&#xd;&#xa;}"
+            to="node15">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node11_x0023_node15>
+        <node15_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node12>
+        <node12_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            to="node16">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12_x0023_node16>
+        <node16_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;   return action==&quot;Send To Employee&quot;;&#xd;&#xa;}"
+            to="node18">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node16_x0023_node18>
+        <node18_x0023_node19
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node18"
+            rule=""
+            to="node19">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18_x0023_node19>
+        <node19_x0023_node20
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node19"
+            rule=""
+            to="node20">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node19_x0023_node20>
+        <node20_x0023_node21
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node20"
+            rule=""
+            to="node21">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node20_x0023_node21>
+        <node21_x0023_node22
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node21"
+            to="node22">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node21_x0023_node22>
+        <node22_x0023_node24
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;   return action==&quot;Send To Manager&quot;;&#xd;&#xa;}"
+            to="node24">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node22_x0023_node24>
+        <node24_x0023_node25
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node24"
+            rule=""
+            to="node25">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node24_x0023_node25>
+        <node25_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            rule=""
+            to="node26">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node25_x0023_node26>
+        <node26_x0023_node27
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node26"
+            rule=""
+            to="node27">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26_x0023_node27>
+        <node27_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node27"
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node27_x0023_node23>
+        <node22_x0023_node28
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;   return action==&quot;Send To HR&quot;;&#xd;&#xa;}"
+            to="node28">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node22_x0023_node28>
+        <node28_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            rule=""
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node29>
+        <node29_x0023_node30
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node29"
+            rule=""
+            to="node30">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node29_x0023_node30>
+        <node30_x0023_node31
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node30"
+            rule=""
+            to="node31">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node30_x0023_node31>
+        <node31_x0023_node32
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node31"
+            rule=""
+            to="node32">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node31_x0023_node32>
+        <node32_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node32"
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node32_x0023_node23>
+        <node23_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node23"
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23_x0023_node17>
+        <node16_x0023_node33
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;   return action==&quot;Send To Reviewer&quot;;&#xd;&#xa;}"
+            to="node33">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node16_x0023_node33>
+        <node33_x0023_node34
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node33"
+            rule=""
+            to="node34">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node33_x0023_node34>
+        <node34_x0023_node35
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node34"
+            rule=""
+            to="node35">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node34_x0023_node35>
+        <node35_x0023_node36
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node35"
+            rule=""
+            to="node36">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node35_x0023_node36>
+        <node36_x0023_node37
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node36"
+            rule=""
+            to="node37">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node36_x0023_node37>
+        <node37_x0023_node38
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node37"
+            rule=""
+            to="node38">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node37_x0023_node38>
+        <node38_x0023_node39
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node38"
+            rule=""
+            to="node39">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node38_x0023_node39>
+        <node39_x0023_node40
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node39"
+            rule=""
+            to="node40">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node39_x0023_node40>
+        <node40_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node40"
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node40_x0023_node17>
+        <node16_x0023_node41
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;actionTaken&quot;,&quot;&quot;);&#xd;&#xa;log.info(&quot;action &quot; + action);&#xd;&#xa;   return action==&quot;Send To Admin&quot;;&#xd;&#xa;}"
+            to="node41">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node16_x0023_node41>
+        <node41_x0023_node42
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node41"
+            rule=""
+            to="node42">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node41_x0023_node42>
+        <node42_x0023_node43
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node42"
+            rule=""
+            to="node43">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node42_x0023_node43>
+        <node43_x0023_node44
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node43"
+            rule=""
+            to="node44">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node43_x0023_node44>
+        <node44_x0023_node45
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node44"
+            rule=""
+            to="node45">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node44_x0023_node45>
+        <node45_x0023_node46
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node45"
+            rule=""
+            to="node46">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node45_x0023_node46>
+        <node46_x0023_node47
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node46"
+            rule=""
+            to="node47">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node46_x0023_node47>
+        <node47_x0023_node48
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node47"
+            rule=""
+            to="node48">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node47_x0023_node48>
+        <node48_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node48"
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node48_x0023_node17>
+        <node17_x0023_node49
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            to="node49">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17_x0023_node49>
+    </transitions>
+</jcr:root>

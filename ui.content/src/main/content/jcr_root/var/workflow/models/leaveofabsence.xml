@@ -1,0 +1,3331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="a472010b-ad96-4aa4-bf37-9ab6f131ba02"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="Leave Of Absence">
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/leaveofabsence/jcr:content"
+        cq:lastModified="{Long}1739511838585"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="Start of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml for Leave Of Absence"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="studentFName=afData/afBoundData/LOA/StudentFirstName,studentLName=afData/afBoundData/LOA/StudentLastName,chairName=afData/afBoundData/LOA/ChairName,chairUserID=afData/afBoundData/LOA/ChairUserID,chairEmail=afData/afBoundData/LOA/ChairEmail,caseid=afData/afBoundData/LOA/caseId,emailSubject=afData/afBoundData/LOA/EmailSubject,acadCareer=afData/afBoundData/LOA/AcadCareer,gradudateOneSemester=afData/afBoundData/LOA/GraduateOneSemesterCHK,gradudateTwoSemester=afData/afBoundData/LOA/GraduateTwoSemesterCHK,studentEmail=afData/afBoundData/LOA/StudentEmail"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set Metadata Value(Emails)"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetMetadataValue"
+                PROCESS_ARGS="fromEmail=arscworkflow@fullerton.edu,bccEmail=csuf@fullerton.edu,recordsEmail=arscworkflow@fullerton.edu,graduateStudiesEmail=csuf@fullerton.edu,ascEmail=gradstudiesrecept@fullerton.edu,internationalStudiesEmail=iss@fullerton.edu,GradStudiesEmail=csuf@fullerton.edu,MedicalReviewerEmail=DL-IT_SCW_MedicalReview@fullerton.edu,GradStudiesTeamEmail=gradstudiesrecept@fullerton.edu"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                DOR_PATH="RELATIVE_PLOAD:LeaveOfAbsence.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Initial Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="LeaveOfAbsence.pdf"
+                attachmentPath="LeaveOfAbsence.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:LeaveOfAbsence.pdf"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[studentFName,studentLName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Student_Initial_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="studentEmail"
+                urlPath="[,]"
+                Value="[studentFName,studentLName]"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Initial DOR to FileNet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUFLeaveOfAbsenceInitialDORFileNet"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml for Leave Of Absence"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="studentFName=afData/afBoundData/LOA/StudentFirstName,studentLName=afData/afBoundData/LOA/StudentLastName,chairName=afData/afBoundData/LOA/ChairName,chairUserID=afData/afBoundData/LOA/ChairUserID,chairEmail=afData/afBoundData/LOA/ChairEmail,caseid=afData/afBoundData/LOA/caseId,emailSubject=afData/afBoundData/LOA/EmailSubject,acadCareer=afData/afBoundData/LOA/AcadCareer,gradudateOneSemester=afData/afBoundData/LOA/GraduateOneSemesterCHK,gradudateTwoSemester=afData/afBoundData/LOA/GraduateTwoSemesterCHK,internationFlag=afData/afBoundData/LOA/HiddenInterNationalFlag,formType=afData/afBoundData/LOA/typeOfForm"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage Indicator To Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToMedical"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Medical_Notification_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="MedicalReviewerEmail"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before Medical Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Medical Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Medical-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Medical-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            title="After Medical Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17>
+        <node18
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18>
+        <node19
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node19>
+        <node20
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node20>
+        <node21
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage Indicator To Rercords"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToRecords"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node21>
+        <node22
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node22>
+        <node23
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To Records"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="caseid"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Records_Office_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="recordsEmail"
+                Value="caseid"/>
+        </node23>
+        <node24
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before Records Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node24>
+        <node25
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node25>
+        <node26
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26>
+        <node27
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Records-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Records-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node27>
+        <node28
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Records-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Records-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node28>
+        <node29
+            jcr:primaryType="cq:WorkflowNode"
+            title="After Records Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node29>
+        <node30
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage indicator To InternationalStudies"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToInternationalStudies"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node30>
+        <node31
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node31>
+        <node32
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To International Studies"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/International_Office_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="internationalStudiesEmail"/>
+        </node32>
+        <node33
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before International Studies Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node33>
+        <node34
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node34>
+        <node35
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node35>
+        <node36
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="International Office Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="International-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="International-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node36>
+        <node37
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="International Office Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="International-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="International-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node37>
+        <node38
+            jcr:primaryType="cq:WorkflowNode"
+            title="After International Studies Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node38>
+        <node39
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage Indicator To Rercords"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToRecords"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node39>
+        <node40
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node40>
+        <node41
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To Records"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="caseid"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Records_Office_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="recordsEmail"
+                Value="caseid"/>
+        </node41>
+        <node42
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before Records Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node42>
+        <node43
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node43>
+        <node44
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node44>
+        <node45
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Records-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Records-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node45>
+        <node46
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Records-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Records-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node46>
+        <node47
+            jcr:primaryType="cq:WorkflowNode"
+            title="After Records Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node47>
+        <node48
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node48>
+        <node49
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node49>
+        <node50
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage Indicator To ASC"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToASC"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node50>
+        <node51
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node51>
+        <node52
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To ASC"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/ASC_Office_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="ascEmail"/>
+        </node52>
+        <node53
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before ASC Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node53>
+        <node54
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node54>
+        <node55
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node55>
+        <node56
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="ASC Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="ASC-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="ASC-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node56>
+        <node57
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="ASC Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="ASC-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="ASC-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node57>
+        <node58
+            jcr:primaryType="cq:WorkflowNode"
+            title="After ASC Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node58>
+        <node59
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage Indicator To Graduate Studies"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToGraduateStudies"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node59>
+        <node60
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node60>
+        <node61
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To Graduate Studies"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Graduate_Studies_Office_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="graduateStudiesEmail"/>
+        </node61>
+        <node62
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before Graduate Studies Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node62>
+        <node63
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node63>
+        <node64
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node64>
+        <node65
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Graduate Studies Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Graduate-Studies-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Graduate-Studies-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node65>
+        <node66
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Graduate Studies Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Graduate-Studies-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Graduate-Studies-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node66>
+        <node67
+            jcr:primaryType="cq:WorkflowNode"
+            title="After Graduate Studies Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node67>
+        <node68
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                DOR_PATH="RELATIVE_PLOAD:LeaveOfAbsence.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node68>
+        <node69
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Grad Studies Team"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="LeaveOfAbsence.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:LeaveOfAbsence.pdf"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Graduate_Studies_Office_Decision_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="GradStudiesTeamEmail"/>
+        </node69>
+        <node70
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage Indicator To Rercords"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToRecords"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node70>
+        <node71
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node71>
+        <node72
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To Records"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="caseid"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Records_Office_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="recordsEmail"
+                Value="caseid"/>
+        </node72>
+        <node73
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before Records Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node73>
+        <node74
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node74>
+        <node75
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node75>
+        <node76
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Records-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Records-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node76>
+        <node77
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Records-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Records-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node77>
+        <node78
+            jcr:primaryType="cq:WorkflowNode"
+            title="After Records Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node78>
+        <node79
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage indicator To InternationalStudies"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToInternationalStudies"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node79>
+        <node80
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node80>
+        <node81
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To International Studies"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/International_Office_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="internationalStudiesEmail"/>
+        </node81>
+        <node82
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before International Studies Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node82>
+        <node83
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node83>
+        <node84
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node84>
+        <node85
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="International Office Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="International-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="International-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node85>
+        <node86
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="International Office Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="International-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="International-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node86>
+        <node87
+            jcr:primaryType="cq:WorkflowNode"
+            title="After International Studies Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node87>
+        <node88
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage Indicator To ASC"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToASC"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node88>
+        <node89
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node89>
+        <node90
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To ASC"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/ASC_Office_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="ascEmail"/>
+        </node90>
+        <node91
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before ASC Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node91>
+        <node92
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node92>
+        <node93
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node93>
+        <node94
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="ASC Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="ASC-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="ASC-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node94>
+        <node95
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="ASC Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="ASC-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="ASC-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node95>
+        <node96
+            jcr:primaryType="cq:WorkflowNode"
+            title="After ASC Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node96>
+        <node97
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage Indicator To Graduate Studies"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToGraduateStudies"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node97>
+        <node98
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node98>
+        <node99
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To Graduate Studies"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Graduate_Studies_Office_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="graduateStudiesEmail"/>
+        </node99>
+        <node100
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before Graduate Studies Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node100>
+        <node101
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node101>
+        <node102
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node102>
+        <node103
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Graduate Studies Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Graduate-Studies-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Graduate-Studies-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node103>
+        <node104
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Graduate Studies Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Graduate-Studies-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Graduate-Studies-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node104>
+        <node105
+            jcr:primaryType="cq:WorkflowNode"
+            title="After Graduate Studies Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node105>
+        <node106
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                DOR_PATH="RELATIVE_PLOAD:LeaveOfAbsence.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node106>
+        <node107
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Grad Studies Team"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="LeaveOfAbsence.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:LeaveOfAbsence.pdf"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Graduate_Studies_Office_Decision_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="GradStudiesTeamEmail"/>
+        </node107>
+        <node108
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set value of Stage Indicator To Rercords"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/LOA/StageIndicator,ToRecords"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node108>
+        <node109
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="stage=afData/afBoundData/LOA/StageIndicator"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node109>
+        <node110
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To Records"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="false"
+                hiddenIsFormsAsset="false"
+                Key="caseid"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Records_Office_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="recordsEmail"
+                Value="caseid"/>
+        </node110>
+        <node111
+            jcr:primaryType="cq:WorkflowNode"
+            title="Before Records Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node111>
+        <node112
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node112>
+        <node113
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node113>
+        <node114
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Records-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Records-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node114>
+        <node115
+            jcr:primaryType="cq:WorkflowNode"
+            description=" "
+            title="Records Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                IS_ATTACHMENT_ALLOWED="false"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_ALLOWED="false"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="true"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:attachments"
+                PARTICIPANT="Records-Office-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Records-Office-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node115>
+        <node116
+            jcr:primaryType="cq:WorkflowNode"
+            title="After Records Review WF History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node116>
+        <node117
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                DOR_PATH="RELATIVE_PLOAD:LeaveOfAbsence.pdf"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node117>
+        <node118
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email To Graduate Studies"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="LeaveOfAbsence.pdf"
+                attachmentPath="LeaveOfAbsence.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:LeaveOfAbsence.pdf"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Graduate_Studies_Office_Final_Notification.txt"
+                toAddressType="Metadata"
+                toAddressValue="GradStudiesEmail"/>
+        </node118>
+        <node119
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml for Leave Of Absence"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="studentFName=afData/afBoundData/LOA/StudentFirstName,studentLName=afData/afBoundData/LOA/StudentLastName,emailSubject=afData/afBoundData/LOA/EmailSubject,recordsDecision=afData/afBoundData/LOA/RecordsAction,graduateStudiesDecision=afData/afBoundData/LOA/GraduateStudiesDeptAction,studentEmail=afData/afBoundData/LOA/StudentEmail"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node119>
+        <node120
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/leave-of-absence/leave-of-absence"
+                DOR_PATH="RELATIVE_PLOAD:LeaveOfAbsence.pdf"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node120>
+        <node121
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save DB"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLeaveOfAbsenceDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node121>
+        <node122
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Final DOR to FileNet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUFLeaveOfAbsenceFinalDORFileNet"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node122>
+        <node123
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Supporting Documents To FileNet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUFLeaveOfAbsenceSupportingDocumentFileNet"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node123>
+        <node124
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="End of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node124>
+        <node125
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node125>
+        <node126
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node126>
+        <node127
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Approval Final Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="LeaveOfAbsence.pdf"
+                attachmentPath="LeaveOfAbsence.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:LeaveOfAbsence.pdf"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[studentFName,studentLName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Final_Email_Notification_Approved.txt"
+                toAddressType="Metadata"
+                toAddressValue="studentEmail"
+                urlPath="[,]"
+                Value="[studentFName,studentLName]"/>
+        </node127>
+        <node128
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Denial Final Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="LeaveOfAbsence.pdf"
+                attachmentPath="LeaveOfAbsence.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:LeaveOfAbsence.pdf"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="emailSubject"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[studentFName,studentLName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Metadata"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Leave_Of_Absence_Email_Templates/Final_Email_Notification_Denied.txt"
+                toAddressType="Metadata"
+                toAddressValue="studentEmail"
+                urlPath="[,]"
+                Value="[studentFName,studentLName]"/>
+        </node128>
+        <node129
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node129>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            rule=""
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule=""
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node3>
+        <node3_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            rule=""
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            rule=""
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+        <node5_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule=""
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5_x0023_node6>
+        <node6_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            rule=""
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node7>
+        <node7_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7_x0023_node8>
+        <node8_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node10">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node8_x0023_node10>
+        <node10_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            rule=""
+            to="node11">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node11>
+        <node11_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule=""
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11_x0023_node12>
+        <node12_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            rule=""
+            to="node13">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12_x0023_node13>
+        <node13_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            rule=""
+            to="node14">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13_x0023_node14>
+        <node14_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            rule=""
+            to="node15">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14_x0023_node15>
+        <node15_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node9>
+        <node8_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node16">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node8_x0023_node16>
+        <node16_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16_x0023_node9>
+        <node9_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9_x0023_node17>
+        <node17_x0023_node19
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            rule="function check(){&#xd;&#xa;var acadCareerValue = workflowData.getMetaDataMap().get(&quot;acadCareer&quot;);&#xd;&#xa;if(acadCareerValue == &quot;UGRD&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node19">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17_x0023_node19>
+        <node19_x0023_node21
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node19"
+            rule="function check(){&#xd;&#xa;var internationFlagValue = workflowData.getMetaDataMap().get(&quot;internationFlag&quot;);&#xd;&#xa;if(internationFlagValue == &quot;N&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node21">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node19_x0023_node21>
+        <node21_x0023_node22
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node21"
+            rule=""
+            to="node22">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node21_x0023_node22>
+        <node22_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            rule=""
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node22_x0023_node23>
+        <node23_x0023_node24
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node23"
+            rule=""
+            to="node24">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23_x0023_node24>
+        <node24_x0023_node25
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node24"
+            to="node25">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node24_x0023_node25>
+        <node25_x0023_node27
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node27">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node25_x0023_node27>
+        <node27_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node27"
+            to="node26">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node27_x0023_node26>
+        <node25_x0023_node28
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node28">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node25_x0023_node28>
+        <node28_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            to="node26">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node26>
+        <node26_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node26"
+            rule=""
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26_x0023_node29>
+        <node29_x0023_node20
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node29"
+            to="node20">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node29_x0023_node20>
+        <node19_x0023_node30
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node19"
+            rule="function check(){&#xd;&#xa;var internationFlagValue = workflowData.getMetaDataMap().get(&quot;internationFlag&quot;);&#xd;&#xa;if(internationFlagValue == &quot;Y&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node30">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node19_x0023_node30>
+        <node30_x0023_node31
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node30"
+            rule=""
+            to="node31">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node30_x0023_node31>
+        <node31_x0023_node32
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node31"
+            rule=""
+            to="node32">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node31_x0023_node32>
+        <node32_x0023_node33
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node32"
+            rule=""
+            to="node33">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node32_x0023_node33>
+        <node33_x0023_node34
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node33"
+            to="node34">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node33_x0023_node34>
+        <node34_x0023_node36
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node34"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node36">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node34_x0023_node36>
+        <node36_x0023_node35
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node36"
+            to="node35">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node36_x0023_node35>
+        <node34_x0023_node37
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node34"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node37">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node34_x0023_node37>
+        <node37_x0023_node35
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node37"
+            to="node35">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node37_x0023_node35>
+        <node35_x0023_node38
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node35"
+            rule=""
+            to="node38">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node35_x0023_node38>
+        <node38_x0023_node39
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node38"
+            rule=""
+            to="node39">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node38_x0023_node39>
+        <node39_x0023_node40
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node39"
+            rule=""
+            to="node40">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node39_x0023_node40>
+        <node40_x0023_node41
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node40"
+            rule=""
+            to="node41">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node40_x0023_node41>
+        <node41_x0023_node42
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node41"
+            rule=""
+            to="node42">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node41_x0023_node42>
+        <node42_x0023_node43
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node42"
+            to="node43">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node42_x0023_node43>
+        <node43_x0023_node45
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node43"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node45">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node43_x0023_node45>
+        <node45_x0023_node44
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node45"
+            to="node44">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node45_x0023_node44>
+        <node43_x0023_node46
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node43"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node46">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node43_x0023_node46>
+        <node46_x0023_node44
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node46"
+            to="node44">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node46_x0023_node44>
+        <node44_x0023_node47
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node44"
+            rule=""
+            to="node47">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node44_x0023_node47>
+        <node47_x0023_node20
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node47"
+            to="node20">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node47_x0023_node20>
+        <node20_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node20"
+            to="node18">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node20_x0023_node18>
+        <node17_x0023_node48
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            rule="function check(){&#xd;&#xa;var acadCareerValue = workflowData.getMetaDataMap().get(&quot;acadCareer&quot;);&#xd;&#xa;if(acadCareerValue == &quot;PBAC&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node48">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17_x0023_node48>
+        <node48_x0023_node50
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node48"
+            rule="function check(){&#xd;&#xa;var internationFlagValue = workflowData.getMetaDataMap().get(&quot;internationFlag&quot;);&#xd;&#xa;if(internationFlagValue == &quot;N&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node50">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node48_x0023_node50>
+        <node50_x0023_node51
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node50"
+            rule=""
+            to="node51">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node50_x0023_node51>
+        <node51_x0023_node52
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node51"
+            rule=""
+            to="node52">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node51_x0023_node52>
+        <node52_x0023_node53
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node52"
+            rule=""
+            to="node53">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node52_x0023_node53>
+        <node53_x0023_node54
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node53"
+            to="node54">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node53_x0023_node54>
+        <node54_x0023_node56
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node54"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node56">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node54_x0023_node56>
+        <node56_x0023_node55
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node56"
+            to="node55">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node56_x0023_node55>
+        <node54_x0023_node57
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node54"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node57">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node54_x0023_node57>
+        <node57_x0023_node55
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node57"
+            to="node55">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node57_x0023_node55>
+        <node55_x0023_node58
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node55"
+            rule=""
+            to="node58">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node55_x0023_node58>
+        <node58_x0023_node59
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node58"
+            rule=""
+            to="node59">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node58_x0023_node59>
+        <node59_x0023_node60
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node59"
+            rule=""
+            to="node60">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node59_x0023_node60>
+        <node60_x0023_node61
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node60"
+            rule=""
+            to="node61">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node60_x0023_node61>
+        <node61_x0023_node62
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node61"
+            rule=""
+            to="node62">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node61_x0023_node62>
+        <node62_x0023_node63
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node62"
+            to="node63">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node62_x0023_node63>
+        <node63_x0023_node65
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node63"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node65">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node63_x0023_node65>
+        <node65_x0023_node64
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node65"
+            to="node64">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node65_x0023_node64>
+        <node63_x0023_node66
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node63"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node66">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node63_x0023_node66>
+        <node66_x0023_node64
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node66"
+            to="node64">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node66_x0023_node64>
+        <node64_x0023_node67
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node64"
+            rule=""
+            to="node67">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node64_x0023_node67>
+        <node67_x0023_node68
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node67"
+            rule=""
+            to="node68">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node67_x0023_node68>
+        <node68_x0023_node69
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node68"
+            rule=""
+            to="node69">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node68_x0023_node69>
+        <node69_x0023_node70
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node69"
+            rule=""
+            to="node70">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node69_x0023_node70>
+        <node70_x0023_node71
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node70"
+            rule=""
+            to="node71">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node70_x0023_node71>
+        <node71_x0023_node72
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node71"
+            rule=""
+            to="node72">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node71_x0023_node72>
+        <node72_x0023_node73
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node72"
+            rule=""
+            to="node73">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node72_x0023_node73>
+        <node73_x0023_node74
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node73"
+            to="node74">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node73_x0023_node74>
+        <node74_x0023_node76
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node74"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node76">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node74_x0023_node76>
+        <node76_x0023_node75
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node76"
+            to="node75">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node76_x0023_node75>
+        <node74_x0023_node77
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node74"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node77">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node74_x0023_node77>
+        <node77_x0023_node75
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node77"
+            to="node75">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node77_x0023_node75>
+        <node75_x0023_node78
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node75"
+            rule=""
+            to="node78">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node75_x0023_node78>
+        <node78_x0023_node49
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node78"
+            to="node49">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node78_x0023_node49>
+        <node48_x0023_node79
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node48"
+            rule="function check(){&#xd;&#xa;var internationFlagValue = workflowData.getMetaDataMap().get(&quot;internationFlag&quot;);&#xd;&#xa;log.info(&quot;From 2nd split, internationFlagValue value is ==== &quot;+internationFlagValue );&#xd;&#xa;if(internationFlagValue == &quot;Y&quot;){&#xd;&#xa;log.info(&quot;1st split - inside if ==== &quot;+internationFlagValue );&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node79">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node48_x0023_node79>
+        <node79_x0023_node80
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node79"
+            rule=""
+            to="node80">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node79_x0023_node80>
+        <node80_x0023_node81
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node80"
+            rule=""
+            to="node81">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node80_x0023_node81>
+        <node81_x0023_node82
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node81"
+            rule=""
+            to="node82">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node81_x0023_node82>
+        <node82_x0023_node83
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node82"
+            to="node83">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node82_x0023_node83>
+        <node83_x0023_node85
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node83"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node85">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node83_x0023_node85>
+        <node85_x0023_node84
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node85"
+            to="node84">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node85_x0023_node84>
+        <node83_x0023_node86
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node83"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node86">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node83_x0023_node86>
+        <node86_x0023_node84
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node86"
+            to="node84">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node86_x0023_node84>
+        <node84_x0023_node87
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node84"
+            rule=""
+            to="node87">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node84_x0023_node87>
+        <node87_x0023_node88
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node87"
+            rule=""
+            to="node88">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node87_x0023_node88>
+        <node88_x0023_node89
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node88"
+            rule=""
+            to="node89">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node88_x0023_node89>
+        <node89_x0023_node90
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node89"
+            rule=""
+            to="node90">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node89_x0023_node90>
+        <node90_x0023_node91
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node90"
+            rule=""
+            to="node91">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node90_x0023_node91>
+        <node91_x0023_node92
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node91"
+            to="node92">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node91_x0023_node92>
+        <node92_x0023_node94
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node92"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node94">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node92_x0023_node94>
+        <node94_x0023_node93
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node94"
+            to="node93">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node94_x0023_node93>
+        <node92_x0023_node95
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node92"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node95">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node92_x0023_node95>
+        <node95_x0023_node93
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node95"
+            to="node93">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node95_x0023_node93>
+        <node93_x0023_node96
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node93"
+            rule=""
+            to="node96">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node93_x0023_node96>
+        <node96_x0023_node97
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node96"
+            rule=""
+            to="node97">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node96_x0023_node97>
+        <node97_x0023_node98
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node97"
+            rule=""
+            to="node98">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node97_x0023_node98>
+        <node98_x0023_node99
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node98"
+            rule=""
+            to="node99">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node98_x0023_node99>
+        <node99_x0023_node100
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node99"
+            rule=""
+            to="node100">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node99_x0023_node100>
+        <node100_x0023_node101
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node100"
+            to="node101">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node100_x0023_node101>
+        <node101_x0023_node103
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node101"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node103">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node101_x0023_node103>
+        <node103_x0023_node102
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node103"
+            to="node102">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node103_x0023_node102>
+        <node101_x0023_node104
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node101"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node104">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node101_x0023_node104>
+        <node104_x0023_node102
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node104"
+            to="node102">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node104_x0023_node102>
+        <node102_x0023_node105
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node102"
+            rule=""
+            to="node105">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node102_x0023_node105>
+        <node105_x0023_node106
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node105"
+            rule=""
+            to="node106">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node105_x0023_node106>
+        <node106_x0023_node107
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node106"
+            rule=""
+            to="node107">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node106_x0023_node107>
+        <node107_x0023_node108
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node107"
+            rule=""
+            to="node108">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node107_x0023_node108>
+        <node108_x0023_node109
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node108"
+            rule=""
+            to="node109">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node108_x0023_node109>
+        <node109_x0023_node110
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node109"
+            rule=""
+            to="node110">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node109_x0023_node110>
+        <node110_x0023_node111
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node110"
+            rule=""
+            to="node111">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node110_x0023_node111>
+        <node111_x0023_node112
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node111"
+            to="node112">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node111_x0023_node112>
+        <node112_x0023_node114
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node112"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node114">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node112_x0023_node114>
+        <node114_x0023_node113
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node114"
+            to="node113">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node114_x0023_node113>
+        <node112_x0023_node115
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node112"
+            rule="function check(){&#xd;&#xa;var formType = workflowData.getMetaDataMap().get(&quot;formType&quot;);&#xd;&#xa;if(formType == &quot;2&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node115">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node112_x0023_node115>
+        <node115_x0023_node113
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node115"
+            to="node113">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node115_x0023_node113>
+        <node113_x0023_node116
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node113"
+            rule=""
+            to="node116">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node113_x0023_node116>
+        <node116_x0023_node49
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node116"
+            to="node49">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node116_x0023_node49>
+        <node49_x0023_node117
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node49"
+            rule=""
+            to="node117">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node49_x0023_node117>
+        <node117_x0023_node118
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node117"
+            rule=""
+            to="node118">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node117_x0023_node118>
+        <node118_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node118"
+            to="node18">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node118_x0023_node18>
+        <node18_x0023_node119
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node18"
+            rule=""
+            to="node119">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18_x0023_node119>
+        <node119_x0023_node120
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node119"
+            rule=""
+            to="node120">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node119_x0023_node120>
+        <node120_x0023_node121
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node120"
+            rule=""
+            to="node121">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node120_x0023_node121>
+        <node121_x0023_node122
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node121"
+            rule=""
+            to="node122">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node121_x0023_node122>
+        <node122_x0023_node123
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node122"
+            rule=""
+            to="node123">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node122_x0023_node123>
+        <node123_x0023_node124
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node123"
+            rule=""
+            to="node124">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node123_x0023_node124>
+        <node124_x0023_node125
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node124"
+            to="node125">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node124_x0023_node125>
+        <node125_x0023_node127
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node125"
+            rule="function check(){&#xd;&#xa;var recordsAction = workflowData.getMetaDataMap().get(&quot;recordsDecision&quot;);&#xd;&#xa;if(recordsAction == &quot;1&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node127">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node125_x0023_node127>
+        <node127_x0023_node126
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node127"
+            to="node126">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node127_x0023_node126>
+        <node125_x0023_node128
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node125"
+            rule="function check(){&#xd;&#xa;var recordsAction = workflowData.getMetaDataMap().get(&quot;recordsDecision&quot;);&#xd;&#xa;if(recordsAction == &quot;0&quot;){&#xd;&#xa;return true;&#xd;&#xa;}&#xd;&#xa;else{&#xd;&#xa;return false;&#xd;&#xa;}&#xd;&#xa;}"
+            to="node128">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node125_x0023_node128>
+        <node128_x0023_node126
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node128"
+            to="node126">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node128_x0023_node126>
+        <node126_x0023_node129
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node126"
+            to="node129">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node126_x0023_node129>
+    </transitions>
+</jcr:root>

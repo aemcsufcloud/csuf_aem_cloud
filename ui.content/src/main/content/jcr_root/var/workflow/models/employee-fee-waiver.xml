@@ -8,7 +8,7 @@
     title="Employee Fee Waiver">
     <metaData
         cq:generatingPage="/conf/global/settings/workflow/models/employee-fee-waiver/jcr:content"
-        cq:lastModified="{Long}1782894085609"
+        cq:lastModified="{Long}1782896122410"
         cq:lastModifiedBy="admin"
         jcr:primaryType="nt:unstructured"/>
     <nodes jcr:primaryType="nt:unstructured">
@@ -45,7 +45,7 @@
             <metaData
                 jcr:primaryType="nt:unstructured"
                 PROCESS="com.aem.web.models.workflow.SetMetadataValue"
-                PROCESS_ARGS="HREmail=yjayaram@fullerton.edu,BCCEmail=yjayaram@fullerton.edu,SBSEmail=yjayaram@fullerton.edu,FromEmail=DL-FeeWaiver@fullerton.edu"
+                PROCESS_ARGS="HREmail=DL-FeeWaiver@fullerton.edu,BCCEmail=csuf@fullerton.edu,SBSEmail=sbsfeewaiver@FULLERTON.EDU,FromEmail=DL-FeeWaiver@fullerton.edu"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node3>
         <node4
@@ -543,7 +543,7 @@
         <node33
             jcr:primaryType="cq:WorkflowNode"
             description="Employee Info:"
-            title="HRDI Review"
+            title="HRIE Review"
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
@@ -553,7 +553,6 @@
                 allowInboxSharing="false"
                 DELEGATE_TO="assignee"
                 DUEDATE_UNIT="OFF"
-                DUEDATE_VALUE="[,]"
                 DYNAMIC_ASSIGNEE="[,]"
                 FORM_RESOLUTION="PATH"
                 FORM_TYPE="AF"
@@ -573,6 +572,7 @@
                 PROCESS_AUTO_ADVANCE="false"
                 PROCESS_PARTICIPANT_TYPE="static"
                 PROVIDE_METADATA="true"
+                RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
                 ROUTE_PROPERTYNAME="actionTaken"
                 SHOW_ACTION="true"
                 SHOW_ASSIGNEE="true"

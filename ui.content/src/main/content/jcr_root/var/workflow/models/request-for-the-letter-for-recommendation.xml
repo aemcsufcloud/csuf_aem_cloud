@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="8d5a9233-fd8a-4c0d-b70f-2b6435181b4d"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="Request for the letter of recommendation">
+    <variables jcr:primaryType="nt:unstructured">
+        <IsDoc3AndDoc4Attached
+            jcr:primaryType="nt:unstructured"
+            name="IsDoc3AndDoc4Attached"
+            type="java.lang.Boolean"/>
+        <attachment4
+            jcr:primaryType="nt:unstructured"
+            name="attachment4"
+            type="com.adobe.aemfd.docmanager.Document"/>
+        <IsDoc4Attached
+            jcr:primaryType="nt:unstructured"
+            name="IsDoc4Attached"
+            type="java.lang.Boolean"/>
+        <attachment3
+            jcr:primaryType="nt:unstructured"
+            name="attachment3"
+            type="com.adobe.aemfd.docmanager.Document"/>
+        <IsDoc3Attached
+            jcr:primaryType="nt:unstructured"
+            defaultValue="false"
+            name="IsDoc3Attached"
+            type="java.lang.Boolean"/>
+        <CCEmail2
+            jcr:primaryType="nt:unstructured"
+            defaultValue="daniellegarcia@Fullerton.edu"
+            name="CCEmail2"
+            type="java.lang.String"/>
+        <CCEmail3
+            jcr:primaryType="nt:unstructured"
+            defaultValue="juhidalgo@Fullerton.edu"
+            name="CCEmail3"
+            type="java.lang.String"/>
+        <attachment2
+            jcr:primaryType="nt:unstructured"
+            name="attachment2"
+            type="com.adobe.aemfd.docmanager.Document"/>
+        <attachment1
+            jcr:primaryType="nt:unstructured"
+            name="attachment1"
+            type="com.adobe.aemfd.docmanager.Document"/>
+    </variables>
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/request-for-the-letter-for-recommendation/jcr:content"
+        cq:lastModified="{Long}1656108912182"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set Email Address"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetMetadataValue"
+                PROCESS_ARGS="presidentEmail=presoffice@fullerton.edu,bccEmail=csuf@fullerton.edu,fromEmail=presoffice@fullerton.edu,ccEmail=daniellegarcia@fullerton.edu"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml and set Metadata"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="doc1=afData/afBoundData/LOR/doc1,doc2=afData/afBoundData/LOR/doc2,FirstName=afData/afBoundData/LOR/FName,LastName=afData/afBoundData/LOR/LastName,receipientEmail=afData/afBoundData/LOR/EmailAddress,doc3=afData/afBoundData/LOR/doc3,doc4=afData/afBoundData/LOR/doc4"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set Email Attachment Variables"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.workflow.SetEmailAttachmentVariables"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/letter-of-recommendation-lor/letter-of-recommendation"
+                DOR_PATH="RELATIVE_PLOAD:Request_for_a_Letter_of_Recommendation.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:Attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to President-1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="[Metadata,Metadata,Literal]"
+                attachmentName="[doc1,doc2,Request_for_a_Letter_of_Recommendation.pdf]"
+                attachmentPathHiddenField="[VARIABLE:attachment1,VARIABLE:attachment2,FOLDER_PAYLOAD:Request_for_a_Letter_of_Recommendation.pdf]"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="[Variable,Variable]"
+                ccAddressValue="[CCEmail2,CCEmail3]"
+                emailSubject="Request for a Letter of Recommendation"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[FirstName,LastName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Letter_of_Recommendation/Letter_of_Recommendation.txt"
+                toAddressType="Metadata"
+                toAddressValue="presidentEmail"
+                urlPath="[,]"
+                Value="[FirstName,LastName]"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Requestor Student - 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="[Metadata,Metadata,Literal]"
+                attachmentName="[doc1,doc2,Request_for_a_Letter_of_Recommendation.pdf]"
+                attachmentPathHiddenField="[VARIABLE:attachment1,VARIABLE:attachment2,FOLDER_PAYLOAD:Request_for_a_Letter_of_Recommendation.pdf]"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="Acknowledgement : Request for a Letter of Recommendation"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[FirstName,LastName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Letter_of_Recommendation/LOR_Student_ACK.txt"
+                toAddressType="Metadata"
+                toAddressValue="receipientEmail"
+                urlPath="[,]"
+                Value="[FirstName,LastName]"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to President-2"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="[Metadata,Metadata,Metadata,Literal]"
+                attachmentName="[doc1,doc2,doc3,Request_for_a_Letter_of_Recommendation.pdf]"
+                attachmentPathHiddenField="[VARIABLE:attachment1,VARIABLE:attachment2,VARIABLE:attachment3,FOLDER_PAYLOAD:Request_for_a_Letter_of_Recommendation.pdf]"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="[Variable,Variable]"
+                ccAddressValue="[CCEmail2,CCEmail3]"
+                emailSubject="Request for a Letter of Recommendation"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[FirstName,LastName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Letter_of_Recommendation/Letter_of_Recommendation.txt"
+                toAddressType="Metadata"
+                toAddressValue="presidentEmail"
+                urlPath="[,]"
+                Value="[FirstName,LastName]"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Requestor Student - 2"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="[Metadata,Metadata,Metadata,Literal]"
+                attachmentName="[doc1,doc2,doc3,Request_for_a_Letter_of_Recommendation.pdf]"
+                attachmentPathHiddenField="[VARIABLE:attachment1,VARIABLE:attachment2,VARIABLE:attachment3,FOLDER_PAYLOAD:Request_for_a_Letter_of_Recommendation.pdf]"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="Acknowledgement : Request for a Letter of Recommendation"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[FirstName,LastName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Letter_of_Recommendation/LOR_Student_ACK.txt"
+                toAddressType="Metadata"
+                toAddressValue="receipientEmail"
+                urlPath="[,]"
+                Value="[FirstName,LastName]"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to President with Doc 1, Doc 2 and Doc 4"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="[Metadata,Metadata,Metadata,Literal]"
+                attachmentName="[doc1,doc2,doc4,Request_for_a_Letter_of_Recommendation.pdf]"
+                attachmentPathHiddenField="[VARIABLE:attachment1,VARIABLE:attachment2,VARIABLE:attachment4,FOLDER_PAYLOAD:Request_for_a_Letter_of_Recommendation.pdf]"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="[Variable,Variable]"
+                ccAddressValue="[CCEmail2,CCEmail3]"
+                emailSubject="Request for a Letter of Recommendation"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[FirstName,LastName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Letter_of_Recommendation/Letter_of_Recommendation.txt"
+                toAddressType="Metadata"
+                toAddressValue="presidentEmail"
+                urlPath="[,]"
+                Value="[FirstName,LastName]"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Requestor Student - 3"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="[Metadata,Metadata,Metadata,Literal]"
+                attachmentName="[doc1,doc2,doc4,Request_for_a_Letter_of_Recommendation.pdf]"
+                attachmentPathHiddenField="[VARIABLE:attachment1,VARIABLE:attachment2,VARIABLE:attachment4,FOLDER_PAYLOAD:Request_for_a_Letter_of_Recommendation.pdf]"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="Acknowledgement : Request for a Letter of Recommendation "
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[FirstName,LastName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Letter_of_Recommendation/LOR_Student_ACK.txt"
+                toAddressType="Metadata"
+                toAddressValue="receipientEmail"
+                urlPath="[,]"
+                Value="[FirstName,LastName]"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to President with all Docs"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="[Metadata,Metadata,Metadata,Metadata,Literal]"
+                attachmentName="[doc1,doc2,doc3,doc4,Request_for_a_Letter_of_Recommendation.pdf]"
+                attachmentPathHiddenField="[VARIABLE:attachment1,VARIABLE:attachment2,VARIABLE:attachment3,VARIABLE:attachment4,FOLDER_PAYLOAD:Request_for_a_Letter_of_Recommendation.pdf]"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="[Variable,Variable]"
+                ccAddressValue="[CCEmail2,CCEmail3]"
+                emailSubject="Request for a Letter of Recommendation"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[FirstName,LastName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Letter_of_Recommendation/Letter_of_Recommendation.txt"
+                toAddressType="Metadata"
+                toAddressValue="presidentEmail"
+                urlPath="[,]"
+                Value="[FirstName,LastName]"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Requestor Student - 4"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="[Metadata,Metadata,Metadata,Metadata,Literal]"
+                attachmentName="[doc1,doc2,doc3,doc4,Request_for_a_Letter_of_Recommendation.pdf]"
+                attachmentPathHiddenField="[VARIABLE:attachment1,VARIABLE:attachment2,VARIABLE:attachment3,VARIABLE:attachment4,FOLDER_PAYLOAD:Request_for_a_Letter_of_Recommendation.pdf]"
+                bccAddressType="Metadata"
+                bccAddressValue="bccEmail"
+                ccAddressType="Literal"
+                emailSubject="Acknowledgement : Request for a Letter of Recommendation"
+                fromAddressType="Metadata"
+                fromAddressValue="fromEmail"
+                hiddenCheckbox="[false,false]"
+                hiddenIsFormsAsset="[false,false]"
+                Key="[FirstName,LastName]"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatemetadatatype="[Metadata,Metadata]"
+                templatePath="/etc/notification/email/csuf/Letter_of_Recommendation/LOR_Student_ACK.txt"
+                toAddressType="Metadata"
+                toAddressValue="receipientEmail"
+                urlPath="[,]"
+                Value="[FirstName,LastName]"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Sup Doc in filenet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUFLORSupportingDocFilenet"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Final DOR in Filenet"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.CSUFLORFinalDORFilenet"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Form Data in DB"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFLORDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node17>
+        <node18
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            rule=""
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule=""
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node3>
+        <node3_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            rule=""
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+        <node5_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;BOOLEAN_BINARY_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc3Attached&quot;,&quot;displayName&quot;:&quot;IsDoc3Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc3Attached/&quot;,&quot;name&quot;:&quot;IsDoc3Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_FALSE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;AND&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;BOOLEAN_BINARY_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc4Attached&quot;,&quot;displayName&quot;:&quot;IsDoc4Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc4Attached/&quot;,&quot;name&quot;:&quot;IsDoc4Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_FALSE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;AND&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;displayName&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc3AndDoc4Attached/&quot;,&quot;name&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_FALSE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}]},&quot;nested&quot;:false}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node7">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node5_x0023_node7>
+        <node7_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            rule=""
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7_x0023_node8>
+        <node8_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8_x0023_node6>
+        <node5_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;BOOLEAN_BINARY_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc3Attached&quot;,&quot;displayName&quot;:&quot;IsDoc3Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc3Attached/&quot;,&quot;name&quot;:&quot;IsDoc3Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_TRUE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;AND&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;BOOLEAN_BINARY_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc4Attached&quot;,&quot;displayName&quot;:&quot;IsDoc4Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc4Attached/&quot;,&quot;name&quot;:&quot;IsDoc4Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_FALSE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;AND&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;displayName&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc3AndDoc4Attached/&quot;,&quot;name&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_FALSE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}]},&quot;nested&quot;:false}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node9">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node5_x0023_node9>
+        <node9_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            rule=""
+            to="node10">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9_x0023_node10>
+        <node10_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node6>
+        <node5_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;BOOLEAN_BINARY_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc3Attached&quot;,&quot;displayName&quot;:&quot;IsDoc3Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc3Attached/&quot;,&quot;name&quot;:&quot;IsDoc3Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_FALSE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;AND&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;BOOLEAN_BINARY_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc4Attached&quot;,&quot;displayName&quot;:&quot;IsDoc4Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc4Attached/&quot;,&quot;name&quot;:&quot;IsDoc4Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_TRUE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;AND&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;displayName&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc3AndDoc4Attached/&quot;,&quot;name&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_FALSE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}]},&quot;nested&quot;:false}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node11">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node5_x0023_node11>
+        <node11_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule=""
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11_x0023_node12>
+        <node12_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12_x0023_node6>
+        <node5_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;BOOLEAN_BINARY_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc3Attached&quot;,&quot;displayName&quot;:&quot;IsDoc3Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc3Attached/&quot;,&quot;name&quot;:&quot;IsDoc3Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_FALSE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;AND&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;BOOLEAN_BINARY_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc4Attached&quot;,&quot;displayName&quot;:&quot;IsDoc4Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc4Attached/&quot;,&quot;name&quot;:&quot;IsDoc4Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_FALSE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;AND&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;displayName&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;,&quot;displayPath&quot;:&quot;workflow_variables/IsDoc3AndDoc4Attached/&quot;,&quot;name&quot;:&quot;IsDoc3AndDoc4Attached&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;IS_TRUE&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:null}}]},&quot;nested&quot;:false}]},&quot;nested&quot;:false}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node13">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node5_x0023_node13>
+        <node13_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            rule=""
+            to="node14">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13_x0023_node14>
+        <node14_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14_x0023_node6>
+        <node6_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            rule=""
+            to="node15">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node15>
+        <node15_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            rule=""
+            to="node16">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node16>
+        <node16_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            rule=""
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16_x0023_node17>
+        <node17_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            to="node18">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17_x0023_node18>
+    </transitions>
+</jcr:root>

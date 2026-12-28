@@ -1,0 +1,1862 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="5f9424cf-5b61-4fb2-8d33-176ac2316666"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="SCW_Sample">
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/scw_sample/jcr:content"
+        cq:lastModified="{Long}1559196921581"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Process"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.community.aem.core.models.GetValueinXml"
+                PROCESS_ARGS="RBresult=afData/afBoundData/form1/AllCoursWithdrawRB,major=afData/afBoundData/form1/Major,telephone=afData/afBoundData/form1/TelephoneNo,termcode=afData/afBoundData/form1/TermCode"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            title="AND_SPLIT"
+            type="AND_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            title="AND_JOIN"
+            type="AND_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            title="AND_SPLIT"
+            type="AND_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            title="AND_JOIN"
+            type="AND_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17>
+        <node18
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node18>
+        <node19
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node19>
+        <node20
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node20>
+        <node21
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node21>
+        <node22
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node22>
+        <node23
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node23>
+        <node24
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node24>
+        <node25
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node25>
+        <node26
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node26>
+        <node27
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node27>
+        <node28
+            jcr:primaryType="cq:WorkflowNode"
+            title="AND_SPLIT"
+            type="AND_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28>
+        <node29
+            jcr:primaryType="cq:WorkflowNode"
+            title="AND_JOIN"
+            type="AND_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node29>
+        <node30
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node30>
+        <node31
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node31>
+        <node32
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node32>
+        <node33
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node33>
+        <node34
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node34>
+        <node35
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node35>
+        <node36
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node36>
+        <node37
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node37>
+        <node38
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node38>
+        <node39
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node39>
+        <node40
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node40>
+        <node41
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node41>
+        <node42
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node42>
+        <node43
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node43>
+        <node44
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node44>
+        <node45
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node45>
+        <node46
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node46>
+        <node47
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node47>
+        <node48
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node48>
+        <node49
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node49>
+        <node50
+            jcr:primaryType="cq:WorkflowNode"
+            title="AND_SPLIT"
+            type="AND_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node50>
+        <node51
+            jcr:primaryType="cq:WorkflowNode"
+            title="AND_JOIN"
+            type="AND_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node51>
+        <node52
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node52>
+        <node53
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node53>
+        <node54
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node54>
+        <node55
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node55>
+        <node56
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node56>
+        <node57
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node57>
+        <node58
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node58>
+        <node59
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node59>
+        <node60
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node60>
+        <node61
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node61>
+        <node62
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node62>
+        <node63
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node63>
+        <node64
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node64>
+        <node65
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node65>
+        <node66
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node66>
+        <node67
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node67>
+        <node68
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node68>
+        <node69
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node69>
+        <node70
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 1"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[com.adobe.granite.workflow.core.process.RandomParticipantChooser,com.adobe.granite.workflow.core.process.RandomParticipantChooser]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                INPUT_FORM_ATTACHMENTS="attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANTS="[admin,p8tstadmin]"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="dynamic"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node70>
+        <node71
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node71>
+        <node72
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and Assign a task based on an adaptive form or document of record"
+            title="Assign Task 2"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/test-yj/csw"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                INPUT_DATAXML="Data.xml"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                OUTPUT_DATAXML="Data.xml"
+                OUTPUT_FORM_ATTACHMENTS="attachments"
+                OUTPUT_STEP_ATTACHMENTS="attachments"
+                PARTICIPANT="admin"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTaken"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="true"
+                SHOW_SAVE="true"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="admin"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node72>
+        <node73
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node73>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;RBresult&quot;);&#xd;&#xa;log.info(&quot;action val &quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;1&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node4>
+        <node4_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node6>
+        <node6_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node8>
+        <node8_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node10">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node8_x0023_node10>
+        <node10_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node9>
+        <node8_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule=""
+            to="node11">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node8_x0023_node11>
+        <node11_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11_x0023_node9>
+        <node9_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9_x0023_node7>
+        <node6_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node12>
+        <node12_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node14">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node12_x0023_node14>
+        <node14_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            to="node13">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14_x0023_node13>
+        <node12_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            rule=""
+            to="node15">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node12_x0023_node15>
+        <node15_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            to="node13">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node13>
+        <node13_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13_x0023_node7>
+        <node6_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            to="node16">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node16>
+        <node16_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node18">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node16_x0023_node18>
+        <node18_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node18"
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18_x0023_node17>
+        <node16_x0023_node19
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            rule=""
+            to="node19">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node16_x0023_node19>
+        <node19_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node19"
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node19_x0023_node17>
+        <node17_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17_x0023_node7>
+        <node6_x0023_node20
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            to="node20">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node20>
+        <node20_x0023_node22
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node20"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;major&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;1&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node22">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="true"/>
+        </node20_x0023_node22>
+        <node22_x0023_node21
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            to="node21">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node22_x0023_node21>
+        <node20_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node20"
+            rule=""
+            to="node23">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node20_x0023_node23>
+        <node23_x0023_node21
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node23"
+            to="node21">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23_x0023_node21>
+        <node21_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node21"
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node21_x0023_node7>
+        <node6_x0023_node24
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            to="node24">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node24>
+        <node24_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node24"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node26">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node24_x0023_node26>
+        <node26_x0023_node25
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node26"
+            to="node25">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26_x0023_node25>
+        <node24_x0023_node27
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node24"
+            rule=""
+            to="node27">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node24_x0023_node27>
+        <node27_x0023_node25
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node27"
+            to="node25">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node27_x0023_node25>
+        <node25_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node25_x0023_node7>
+        <node7_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7_x0023_node5>
+        <node4_x0023_node28
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            to="node28">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node28>
+        <node28_x0023_node30
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            to="node30">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node30>
+        <node30_x0023_node32
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node30"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node32">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node30_x0023_node32>
+        <node32_x0023_node31
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node32"
+            to="node31">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node32_x0023_node31>
+        <node30_x0023_node33
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node30"
+            rule=""
+            to="node33">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node30_x0023_node33>
+        <node33_x0023_node31
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node33"
+            to="node31">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node33_x0023_node31>
+        <node31_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node31"
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node31_x0023_node29>
+        <node28_x0023_node34
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            to="node34">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node34>
+        <node34_x0023_node36
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node34"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node36">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node34_x0023_node36>
+        <node36_x0023_node35
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node36"
+            to="node35">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node36_x0023_node35>
+        <node34_x0023_node37
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node34"
+            rule=""
+            to="node37">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node34_x0023_node37>
+        <node37_x0023_node35
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node37"
+            to="node35">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node37_x0023_node35>
+        <node35_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node35"
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node35_x0023_node29>
+        <node28_x0023_node38
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            to="node38">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node38>
+        <node38_x0023_node40
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node38"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node40">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node38_x0023_node40>
+        <node40_x0023_node39
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node40"
+            to="node39">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node40_x0023_node39>
+        <node38_x0023_node41
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node38"
+            rule=""
+            to="node41">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node38_x0023_node41>
+        <node41_x0023_node39
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node41"
+            to="node39">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node41_x0023_node39>
+        <node39_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node39"
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node39_x0023_node29>
+        <node28_x0023_node42
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            to="node42">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node42>
+        <node42_x0023_node44
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node42"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;major&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;1&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node44">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="true"/>
+        </node42_x0023_node44>
+        <node44_x0023_node43
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node44"
+            to="node43">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node44_x0023_node43>
+        <node42_x0023_node45
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node42"
+            rule=""
+            to="node45">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node42_x0023_node45>
+        <node45_x0023_node43
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node45"
+            to="node43">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node45_x0023_node43>
+        <node43_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node43"
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node43_x0023_node29>
+        <node28_x0023_node46
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            to="node46">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node46>
+        <node46_x0023_node48
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node46"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node48">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node46_x0023_node48>
+        <node48_x0023_node47
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node48"
+            to="node47">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node48_x0023_node47>
+        <node46_x0023_node49
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node46"
+            rule=""
+            to="node49">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node46_x0023_node49>
+        <node49_x0023_node47
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node49"
+            to="node47">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node49_x0023_node47>
+        <node47_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node47"
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node47_x0023_node29>
+        <node29_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node29"
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node29_x0023_node5>
+        <node4_x0023_node50
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            to="node50">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node50>
+        <node50_x0023_node52
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node50"
+            to="node52">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node50_x0023_node52>
+        <node52_x0023_node54
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node52"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node54">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node52_x0023_node54>
+        <node54_x0023_node53
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node54"
+            to="node53">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node54_x0023_node53>
+        <node52_x0023_node55
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node52"
+            rule=""
+            to="node55">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node52_x0023_node55>
+        <node55_x0023_node53
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node55"
+            to="node53">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node55_x0023_node53>
+        <node53_x0023_node51
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node53"
+            to="node51">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node53_x0023_node51>
+        <node50_x0023_node56
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node50"
+            to="node56">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node50_x0023_node56>
+        <node56_x0023_node58
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node56"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node58">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node56_x0023_node58>
+        <node58_x0023_node57
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node58"
+            to="node57">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node58_x0023_node57>
+        <node56_x0023_node59
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node56"
+            rule=""
+            to="node59">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node56_x0023_node59>
+        <node59_x0023_node57
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node59"
+            to="node57">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node59_x0023_node57>
+        <node57_x0023_node51
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node57"
+            to="node51">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node57_x0023_node51>
+        <node50_x0023_node60
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node50"
+            to="node60">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node50_x0023_node60>
+        <node60_x0023_node62
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node60"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node62">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node60_x0023_node62>
+        <node62_x0023_node61
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node62"
+            to="node61">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node62_x0023_node61>
+        <node60_x0023_node63
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node60"
+            rule=""
+            to="node63">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node60_x0023_node63>
+        <node63_x0023_node61
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node63"
+            to="node61">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node63_x0023_node61>
+        <node61_x0023_node51
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node61"
+            to="node51">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node61_x0023_node51>
+        <node50_x0023_node64
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node50"
+            to="node64">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node50_x0023_node64>
+        <node64_x0023_node66
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node64"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;major&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;1&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node66">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="true"/>
+        </node64_x0023_node66>
+        <node66_x0023_node65
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node66"
+            to="node65">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node66_x0023_node65>
+        <node64_x0023_node67
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node64"
+            rule=""
+            to="node67">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node64_x0023_node67>
+        <node67_x0023_node65
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node67"
+            to="node65">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node67_x0023_node65>
+        <node65_x0023_node51
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node65"
+            to="node51">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node65_x0023_node51>
+        <node50_x0023_node68
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node50"
+            to="node68">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node50_x0023_node68>
+        <node68_x0023_node70
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node68"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;termcode&quot;);&#xd;&#xa;log.info(&quot;1st Split&quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;admin&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node70">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node68_x0023_node70>
+        <node70_x0023_node69
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node70"
+            to="node69">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node70_x0023_node69>
+        <node68_x0023_node71
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node68"
+            rule=""
+            to="node71">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node68_x0023_node71>
+        <node71_x0023_node69
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node71"
+            to="node69">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node71_x0023_node69>
+        <node69_x0023_node51
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node69"
+            to="node51">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node69_x0023_node51>
+        <node51_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node51"
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node51_x0023_node5>
+        <node5_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5_x0023_node3>
+        <node2_x0023_node72
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule="function check(){&#xd;&#xa;   var action = workflowData.getMetaDataMap().get(&quot;RBresult&quot;);&#xd;&#xa;log.info(&quot;action val &quot; + action);&#xd;&#xa;&#xd;&#xa;return (action == &quot;2&quot;)&#xd;&#xa;&#xd;&#xa;}"
+            to="node72">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node2_x0023_node72>
+        <node72_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node72"
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node72_x0023_node3>
+        <node3_x0023_node73
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            to="node73">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node73>
+    </transitions>
+</jcr:root>

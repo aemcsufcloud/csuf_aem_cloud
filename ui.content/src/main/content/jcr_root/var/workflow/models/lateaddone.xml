@@ -6,16 +6,9 @@
     sling:resourceType="cq/workflow/components/model"
     description="No Description"
     title="LateAddOne">
-    <variables jcr:primaryType="nt:unstructured">
-        <TestEmail
-            jcr:primaryType="nt:unstructured"
-            defaultValue="yjayaram@fullerton.edu"
-            name="TestEmail"
-            type="java.lang.String"/>
-    </variables>
     <metaData
         cq:generatingPage="/conf/global/settings/workflow/models/lateaddone/jcr:content"
-        cq:lastModified="{Long}1770883594356"
+        cq:lastModified="{Long}1790208728634"
         cq:lastModifiedBy="admin"
         jcr:primaryType="nt:unstructured"/>
     <nodes jcr:primaryType="nt:unstructured">
@@ -31,7 +24,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
                 PROCESS_ARGS="Start of the Workflow Instance"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node1>
@@ -41,7 +34,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
                 PROCESS_ARGS="studentEmail=afData/afBoundData/LateAdds/StudentEmail,studentFName=afData/afBoundData/LateAdds/StudentFirstName,studentLName=afData/afBoundData/LateAdds/StudentLastName,caseid=afData/afBoundData/LateAdds/caseId,emailSubject=afData/afBoundData/LateAdds/HiddenEmailSubject,eipFlagValue=afData/afBoundData/LateAdds/EIPFlag"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node2>
@@ -51,8 +44,8 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.SetMetadataValue"
-                PROCESS_ARGS="gcFromEmail=arscworkflow@fullerton.edu,bccEmail=yjayaram@fullerton.edu,eipFromEmail=extension@fullerton.edu"
+                PROCESS="com.aem.web.models.workflow.SetMetadataValue"
+                PROCESS_ARGS="gcFromEmail=arscworkflow@fullerton.edu,bccEmail=csuf@fullerton.edu,eipFromEmail=extension@fullerton.edu"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node3>
         <node4
@@ -109,7 +102,7 @@
                 ccAddressType="Literal"
                 emailSubject="emailSubject"
                 fromAddressType="Literal"
-                fromAddressValue="eipconnect@fullerton.edu"
+                fromAddressValue="extension@fullerton.edu"
                 hiddenCheckbox="[false,false]"
                 hiddenIsFormsAsset="[false,false]"
                 Key="[studentFName,studentLName]"
@@ -118,8 +111,8 @@
                 subjectType="Metadata"
                 templatemetadatatype="[Metadata,Metadata]"
                 templatePath="/etc/notification/email/csuf/Late_Adds_Email_Templates/EIP_Student_Initial_Notification.txt"
-                toAddressType="Variable"
-                toAddressValue="TestEmail"
+                toAddressType="Metadata"
+                toAddressValue="studentEmail"
                 urlPath="[,]"
                 Value="[studentFName,studentLName]"/>
         </node8>
@@ -149,8 +142,8 @@
                 subjectType="Metadata"
                 templatemetadatatype="[Metadata,Metadata]"
                 templatePath="/etc/notification/email/csuf/Late_Adds_Email_Templates/Student_Initial_Notification.txt"
-                toAddressType="Variable"
-                toAddressValue="TestEmail"
+                toAddressType="Metadata"
+                toAddressValue="studentEmail"
                 urlPath="[,]"
                 Value="[studentFName,studentLName]"/>
         </node9>
@@ -160,7 +153,7 @@
             type="PROCESS">
             <metaData
                 jcr:primaryType="nt:unstructured"
-                PROCESS="com.csuf.cloud.core.workflow.ProgramaticallyStartLateAddWorkflowProcess"
+                PROCESS="com.thoughtfocus.aem.csu.core.workflow.ProgramaticallyStartLateAddWorkflowProcess"
                 PROCESS_AUTO_ADVANCE="true"/>
         </node10>
         <node11

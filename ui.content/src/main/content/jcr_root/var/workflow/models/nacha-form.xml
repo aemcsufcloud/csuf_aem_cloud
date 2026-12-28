@@ -1,0 +1,1449 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="761dfe8a-4b1f-4fec-9cd6-3c801a286581"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="NACHA Form">
+    <variables jcr:primaryType="nt:unstructured">
+        <NachaFileName
+            jcr:primaryType="nt:unstructured"
+            name="NachaFileName"
+            type="java.lang.String"/>
+        <BCCEmailAddress
+            jcr:primaryType="nt:unstructured"
+            defaultValue="csuf@fullerton.edu"
+            name="BCCEmailAddress"
+            type="java.lang.String"/>
+        <ApproverEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="ACHApprovers@FULLERTON.EDU"
+            name="ApproverEmail"
+            type="java.lang.String"/>
+        <StageIndicator
+            jcr:primaryType="nt:unstructured"
+            name="StageIndicator"
+            type="java.lang.String"/>
+        <FaxReviewerEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="ACHOperators@FULLERTON.EDU"
+            name="FaxReviewerEmail"
+            type="java.lang.String"/>
+        <SFTPFlag
+            jcr:primaryType="nt:unstructured"
+            name="SFTPFlag"
+            type="java.lang.String"/>
+        <ApproverSendBackFlag
+            jcr:primaryType="nt:unstructured"
+            name="ApproverSendBackFlag"
+            type="java.lang.String"/>
+        <ReviewerEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="ACH_Reviewers@FULLERTON.EDU"
+            name="ReviewerEmail"
+            type="java.lang.String"/>
+        <caseId
+            jcr:primaryType="nt:unstructured"
+            name="caseId"
+            type="java.lang.String"/>
+        <EmailSubject
+            jcr:primaryType="nt:unstructured"
+            defaultValue="Test"
+            name="EmailSubject"
+            type="java.lang.String"/>
+        <FormSubmittedData
+            jcr:primaryType="nt:unstructured"
+            name="FormSubmittedData"
+            type="org.w3c.dom.Document"/>
+        <ReviewerSendBackFlag
+            jcr:primaryType="nt:unstructured"
+            name="ReviewerSendBackFlag"
+            type="java.lang.String"/>
+        <FaxErrorReviewerEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="ACHOperators@FULLERTON.EDU"
+            name="FaxErrorReviewerEmail"
+            type="java.lang.String"/>
+        <FromEmail
+            jcr:primaryType="nt:unstructured"
+            defaultValue="csuf@fullerton.edu"
+            name="FromEmail"
+            type="java.lang.String"/>
+    </variables>
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/nacha-form/jcr:content"
+        cq:lastModified="{Long}1729603874035"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History - Start"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="Start of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Basic Details"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;EmailSubject&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/NACHA/EmailSubject&quot;},{&quot;variableName&quot;:&quot;NachaFileName&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/NACHA/NACHAFileName&quot;},{&quot;variableName&quot;:&quot;caseId&quot;\,&quot;mappingType&quot;:&quot;XPATH&quot;\,&quot;mappingValue&quot;:&quot;FormSubmittedData:afData/afBoundData/NACHA/caseId&quot;}]"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Data in DB after Initiating the form"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Assign Task - Reviewer Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToReviewer&quot;}]"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToReviewer"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/NACHA/StageIndicator,ToReviewer"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node5>
+        <node6
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Reviewer"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/NACHA_Form_Templates/NACHA_Form_Reviewer.txt"
+                toAddressType="Variable"
+                toAddressValue="ReviewerEmail"/>
+        </node6>
+        <node7
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before Reviewer Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node7>
+        <node8
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Reviewer Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/nacha-form/nacha-form"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                OUTPUT_STEP_COMBINED_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="Nacha-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                ROUTE_PROPERTYNAME="actionTakenByReviewer"
+                ROUTES="[{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Terminate&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="false"
+                STATIC_ASSIGNEE="Nacha-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node8>
+        <node9
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After Reviewer Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node9>
+        <node10
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Data in DB after Reviewer Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node10>
+        <node11
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node11>
+        <node12
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12>
+        <node13
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node13>
+        <node14
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByReviewer&quot;);&#xd;&#xa;&#x9;if (action == &quot;Terminate&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+                TARGET_NODE_ID="node59"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/nacha-form/jcr:content/flow/noopprocess"/>
+        </node14>
+        <node15
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Assign Task - Approver Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToApprover&quot;}]"/>
+        </node15>
+        <node16
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToApprover"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/NACHA/StageIndicator,ToApprover"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node16>
+        <node17
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Approver"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/NACHA_Form_Templates/NACHA_Form_Approver.txt"
+                toAddressType="Variable"
+                toAddressValue="ApproverEmail"/>
+        </node17>
+        <node18
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before Approver Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node18>
+        <node19
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Approver Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/nacha-form/nacha-form"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                OUTPUT_STEP_COMBINED_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="Nacha-Approvers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                ROUTE_PROPERTYNAME="actionTakenByApprover"
+                ROUTES="[{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Reject&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Terminate&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="false"
+                STATIC_ASSIGNEE="Nacha-Approvers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node19>
+        <node20
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After Approver Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node20>
+        <node21
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Data in DB after Approver Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node21>
+        <node22
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node22>
+        <node23
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23>
+        <node24
+            jcr:primaryType="cq:WorkflowNode"
+            title="Send NACHA File to SFTP Folder"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.NachaFormSFTP"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node24>
+        <node25
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node25>
+        <node26
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26>
+        <node27
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Fax Error Step Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToFaxError&quot;}]"/>
+        </node27>
+        <node28
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToFaxError"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/NACHA/StageIndicator,ToFaxError"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node28>
+        <node29
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Fax Error Review Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/NACHA_Form_Templates/NACHA_Form_FAX_Error.txt"
+                toAddressType="Variable"
+                toAddressValue="FaxErrorReviewerEmail"/>
+        </node29>
+        <node30
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before Fax Error Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node30>
+        <node31
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="FAX Error Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/nacha-form/nacha-form"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                OUTPUT_STEP_COMBINED_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="Nacha-Fax-Error-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTakenByFaxErrorStep"
+                ROUTES="[{&quot;Route_Label&quot;:&quot;Uploaded&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Reprocess&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Nacha-Fax-Error-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node31>
+        <node32
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After Fax Error Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node32>
+        <node33
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Data in DB after Fax Error Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node33>
+        <node34
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node34>
+        <node35
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node35>
+        <node36
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node36>
+        <node37
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check() {&#xd;&#xa;    var action = workflowData.getMetaDataMap().get(&quot;actionTakenByFaxErrorStep&quot;);&#xd;&#xa;    if (action == &quot;Reprocess&quot;) {&#xd;&#xa;        log.info(&quot;true&quot;);&#xd;&#xa;        return true;&#xd;&#xa;    } else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}"
+                TARGET_NODE_ID="node24"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/nacha-form/jcr:content/flow/or/1/process"/>
+        </node37>
+        <node38
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node38>
+        <node39
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByApprover&quot;);&#xd;&#xa;&#x9;if (action == &quot;Reject&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+                TARGET_NODE_ID="node4"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/nacha-form/jcr:content/flow/set_variable_1415562680"/>
+        </node39>
+        <node40
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByApprover&quot;);&#xd;&#xa;&#x9;if (action == &quot;Terminate&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+                TARGET_NODE_ID="node59"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/nacha-form/jcr:content/flow/noopprocess"/>
+        </node40>
+        <node41
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Assign Task - Fax Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToFax&quot;}]"/>
+        </node41>
+        <node42
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToFax"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/NACHA/StageIndicator,ToFax"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node42>
+        <node43
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to FAX Reviewer"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/NACHA_Form_Templates/NACHA_Form_FAX.txt"
+                toAddressType="Variable"
+                toAddressValue="FaxReviewerEmail"/>
+        </node43>
+        <node44
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before Fax Confirmation Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node44>
+        <node45
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Fax Confirmation Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/nacha-form/nacha-form"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                OUTPUT_STEP_COMBINED_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="Nacha-Fax-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                RECIPIENT_EMAIL_RESOLUTION="DEFAULT"
+                ROUTE_PROPERTYNAME="actionTakenByFax"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="true"
+                STATIC_ASSIGNEE="Nacha-Fax-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node45>
+        <node46
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After Fax Confirmation Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node46>
+        <node47
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Data in DB after Fax Confirmation Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node47>
+        <node48
+            jcr:primaryType="cq:WorkflowNode"
+            description="Set value of variables"
+            title="Set Variable for Assign Task - Review Step - Final"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.SetVariableProcess"
+                PROCESS_AUTO_ADVANCE="true"
+                variableMappings="[{&quot;variableName&quot;:&quot;FormSubmittedData&quot;\,&quot;mappingType&quot;:&quot;RELATIVE_TO_PAYLOAD&quot;\,&quot;mappingValue&quot;:&quot;Data.xml&quot;},{&quot;variableName&quot;:&quot;StageIndicator&quot;\,&quot;mappingType&quot;:&quot;LITERAL&quot;\,&quot;mappingValue&quot;:&quot;ToFinalReviewer&quot;}]"/>
+        </node48>
+        <node49
+            jcr:primaryType="cq:WorkflowNode"
+            title="Set StageIndicator to ToFinalReviewer"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                PROCESS_ARGS="afData/afBoundData/NACHA/StageIndicator,ToFinalReviewer"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node49>
+        <node50
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email to Final Reviewer"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                bccAddressType="Variable"
+                bccAddressValue="BCCEmailAddress"
+                ccAddressType="Literal"
+                emailSubject="EmailSubject"
+                fromAddressType="Variable"
+                fromAddressValue="FromEmail"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Variable"
+                templatePath="/etc/notification/email/csuf/NACHA_Form_Templates/NACHA_Form_Reviewer.txt"
+                toAddressType="Variable"
+                toAddressValue="ReviewerEmail"/>
+        </node50>
+        <node51
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save Before Final Reviewer Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormWFHistoryDB"
+                PROCESS_ARGS="Before Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node51>
+        <node52
+            jcr:primaryType="cq:WorkflowNode"
+            description="Create and assign a task based on an adaptive form, non-interactive PDF, or interactive communication"
+            title="Reviewer Step - Final"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/nacha-form/nacha-form"
+                ALLOW_OUT_OF_OFFICE="false"
+                allowExplicitSharing="false"
+                allowInboxSharing="false"
+                DELEGATE_TO="assignee"
+                DUEDATE_UNIT="OFF"
+                DUEDATE_VALUE="[,]"
+                DYNAMIC_ASSIGNEE="[,]"
+                FORM_RESOLUTION="PATH"
+                FORM_TYPE="AF"
+                HISTORY_DOR="READONLY_AF"
+                HTML_EMAIL_TEMPLATE_LOCATION="/libs/fd/dashboard/templates/email/htmlEmailTemplate.txt"
+                icDataSourceType="PROVIDEDATADOCUMENT"
+                INPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                INPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                IS_ATTACHMENT_ALLOWED="true"
+                IS_COMMENT_ALLOWED="true"
+                IS_NEXT_STEP_DATA_ALLOWED="true"
+                IS_PREVIOUS_STEP_DATA_ALLOWED="true"
+                IS_VIEW_ATTACHMENT_NOT_ALLOWED="false"
+                OUTPUT_COMBINED_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                OUTPUT_COMBINED_FORM_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                OUTPUT_STEP_COMBINED_ATTACHMENTS="FOLDER_PAYLOAD:Attachments"
+                PARTICIPANT="Nacha-Reviewers"
+                PROCESS="com.adobe.fd.workspace.step.service.AssignFormStep"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PARTICIPANT_TYPE="static"
+                PROVIDE_METADATA="true"
+                ROUTE_PROPERTYNAME="actionTakenByFinalReviewers"
+                ROUTES="[{&quot;Route_Label&quot;:&quot;Reject&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;},{&quot;Route_Label&quot;:&quot;Approve&quot;\,&quot;Route_Icon_Name&quot;:&quot;&quot;}]"
+                SHOW_ACTION="true"
+                SHOW_ASSIGNEE="true"
+                SHOW_COMMENT="true"
+                SHOW_DOCUMENT_OF_COMPLETED_TASK="true"
+                SHOW_PRE_STEP_COMMENT_ATTACHMENT="true"
+                SHOW_RESET="false"
+                SHOW_SAVE="false"
+                SHOW_SUBMIT="false"
+                STATIC_ASSIGNEE="Nacha-Reviewers"
+                SUBTYPE="forms:assigntask"
+                TASK_PRIORITY="MEDIUM"
+                TIMEOUT_HANDLER="[,]"
+                USER_METADATA_RESOURCE="[,]"
+                WORK_ITEM_TYPE="AF_ASSIGN_STEP"
+                workflowStage="[,]"/>
+        </node52>
+        <node53
+            jcr:primaryType="cq:WorkflowNode"
+            title="Workflow History Save After Final Reviewer Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormWFHistoryDB"
+                PROCESS_ARGS="After Assign Task"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node53>
+        <node54
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Data in DB after Final Reviewer Review"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.NachaFormDB"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node54>
+        <node55
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_SPLIT"
+            type="OR_SPLIT">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node55>
+        <node56
+            jcr:primaryType="cq:WorkflowNode"
+            title="OR_JOIN"
+            type="OR_JOIN">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node56>
+        <node57
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node57>
+        <node58
+            jcr:primaryType="cq:WorkflowNode"
+            description="Goto Step"
+            title="Goto Step"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.adobe.granite.workflow.core.process.GotoProcess"
+                PROCESS_AUTO_ADVANCE="false"
+                script="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByFinalReviewers&quot;);&#xd;&#xa;&#x9;if (action == &quot;Reject&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+                TARGET_NODE_ID="node41"
+                TARGET_NODE_PATH="/conf/global/settings/workflow/models/nacha-form/jcr:content/flow/set_variable_1415562_1810447102"/>
+        </node58>
+        <node59
+            jcr:primaryType="cq:WorkflowNode"
+            description="A no operation process"
+            title="No Operation"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="/libs/workflow/scripts/noop.ecma"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node59>
+        <node60
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/nacha-form/nacha-form"
+                DOR_PATH="RELATIVE_PLOAD:Nacha_Form.pdf"
+                FORM_RESOLUTION="PATH"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node60>
+        <node61
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Documents in OnBase"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.filenet.NachaFormOnBase"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node61>
+        <node62
+            jcr:primaryType="cq:WorkflowNode"
+            title="Save Workflow Instance History - End"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                PROCESS_ARGS="End of the Workflow Instance"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node62>
+        <node63
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node63>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            rule=""
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule=""
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node3>
+        <node3_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            rule=""
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            rule=""
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+        <node5_x0023_node6
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node5"
+            rule=""
+            to="node6">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5_x0023_node6>
+        <node6_x0023_node7
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node6"
+            rule=""
+            to="node7">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node6_x0023_node7>
+        <node7_x0023_node8
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node7"
+            rule=""
+            to="node8">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node7_x0023_node8>
+        <node8_x0023_node9
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node8"
+            rule=""
+            to="node9">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node8_x0023_node9>
+        <node9_x0023_node10
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node9"
+            rule=""
+            to="node10">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node9_x0023_node10>
+        <node10_x0023_node11
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node10"
+            to="node11">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node10_x0023_node11>
+        <node11_x0023_node13
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByReviewer&quot;);&#xd;&#xa;&#x9;if (action == &quot;Approve&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+            to="node13">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node11_x0023_node13>
+        <node13_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node13"
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node13_x0023_node12>
+        <node11_x0023_node14
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node11"
+            rule="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByReviewer&quot;);&#xd;&#xa;&#x9;if (action == &quot;Terminate&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+            to="node14">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node11_x0023_node14>
+        <node14_x0023_node12
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node14"
+            to="node12">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node14_x0023_node12>
+        <node12_x0023_node15
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node12"
+            rule=""
+            to="node15">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node12_x0023_node15>
+        <node15_x0023_node16
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node15"
+            rule=""
+            to="node16">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node15_x0023_node16>
+        <node16_x0023_node17
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node16"
+            rule=""
+            to="node17">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node16_x0023_node17>
+        <node17_x0023_node18
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node17"
+            rule=""
+            to="node18">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node17_x0023_node18>
+        <node18_x0023_node19
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node18"
+            rule=""
+            to="node19">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node18_x0023_node19>
+        <node19_x0023_node20
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node19"
+            rule=""
+            to="node20">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node19_x0023_node20>
+        <node20_x0023_node21
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node20"
+            rule=""
+            to="node21">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node20_x0023_node21>
+        <node21_x0023_node22
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node21"
+            to="node22">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node21_x0023_node22>
+        <node22_x0023_node24
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            rule="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByApprover&quot;);&#xd;&#xa;&#x9;if (action == &quot;Approve&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+            to="node24">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node22_x0023_node24>
+        <node24_x0023_node25
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node24"
+            to="node25">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node24_x0023_node25>
+        <node25_x0023_node27
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;SFTPFlag&quot;,&quot;displayName&quot;:&quot;SFTPFlag&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/SFTPFlag/&quot;,&quot;name&quot;:&quot;SFTPFlag&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;F&quot;}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node27">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node25_x0023_node27>
+        <node27_x0023_node28
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node27"
+            rule=""
+            to="node28">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node27_x0023_node28>
+        <node28_x0023_node29
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node28"
+            rule=""
+            to="node29">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node28_x0023_node29>
+        <node29_x0023_node30
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node29"
+            rule=""
+            to="node30">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node29_x0023_node30>
+        <node30_x0023_node31
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node30"
+            rule=""
+            to="node31">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node30_x0023_node31>
+        <node31_x0023_node32
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node31"
+            rule=""
+            to="node32">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node31_x0023_node32>
+        <node32_x0023_node33
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node32"
+            rule=""
+            to="node33">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node32_x0023_node33>
+        <node33_x0023_node34
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node33"
+            to="node34">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node33_x0023_node34>
+        <node34_x0023_node36
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node34"
+            rule="function check() {&#xd;&#xa;    var action = workflowData.getMetaDataMap().get(&quot;actionTakenByFaxErrorStep&quot;);&#xd;&#xa;    if ((action == &quot;Submit&quot;) || (action == &quot;Uploaded&quot;)) {&#xd;&#xa;        log.info(&quot;true&quot;);&#xd;&#xa;        return true;&#xd;&#xa;    } else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}"
+            to="node36">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node34_x0023_node36>
+        <node36_x0023_node35
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node36"
+            to="node35">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node36_x0023_node35>
+        <node34_x0023_node37
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node34"
+            rule="function check() {&#xd;&#xa;    var action = workflowData.getMetaDataMap().get(&quot;actionTakenByFaxErrorStep&quot;);&#xd;&#xa;    if (action == &quot;Reprocess&quot;) {&#xd;&#xa;        log.info(&quot;true&quot;);&#xd;&#xa;        return true;&#xd;&#xa;    } else {&#xd;&#xa;        return false;&#xd;&#xa;    }&#xd;&#xa;}"
+            to="node37">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node34_x0023_node37>
+        <node37_x0023_node35
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node37"
+            to="node35">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node37_x0023_node35>
+        <node35_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node35"
+            to="node26">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node35_x0023_node26>
+        <node25_x0023_node38
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node25"
+            rule="\{&quot;nodeName&quot;:&quot;ROOT&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;STATEMENT&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;CONDITION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPARISON_EXPRESSION&quot;,&quot;items&quot;:[{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;COMPONENT&quot;,&quot;value&quot;:{&quot;id&quot;:&quot;SFTPFlag&quot;,&quot;displayName&quot;:&quot;SFTPFlag&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;displayPath&quot;:&quot;workflow_variables/SFTPFlag/&quot;,&quot;name&quot;:&quot;SFTPFlag&quot;,&quot;parent&quot;:&quot;workflow_variables&quot;}}},{&quot;nodeName&quot;:&quot;OPERATOR&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;EQUALS_TO&quot;,&quot;value&quot;:null}},{&quot;nodeName&quot;:&quot;EXPRESSION&quot;,&quot;choice&quot;:{&quot;nodeName&quot;:&quot;STRING_LITERAL&quot;,&quot;value&quot;:&quot;P&quot;}}]},&quot;nested&quot;:false}}],&quot;isValid&quot;:true,&quot;enabled&quot;:true,&quot;version&quot;:1}"
+            to="node38">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node25_x0023_node38>
+        <node38_x0023_node26
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node38"
+            to="node26">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node38_x0023_node26>
+        <node26_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node26"
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node26_x0023_node23>
+        <node22_x0023_node39
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            rule="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByApprover&quot;);&#xd;&#xa;&#x9;if (action == &quot;Reject&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+            to="node39">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node22_x0023_node39>
+        <node39_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node39"
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node39_x0023_node23>
+        <node22_x0023_node40
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node22"
+            rule="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByApprover&quot;);&#xd;&#xa;&#x9;if (action == &quot;Terminate&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+            to="node40">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node22_x0023_node40>
+        <node40_x0023_node23
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node40"
+            to="node23">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node40_x0023_node23>
+        <node23_x0023_node41
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node23"
+            rule=""
+            to="node41">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node23_x0023_node41>
+        <node41_x0023_node42
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node41"
+            rule=""
+            to="node42">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node41_x0023_node42>
+        <node42_x0023_node43
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node42"
+            rule=""
+            to="node43">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node42_x0023_node43>
+        <node43_x0023_node44
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node43"
+            rule=""
+            to="node44">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node43_x0023_node44>
+        <node44_x0023_node45
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node44"
+            rule=""
+            to="node45">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node44_x0023_node45>
+        <node45_x0023_node46
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node45"
+            rule=""
+            to="node46">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node45_x0023_node46>
+        <node46_x0023_node47
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node46"
+            rule=""
+            to="node47">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node46_x0023_node47>
+        <node47_x0023_node48
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node47"
+            rule=""
+            to="node48">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node47_x0023_node48>
+        <node48_x0023_node49
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node48"
+            rule=""
+            to="node49">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node48_x0023_node49>
+        <node49_x0023_node50
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node49"
+            rule=""
+            to="node50">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node49_x0023_node50>
+        <node50_x0023_node51
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node50"
+            rule=""
+            to="node51">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node50_x0023_node51>
+        <node51_x0023_node52
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node51"
+            rule=""
+            to="node52">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node51_x0023_node52>
+        <node52_x0023_node53
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node52"
+            rule=""
+            to="node53">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node52_x0023_node53>
+        <node53_x0023_node54
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node53"
+            rule=""
+            to="node54">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node53_x0023_node54>
+        <node54_x0023_node55
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node54"
+            to="node55">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node54_x0023_node55>
+        <node55_x0023_node57
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node55"
+            rule="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByFinalReviewers&quot;);&#xd;&#xa;&#x9;if (action == &quot;Approve&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+            to="node57">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node55_x0023_node57>
+        <node57_x0023_node56
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node57"
+            to="node56">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node57_x0023_node56>
+        <node55_x0023_node58
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node55"
+            rule="function check() {&#xd;&#xa;&#x9;var action = workflowData.getMetaDataMap().get(&quot;actionTakenByFinalReviewers&quot;);&#xd;&#xa;&#x9;if (action == &quot;Reject&quot;) {&#xd;&#xa;&#x9;&#x9;log.info(&quot;true&quot;);&#xd;&#xa;&#x9;&#x9;return true;&#xd;&#xa;&#x9;} else {&#xd;&#xa;&#x9;&#x9;return false;&#xd;&#xa;&#x9;}&#xd;&#xa;}"
+            to="node58">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                isDefault="false"/>
+        </node55_x0023_node58>
+        <node58_x0023_node56
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node58"
+            to="node56">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node58_x0023_node56>
+        <node56_x0023_node59
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node56"
+            rule=""
+            to="node59">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node56_x0023_node59>
+        <node59_x0023_node60
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node59"
+            rule=""
+            to="node60">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node59_x0023_node60>
+        <node60_x0023_node61
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node60"
+            rule=""
+            to="node61">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node60_x0023_node61>
+        <node61_x0023_node62
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node61"
+            rule=""
+            to="node62">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node61_x0023_node62>
+        <node62_x0023_node63
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node62"
+            to="node63">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node62_x0023_node63>
+    </transitions>
+</jcr:root>

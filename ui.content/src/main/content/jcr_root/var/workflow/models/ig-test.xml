@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jcr:root xmlns:sling="http://sling.apache.org/jcr/sling/1.0" xmlns:cq="http://www.day.com/jcr/cq/1.0" xmlns:jcr="http://www.jcp.org/jcr/1.0" xmlns:nt="http://www.jcp.org/jcr/nt/1.0"
+    jcr:isCheckedOut="{Boolean}false"
+    jcr:primaryType="cq:WorkflowModel"
+    jcr:uuid="acd22b6b-766a-45d6-bb8f-8da011e1dd9a"
+    sling:resourceType="cq/workflow/components/model"
+    description="No Description"
+    title="IG-Test">
+    <metaData
+        cq:generatingPage="/conf/global/settings/workflow/models/ig-test/jcr:content"
+        cq:lastModified="{Long}1600146527438"
+        cq:lastModifiedBy="admin"
+        jcr:primaryType="nt:unstructured"/>
+    <nodes jcr:primaryType="nt:unstructured">
+        <node0
+            jcr:primaryType="cq:WorkflowNode"
+            title="Start"
+            type="START">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0>
+        <node1
+            jcr:primaryType="cq:WorkflowNode"
+            title="Get value from xml for Student"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                PROCESS_ARGS="studentEmail=afData/afBoundData/IncompleteGrade/StudentEmail"
+                PROCESS_AUTO_ADVANCE="true"/>
+        </node1>
+        <node2
+            jcr:primaryType="cq:WorkflowNode"
+            description="Generate Document of Record"
+            title="Generate Document of Record"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                AF_PATH="/content/dam/formsanddocuments/incomplete-grade/incomplete-grades_test"
+                DOR_PATH="RELATIVE_PLOAD:Incomplete(I)_Grade_Test.pdf"
+                INPUT_ATTACHMENT="FOLDER_PAYLOAD:attachments"
+                INPUT_DATAXML="FOLDER_PAYLOAD:Data.xml"
+                LOCALE="en_US"
+                PROCESS="com.adobe.fd.workflow.dorGeneration.AFtoDORStep"
+                PROCESS_AUTO_ADVANCE="true"
+                WORK_ITEM_TYPE="AF_TO_DOR_STEP"/>
+        </node2>
+        <node3
+            jcr:primaryType="cq:WorkflowNode"
+            description="Sign Document"
+            title="Sign Document"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                FORM_WORK_ITEM_TYPE="ADOBESIGN_STEP"
+                inputpath="FOLDER_PAYLOAD:Incomplete(I)_Grade_Test.pdf"
+                locale="en_US"
+                name="Incomplete(I) Grade Test"
+                output="RELATIVE_PLOAD:Incomplete(I)_Grade_Signed_Test.pdf"
+                PROCESS="com.adobe.fd.workflow.adobesign.impl.AgreementCreation"
+                PROCESS_AUTO_ADVANCE="false"
+                PROCESS_PERSIST_ANONYMOUS_WORKITEM="true"
+                reminderFrequency="DAILY_UNTIL_SIGNED"
+                signatureFlow="SEQUENTIAL"
+                signConfig="/conf/AdobeSignConfiguration-NV/settings/cloudconfigs/echosign/adobesignaemnv"
+                signerDetails="Dynamic"
+                signersListScript="/apps/fd/workflow/scripts/adobesign/Incomplet_Grade.ecma"
+                variableForStatus="Incomplete(I)_Grade_Status_Test"/>
+        </node3>
+        <node4
+            jcr:primaryType="cq:WorkflowNode"
+            description="Use the email step to send an HTML email. For example, you can use the email step to send a document of record, adaptive form and interactive communication link, and a PDF document on completion of a workflow."
+            title="Send Email"
+            type="PROCESS">
+            <metaData
+                jcr:primaryType="nt:unstructured"
+                attachmentFileNameType="Literal"
+                attachmentName="Incomplete(I)_Grade_Signed_Test.pdf"
+                attachmentPath="Incomplete(I)_Grade_Signed_Test.pdf"
+                attachmentPathHiddenField="FOLDER_PAYLOAD:Incomplete(I)_Grade_Signed_Test.pdf"
+                attachmentPathType="FOLDER_PAYLOAD"
+                bccAddressType="Literal"
+                ccAddressType="Literal"
+                emailSubject="Incomplete(I) Grade"
+                fromAddressType="Literal"
+                fromAddressValue="arscworkflow@fullerton.edu"
+                PROCESS="com.adobe.fd.workflow.email.SendEmailStep"
+                PROCESS_AUTO_ADVANCE="true"
+                subjectType="Literal"
+                templatePath="/etc/notification/email/csuf/Incomplete_Grade/Incomplete_Grade.txt"
+                toAddressType="Literal"
+                toAddressValue="swathi.kumari@thoughtfocus.com"/>
+        </node4>
+        <node5
+            jcr:primaryType="cq:WorkflowNode"
+            title="End"
+            type="END">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node5>
+    </nodes>
+    <transitions jcr:primaryType="nt:unstructured">
+        <node0_x0023_node1
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node0"
+            rule=""
+            to="node1">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node0_x0023_node1>
+        <node1_x0023_node2
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node1"
+            rule=""
+            to="node2">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node1_x0023_node2>
+        <node2_x0023_node3
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node2"
+            rule=""
+            to="node3">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node2_x0023_node3>
+        <node3_x0023_node4
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node3"
+            rule=""
+            to="node4">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node3_x0023_node4>
+        <node4_x0023_node5
+            jcr:primaryType="cq:WorkflowTransition"
+            from="node4"
+            to="node5">
+            <metaData jcr:primaryType="nt:unstructured"/>
+        </node4_x0023_node5>
+    </transitions>
+</jcr:root>
