@@ -2357,14 +2357,17 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_ch
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     deptChairPrintName.value = userValue;
                   	deptChairSign.value = userValue;
                 },
@@ -2425,14 +2428,17 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_su
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     supervisorPrintname.value = userValue;
                   	supervisorSign.value = userValue;
                 },
@@ -2481,14 +2487,17 @@ short_app_employee_fee_waiver_short_application_employee_fee_waiver.generated_Ad
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     AdmissionOfficePrintName.value = userValue;
                   	AdmissionOfficeSign.value = userValue;
                 },
@@ -2544,14 +2553,17 @@ if (this.value == 1) {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;                    
+                    //var userValue = myresopnse[0].FULL_NAME;                    
+                    var userValue = myresopnse.username;                    
                   	hrSign.value = userValue;
                 },
                 error: function(error) {

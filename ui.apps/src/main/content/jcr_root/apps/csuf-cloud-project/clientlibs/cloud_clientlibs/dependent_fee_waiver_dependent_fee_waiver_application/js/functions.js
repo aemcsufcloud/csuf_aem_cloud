@@ -2931,10 +2931,12 @@ EmployeeSignature.enabled = false;
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     EmployeeSignature.value = userValue;
                   initials.value  = userValue;
                   
@@ -3029,10 +3031,12 @@ EmployeeSignature.enabled = false;
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     EmployeeSignature.value = userValue;
                   initials.value  = userValue;
                   
@@ -3265,10 +3269,12 @@ if(this.value == 1){
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     hrSignature.value = userValue;
                  
                 },

@@ -902,10 +902,12 @@ cms_634_distributed_cms_634_distributed.generated_textdraw1611560257810_valueCom
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     EmpSign.value = userValue;
                   //HiringDeptName.value = userValue;
                 },
@@ -952,10 +954,12 @@ cms_634_distributed_cms_634_distributed.generated_TimekeeperCB_valueCommit0 = fu
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     TimekeeperSign.value = userValue;
                   //HiringDeptName.value = userValue;
                 },
@@ -1002,10 +1006,12 @@ cms_634_distributed_cms_634_distributed.generated_checkbox1613650413094_valueCom
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     SupSign.value = userValue;
                   //HiringDeptName.value = userValue;
                 },
@@ -1052,10 +1058,12 @@ cms_634_distributed_cms_634_distributed.generated_DOACB_valueCommit0 = function 
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     DOASign.value = userValue;
                   //HiringDeptName.value = userValue;
                 },
@@ -1102,10 +1110,12 @@ cms_634_distributed_cms_634_distributed.generated_PayrollDeptCB_valueCommit0 = f
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     PayrollName.value = userValue;
                   //HiringDeptName.value = userValue;
                 },

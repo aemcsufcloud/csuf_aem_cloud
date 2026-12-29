@@ -1867,12 +1867,15 @@ faculty_additional_employment_request_faculty_additional_employment_request.gene
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     HRSignature.value = userValue;
-                   HRDate.value = myresopnse[0].SERVER_DATE;
+                   //HRDate.value = myresopnse[0].SERVER_DATE;
+                   HRDate.value = myresopnse.SERVER_DATE;
                 },
                 error: function(error) {
                     alert("error block=" + error);
@@ -1909,12 +1912,15 @@ faculty_additional_employment_request_faculty_additional_employment_request.gene
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     FacultyName.value = userValue;
-                   FacultyDate.value = myresopnse[0].SERVER_DATE;
+                   //FacultyDate.value = myresopnse[0].SERVER_DATE;
+                   FacultyDate.value = myresopnse.SERVER_DATE;
                 },
                 error: function(error) {
                     alert("error block=" + error);
@@ -1962,12 +1968,15 @@ if (this.value == "0") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     DeanName.value = userValue;
-                   DeanDate.value = myresopnse[0].SERVER_DATE;
+                   //DeanDate.value = myresopnse[0].SERVER_DATE;
+                   DeanDate.value = myresopnse.SERVER_DATE;
                 },
                 error: function(error) {
                     alert("error block=" + error);
@@ -2004,12 +2013,15 @@ faculty_additional_employment_request_faculty_additional_employment_request.gene
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     FundingName2.value = userValue;
-                   FundingDate2.value = myresopnse[0].SERVER_DATE;
+                   //FundingDate2.value = myresopnse[0].SERVER_DATE;
+                   FundingDate2.value = myresopnse.SERVER_DATE;
                   //HiringDeptName.value = userValue;
                 },
                 error: function(error) {
@@ -2047,12 +2059,15 @@ faculty_additional_employment_request_faculty_additional_employment_request.gene
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     FundingName1.value = userValue;
-                  FundingDate1.value = myresopnse[0].SERVER_DATE;
+                  //FundingDate1.value = myresopnse[0].SERVER_DATE;
+                  FundingDate1.value = myresopnse.SERVER_DATE;
                 },
                 error: function(error) {
                     alert("error block=" + error);
@@ -2097,12 +2112,15 @@ faculty_additional_employment_request_faculty_additional_employment_request.gene
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     FundingName0.value = userValue;
-                  FundingDate0.value = myresopnse[0].SERVER_DATE;
+                  //FundingDate0.value = myresopnse[0].SERVER_DATE;
+                  FundingDate0.value = myresopnse.SERVER_DATE;
                   //HiringDeptName.value = userValue;
                 },
                 error: function(error) {
@@ -2140,12 +2158,15 @@ faculty_additional_employment_request_faculty_additional_employment_request.gene
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     BudgetAnalystSign.value = userValue;
-                    BudgetAnalystSignDate.value = myresopnse[0].SERVER_DATE;
+                    //BudgetAnalystSignDate.value = myresopnse[0].SERVER_DATE;
+                    BudgetAnalystSignDate.value = myresopnse.SERVER_DATE;
                   //HiringDeptName.value = userValue;
                 },
                 error: function(error) {

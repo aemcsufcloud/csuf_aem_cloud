@@ -1493,12 +1493,15 @@ faculty_action_request_faculty_action_request.generated_HRCB_valueCommit0 = func
 
       type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      //url: "/bin/getLoggedInUserDetailsFromDB",
+      url:"/bin/getLoggedUserId",
       dataType: 'json',
       success: function (myresopnse) {
-        var userValue = myresopnse[0].FULL_NAME;
+        //var userValue = myresopnse[0].FULL_NAME;
+        var userValue = myresopnse.username;
         HRDISignature.value = userValue;
-        HRDIDate.value = myresopnse[0].SERVER_DATE;
+        //HRDIDate.value = myresopnse[0].SERVER_DATE;
+        HRDIDate.value = myresopnse.SERVER_DATE;
         HRDIPrintedName.value = userValue;
         //HRDIExt.value = "academichr@fullerton.edu";
        // HRSignEmailID.value = "academichr@fullerton.edu";
@@ -1587,12 +1590,15 @@ faculty_action_request_faculty_action_request.generated_DeanCB_valueCommit0 = fu
 
       type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      //url: "/bin/getLoggedInUserDetailsFromDB",
+      url:"/bin/getLoggedUserId",
       dataType: 'json',
       success: function (myresopnse) {
-        var userValue = myresopnse[0].FULL_NAME;
+        //var userValue = myresopnse[0].FULL_NAME;
+        var userValue = myresopnse.username;
         DeanPrintedName.value = userValue;
-        DeanDate.value = myresopnse[0].SERVER_DATE;
+        //DeanDate.value = myresopnse[0].SERVER_DATE;
+        DeanDate.value = myresopnse.SERVER_DATE;
         DeanSignature.value = userValue;
         //DeanSignEmailID.value = myresopnse[0].EMAILID;
         DeanSignEmailID.value ='shreyas.manjunatha@thoughtfocus.com';
@@ -1681,13 +1687,16 @@ faculty_action_request_faculty_action_request.generated_DeptChairCB_valueCommit0
 
       type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      //url: "/bin/getLoggedInUserDetailsFromDB",
+      url:"/bin/getLoggedUserId",
       dataType: 'json',
       success: function (myresopnse) {
-        var userValue = myresopnse[0].FULL_NAME;
+        //var userValue = myresopnse[0].FULL_NAME;
+        var userValue = myresopnse.username;
         DeptChairPrintedName.value = userValue;
         DeptChairSignature.value = userValue;
-        DeptChairDate.value = myresopnse[0].SERVER_DATE;
+        //DeptChairDate.value = myresopnse[0].SERVER_DATE;
+        DeptChairDate.value = myresopnse.SERVER_DATE;
         
         //ChairSignEmailID.value = myresopnse[0].EMAILID;
           ChairSignEmailID.value ='shreyas.manjunatha@thoughtfocus.com';
@@ -1778,14 +1787,17 @@ faculty_action_request_faculty_action_request.generated_RequestorCB_valueCommit0
 
       type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      //url: "/bin/getLoggedInUserDetailsFromDB",
+      url:"/bin/getLoggedUserId",
       dataType: 'json',
       success: function (myresopnse) {
-        var userValue = myresopnse[0].FULL_NAME;
+        //var userValue = myresopnse[0].FULL_NAME;
+        var userValue = myresopnse.username;
         PreparedPrintName.value = userValue;
         PreparedSignature.value = userValue;
 
-        PreparedDate.value = myresopnse[0].SERVER_DATE;
+        //PreparedDate.value = myresopnse[0].SERVER_DATE;
+        PreparedDate.value = myresopnse.SERVER_DATE;
         
         // PreparerSignEmailID.value =myresopnse[0].EMAILID;
         
@@ -1924,12 +1936,15 @@ faculty_action_request_faculty_action_request.generated_PayrollCB_valueCommit0 =
 
       type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      //url: "/bin/getLoggedInUserDetailsFromDB",
+      url:"/bin/getLoggedUserId",
       dataType: 'json',
       success: function (myresopnse) {
-        var userValue = myresopnse[0].FULL_NAME;
+        //var userValue = myresopnse[0].FULL_NAME;
+        var userValue = myresopnse.username;
         PayrollSignature.value = userValue;
-        PayrollDate.value = myresopnse[0].SERVER_DATE;
+        //PayrollDate.value = myresopnse[0].SERVER_DATE;
+        PayrollDate.value = myresopnse.SERVER_DATE;
         PayrollName.value = userValue;
         
        // PayrollSignEmailID.value = "payroll@fullerton.edu";

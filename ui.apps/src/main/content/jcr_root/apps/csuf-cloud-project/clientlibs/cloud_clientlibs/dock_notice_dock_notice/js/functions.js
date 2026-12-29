@@ -1496,10 +1496,12 @@ dock_notice_dock_notice.generated_checkbox1605078540600_valueCommit0 = function 
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     SupervisorSignature.value = userValue;
                   //HiringDeptName.value = userValue;
                 },
@@ -1546,10 +1548,12 @@ dock_notice_dock_notice.generated_checkbox1598940697462_valueCommit0 = function 
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     PayrollSignature.value = userValue;
                   //HiringDeptName.value = userValue;
                 },

@@ -1231,12 +1231,15 @@ pre_retirement_reduction_in_time_base_form_pre_retirement_reduction_in_time_base
 
       type: 'GET',
 
-      url: "/bin/getLoggedInUserDetailsFromDB",
+      //url: "/bin/getLoggedInUserDetailsFromDB",
+      url:"/bin/getLoggedUserId",
       dataType: 'json',
       success: function (myresopnse) {
-        var userValue = myresopnse[0].FULL_NAME;
+        //var userValue = myresopnse[0].FULL_NAME;
+        var userValue = myresopnse.username;
         PayrollSignature.value = userValue;
-        PayrollDate.value = myresopnse[0].SERVER_DATE;
+        //PayrollDate.value = myresopnse[0].SERVER_DATE;
+        PayrollDate.value = myresopnse.SERVER_DATE;
         PayrollName.value = userValue;
         //PayrollExt.value = "payroll@fullerton.edu";
        // PayrollSignEmailID.value = "payroll@fullerton.edu";
@@ -1300,12 +1303,15 @@ if (this.value == "0") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     HRDISignature.value = userValue;
-                    HRDIDate.value = myresopnse[0].SERVER_DATE;
+                    //HRDIDate.value = myresopnse[0].SERVER_DATE;
+                    HRDIDate.value = myresopnse.SERVER_DATE;
                    
                 },
                 error: function(error) {
@@ -1367,12 +1373,15 @@ if (this.value == "0") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     VPAASign.value = userValue;
-                    VPAADate.value = myresopnse[0].SERVER_DATE;
+                    //VPAADate.value = myresopnse[0].SERVER_DATE;
+                    VPAADate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -1434,12 +1443,15 @@ if (this.value == "0") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     DeanSign.value = userValue;
-                    DeanDate.value = myresopnse[0].SERVER_DATE;
+                    //DeanDate.value = myresopnse[0].SERVER_DATE;
+                    DeanDate.value = myresopnse.SERVER_DATE;
                   
                 },
                 error: function(error) {
@@ -1500,12 +1512,15 @@ if (this.value == "0") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     ChairSign.value = userValue;
-                  	ChairDate.value = myresopnse[0].SERVER_DATE;
+                  	//ChairDate.value = myresopnse[0].SERVER_DATE;
+                  	ChairDate.value = myresopnse.SERVER_DATE;
                   	
                 },
                 error: function(error) {
@@ -1567,13 +1582,16 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                    
                   	FacultyMemSign.value = userValue;
-                    FacultyMemDate.value = myresopnse[0].SERVER_DATE;
+                    //FacultyMemDate.value = myresopnse[0].SERVER_DATE;
+                    FacultyMemDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -1637,13 +1655,16 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                    
                   	DeptCooSign.value = userValue;
-                    DeptCooDate.value = myresopnse[0].SERVER_DATE;
+                    //DeptCooDate.value = myresopnse[0].SERVER_DATE;
+                    DeptCooDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {

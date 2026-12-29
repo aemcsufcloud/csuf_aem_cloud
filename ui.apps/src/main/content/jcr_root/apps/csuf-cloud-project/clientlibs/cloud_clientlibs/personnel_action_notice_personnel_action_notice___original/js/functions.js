@@ -765,10 +765,12 @@ personnel_action_notice_personnel_action_notice___original.generated_PayrollDept
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     PayrollName.value = userValue;
                   //HiringDeptName.value = userValue;
                 },

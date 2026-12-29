@@ -1493,16 +1493,20 @@ if(this.value == 1){
 
             /*type: 'GET',
             url: "/bin/getLoggedInUserDetailsFromDB",*/
-            url: window.location.origin + "/bin/fullertonProxy",
+            //url: window.location.origin + "/bin/fullertonProxy",
+            //type: 'GET',
+            //data: {
+                //path: "getLoggedInUserDetailsFromDB"
+            //},
+            url:"/bin/getLoggedUserId",
             type: 'GET',
-            data: {
-                path: "getLoggedInUserDetailsFromDB"
-            },
             dataType: 'json',
           
             success: function(myresopnse) {
-                SubFacultySign.value = myresopnse[0].FULL_NAME;
-                SubFacultyDate.value = myresopnse[0].SERVER_DATE;
+                //SubFacultySign.value = myresopnse[0].FULL_NAME;
+                SubFacultySign.value = myresopnse.username;
+                //SubFacultyDate.value = myresopnse[0].SERVER_DATE;
+                SubFacultyDate.value = myresopnse.SERVER_DATE;
             },
             error: function(error) {
                 alert("error block=" + error);
@@ -1557,15 +1561,19 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_HRCB_val
             /*type: 'GET',
 
             url: "/bin/getLoggedInUserDetailsFromDB",*/
-            url: window.location.origin + "/bin/fullertonProxy",
+            //url: window.location.origin + "/bin/fullertonProxy",
+            //type: 'GET',
+            //data: {
+                //path: "getLoggedInUserDetailsFromDB"
+            //},
+            url:"/bin/getLoggedUserId",
             type: 'GET',
-            data: {
-                path: "getLoggedInUserDetailsFromDB"
-            },
             dataType: 'json',
             success: function(myresopnse) {               
-                ReviewedBySign.value = myresopnse[0].FULL_NAME;
-                ReviewedByDate.value = myresopnse[0].SERVER_DATE;
+                //ReviewedBySign.value = myresopnse[0].FULL_NAME;
+                ReviewedBySign.value = myresopnse.username;
+                //ReviewedByDate.value = myresopnse[0].SERVER_DATE;
+                ReviewedByDate.value = myresopnse.SERVER_DATE;
             },
             error: function(error) {
                 alert("error block=" + error);
@@ -1620,16 +1628,20 @@ ta_substitute_appointment_form_ta_substitute_appointment_form.generated_DeanCB_v
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     DeanSign.value = userValue;
-                    DeanDate.value = myresopnse[0].SERVER_DATE;
+                    //DeanDate.value = myresopnse[0].SERVER_DATE;
+                    DeanDate.value = myresopnse.SERVER_DATE;
                  
                 },
                 error: function(error) {
@@ -1692,17 +1704,21 @@ if (this.value == "0") {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     ChairSign.value = userValue;
                   
-                    ChairDate.value = myresopnse[0].SERVER_DATE;
+                    //ChairDate.value = myresopnse[0].SERVER_DATE;
+                    ChairDate.value = myresopnse.SERVER_DATE;
                   
                  
                 },
@@ -1796,16 +1812,20 @@ if (this.value == "0") {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     ReqName.value = userValue;
-                 	ReqDate.value = myresopnse[0].SERVER_DATE;
+                 	//ReqDate.value = myresopnse[0].SERVER_DATE;
+                 	ReqDate.value = myresopnse.SERVER_DATE;
                    
                 },
                 error: function(error) {

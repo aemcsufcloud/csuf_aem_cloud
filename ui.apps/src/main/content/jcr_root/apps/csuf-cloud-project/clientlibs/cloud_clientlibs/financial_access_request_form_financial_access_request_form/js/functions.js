@@ -5608,12 +5608,15 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     SecurityName.value = userValue;
-                    SecurityDate.value = myresopnse[0].SERVER_DATE;
+                    //SecurityDate.value = myresopnse[0].SERVER_DATE;
+                    SecurityDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -5689,12 +5692,15 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     CISOSignature.value = userValue;
-                    CISODate.value = myresopnse[0].SERVER_DATE;
+                    //CISODate.value = myresopnse[0].SERVER_DATE;
+                    CISODate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -5770,12 +5776,15 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     ISOAdminAnalystName.value = userValue;
-                    ISOAdminAnalystDate.value = myresopnse[0].SERVER_DATE;
+                    //ISOAdminAnalystDate.value = myresopnse[0].SERVER_DATE;
+                    ISOAdminAnalystDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -5852,12 +5861,15 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     TrainerName.value = userValue;
-                    TrainerDate.value = myresopnse[0].SERVER_DATE;
+                    //TrainerDate.value = myresopnse[0].SERVER_DATE;
+                    TrainerDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -5934,12 +5946,15 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     BusinessAnalystName.value = userValue;
-                    BusinessAnalystDate.value = myresopnse[0].SERVER_DATE;
+                    //BusinessAnalystDate.value = myresopnse[0].SERVER_DATE;
+                    BusinessAnalystDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -6016,12 +6031,15 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     BudgetAnalystName.value = userValue;
-                    BudgetAnalystDate.value = myresopnse[0].SERVER_DATE;
+                    //BudgetAnalystDate.value = myresopnse[0].SERVER_DATE;
+                    BudgetAnalystDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -6098,12 +6116,15 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     BudgetContactSign.value = userValue;
-                    BudgetContactSignDate.value = myresopnse[0].SERVER_DATE;
+                    //BudgetContactSignDate.value = myresopnse[0].SERVER_DATE;
+                    BudgetContactSignDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -6180,12 +6201,15 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     EmployeeName.value = userValue;
-                    EmployeeDate.value = myresopnse[0].SERVER_DATE;
+                    //EmployeeDate.value = myresopnse[0].SERVER_DATE;
+                    EmployeeDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -6262,12 +6286,15 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     AdminName.value = userValue;
-                    AdminDate.value = myresopnse[0].SERVER_DATE;
+                    //AdminDate.value = myresopnse[0].SERVER_DATE;
+                    AdminDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -6344,12 +6371,15 @@ if (this.value == "1") {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     InitiatorName.value = userValue;
-                    InitiatorDate.value = myresopnse[0].SERVER_DATE;
+                    //InitiatorDate.value = myresopnse[0].SERVER_DATE;
+                    InitiatorDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {

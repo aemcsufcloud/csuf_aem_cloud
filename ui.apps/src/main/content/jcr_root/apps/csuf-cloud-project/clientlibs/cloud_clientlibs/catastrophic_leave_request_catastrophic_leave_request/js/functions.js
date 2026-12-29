@@ -1032,10 +1032,12 @@ catastrophic_leave_request_catastrophic_leave_request.generated_HRCB_valueCommit
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     if(BargainingUnit.value == "R03"){
             Unit3Sign.value = userValue;
           }else{

@@ -13633,16 +13633,20 @@ if (this.value == "1") {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     SecurityAdminName.value = userValue;
-                    SecurityAdminDate.value = myresopnse[0].SERVER_DATE;
+                    //SecurityAdminDate.value = myresopnse[0].SERVER_DATE;
+                    SecurityAdminDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -13719,16 +13723,20 @@ if (this.value == "1") {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     CISOName.value = userValue;
-                    CISODate.value = myresopnse[0].SERVER_DATE;
+                    //CISODate.value = myresopnse[0].SERVER_DATE;
+                    CISODate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -13805,16 +13813,20 @@ if (this.value == "1") {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     ISOAdminName.value = userValue;
-                    ISOAdminDate.value = myresopnse[0].SERVER_DATE;
+                    //ISOAdminDate.value = myresopnse[0].SERVER_DATE;
+                    ISOAdminDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -13893,16 +13905,20 @@ if (this.value == "1") {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     TrainerName.value = userValue;
-                    TrainerDate.value = myresopnse[0].SERVER_DATE;
+                    //TrainerDate.value = myresopnse[0].SERVER_DATE;
+                    TrainerDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -13981,16 +13997,20 @@ if (this.value == "1") {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     BAName.value = userValue;
-                    BADate.value = myresopnse[0].SERVER_DATE;
+                    //BADate.value = myresopnse[0].SERVER_DATE;
+                    BADate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -14069,16 +14089,20 @@ if (this.value == "1") {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     EmployeeName.value = userValue;
-                    EmployeeDate.value = myresopnse[0].SERVER_DATE;
+                    //EmployeeDate.value = myresopnse[0].SERVER_DATE;
+                    EmployeeDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -14157,16 +14181,20 @@ if (this.value == "1") {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     AdminName.value = userValue;
-                    AdminDate.value = myresopnse[0].SERVER_DATE;
+                    //AdminDate.value = myresopnse[0].SERVER_DATE;
+                    AdminDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {
@@ -14244,16 +14272,20 @@ if (this.value == "1") {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     InitiatorName.value = userValue;
-                    InitiatorDate.value = myresopnse[0].SERVER_DATE;
+                    //InitiatorDate.value = myresopnse[0].SERVER_DATE;
+                    InitiatorDate.value = myresopnse.SERVER_DATE;
                     
                 },
                 error: function(error) {

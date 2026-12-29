@@ -2294,14 +2294,17 @@ catastrophic_leave_request_catastrophic_leave_request.generated_HRCB_valueCommit
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     if(BargainingUnit.value == "R03"){
             Unit3Sign.value = userValue;
           }else{

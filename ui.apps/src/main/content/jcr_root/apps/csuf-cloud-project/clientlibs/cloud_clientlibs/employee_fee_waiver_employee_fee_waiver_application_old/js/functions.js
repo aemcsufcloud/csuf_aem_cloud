@@ -1598,10 +1598,12 @@ if (this.value == 1) {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;                    
+                    //var userValue = myresopnse[0].FULL_NAME;                    
+                    var userValue = myresopnse.username;                    
                   	empSign.value = userValue;
                   authorizationInitials.value = userValue;
                 },
@@ -1655,10 +1657,12 @@ if (this.value == 1) {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;                    
+                    //var userValue = myresopnse[0].FULL_NAME;                    
+                    var userValue = myresopnse.username;                    
                   	empSign.value = userValue;
                   authorizationInitials.value = userValue;
                 },
@@ -1759,10 +1763,12 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_chairCB_valueC
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     deptChairPrintName.value = userValue;
                   	deptChairSign.value = userValue;
                 },
@@ -1833,10 +1839,12 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_deanCB_valueCo
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     collegeDeanPrintName.value = userValue;
                   	collegeDeanSign.value = userValue;
                 },
@@ -1960,10 +1968,12 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_supCB_valueCom
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     supervisorPrintname.value = userValue;
                   	supervisorSign.value = userValue;
                 },
@@ -2034,10 +2044,12 @@ employee_fee_waiver_employee_fee_waiver_application_old.generated_adminCB_valueC
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     administratorPrintName.value = userValue;
                   	administratorSign.value = userValue;
                 },
@@ -2261,10 +2273,12 @@ if (this.value == 1) {
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;                    
+                    //var userValue = myresopnse[0].FULL_NAME;                    
+                    var userValue = myresopnse.username;                    
                   	hrSign.value = userValue;
                 },
                 error: function(error) {

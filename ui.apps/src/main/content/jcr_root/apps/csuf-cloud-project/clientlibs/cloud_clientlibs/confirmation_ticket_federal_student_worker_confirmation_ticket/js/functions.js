@@ -891,10 +891,12 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_HiringD
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     HiringDeptSign.value = userValue;
                   HiringDeptName.value = userValue;
                 },
@@ -941,10 +943,12 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_AuthDep
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     AuthDeptSign.value = userValue;
                   AuthDeptName.value = userValue;
                 },
@@ -991,10 +995,12 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_Financi
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     FinanceDeptSign.value = userValue;
                   FinanceDeptName.value = userValue;
                 },
@@ -1041,10 +1047,12 @@ confirmation_ticket_federal_student_worker_confirmation_ticket.generated_Payroll
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     PayrollDeptSign.value = userValue;
                   PayrollDeptName.value = userValue;
                 },

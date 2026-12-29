@@ -1006,6 +1006,7 @@ payplay_10_12_11_12_payplan.generated_empDate_init0 = function (scope) {
  * @param {scope} scope in which code inside function will be executed.
  */
 payplay_10_12_11_12_payplan.generated_ManagerCB_valueCommit0 = function (scope) {
+	alert("here");
     with(this) {
         with(scope) {
             if(StageIndicator.value == "ToManager"){
@@ -1025,23 +1026,23 @@ if (this.value == 1) {
         managerSignDate.enabled = false;
          $.ajax({
 
-                /*type: 'GET',
+                //type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
+               
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     managerSignature.value = userValue;
                 },
                 error: function(error) {
                     alert("error block=" + error);
                 }
             });
+			
+		
        // managerSignature.enabled = false;
         
     
@@ -1106,14 +1107,17 @@ if (this.value == 1) {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     appropriateAdminName.value = userValue;
                 },
                 error: function(error) {
@@ -1184,14 +1188,17 @@ if (this.value == 1) {
                 /*type: 'GET',
 
                 url: "/bin/getLoggedInUserDetailsFromDB",*/
-                url: window.location.origin + "/bin/fullertonProxy",
+                //url: window.location.origin + "/bin/fullertonProxy",
+                //type: 'GET',
+                //data: {
+                    //path: "getLoggedInUserDetailsFromDB"
+                //},
+                url:"/bin/getLoggedUserId",
                 type: 'GET',
-                data: {
-                    path: "getLoggedInUserDetailsFromDB"
-                },
                 dataType: 'json',
                 success: function(myresopnse) {
-                    var userValue = myresopnse[0].FULL_NAME;
+                    //var userValue = myresopnse[0].FULL_NAME;
+                    var userValue = myresopnse.username;
                     vpSignature.value = userValue;
                 },
                 error: function(error) {

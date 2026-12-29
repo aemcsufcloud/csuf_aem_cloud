@@ -3270,10 +3270,12 @@ if(StageIndicator.value === null){
 
                 type: 'GET',
 
-                url: "/bin/getLoggedInUserDetailsFromDB",
+                //url: "/bin/getLoggedInUserDetailsFromDB",
+                url:"/bin/getLoggedUserId",
                 dataType: 'json',
                 success: function(myresopnse) {
-                   var userValue = myresopnse.userName;
+                   //var userValue = myresopnse.userName;
+                   var userValue = myresopnse.username;
                     AuthSign.value = userValue;
                 },
                 error: function(error) {
