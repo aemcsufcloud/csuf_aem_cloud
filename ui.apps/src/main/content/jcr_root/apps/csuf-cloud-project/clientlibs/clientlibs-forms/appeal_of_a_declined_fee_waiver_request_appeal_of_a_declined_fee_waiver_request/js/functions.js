@@ -50,9 +50,16 @@ appeal_of_a_declined_fee_waiver_request_appeal_of_a_declined_fee_waiver_request.
 
 function getFeeWaiverHolderDetails(userValue) {
     $.ajax({
-        type: 'GET',
+        /*type: 'GET',
         url: "/bin/getAppealofaDeclinedFeeWaiverRequestData",
         data: {
+            action: "FEE_WAIVER_HOLDER_USER_ID_LOOKUP",
+            userid: userValue
+        },*/
+        url: window.location.origin + "/bin/fullertonProxy",
+        type: 'GET',
+        data: {
+            path: "getAppealofaDeclinedFeeWaiverRequestData",
             action: "FEE_WAIVER_HOLDER_USER_ID_LOOKUP",
             userid: userValue
         },
