@@ -47,24 +47,64 @@ public class UserServiceImpl implements UserService {
 		String userName = null;
 		try {
 			Node userProfile = getUserProfile(session, userId);
+			userName = resolveNameFromProfile(userProfile);
 
-			if (userProfile != null && userProfile.hasProperty("displayName")) {
-				userName = userProfile.getProperty("displayName").getString();
-				
-			} else if (userProfile != null && userProfile.hasProperty("name")) {
-				userName = userProfile.getProperty("name").getString();
-			}
-			else if (userProfile != null && userProfile.hasProperty("familyName")) {
-				userName = userProfile.getProperty("familyName").getString();
-			} else {
+			if (StringUtils.isBlank(userName)) {
 				UserManager userManager = AccessControlUtil.getUserManager(session);
 				User currentUser = (User) userManager.getAuthorizable(userId);
-				userName = currentUser.getPrincipal().getName();
+				if (currentUser != null) {
+					Node userNode = JcrUtils.getNodeIfExists(currentUser.getPath(), session);
+					if (userNode != null && userNode.hasProperty("rep:fullname")) {
+						userName = userNode.getProperty("rep:fullname").getString();
+					} else {
+						userName = currentUser.getPrincipal().getName();
+					}
+				}
 			}
+			userName = formatFullName(userName);
 		} catch (RepositoryException | NullPointerException e) {
 			log.error(Arrays.toString(e.getStackTrace()));
 		}
 		return userName;
+	}
+
+	private String resolveNameFromProfile(Node userProfile) throws RepositoryException {
+		if (userProfile == null) {
+			return null;
+		}
+		String givenName = userProfile.hasProperty("givenName")
+				? userProfile.getProperty("givenName").getString()
+				: StringUtils.EMPTY;
+		String familyName = userProfile.hasProperty("familyName")
+				? userProfile.getProperty("familyName").getString()
+				: StringUtils.EMPTY;
+		String fullFromParts = StringUtils.trim(givenName + " " + familyName);
+
+		String userName = null;
+		if (userProfile.hasProperty("displayName")) {
+			userName = userProfile.getProperty("displayName").getString();
+		} else if (userProfile.hasProperty("name")) {
+			userName = userProfile.getProperty("name").getString();
+		}
+
+		if (StringUtils.isNotBlank(fullFromParts)
+				&& (StringUtils.isBlank(userName) || userName.equalsIgnoreCase(familyName)
+						|| userName.equalsIgnoreCase(givenName))) {
+			return fullFromParts;
+		}
+		if (StringUtils.isNotBlank(userName)) {
+			return userName;
+		}
+		return StringUtils.isNotBlank(fullFromParts) ? fullFromParts : familyName;
+	}
+
+	/** Converts "Last, First" (LDAP/SSO) to "First Last". */
+	private String formatFullName(String name) {
+		if (StringUtils.isBlank(name) || !name.contains(",")) {
+			return StringUtils.isBlank(name) ? name : name.trim();
+		}
+		String[] parts = name.split(",", 2);
+		return StringUtils.trim(parts[1] + " " + parts[0]);
 	}
 
 	@Override
