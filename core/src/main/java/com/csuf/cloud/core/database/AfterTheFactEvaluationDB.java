@@ -10,7 +10,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import javax.jcr.RepositoryException;
 import javax.xml.parsers.ParserConfigurationException;
-
 import org.apache.commons.lang3.StringUtils;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpPost;
