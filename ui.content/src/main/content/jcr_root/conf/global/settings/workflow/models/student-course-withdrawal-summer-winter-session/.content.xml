@@ -28,7 +28,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="Start of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_238126308>
@@ -42,7 +42,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.csuf.database.SaveCourseWithdrawal"
+                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalDB"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_304961951>
             <process
@@ -55,7 +55,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                     PROCESS_ARGS="resultValue=afData/afBoundData/form1/typeOfForm,SelectCB1=afData/afBoundData/form1/CB1,SelectCB2=afData/afBoundData/form1/CB2,SelectCB3=afData/afBoundData/form1/CB3,SelectCB4=afData/afBoundData/form1/CB4,SelectCB5=afData/afBoundData/form1/CB5,SelectCB6=afData/afBoundData/form1/CB6,SelectCB7=afData/afBoundData/form1/CB7,SelectCB8=afData/afBoundData/form1/CB8,SelectCB9=afData/afBoundData/form1/CB9,SelectCB10=afData/afBoundData/form1/CB10,SelectCB11=afData/afBoundData/form1/CB11,SelectCB12=afData/afBoundData/form1/CB12,SelectCB13=afData/afBoundData/form1/CB13,SelectCB14=afData/afBoundData/form1/CB14,SelectCB15=afData/afBoundData/form1/CB15,caseId=afData/afUnboundData/data/caseId,Courses=afData/afBoundData/form1/CourseNumberList,International_Students=afData/afBoundData/form1/International_Students,CWID=afData/afBoundData/form1/StudentID,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,Email=afData/afBoundData/form1/Email,Name=afData/afBoundData/form1/StudentSign,allCourseWithdrawFlag=afData/afBoundData/form1/AllCoursWithdrawRB,EIP_Flag=afData/afBoundData/form1/EIP_Flag,AllCourseWithdrawStatus=afData/afBoundData/form1/AllCourseWithdrawStatus,SubjectLineMedical=afData/afBoundData/form1/SubjectLineMedical,SubjectLineARSC=afData/afBoundData/form1/SubjectLineARSC,Nursing_Flag=afData/afBoundData/form1/Nursing_Flag,CourseNumber1=afData/afBoundData/form1/CourseNo1,CourseNumber2=afData/afBoundData/form1/CourseNo2,CourseNumber3=afData/afBoundData/form1/CourseNo3,CourseNumber4=afData/afBoundData/form1/CourseNo4,CourseNumber5=afData/afBoundData/form1/CourseNo5,CourseNumber6=afData/afBoundData/form1/CourseNo6,CourseNumber7=afData/afBoundData/form1/CourseNo7,CourseNumber8=afData/afBoundData/form1/CourseNo8,CourseNumber9=afData/afBoundData/form1/CourseNo9,CourseNumber10=afData/afBoundData/form1/CourseNo10,CourseNumber11=afData/afBoundData/form1/CourseNo11,CourseNumber12=afData/afBoundData/form1/CourseNo12,CourseNumber13=afData/afBoundData/form1/CourseNo13,CourseNumber14=afData/afBoundData/form1/CourseNo14,CourseNumber15=afData/afBoundData/form1/CourseNo15,arscUserID1=afData/afUnboundData/form1/arscUserID1,arscUserID2=afData/afUnboundData/form1/arscUserID2,arscUserID3=afData/afUnboundData/form1/arscUserID3"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process>
@@ -89,7 +89,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.web.models.workflow.SetMetadataValue"
+                    PROCESS="com.csuf.cloud.core.workflow.SetMetadataValue"
                     PROCESS_ARGS="SCWFromEmail=arscworkflow@fullerton.edu,SCWBccEmail=csuf@fullerton.edu,SCWEIPEmail=DL-IT_SCW_EIP@fullerton.edu,SCWInternationalEmail=iss@fullerton.edu,SCWMedicalReviewerEmail=DL-IT_SCW_MedicalReview@fullerton.edu,SCWARSCEmail=arscworkflow@fullerton.edu,SCWAdminEmail=arscworkflow@fullerton.edu,SCWNursingEmail=DL-IT_SCW_Nursing_Major@fullerton.edu"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_966982621>
@@ -382,7 +382,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.community.core.ReadSupportDoc1"
+                    PROCESS="com.csuf.cloud.core.onbase.ReadSupportDoc1"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1044480095>
             <process_630246598
@@ -395,7 +395,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.community.core.ReadSupportDoc2"
+                    PROCESS="com.csuf.cloud.core.onbase.ReadSupportDoc2"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_630246598>
             <process_1836417247
@@ -408,7 +408,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.community.core.ReadSupportDoc3"
+                    PROCESS="com.csuf.cloud.core.onbase.ReadSupportDoc3"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1836417247>
             <process_158419955
@@ -421,7 +421,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.community.core.ReadSupportDoc4"
+                    PROCESS="com.csuf.cloud.core.onbase.ReadSupportDoc4"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_158419955>
             <process_2116025495
@@ -434,7 +434,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.community.core.ReadStudentPDF"
+                    PROCESS="com.csuf.cloud.core.onbase.ReadStudentPDF"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_2116025495>
             <or
@@ -461,7 +461,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToInstructor"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_copy>
@@ -475,7 +475,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified1"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified1"
                             PROCESS_ARGS="Data.xml,Data1.xml,afData/afBoundData/form1/Instructor1,instructorone"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process>
@@ -489,7 +489,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified2"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified2"
                             PROCESS_ARGS="Data.xml,Data2.xml,afData/afBoundData/form1/Instructor2,instructortwo"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_1472331605>
@@ -503,7 +503,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified3"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified3"
                             PROCESS_ARGS="Data.xml,Data3.xml,afData/afBoundData/form1/Instructor3,instructorthree"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_1285180654>
@@ -517,7 +517,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified4"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified4"
                             PROCESS_ARGS="Data.xml,Data4.xml,afData/afBoundData/form1/Instructor4,instructorfour"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_1057488993>
@@ -531,7 +531,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified5"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified5"
                             PROCESS_ARGS="Data.xml,Data5.xml,afData/afBoundData/form1/Instructor5,instructorfive"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_50953711>
@@ -545,7 +545,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified6"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified6"
                             PROCESS_ARGS="Data.xml,Data6.xml,afData/afBoundData/form1/Instructor6,instructorsix"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_1636375549>
@@ -559,7 +559,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified7"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified7"
                             PROCESS_ARGS="Data.xml,Data7.xml,afData/afBoundData/form1/Instructor7,instructorseven"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_351717653>
@@ -573,7 +573,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified8"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified8"
                             PROCESS_ARGS="Data.xml,Data8.xml,afData/afBoundData/form1/Instructor8,instructoreight"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_1417700821>
@@ -587,7 +587,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified9"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified9"
                             PROCESS_ARGS="Data.xml,Data9.xml,afData/afBoundData/form1/Instructor9,instructornine"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_2133192463>
@@ -601,7 +601,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified10"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified10"
                             PROCESS_ARGS="Data.xml,Data10.xml,afData/afBoundData/form1/Instructor10,instructorten"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_789980928>
@@ -615,7 +615,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified11"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified11"
                             PROCESS_ARGS="Data.xml,Data11.xml,afData/afBoundData/form1/Instructor11,instructoreleven"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_1649202314>
@@ -629,7 +629,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified12"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified12"
                             PROCESS_ARGS="Data.xml,Data12.xml,afData/afBoundData/form1/Instructor12,instructortwelve"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_452681816>
@@ -643,7 +643,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified13"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified13"
                             PROCESS_ARGS="Data.xml,Data13.xml,afData/afBoundData/form1/Instructor13,instructorthirteen"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_copy_co>
@@ -657,7 +657,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified14"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified14"
                             PROCESS_ARGS="Data.xml,Data14.xml,afData/afBoundData/form1/Instructor14,instructorfourteen"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_copy_co_1486858710>
@@ -671,7 +671,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.NewPayloadModified15"
+                            PROCESS="com.csuf.cloud.core.workflow.NewPayloadModified15"
                             PROCESS_ARGS="Data.xml,Data15.xml,afData/afBoundData/form1/Instructor15,instructorfifteen"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_copy_co_584883210>
@@ -719,7 +719,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data3.xml,instructorThree=afData/afBoundData/form1/Instructor3,instructorUID3=afData/afBoundData/form1/InstructorUserID3,InstructorEmail3=afData/afBoundData/form1/InstructorEmail3,courseNo3=afData/afBoundData/form1/CourseNo3,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname3"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy>
@@ -763,7 +763,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data3.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -828,7 +828,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data3.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -842,7 +842,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data3.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762_1204666143>
@@ -856,7 +856,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data3.xml,Course3Chair=afData/afBoundData/form1/ChairUserID3,ChairEmailID3=afData/afBoundData/form1/ChairEmailID3,courseNo3=afData/afBoundData/form1/CourseNo3,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName3"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -900,7 +900,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data3.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -964,7 +964,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data3.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -978,7 +978,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data3.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -992,7 +992,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data3.xml,Course3Admin=afData/afBoundData/form1/AdminUserID3,AdminEmailID3=afData/afBoundData/form1/AdminEmailID3,courseNo3=afData/afBoundData/form1/CourseNo3,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -1037,7 +1037,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data3.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -1100,7 +1100,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data3.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -1134,7 +1134,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data3.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber3=afData/afBoundData/form1/sectionNumber3,InstructorName3=afData/afBoundData/form1/InstructorLname3"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
@@ -1302,7 +1302,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse3"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse3"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_117087844>
                                         </_x0031_>
@@ -1353,7 +1353,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data4.xml,instructorFour=afData/afBoundData/form1/Instructor4,instructorUID4=afData/afBoundData/form1/InstructorUserID4,InstructorEmail4=afData/afBoundData/form1/InstructorEmail4,courseNo4=afData/afBoundData/form1/CourseNo4,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname4"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy>
@@ -1397,7 +1397,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data4.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -1462,7 +1462,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data4.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -1476,7 +1476,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data4.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_668776288>
@@ -1490,7 +1490,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data4.xml,Course4Chair=afData/afBoundData/form1/ChairUserID4,ChairEmailID4=afData/afBoundData/form1/ChairEmailID4,courseNo4=afData/afBoundData/form1/CourseNo4,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName4"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -1534,7 +1534,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data4.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -1598,7 +1598,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data4.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -1612,7 +1612,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data4.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48498506>
@@ -1626,7 +1626,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data4.xml,Course4Admin=afData/afBoundData/form1/AdminUserID4,AdminEmailID4=afData/afBoundData/form1/AdminEmailID4,courseNo4=afData/afBoundData/form1/CourseNo4,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -1671,7 +1671,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data4.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -1734,7 +1734,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data4.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -1768,7 +1768,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data4.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber4=afData/afBoundData/form1/sectionNumber4,InstructorName4=afData/afBoundData/form1/InstructorLname4"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
@@ -1936,7 +1936,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse4"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse4"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2010647440>
                                         </_x0031_>
@@ -1987,7 +1987,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data5.xml,instructorFive=afData/afBoundData/form1/Instructor5,instructorUID5=afData/afBoundData/form1/InstructorUserID5,InstructorEmail5=afData/afBoundData/form1/InstructorEmail5,courseNo5=afData/afBoundData/form1/CourseNo5,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname5"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy>
@@ -2031,7 +2031,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data5.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -2096,7 +2096,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data5.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -2110,7 +2110,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data5.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762>
@@ -2124,7 +2124,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data5.xml,Course5Chair=afData/afBoundData/form1/ChairUserID5,ChairEmailID5=afData/afBoundData/form1/ChairEmailID5,courseNo5=afData/afBoundData/form1/CourseNo5,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName5"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -2168,7 +2168,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data5.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -2232,7 +2232,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data5.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -2246,7 +2246,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data5.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -2260,7 +2260,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data5.xml,Course5Admin=afData/afBoundData/form1/AdminUserID5,AdminEmailID5=afData/afBoundData/form1/AdminEmailID5,courseNo5=afData/afBoundData/form1/CourseNo5,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -2305,7 +2305,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data5.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -2368,7 +2368,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data5.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -2402,7 +2402,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data5.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber5=afData/afBoundData/form1/sectionNumber5,InstructorName5=afData/afBoundData/form1/InstructorLname5"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
@@ -2570,7 +2570,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse5"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse5"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1296041011>
                                         </_x0031_>
@@ -2621,7 +2621,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data1.xml,instructorOne=afData/afBoundData/form1/Instructor1,instructorUID1=afData/afBoundData/form1/InstructorUserID1,InstructorEmail1=afData/afBoundData/form1/InstructorEmail1,courseNo1=afData/afBoundData/form1/CourseNo1,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname1"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy>
@@ -2665,7 +2665,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data1.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_253583174>
@@ -2730,7 +2730,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data1.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1529755033>
@@ -2744,7 +2744,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data1.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_668776288>
@@ -2758,7 +2758,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data1.xml,Course1Chair=afData/afBoundData/form1/ChairUserID1,ChairEmailID1=afData/afBoundData/form1/ChairEmailID1,courseNo1=afData/afBoundData/form1/CourseNo1,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName1"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -2802,7 +2802,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data1.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1263047542>
@@ -2866,7 +2866,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data1.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_196248715>
@@ -2880,7 +2880,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data1.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48498506>
@@ -2894,7 +2894,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data1.xml,Course1Admin=afData/afBoundData/form1/AdminUserID1,AdminEmailID1=afData/afBoundData/form1/AdminEmailID1,courseNo1=afData/afBoundData/form1/CourseNo1,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -2939,7 +2939,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data1.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1043562689>
@@ -3002,7 +3002,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data1.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1705788662>
@@ -3036,7 +3036,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data1.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber1=afData/afBoundData/form1/sectionNumber1,InstructorName1=afData/afBoundData/form1/InstructorLname1"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
@@ -3204,7 +3204,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse1"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse1"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1353613981>
                                         </_x0031_>
@@ -3255,7 +3255,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data2.xml,instructorTwo=afData/afBoundData/form1/Instructor2,instructorUID2=afData/afBoundData/form1/InstructorUserID2,InstructorEmail2=afData/afBoundData/form1/InstructorEmail2,courseNo2=afData/afBoundData/form1/CourseNo2,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname2"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy>
@@ -3299,7 +3299,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data2.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680>
@@ -3364,7 +3364,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data2.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251>
@@ -3378,7 +3378,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data2.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762>
@@ -3392,7 +3392,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data2.xml,Course2Chair=afData/afBoundData/form1/ChairUserID2,ChairEmailID2=afData/afBoundData/form1/ChairEmailID2,courseNo2=afData/afBoundData/form1/CourseNo2,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName2"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -3436,7 +3436,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data2.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579>
@@ -3500,7 +3500,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data2.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545>
@@ -3514,7 +3514,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data2.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -3528,7 +3528,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data2.xml,Course2Admin=afData/afBoundData/form1/AdminUserID2,AdminEmailID2=afData/afBoundData/form1/AdminEmailID2,courseNo2=afData/afBoundData/form1/CourseNo2,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -3573,7 +3573,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data2.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011>
@@ -3636,7 +3636,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data2.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979>
@@ -3670,7 +3670,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data2.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber2=afData/afBoundData/form1/sectionNumber2,InstructorName2=afData/afBoundData/form1/InstructorLname2"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
@@ -3838,7 +3838,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse2"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse2"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_857500290>
                                         </_x0031_>
@@ -3902,7 +3902,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data8.xml,instructorEight=afData/afBoundData/form1/Instructor8,instructorUID8=afData/afBoundData/form1/InstructorUserID8,InstructorEmail8=afData/afBoundData/form1/InstructorEmail8,courseNo8=afData/afBoundData/form1/CourseNo8,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname8"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy>
@@ -3946,7 +3946,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data8.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -4011,7 +4011,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data8.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -4025,7 +4025,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data8.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762_1204666143>
@@ -4039,7 +4039,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data8.xml,Course8Chair=afData/afBoundData/form1/ChairUserID8,ChairEmailID8=afData/afBoundData/form1/ChairEmailID8,courseNo8=afData/afBoundData/form1/CourseNo8,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName8"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -4083,7 +4083,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data8.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -4147,7 +4147,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data8.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -4161,7 +4161,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data8.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -4175,7 +4175,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data8.xml,Course8Admin=afData/afBoundData/form1/AdminUserID8,AdminEmailID8=afData/afBoundData/form1/AdminEmailID8,courseNo8=afData/afBoundData/form1/CourseNo8,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -4220,7 +4220,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data8.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -4283,7 +4283,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data8.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -4317,7 +4317,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data8.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber8=afData/afBoundData/form1/sectionNumber8,InstructorName8=afData/afBoundData/form1/InstructorLname8"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy>
@@ -4485,7 +4485,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse8"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse8"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
                                         </_x0031_>
@@ -4536,7 +4536,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data10.xml,instructorTen=afData/afBoundData/form1/Instructor10,instructorUID10=afData/afBoundData/form1/InstructorUserID10,InstructorEmail10=afData/afBoundData/form1/InstructorEmail10,courseNo10=afData/afBoundData/form1/CourseNo10,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname10"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy>
@@ -4580,7 +4580,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data10.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -4645,7 +4645,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data10.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -4659,7 +4659,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data10.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762>
@@ -4673,7 +4673,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data10.xml,Course10Chair=afData/afBoundData/form1/ChairUserID10,ChairEmailID10=afData/afBoundData/form1/ChairEmailID10,courseNo10=afData/afBoundData/form1/CourseNo10,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName10"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -4717,7 +4717,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data10.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -4781,7 +4781,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data10.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -4795,7 +4795,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data10.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -4809,7 +4809,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data10.xml,Course10Admin=afData/afBoundData/form1/AdminUserID10,AdminEmailID10=afData/afBoundData/form1/AdminEmailID10,courseNo10=afData/afBoundData/form1/CourseNo10,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -4854,7 +4854,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data10.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -4917,7 +4917,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data10.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -4951,7 +4951,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data10.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber10=afData/afBoundData/form1/sectionNumber10,InstructorName10=afData/afBoundData/form1/InstructorLname10"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy>
@@ -5119,7 +5119,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse10"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse10"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
                                         </_x0031_>
@@ -5170,7 +5170,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data9.xml,instructorNine=afData/afBoundData/form1/Instructor9,instructorUID9=afData/afBoundData/form1/InstructorUserID9,InstructorEmail9=afData/afBoundData/form1/InstructorEmail9,courseNo9=afData/afBoundData/form1/CourseNo9,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname9"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_co_119671274>
@@ -5214,7 +5214,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data9.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -5279,7 +5279,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data9.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -5293,7 +5293,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data9.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762>
@@ -5307,7 +5307,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data9.xml,Course9Chair=afData/afBoundData/form1/ChairUserID9,ChairEmailID9=afData/afBoundData/form1/ChairEmailID9,courseNo9=afData/afBoundData/form1/CourseNo9,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName9"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -5351,7 +5351,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data9.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -5415,7 +5415,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data9.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -5429,7 +5429,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data9.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -5443,7 +5443,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data9.xml,Course9Admin=afData/afBoundData/form1/AdminUserID9,AdminEmailID9=afData/afBoundData/form1/AdminEmailID9,courseNo9=afData/afBoundData/form1/CourseNo9,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -5488,7 +5488,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data9.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -5552,7 +5552,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data9.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -5586,7 +5586,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data9.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber9=afData/afBoundData/form1/sectionNumber9,InstructorName9=afData/afBoundData/form1/InstructorLname9"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy>
@@ -5754,7 +5754,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse9"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse9"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
                                         </_x0031_>
@@ -5805,7 +5805,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data6.xml,instructorSix=afData/afBoundData/form1/Instructor6,instructorUID6=afData/afBoundData/form1/InstructorUserID6,InstructorEmail6=afData/afBoundData/form1/InstructorEmail6,courseNo6=afData/afBoundData/form1/CourseNo6,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname6"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy>
@@ -5849,7 +5849,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data6.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -5914,7 +5914,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data6.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -5928,7 +5928,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data6.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_668776288>
@@ -5942,7 +5942,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data6.xml,Course6Chair=afData/afBoundData/form1/ChairUserID6,ChairEmailID6=afData/afBoundData/form1/ChairEmailID6,courseNo6=afData/afBoundData/form1/CourseNo6,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName6"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -5986,7 +5986,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data6.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -6050,7 +6050,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data6.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -6064,7 +6064,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data6.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48498506>
@@ -6078,7 +6078,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data6.xml,Course6Admin=afData/afBoundData/form1/AdminUserID6,AdminEmailID6=afData/afBoundData/form1/AdminEmailID6,courseNo6=afData/afBoundData/form1/CourseNo6,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -6123,7 +6123,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data6.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -6186,7 +6186,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data6.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -6220,7 +6220,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data6.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber6=afData/afBoundData/form1/sectionNumber6,InstructorName6=afData/afBoundData/form1/InstructorLname6"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
@@ -6388,7 +6388,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse6"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse6"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_741835442>
                                         </_x0031_>
@@ -6439,7 +6439,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data7.xml,instructorSeven=afData/afBoundData/form1/Instructor7,instructorUID7=afData/afBoundData/form1/InstructorUserID7,InstructorEmail7=afData/afBoundData/form1/InstructorEmail7,courseNo7=afData/afBoundData/form1/CourseNo7,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname7"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy>
@@ -6483,7 +6483,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data7.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -6548,7 +6548,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data7.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -6562,7 +6562,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data7.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762>
@@ -6576,7 +6576,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data7.xml,Course7Chair=afData/afBoundData/form1/ChairUserID7,ChairEmailID7=afData/afBoundData/form1/ChairEmailID7,courseNo7=afData/afBoundData/form1/CourseNo7,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName7"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -6620,7 +6620,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data7.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -6684,7 +6684,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data7.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -6698,7 +6698,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data7.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -6712,7 +6712,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data7.xml,Course7Admin=afData/afBoundData/form1/AdminUserID7,AdminEmailID7=afData/afBoundData/form1/AdminEmailID7,courseNo7=afData/afBoundData/form1/CourseNo7,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -6757,7 +6757,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data7.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -6820,7 +6820,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data7.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -6854,7 +6854,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data7.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber7=afData/afBoundData/form1/sectionNumber7,InstructorName7=afData/afBoundData/form1/InstructorLname7"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy>
@@ -7022,7 +7022,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse7"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse7"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
                                         </_x0031_>
@@ -7086,7 +7086,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data13.xml,instructorThirteen=afData/afBoundData/form1/Instructor13,instructorUID13=afData/afBoundData/form1/InstructorUserID13,InstructorEmail13=afData/afBoundData/form1/InstructorEmail13,courseNo13=afData/afBoundData/form1/CourseNo13,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname13"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy>
@@ -7130,7 +7130,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data13.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -7195,7 +7195,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data13.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -7209,7 +7209,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data13.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762_1204666143>
@@ -7223,7 +7223,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data13.xml,Course13Chair=afData/afBoundData/form1/ChairUserID13,ChairEmailID13=afData/afBoundData/form1/ChairEmailID13,courseNo13=afData/afBoundData/form1/CourseNo13,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName13"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -7267,7 +7267,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data13.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -7331,7 +7331,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data13.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co_1274179607>
@@ -7345,7 +7345,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data13.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -7359,7 +7359,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data13.xml,Course13Admin=afData/afBoundData/form1/AdminUserID13,AdminEmailID13=afData/afBoundData/form1/AdminEmailID13,courseNo13=afData/afBoundData/form1/CourseNo13,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -7404,7 +7404,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data13.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -7468,7 +7468,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data13.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -7502,7 +7502,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data13.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber13=afData/afBoundData/form1/sectionNumber13,InstructorName13=afData/afBoundData/form1/InstructorLname13"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_1661979261>
@@ -7670,7 +7670,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse13"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse13"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
                                         </_x0031_>
@@ -7721,7 +7721,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data14.xml,instructorFourteen=afData/afBoundData/form1/Instructor14,instructorUID14=afData/afBoundData/form1/InstructorUserID14,InstructorEmail14=afData/afBoundData/form1/InstructorEmail14,courseNo14=afData/afBoundData/form1/CourseNo14,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname14"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy>
@@ -7765,7 +7765,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data14.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -7830,7 +7830,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data14.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -7844,7 +7844,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data14.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762>
@@ -7858,7 +7858,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data14.xml,Course14Chair=afData/afBoundData/form1/ChairUserID14,ChairEmailID14=afData/afBoundData/form1/ChairEmailID14,courseNo14=afData/afBoundData/form1/CourseNo14,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName14"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -7902,7 +7902,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data14.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -7966,7 +7966,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data14.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -7980,7 +7980,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data14.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -7994,7 +7994,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data14.xml,Course14Admin=afData/afBoundData/form1/AdminUserID14,AdminEmailID14=afData/afBoundData/form1/AdminEmailID14,courseNo14=afData/afBoundData/form1/CourseNo14,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -8039,7 +8039,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data14.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -8103,7 +8103,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data14.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -8137,7 +8137,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data14.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber14=afData/afBoundData/form1/sectionNumber14,InstructorName14=afData/afBoundData/form1/InstructorLname14"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_547069754>
@@ -8305,7 +8305,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse14"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse14"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
                                         </_x0031_>
@@ -8356,7 +8356,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data15.xml,instructorFifteen=afData/afBoundData/form1/Instructor15,instructorUID15=afData/afBoundData/form1/InstructorUserID15,InstructorEmail15=afData/afBoundData/form1/InstructorEmail15,courseNo15=afData/afBoundData/form1/CourseNo15,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname15"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_co_119671274>
@@ -8400,7 +8400,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data15.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -8465,7 +8465,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data15.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -8479,7 +8479,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data15.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762>
@@ -8493,7 +8493,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data15.xml,Course15Chair=afData/afBoundData/form1/ChairUserID15,ChairEmailID15=afData/afBoundData/form1/ChairEmailID15,courseNo15=afData/afBoundData/form1/CourseNo15,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName15"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -8537,7 +8537,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data15.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -8601,7 +8601,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data15.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -8615,7 +8615,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data15.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -8629,7 +8629,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data15.xml,Course15Admin=afData/afBoundData/form1/AdminUserID15,AdminEmailID15=afData/afBoundData/form1/AdminEmailID15,courseNo15=afData/afBoundData/form1/CourseNo15,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -8674,7 +8674,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data15.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -8738,7 +8738,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data15.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -8772,7 +8772,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data15.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber15=afData/afBoundData/form1/sectionNumber15,InstructorName15=afData/afBoundData/form1/InstructorLname15"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy>
@@ -8940,7 +8940,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse15"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse15"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
                                         </_x0031_>
@@ -8991,7 +8991,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data11.xml,instructorEleven=afData/afBoundData/form1/Instructor11,instructorUID11=afData/afBoundData/form1/InstructorUserID11,InstructorEmail11=afData/afBoundData/form1/InstructorEmail11,courseNo11=afData/afBoundData/form1/CourseNo11,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname11"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy>
@@ -9035,7 +9035,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data11.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -9100,7 +9100,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data11.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -9114,7 +9114,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data11.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_668776288>
@@ -9128,7 +9128,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data11.xml,Course11Chair=afData/afBoundData/form1/ChairUserID11,ChairEmailID11=afData/afBoundData/form1/ChairEmailID11,courseNo11=afData/afBoundData/form1/CourseNo11,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName11"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -9172,7 +9172,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data11.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -9236,7 +9236,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data11.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -9250,7 +9250,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data11.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48498506>
@@ -9264,7 +9264,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data11.xml,Course11Admin=afData/afBoundData/form1/AdminUserID11,AdminEmailID11=afData/afBoundData/form1/AdminEmailID11,courseNo11=afData/afBoundData/form1/CourseNo11,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -9309,7 +9309,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data11.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -9373,7 +9373,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data11.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -9407,7 +9407,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data11.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber11=afData/afBoundData/form1/sectionNumber11,InstructorName11=afData/afBoundData/form1/InstructorLname11"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_994256121>
@@ -9575,7 +9575,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse11"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse11"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
                                         </_x0031_>
@@ -9626,7 +9626,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data12.xml,instructorTwelve=afData/afBoundData/form1/Instructor12,instructorUID12=afData/afBoundData/form1/InstructorUserID12,InstructorEmail12=afData/afBoundData/form1/InstructorEmail12,courseNo12=afData/afBoundData/form1/CourseNo12,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,InstructorName=afData/afBoundData/form1/InstructorLname12"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy>
@@ -9670,7 +9670,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Instructor Review,Data12.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1654819680_c>
@@ -9735,7 +9735,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Instructor Review,Data12.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_1981569251_c>
@@ -9749,7 +9749,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data12.xml,afData/afBoundData/form1/stepRef,ToChair"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_6687762>
@@ -9763,7 +9763,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data12.xml,Course12Chair=afData/afBoundData/form1/ChairUserID12,ChairEmailID12=afData/afBoundData/form1/ChairEmailID12,courseNo12=afData/afBoundData/form1/CourseNo12,caseId=afData/afUnboundData/data/caseId,SubjectLine=afData/afBoundData/form1/SubjectLine,ChairName=afData/afBoundData/form1/ChairName12"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_11>
@@ -9807,7 +9807,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Chair Review,Data12.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_629497579_co>
@@ -9871,7 +9871,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Chair Review,Data12.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_258334545_co>
@@ -9885,7 +9885,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.SetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.SetValueinXml"
                                                     PROCESS_ARGS="Data12.xml,afData/afBoundData/form1/stepRef,ToARSC"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_48>
@@ -9899,7 +9899,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data12.xml,Course12Admin=afData/afBoundData/form1/AdminUserID12,AdminEmailID12=afData/afBoundData/form1/AdminEmailID12,courseNo12=afData/afBoundData/form1/CourseNo12,caseId=afData/afUnboundData/data/caseId"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_1648055>
@@ -9944,7 +9944,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="Before Admin Review,Data12.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_2109447011_c>
@@ -10008,7 +10008,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.csuf.database.SaveWFHistory"
+                                                    PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                                                     PROCESS_ARGS="After Admin Review,Data12.xml"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_373103979_co>
@@ -10042,7 +10042,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.web.models.workflow.GetValueinXml"
+                                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinXml"
                                                     PROCESS_ARGS="Data12.xml,StudentEmail=afData/afBoundData/form1/Email,LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,sectionNumber12=afData/afBoundData/form1/sectionNumber12,InstructorName12=afData/afBoundData/form1/InstructorLname12"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process_copy_copy_1931727575>
@@ -10210,7 +10210,7 @@
                                                 sling:resourceType="cq/workflow/components/model/process">
                                                 <metaData
                                                     jcr:primaryType="nt:unstructured"
-                                                    PROCESS="com.aem.community.core.ReadCourse12"
+                                                    PROCESS="com.csuf.cloud.core.onbase.ReadCourse12"
                                                     PROCESS_AUTO_ADVANCE="true"/>
                                             </process>
                                         </_x0031_>
@@ -10281,7 +10281,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToMedical"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy>
@@ -10326,7 +10326,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.csuf.database.SaveMedicalWFHistory"
+                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="Before Medical Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_1187703974>
@@ -10390,7 +10390,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.csuf.database.SaveMedicalWFHistory"
+                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="After Medical Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_1187703974_c_1447398618>
@@ -10404,7 +10404,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.web.models.workflow.SetValueinDataXml"
+                            PROCESS="com.csuf.cloud.core.workflow.SetValueinDataXml"
                             PROCESS_ARGS="afData/afBoundData/form1/stepRef,ToMedicalARSC"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_copy_2130259>
@@ -10449,7 +10449,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.csuf.database.SaveMedicalWFHistory"
+                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="Before Admin Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_1187703974_c_1500385073>
@@ -10519,7 +10519,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.csuf.database.SaveMedicalWFHistory"
+                            PROCESS="com.csuf.cloud.core.database.CourseWithdrawalWFHistoryDB"
                             PROCESS_ARGS="After Admin Review"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process_1187703974_c_1299276250>
@@ -10567,7 +10567,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.aem.community.core.Email_Approve"
+                                    PROCESS="com.csuf.cloud.core.workflow.CourseWithdrawalApproveEmail"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process>
                             <process_1483696094
@@ -10580,7 +10580,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                                     PROCESS_ARGS="LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,Email=afData/afBoundData/form1/Email"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_1483696094>
@@ -10633,7 +10633,7 @@
                                 sling:resourceType="cq/workflow/components/model/process">
                                 <metaData
                                     jcr:primaryType="nt:unstructured"
-                                    PROCESS="com.aem.web.models.workflow.GetValueinDataXml"
+                                    PROCESS="com.csuf.cloud.core.workflow.GetValueinDataXml"
                                     PROCESS_ARGS="LName=afData/afBoundData/form1/LastName,FName=afData/afBoundData/form1/FirstName,Email=afData/afBoundData/form1/Email"
                                     PROCESS_AUTO_ADVANCE="true"/>
                             </process_1483696094_c>
@@ -10684,7 +10684,7 @@
                         sling:resourceType="cq/workflow/components/model/process">
                         <metaData
                             jcr:primaryType="nt:unstructured"
-                            PROCESS="com.aem.community.core.ReadMedicalDOR"
+                            PROCESS="com.csuf.cloud.core.onbase.ReadMedicalDOR"
                             PROCESS_AUTO_ADVANCE="true"/>
                     </process>
                 </_x0032_>
@@ -10699,7 +10699,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.aem.community.core.ReadStaffSupportDoc"
+                    PROCESS="com.csuf.cloud.core.onbase.ReadStaffSupportDoc"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1538442729>
             <process_1805841702
@@ -10712,7 +10712,7 @@
                 sling:resourceType="cq/workflow/components/model/process">
                 <metaData
                     jcr:primaryType="nt:unstructured"
-                    PROCESS="com.thoughtfocus.aem.csu.core.database.CSUFWorkflowInstanceHistoryDB"
+                    PROCESS="com.csuf.cloud.core.database.CSUFWorkflowInstanceHistoryDB"
                     PROCESS_ARGS="End of the Workflow Instance"
                     PROCESS_AUTO_ADVANCE="true"/>
             </process_1805841702>
