@@ -1,5 +1,4 @@
-
-​/**
+/**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_guideRootPanel_init0
  * @this currentComponent
  * @param {scope} scope in which code inside function will be executed.
@@ -110,31 +109,31 @@ if(responselength == 1)
 for(tItems in myresponse.COURSES)
 {
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-//Row1
-    }
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//Row1
+	    }
       
 }
 //For length 2
 if(responselength == 2)
   {
-  
+	  
     Row1.visible = true;
     Row2.visible = true;
     Row3.visible = false;
@@ -154,47 +153,47 @@ if(responselength == 2)
   for(tItems in myresponse.COURSES)
 {
   if(tItems == "0"){
-
+	
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
      }
@@ -221,66 +220,66 @@ if(responselength == 3)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -307,93 +306,93 @@ if(responselength == 4)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-//Row2.CourseNo2.value = courseNo;
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//Row2.CourseNo2.value = courseNo;
     //Row2.ScheduleNo2.value = schNo;
     //Row2.UnitNo2.value = noOfUnits;
     //InstructorName2.value = instName;
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-//CourseNo3.value = courseNo;
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//CourseNo3.value = courseNo;
     //ScheduleNo3.value = schNo;
     //UnitNo3.value = noOfUnits;
     //InstructorName3.value = instName;
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-  }
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	  }
 }
 }
 //For length 5
@@ -419,120 +418,120 @@ if(responselength == 5)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName1:"+ChairName1.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName2:"+ChairName2.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName3:"+ChairName3.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
     ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairNam4:"+ChairName4.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //alert("ChairName5:"+ChairName5.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
   //For length 6
 if(responselength == 6)
   {
-//alert("Pushpa 6");
+	//alert("Pushpa 6");
     Row1.visible = true;
     Row2.visible = true;
     Row3.visible = true;
@@ -553,129 +552,129 @@ if(responselength == 6)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -702,9 +701,9 @@ if(responselength == 7)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -712,105 +711,105 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -837,9 +836,9 @@ if(responselength == 8)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -847,120 +846,120 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -987,9 +986,9 @@ if(responselength == 9)
 {
    if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -997,133 +996,133 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -1150,9 +1149,9 @@ if(responselength == 10)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -1160,147 +1159,147 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -1328,9 +1327,9 @@ if(responselength == 11)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -1338,161 +1337,161 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -1520,9 +1519,9 @@ if(responselength == 12)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -1530,175 +1529,175 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -1725,9 +1724,9 @@ if(responselength == 13)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -1735,187 +1734,187 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -1942,9 +1941,9 @@ if(responselength == 14)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -1952,203 +1951,203 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "13"){
     Row14.ScheduleNo14.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID14.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail14.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID14.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID14.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -2175,9 +2174,9 @@ if(responselength == 15)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -2185,217 +2184,217 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "13"){
     Row14.ScheduleNo14.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID14.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail14.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID14.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID14.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
    if(tItems == "14"){
     Row15.ScheduleNo15.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row15.CourseNo15.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row15.UnitNo15.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row15.InstructorName15.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row15.CourseNo15.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row15.UnitNo15.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row15.InstructorName15.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID15.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail15.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID15.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID15.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber15.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber15.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -2434,7 +2433,7 @@ alert("error block="+error);
 if(stepRef.value == "ToMedical" || stepRef.value === null)
   {
         supportingDocuments.visible = true;
-    //withdrawalInstructions.visible = false;
+    	//withdrawalInstructions.visible = false;
   }
 if(stepRef.value === null)
   {
@@ -2611,73 +2610,73 @@ if(stepRef.value === "ToMedical" || stepRef.value === "ToMedicalARSC" || stepRef
   else{
       Row3.visible = false;
     }
-if(CB4.value == 1){
+	if(CB4.value == 1){
     Row4.visible = true;
      }
   else{
       Row4.visible = false;
     }
-if(CB5.value == 1){
+	if(CB5.value == 1){
     Row5.visible = true;
      }
   else{
       Row5.visible = false;
     }
-if(CB6.value == 1){
+	if(CB6.value == 1){
     Row6.visible = true;
      }
   else{
       Row6.visible = false;
     }
-if(CB7.value == 1){
+	if(CB7.value == 1){
     Row7.visible = true;
      }
   else{
       Row7.visible = false;
     }
-if(CB8.value == 1){
+	if(CB8.value == 1){
     Row8.visible = true;
      }
   else{
       Row8.visible = false;
     }
-if(CB9.value == 1){
+	if(CB9.value == 1){
     Row9.visible = true;
      }
   else{
       Row9.visible = false;
     }
-if(CB10.value == 1){
+	if(CB10.value == 1){
     Row10.visible = true;
      }
   else{
       Row10.visible = false;
     }
-if(CB11.value == 1){
+	if(CB11.value == 1){
     Row11.visible = true;
      }
   else{
       Row11.visible = false;
     }
-if(CB12.value == 1){
+	if(CB12.value == 1){
     Row12.visible = true;
      }
   else{
       Row12.visible = false;
     }
-if(CB13.value == 1){
+	if(CB13.value == 1){
     Row13.visible = true;
      }
   else{
       Row13.visible = false;
     }
-if(CB14.value == 1){
+	if(CB14.value == 1){
     Row14.visible = true;
      }
   else{
       Row14.visible = false;
     }
-if(CB15.value == 1){
+	if(CB15.value == 1){
     Row15.visible = true;
      }
   else{
@@ -2689,105 +2688,105 @@ if(CB15.value == 1){
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-}
+	}
     if(CB2.value != 1){
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-}
-if(CB3.value != 1){
+	}
+	if(CB3.value != 1){
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-}
-if(CB4.value != 1){
+	}
+	if(CB4.value != 1){
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-}
-if(CB5.value != 1){
+	}
+	if(CB5.value != 1){
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-}
-if(CB6.value != 1){
+	}
+	if(CB6.value != 1){
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-}
-if(CB7.value != 1){
+	}
+	if(CB7.value != 1){
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-}
-if(CB8.value != 1){
+	}
+	if(CB8.value != 1){
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-}
-if(CB9.value != 1){
+	}
+	if(CB9.value != 1){
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-}
-if(CB10.value != 1){
+	}
+	if(CB10.value != 1){
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-}
-if(CB11.value != 1){
+	}
+	if(CB11.value != 1){
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-}
-if(CB12.value != 1){
+	}
+	if(CB12.value != 1){
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-}
-if(CB13.value != 1){
+	}
+	if(CB13.value != 1){
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
     UnitNo13.value = null;
     InstructorName13.value =null;
-}
-if(CB14.value != 1){
+	}
+	if(CB14.value != 1){
     //Row14
     CourseNo14.value = null;
     ScheduleNo14.value = null;
     UnitNo14.value = null;
     InstructorName14.value =null;
-}
-if(CB15.value != 1){
+	}
+	if(CB15.value != 1){
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-}
+	}
 }
 if(stepRef.value === "ToInstructor" || stepRef.value === "ToChair" || stepRef.value === "ToARSC" || stepRef.value === "ToARSCReviewed"){
   if(Instructor1.value == "instructorone"){
@@ -2796,89 +2795,89 @@ if(stepRef.value === "ToInstructor" || stepRef.value === "ToChair" || stepRef.va
     Row2.visible = false;
     Row3.visible = false;
     Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -2897,89 +2896,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row3.visible = false;
     Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -2997,89 +2996,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -3097,89 +3096,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -3197,89 +3196,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
      //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -3297,89 +3296,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value =null;
     InstructorName15.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -3397,89 +3396,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -3497,89 +3496,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -3597,89 +3596,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -3697,89 +3696,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -3797,89 +3796,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -3897,89 +3896,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
     Row14.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value =null;
     InstructorName15.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -3997,89 +3996,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row12.visible = false;
-Row15.visible = false;
-Row14.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row12.visible = false;
+	Row15.visible = false;
+	Row14.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
@@ -4097,89 +4096,89 @@ Row14.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -4197,89 +4196,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row14.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row14.visible = false;
      //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -4291,8 +4290,8 @@ Row14.visible = false;
     ScheduleNo14.value = null;
     UnitNo14.value = null;
     InstructorName14.value =null;
-
-
+	
+	
   }
   
     
@@ -4302,7 +4301,7 @@ Row14.visible = false;
 
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_guideRootPanel_init1
@@ -4315,9 +4314,6 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
             if(stepRef.value === null){
  // Get the modal
 var modal = document.getElementById("myModal");
-if (modal && modal.parentNode !== document.body) {
-  document.body.appendChild(modal);
-}
 // Get the button that opens the modal
 // Get the <span> element that closes the modal
 var span = document.getElementsByClassName("close")[0];
@@ -4526,73 +4522,73 @@ if(stepRef.value === "ToMedical" || stepRef.value === "ToMedicalARSC" || stepRef
   else{
       Row3.visible = false;
     }
-if(CB4.value == 1){
+	if(CB4.value == 1){
     Row4.visible = true;
      }
   else{
       Row4.visible = false;
     }
-if(CB5.value == 1){
+	if(CB5.value == 1){
     Row5.visible = true;
      }
   else{
       Row5.visible = false;
     }
-if(CB6.value == 1){
+	if(CB6.value == 1){
     Row6.visible = true;
      }
   else{
       Row6.visible = false;
     }
-if(CB7.value == 1){
+	if(CB7.value == 1){
     Row7.visible = true;
      }
   else{
       Row7.visible = false;
     }
-if(CB8.value == 1){
+	if(CB8.value == 1){
     Row8.visible = true;
      }
   else{
       Row8.visible = false;
     }
-if(CB9.value == 1){
+	if(CB9.value == 1){
     Row9.visible = true;
      }
   else{
       Row9.visible = false;
     }
-if(CB10.value == 1){
+	if(CB10.value == 1){
     Row10.visible = true;
      }
   else{
       Row10.visible = false;
     }
-if(CB11.value == 1){
+	if(CB11.value == 1){
     Row11.visible = true;
      }
   else{
       Row11.visible = false;
     }
-if(CB12.value == 1){
+	if(CB12.value == 1){
     Row12.visible = true;
      }
   else{
       Row12.visible = false;
     }
-if(CB13.value == 1){
+	if(CB13.value == 1){
     Row13.visible = true;
      }
   else{
       Row13.visible = false;
     }
-if(CB14.value == 1){
+	if(CB14.value == 1){
     Row14.visible = true;
      }
   else{
       Row14.visible = false;
     }
-if(CB15.value == 1){
+	if(CB15.value == 1){
     Row15.visible = true;
      }
   else{
@@ -4604,105 +4600,105 @@ if(CB15.value == 1){
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-}
+	}
     if(CB2.value != 1){
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-}
-if(CB3.value != 1){
+	}
+	if(CB3.value != 1){
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-}
-if(CB4.value != 1){
+	}
+	if(CB4.value != 1){
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-}
-if(CB5.value != 1){
+	}
+	if(CB5.value != 1){
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-}
-if(CB6.value != 1){
+	}
+	if(CB6.value != 1){
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-}
-if(CB7.value != 1){
+	}
+	if(CB7.value != 1){
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-}
-if(CB8.value != 1){
+	}
+	if(CB8.value != 1){
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-}
-if(CB9.value != 1){
+	}
+	if(CB9.value != 1){
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-}
-if(CB10.value != 1){
+	}
+	if(CB10.value != 1){
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-}
-if(CB11.value != 1){
+	}
+	if(CB11.value != 1){
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-}
-if(CB12.value != 1){
+	}
+	if(CB12.value != 1){
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-}
-if(CB13.value != 1){
+	}
+	if(CB13.value != 1){
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
     UnitNo13.value = null;
     InstructorName13.value =null;
-}
-if(CB14.value != 1){
+	}
+	if(CB14.value != 1){
     //Row14
     CourseNo14.value = null;
     ScheduleNo14.value = null;
     UnitNo14.value = null;
     InstructorName14.value =null;
-}
-if(CB15.value != 1){
+	}
+	if(CB15.value != 1){
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-}
+	}
 }
 if(stepRef.value === "ToInstructor" || stepRef.value === "ToChair" || stepRef.value === "ToARSC" || stepRef.value === "ToARSCReviewed"){
   if(Instructor1.value == "instructorone"){
@@ -4710,89 +4706,89 @@ if(stepRef.value === "ToInstructor" || stepRef.value === "ToChair" || stepRef.va
     Row2.visible = false;
     Row3.visible = false;
     Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -4811,89 +4807,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row3.visible = false;
     Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -4911,89 +4907,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -5011,89 +5007,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -5111,89 +5107,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
      //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -5211,89 +5207,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value =null;
     InstructorName15.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -5311,89 +5307,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -5411,89 +5407,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -5511,89 +5507,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -5611,89 +5607,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row11.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row11.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -5711,89 +5707,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row14.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row14.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value = null;
     InstructorName15.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -5811,89 +5807,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
     Row14.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
     UnitNo15.value =null;
     InstructorName15.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -5911,89 +5907,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row12.visible = false;
-Row15.visible = false;
-Row14.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row12.visible = false;
+	Row15.visible = false;
+	Row14.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row15
     CourseNo15.value = null;
     ScheduleNo15.value = null;
@@ -6011,89 +6007,89 @@ Row14.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row15.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row15.visible = false;
     //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -6111,89 +6107,89 @@ Row15.visible = false;
     Row1.visible = false;
     Row2.visible = false;
     Row3.visible = false;
-Row4.visible = false;
-Row5.visible = false;
-Row6.visible = false;
-Row7.visible = false;
-Row8.visible = false;
-Row9.visible = false;
-Row10.visible = false;
-Row11.visible = false;
-Row12.visible = false;
-Row13.visible = false;
-Row14.visible = false;
+	Row4.visible = false;
+	Row5.visible = false;
+	Row6.visible = false;
+	Row7.visible = false;
+	Row8.visible = false;
+	Row9.visible = false;
+	Row10.visible = false;
+	Row11.visible = false;
+	Row12.visible = false;
+	Row13.visible = false;
+	Row14.visible = false;
      //Row1
     CourseNo1.value = null;
     ScheduleNo1.value = null;
     UnitNo1.value = null;
     InstructorName1.value = null;
-
+	
     //Row2
     CourseNo2.value = null;
     ScheduleNo2.value = null;
     UnitNo2.value = null;
     InstructorName2.value = null;
-
+	
     //Row3
     CourseNo3.value = null;
     ScheduleNo3.value = null;
     UnitNo3.value = null;
     InstructorName3.value =null;
-
+	
     //Row4
     CourseNo4.value = null;
     ScheduleNo4.value = null;
     UnitNo4.value = null;
     InstructorName4.value =null;
-
+	
     //Row5
     CourseNo5.value = null;
     ScheduleNo5.value = null;
     UnitNo5.value = null;
     InstructorName5.value =null;
-
+	
     //Row6
     CourseNo6.value = null;
     ScheduleNo6.value = null;
     UnitNo6.value =null;
     InstructorName6.value =null;
-
+	
     //Row7
     CourseNo7.value = null;
     ScheduleNo7.value = null;
     UnitNo7.value = null;
     InstructorName7.value =null;
-
+	
     //Row8
     CourseNo8.value = null;
     ScheduleNo8.value = null;
     UnitNo8.value = null;
     InstructorName8.value =null;
-
+	
     //Row9
     CourseNo9.value = null;
     ScheduleNo9.value = null;
     UnitNo9.value = null;
     InstructorName9.value =null;
-
+	
     //Row10
     CourseNo10.value = null;
     ScheduleNo10.value = null;
     UnitNo10.value = null;
     InstructorName10.value =null;
-
+	
     //Row11
     CourseNo11.value = null;
     ScheduleNo11.value = null;
     UnitNo11.value = null;
     InstructorName11.value =null;
-
+	
     //Row12
     CourseNo12.value = null;
     ScheduleNo12.value = null;
     UnitNo12.value =null;
     InstructorName12.value =null;
-
+	
     //Row13
     CourseNo13.value = null;
     ScheduleNo13.value = null;
@@ -6205,8 +6201,8 @@ Row14.visible = false;
     ScheduleNo14.value = null;
     UnitNo14.value = null;
     InstructorName14.value =null;
-
-
+	
+	
   }
   
     
@@ -6236,18 +6232,18 @@ if(responselength == 1)
 for(tItems in resData.COURSES)
 {
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     //var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-//Row1
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	//Row1
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
@@ -6277,34 +6273,34 @@ if(responselength == 2)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
@@ -6334,51 +6330,51 @@ if(responselength == 3)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-ChairName1.value = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	ChairName1.value = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-ChairName2.value = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	ChairName2.value = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-ChairName3.value = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	ChairName3.value = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
@@ -6408,68 +6404,68 @@ if(responselength == 4)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
@@ -6499,85 +6495,85 @@ if(responselength == 5)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
@@ -6607,102 +6603,102 @@ if(responselength == 6)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
   }
   if(tItems == "5"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo6.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo6.value = courseNo;
     ScheduleNo6.value = schNo;
     UnitNo6.value = noOfUnits;
     InstructorName6.value = instName;
@@ -6732,119 +6728,119 @@ if(responselength == 7)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
   }
   if(tItems == "5"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo6.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo6.value = courseNo;
     ScheduleNo6.value = schNo;
     UnitNo6.value = noOfUnits;
     InstructorName6.value = instName;
   }
   if(tItems == "6"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo7.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo7.value = courseNo;
     ScheduleNo7.value = schNo;
     UnitNo7.value = noOfUnits;
     InstructorName7.value = instName;
@@ -6874,136 +6870,136 @@ if(responselength == 8)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
   }
   if(tItems == "5"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo6.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo6.value = courseNo;
     ScheduleNo6.value = schNo;
     UnitNo6.value = noOfUnits;
     InstructorName6.value = instName;
   }
   if(tItems == "6"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo7.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo7.value = courseNo;
     ScheduleNo7.value = schNo;
     UnitNo7.value = noOfUnits;
     InstructorName7.value = instName;
   }
   if(tItems == "7"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo8.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo8.value = courseNo;
     ScheduleNo8.value = schNo;
     UnitNo8.value = noOfUnits;
     InstructorName8.value = instName;
@@ -7033,153 +7029,153 @@ if(responselength == 9)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
   }
   if(tItems == "5"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo6.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo6.value = courseNo;
     ScheduleNo6.value = schNo;
     UnitNo6.value = noOfUnits;
     InstructorName6.value = instName;
   }
   if(tItems == "6"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo7.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo7.value = courseNo;
     ScheduleNo7.value = schNo;
     UnitNo7.value = noOfUnits;
     InstructorName7.value = instName;
   }
   if(tItems == "7"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo8.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo8.value = courseNo;
     ScheduleNo8.value = schNo;
     UnitNo8.value = noOfUnits;
     InstructorName8.value = instName;
   }
   if(tItems == "8"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo9.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo9.value = courseNo;
     ScheduleNo9.value = schNo;
     UnitNo9.value = noOfUnits;
     InstructorName9.value = instName;
@@ -7209,170 +7205,170 @@ if(responselength == 10)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
   }
   if(tItems == "5"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo6.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo6.value = courseNo;
     ScheduleNo6.value = schNo;
     UnitNo6.value = noOfUnits;
     InstructorName6.value = instName;
   }
   if(tItems == "6"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo7.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo7.value = courseNo;
     ScheduleNo7.value = schNo;
     UnitNo7.value = noOfUnits;
     InstructorName7.value = instName;
   }
   if(tItems == "7"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo8.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo8.value = courseNo;
     ScheduleNo8.value = schNo;
     UnitNo8.value = noOfUnits;
     InstructorName8.value = instName;
   }
   if(tItems == "8"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo9.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo9.value = courseNo;
     ScheduleNo9.value = schNo;
     UnitNo9.value = noOfUnits;
     InstructorName9.value = instName;
   }
   if(tItems == "9"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo10.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo10.value = courseNo;
     ScheduleNo10.value = schNo;
     UnitNo10.value = noOfUnits;
     InstructorName10.value = instName;
@@ -7403,187 +7399,187 @@ if(responselength == 11)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
   }
   if(tItems == "5"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo6.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo6.value = courseNo;
     ScheduleNo6.value = schNo;
     UnitNo6.value = noOfUnits;
     InstructorName6.value = instName;
   }
   if(tItems == "6"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo7.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo7.value = courseNo;
     ScheduleNo7.value = schNo;
     UnitNo7.value = noOfUnits;
     InstructorName7.value = instName;
   }
   if(tItems == "7"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo8.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo8.value = courseNo;
     ScheduleNo8.value = schNo;
     UnitNo8.value = noOfUnits;
     InstructorName8.value = instName;
   }
   if(tItems == "8"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo9.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo9.value = courseNo;
     ScheduleNo9.value = schNo;
     UnitNo9.value = noOfUnits;
     InstructorName9.value = instName;
   }
   if(tItems == "9"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo10.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo10.value = courseNo;
     ScheduleNo10.value = schNo;
     UnitNo10.value = noOfUnits;
     InstructorName10.value = instName;
   }
   if(tItems == "10"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo11.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo11.value = courseNo;
     ScheduleNo11.value = schNo;
     UnitNo11.value = noOfUnits;
     InstructorName11.value = instName;
@@ -7614,204 +7610,204 @@ if(responselength == 12)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
   }
   if(tItems == "5"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo6.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo6.value = courseNo;
     ScheduleNo6.value = schNo;
     UnitNo6.value = noOfUnits;
     InstructorName6.value = instName;
   }
   if(tItems == "6"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo7.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo7.value = courseNo;
     ScheduleNo7.value = schNo;
     UnitNo7.value = noOfUnits;
     InstructorName7.value = instName;
   }
   if(tItems == "7"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo8.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo8.value = courseNo;
     ScheduleNo8.value = schNo;
     UnitNo8.value = noOfUnits;
     InstructorName8.value = instName;
   }
   if(tItems == "8"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo9.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo9.value = courseNo;
     ScheduleNo9.value = schNo;
     UnitNo9.value = noOfUnits;
     InstructorName9.value = instName;
   }
   if(tItems == "9"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo10.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo10.value = courseNo;
     ScheduleNo10.value = schNo;
     UnitNo10.value = noOfUnits;
     InstructorName10.value = instName;
   }
   if(tItems == "10"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo11.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo11.value = courseNo;
     ScheduleNo11.value = schNo;
     UnitNo11.value = noOfUnits;
     InstructorName11.value = instName;
   }
   if(tItems == "11"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo12.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo12.value = courseNo;
     ScheduleNo12.value = schNo;
     UnitNo12.value = noOfUnits;
     InstructorName12.value = instName;
@@ -7841,221 +7837,221 @@ if(responselength == 13)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
   }
   if(tItems == "5"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo6.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo6.value = courseNo;
     ScheduleNo6.value = schNo;
     UnitNo6.value = noOfUnits;
     InstructorName6.value = instName;
   }
   if(tItems == "6"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo7.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo7.value = courseNo;
     ScheduleNo7.value = schNo;
     UnitNo7.value = noOfUnits;
     InstructorName7.value = instName;
   }
   if(tItems == "7"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo8.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo8.value = courseNo;
     ScheduleNo8.value = schNo;
     UnitNo8.value = noOfUnits;
     InstructorName8.value = instName;
   }
   if(tItems == "8"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo9.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo9.value = courseNo;
     ScheduleNo9.value = schNo;
     UnitNo9.value = noOfUnits;
     InstructorName9.value = instName;
   }
   if(tItems == "9"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo10.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo10.value = courseNo;
     ScheduleNo10.value = schNo;
     UnitNo10.value = noOfUnits;
     InstructorName10.value = instName;
   }
   if(tItems == "10"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo11.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo11.value = courseNo;
     ScheduleNo11.value = schNo;
     UnitNo11.value = noOfUnits;
     InstructorName11.value = instName;
   }
   if(tItems == "11"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo12.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo12.value = courseNo;
     ScheduleNo12.value = schNo;
     UnitNo12.value = noOfUnits;
     InstructorName12.value = instName;
   }
   if(tItems == "12"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo13.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo13.value = courseNo;
     ScheduleNo13.value = schNo;
     UnitNo13.value = noOfUnits;
     InstructorName13.value = instName;
@@ -8085,238 +8081,238 @@ if(responselength == 14)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
   }
   if(tItems == "5"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo6.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo6.value = courseNo;
     ScheduleNo6.value = schNo;
     UnitNo6.value = noOfUnits;
     InstructorName6.value = instName;
   }
   if(tItems == "6"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo7.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo7.value = courseNo;
     ScheduleNo7.value = schNo;
     UnitNo7.value = noOfUnits;
     InstructorName7.value = instName;
   }
   if(tItems == "7"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo8.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo8.value = courseNo;
     ScheduleNo8.value = schNo;
     UnitNo8.value = noOfUnits;
     InstructorName8.value = instName;
   }
   if(tItems == "8"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo9.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo9.value = courseNo;
     ScheduleNo9.value = schNo;
     UnitNo9.value = noOfUnits;
     InstructorName9.value = instName;
   }
   if(tItems == "9"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo10.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo10.value = courseNo;
     ScheduleNo10.value = schNo;
     UnitNo10.value = noOfUnits;
     InstructorName10.value = instName;
   }
   if(tItems == "10"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo11.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo11.value = courseNo;
     ScheduleNo11.value = schNo;
     UnitNo11.value = noOfUnits;
     InstructorName11.value = instName;
   }
   if(tItems == "11"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo12.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo12.value = courseNo;
     ScheduleNo12.value = schNo;
     UnitNo12.value = noOfUnits;
     InstructorName12.value = instName;
   }
   if(tItems == "12"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo13.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo13.value = courseNo;
     ScheduleNo13.value = schNo;
     UnitNo13.value = noOfUnits;
     InstructorName13.value = instName;
   }
   if(tItems == "13"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo14.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo14.value = courseNo;
     ScheduleNo14.value = schNo;
     UnitNo14.value = noOfUnits;
     InstructorName14.value = instName;
@@ -8346,255 +8342,255 @@ if(responselength == 15)
 {
   if(tItems == "0"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row1.CourseNo1.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row1.CourseNo1.value = courseNo;
     Row1.ScheduleNo1.value = schNo;
     Row1.UnitNo1.value = noOfUnits;
     Row1.InstructorName1.value = instName;
     }
   if(tItems == "1"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-Row2.CourseNo2.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	Row2.CourseNo2.value = courseNo;
     Row2.ScheduleNo2.value = schNo;
     Row2.UnitNo2.value = noOfUnits;
     InstructorName2.value = instName;
   }
   if(tItems == "2"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo3.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo3.value = courseNo;
     ScheduleNo3.value = schNo;
     UnitNo3.value = noOfUnits;
     InstructorName3.value = instName;
   }
   if(tItems == "3"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo4.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo4.value = courseNo;
     ScheduleNo4.value = schNo;
     UnitNo4.value = noOfUnits;
     InstructorName4.value = instName;
   }
   if(tItems == "4"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo5.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo5.value = courseNo;
     ScheduleNo5.value = schNo;
     UnitNo5.value = noOfUnits;
     InstructorName5.value = instName;
   }
   if(tItems == "5"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo6.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo6.value = courseNo;
     ScheduleNo6.value = schNo;
     UnitNo6.value = noOfUnits;
     InstructorName6.value = instName;
   }
   if(tItems == "6"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo7.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo7.value = courseNo;
     ScheduleNo7.value = schNo;
     UnitNo7.value = noOfUnits;
     InstructorName7.value = instName;
   }
   if(tItems == "7"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo8.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo8.value = courseNo;
     ScheduleNo8.value = schNo;
     UnitNo8.value = noOfUnits;
     InstructorName8.value = instName;
   }
   if(tItems == "8"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo9.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo9.value = courseNo;
     ScheduleNo9.value = schNo;
     UnitNo9.value = noOfUnits;
     InstructorName9.value = instName;
   }
   if(tItems == "9"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo10.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo10.value = courseNo;
     ScheduleNo10.value = schNo;
     UnitNo10.value = noOfUnits;
     InstructorName10.value = instName;
   }
   if(tItems == "10"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo11.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo11.value = courseNo;
     ScheduleNo11.value = schNo;
     UnitNo11.value = noOfUnits;
     InstructorName11.value = instName;
   }
   if(tItems == "11"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo12.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo12.value = courseNo;
     ScheduleNo12.value = schNo;
     UnitNo12.value = noOfUnits;
     InstructorName12.value = instName;
   }
   if(tItems == "12"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo13.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo13.value = courseNo;
     ScheduleNo13.value = schNo;
     UnitNo13.value = noOfUnits;
     InstructorName13.value = instName;
   }
   if(tItems == "13"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo14.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo14.value = courseNo;
     ScheduleNo14.value = schNo;
     UnitNo14.value = noOfUnits;
     InstructorName14.value = instName;
   }
    if(tItems == "14"){
     var schNo = resData.COURSES[tItems].CLASS_NBR;
-var courseNo = resData.COURSES[tItems].CRSE_NAME;
-var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
-var instName = resData.COURSES[tItems].INSTR_NAME;
+	var courseNo = resData.COURSES[tItems].CRSE_NAME;
+	var noOfUnits = resData.COURSES[tItems].UNT_TAKEN;
+	var instName = resData.COURSES[tItems].INSTR_NAME;
     // var instCwId = resData.COURSES[tItems].INSTR_CWID;
-//var instUserId = resData.COURSES[tItems].INSTR_USERID;
-//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
-//var chairName = resData.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
-CourseNo15.value = courseNo;
+	//var instUserId = resData.COURSES[tItems].INSTR_USERID;
+	//var instEmail = resData.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = resData.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = resData.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = resData.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = resData.COURSES[tItems].CHAIR_EMAIL;
+	CourseNo15.value = courseNo;
     ScheduleNo15.value = schNo;
     UnitNo15.value = noOfUnits;
     InstructorName15.value = instName;
@@ -8609,7 +8605,7 @@ if(stepRef.value === null){
   supportingDocuments.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_guideRootPanel_init2
@@ -8623,7 +8619,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   document.getElementById('').style.display = "none";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_guideRootPanel_init3
@@ -8638,7 +8634,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   document.getElementById("extAlert").style.display = "none";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_guideRootPanel_init4
@@ -8652,7 +8648,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.enabled = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_withdrawalInstructionButton_click0
@@ -8662,7 +8658,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_withdrawalInstructionButton_click0 = function (scope) {
     with(this) {
         with(scope) {
-            
+            	
 
 //nonMedInstructionsPanel.visible = false;
 //NonMedicalWithdrawal.visible = true; 
@@ -8688,9 +8684,6 @@ mainSubmit.visible = true;
 if(stepRef.value === null){
  // Get the modal
 var modal = document.getElementById("myModal");
-if (modal && modal.parentNode !== document.body) {
-  document.body.appendChild(modal);
-}
 // Get the button that opens the modal
 // Get the <span> element that closes the modal
 var span = document.getElementsByClassName("close")[0];
@@ -8761,12 +8754,12 @@ var button = document.getElementsByClassName("rb1");
 };*/
 }
     this.visible = false;
- withdrawalInstructions.visible = false;
-  studentAgreement.visible = false;
+ 	withdrawalInstructions.visible = false;
+  	studentAgreement.visible = false;
 }
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_typeOfForm_init0
@@ -8776,7 +8769,9 @@ var button = document.getElementsByClassName("rb1");
 student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_typeOfForm_init0 = function (scope) {
     with(this) {
         with(scope) {
-            if(stepRef.value === null){
+             Email.value = "chaitanya.sai@thoughtfocus.com";
+
+if(stepRef.value === null){
  
   
 
@@ -8800,26 +8795,24 @@ loadingText.visible = true;
 var userId = userValue;
 //var userId = userValue;
 var typeOfWithdrawal = typeOfForm.value;
-var term = "2271";
-userId = "ChrissyStamps";
-workflow_initiator.value = userValue;
+//var term = "2245";
+  var term = "2255";
+  userId= "siddman2002";
+//userId = "steven.gellman"; 
+//userId = "nkaroglu";
+workflow_initiator.value = userId;
 $.ajax({
 
-    /*type: 'GET',
-
-    url: "/bin/getCourseInfoSummerWinterSession",
-
-
-
-    data: {
-        userId: userId,
-        term: term,
-        typeOfWithdrawal : typeOfWithdrawal
-    },*/
-    url: window.location.origin + "/bin/fullertonProxy",
     type: 'GET',
+
+    //url: "/bin/getCourseInfoSummerWinterSession",
+   //url: "/bin/getCourseInfoSpringFallSession",
+   //
+   url: "/bin/getCourseInfoSummerWinterSessionUpdatedTest",
+
+
+
     data: {
-        path: "getCourseInfoSummerWinterSession",
         userId: userId,
         term: term,
         typeOfWithdrawal : typeOfWithdrawal
@@ -8832,7 +8825,8 @@ $.ajax({
     ProgramPlan.value = myresponse.PROGRAM_PLAN;
     LastName.value = myresponse.LNAME;
     FirstName.value = myresponse.FNAME;
-    Email.value = myresponse.STUDENT_EMAIL;
+  //  Email.value = myresponse.STUDENT_EMAIL;
+       Email.value = "chaitanya.sai@thoughtfocus.com";
       caseId.value = myresponse.CASEID;
       StudentID.value = myresponse.CWID;
       Major.value = myresponse.MAJOR_DESCR;
@@ -8872,31 +8866,33 @@ if(responselength == 1)
 for(tItems in myresponse.COURSES)
 {
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   InstructorEmail1.value=Email.value;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+   ChairEmailID1.value=Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-//Row1
-    }
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//Row1
+	    }
       
 }
 //For length 2
 if(responselength == 2)
   {
-  
+	  
     Row1.visible = true;
     Row2.visible = true;
     Row3.visible = false;
@@ -8916,47 +8912,51 @@ if(responselength == 2)
   for(tItems in myresponse.COURSES)
 {
   if(tItems == "0"){
-
+	
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail1.value= Email.value;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID1.value= Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail2.value=Email.value;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID2.value=Email.value;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
      }
@@ -8983,66 +8983,72 @@ if(responselength == 3)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail1.value=Email.valueL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+       ChairEmailID1.value=Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail2.value=Email.value;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID2.value=Email.value;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail3.value=Email.value;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+  //  ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+       ChairEmailID3.value=Email.value;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -9069,93 +9075,101 @@ if(responselength == 4)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail1.value=Email.value;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID1.value=Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail2.value=Email.value;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+  //  ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID2.value=Email.value;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-//Row2.CourseNo2.value = courseNo;
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//Row2.CourseNo2.value = courseNo;
     //Row2.ScheduleNo2.value = schNo;
     //Row2.UnitNo2.value = noOfUnits;
     //InstructorName2.value = instName;
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail3.value=Email.value;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID3.value=Email.value;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-//CourseNo3.value = courseNo;
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//CourseNo3.value = courseNo;
     //ScheduleNo3.value = schNo;
     //UnitNo3.value = noOfUnits;
     //InstructorName3.value = instName;
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail4.value=Email.value;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID4.value=Email.value;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-  }
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	  }
 }
 }
 //For length 5
@@ -9181,120 +9195,130 @@ if(responselength == 5)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail1.value=Email.value;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID1.value=Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName1:"+ChairName1.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail2.value=Email.value;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID2.value=Email.value;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName2:"+ChairName2.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+      InstructorEmail3.value=Email.value;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID3.value=Email.value;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName3:"+ChairName3.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail4.value=Email.value;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+   // ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID4.value=Email.value;
     ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairNam4:"+ChairName4.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail5.value=Email.value;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID5.value=Email.value;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //alert("ChairName5:"+ChairName5.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
   //For length 6
 if(responselength == 6)
   {
-//alert("Pushpa 6");
+	//alert("Pushpa 6");
     Row1.visible = true;
     Row2.visible = true;
     Row3.visible = true;
@@ -9315,129 +9339,141 @@ if(responselength == 6)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail1.value=Email.value;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+    ChairEmailID1.value=Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+    //InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail2.value=Email.value;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID2.value=Email.value;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail3.value=Email.value;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+  //  ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID3.value=Email.value;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+  //  InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail4.value=Email.value;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+  //  ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID4.value=Email.value;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail5.value=Email.value;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+  //  ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID5.value=Email.value;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail6.value=Email.value;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID6.value=Email.value;
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -9464,115 +9500,129 @@ if(responselength == 7)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
-    
+   // InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
+    //  InstructorEmail1.value = Email.value;
     InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail1.value=Email.value;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+  //  ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID1.value=Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+      InstructorEmail2.value=Email.value;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID2.value=Email.value;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail3.value=Email.value;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+  //  ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID3.value=Email.value;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail4.value=Email.value;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+  //  ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID4.value=Email.value;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail5.value=Email.value;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID5.value=Email.value;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail6.value=Email.value;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+    //ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID6.value=Email.value;
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail7.value=Email.value;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID7.value=Email.value;
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -9599,130 +9649,145 @@ if(responselength == 8)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
     InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail1.value=Email.value;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+  //  ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+    ChairEmailID1.value=Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    //InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail2.value=Email.value;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID2.value=Email.value;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    //InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail3.value=Email.value;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+    //ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID3.value=Email.value;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail4.value=Email.value;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID4.value=Email.value;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    //InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail6.value=Email.value;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+    ChairEmailID6.value=Email.value;
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail7.value=Email.value;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID7.value=Email.value;
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail8.value=Email.value;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+    ChairEmailID8.value=Email.value;
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -9749,143 +9814,161 @@ if(responselength == 9)
 {
    if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
+  //  InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
     InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    //InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+      InstructorEmail1.value=Email.value;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID1.value=Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail2.value=Email.value;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID2.value=Email.value;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail3.value=Email.value;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID3.value=Email.value;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail4.value=Email.value;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+    //ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID4.value=Email.value;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail5.value=Email.value;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+  //  ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID5.value=Email.value;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
-    InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+   InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail6.value=Email.value;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+  //  ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID6.value=Email.value;
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
-    InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+   // InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail7.value=Email.valueL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+  //  ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID7.value=Email.value;
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail8.value=Email.value;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID8.value=Email.value;
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail9.value=Email.value;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+  //  ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID9.value=Email.value;
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -9912,157 +9995,177 @@ if(responselength == 10)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
     InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail1.value=Email.value;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID1.value=Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail2.value=Email.value;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID2.value=Email.value;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail3.value=Email.value;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID3.value=Email.value;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail4.value=Email.value;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID4.value=Email.value;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    //InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail5.value=Email.value;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+    //ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID5.value=Email.value;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail6.value=Email.value;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+    ChairEmailID6.value=Email.value;
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail7.value=Email.value;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID7.value=Email.value;
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail8.value=Email.value;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID8.value=Email.value;
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail9.value=Email.value;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID9.value=Email.value;
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    //InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail10.value=Email.value;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+    //ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID10.value=Email.value;
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -10090,171 +10193,177 @@ if(responselength == 11)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
+    //InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
     InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail1.value=Email.value;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+    ChairEmailID1.value=Email.value;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+    InstructorEmail2.value=myresponse.COURSES[tItems].Email.value;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID2.value=myresponse.COURSES[tItems].Email.value;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   // InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail3.value=Email.value;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+   // ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID3.value=Email.value;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -10282,9 +10391,9 @@ if(responselength == 12)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -10292,175 +10401,175 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -10487,9 +10596,9 @@ if(responselength == 13)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -10497,187 +10606,187 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -10704,9 +10813,9 @@ if(responselength == 14)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -10714,203 +10823,203 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "13"){
     Row14.ScheduleNo14.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID14.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail14.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID14.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID14.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -10937,9 +11046,9 @@ if(responselength == 15)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -10947,217 +11056,217 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "13"){
     Row14.ScheduleNo14.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID14.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail14.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID14.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID14.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
    if(tItems == "14"){
     Row15.ScheduleNo15.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row15.CourseNo15.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row15.UnitNo15.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row15.InstructorName15.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row15.CourseNo15.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row15.UnitNo15.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row15.InstructorName15.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID15.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail15.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID15.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID15.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber15.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber15.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -11219,7 +11328,7 @@ alert("error block="+error);
 
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_typeOfForm_valueCommit0
@@ -11408,28 +11517,22 @@ if(stepRef.value === null){
 DataUnavailableText.visible = false;
 loadingText.visible = true;
 workflow_initiator.value = userValue;
-var userId = userValue;
+  userId= "siddman2002";
+//var userId = userValue;
 //var userId = "steven.gellman";
 var typeOfWithdrawal = typeOfForm.value;
-var term = "2271";
-userId = "ChrissyStamps";
+var term = "2255";
+//userId = "josephfarnam";
+//userId = "nkaroglu";
 $.ajax({
 
-    /*type: 'GET',
-
-    url: "/bin/getCourseInfoSummerWinterSession",
-
-
-
-    data: {
-        userId: userId,
-        term: term,
-        typeOfWithdrawal : typeOfWithdrawal
-    },*/
-    url: window.location.origin + "/bin/fullertonProxy",
     type: 'GET',
+    
+   // url: "/bin/getCourseInfoSummerWinterSession",
+    url: "/bin/getCourseInfoSummerWinterSessionUpdatedTest",
+
+
     data: {
-        path: "getCourseInfoSummerWinterSession",
         userId: userId,
         term: term,
         typeOfWithdrawal : typeOfWithdrawal
@@ -11442,7 +11545,8 @@ $.ajax({
     ProgramPlan.value = myresponse.PROGRAM_PLAN;
     LastName.value = myresponse.LNAME;
     FirstName.value = myresponse.FNAME;
-    Email.value = myresponse.STUDENT_EMAIL;
+   // Email.value = myresponse.STUDENT_EMAIL;
+       Email.value = "chaitanya.sai@thoughtfocus.com";
       caseId.value = myresponse.CASEID;
       StudentID.value = myresponse.CWID;
       Major.value = myresponse.MAJOR_DESCR;
@@ -11481,31 +11585,33 @@ if(responselength == 1)
 for(tItems in myresponse.COURSES)
 {
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+   InstructorEmail1.value="chaitanya.sai@thoughtfocus.com";
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+   ChairEmailID1.value="chaitanya.sai@thoughtfocus.com";
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-//Row1
-    }
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//Row1
+	    }
       
 }
 //For length 2
 if(responselength == 2)
   {
-  
+	  
     Row1.visible = true;
     Row2.visible = true;
     Row3.visible = false;
@@ -11525,47 +11631,51 @@ if(responselength == 2)
   for(tItems in myresponse.COURSES)
 {
   if(tItems == "0"){
-
+	
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail1.value="shreyas.manjunatha@thoughtfocus.com";
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID1.value="shreyas.manjunatha@thoughtfocus.com";
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail2.value="shreyas.manjunatha@thoughtfocus.com";
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+      ChairEmailID2.value="shreyas.manjunatha@thoughtfocus.com";
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
      }
@@ -11592,66 +11702,68 @@ if(responselength == 3)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
-    InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+   // InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
+     InstructorEmail1.value="shreyas.manjunatha@thoughtfocus.com";
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
-    ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+   // ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
+     ChairEmailID1.value="shreyas.manjunatha@thoughtfocus.com";
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -11678,93 +11790,93 @@ if(responselength == 4)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-//Row2.CourseNo2.value = courseNo;
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//Row2.CourseNo2.value = courseNo;
     //Row2.ScheduleNo2.value = schNo;
     //Row2.UnitNo2.value = noOfUnits;
     //InstructorName2.value = instName;
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-//CourseNo3.value = courseNo;
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//CourseNo3.value = courseNo;
     //ScheduleNo3.value = schNo;
     //UnitNo3.value = noOfUnits;
     //InstructorName3.value = instName;
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-  }
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	  }
 }
 }
 //For length 5
@@ -11790,120 +11902,120 @@ if(responselength == 5)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName1:"+ChairName1.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName2:"+ChairName2.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName3:"+ChairName3.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
     ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairNam4:"+ChairName4.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //alert("ChairName5:"+ChairName5.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
   //For length 6
 if(responselength == 6)
   {
-//alert("Pushpa 6");
+	//alert("Pushpa 6");
     Row1.visible = true;
     Row2.visible = true;
     Row3.visible = true;
@@ -11924,129 +12036,129 @@ if(responselength == 6)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -12073,9 +12185,9 @@ if(responselength == 7)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -12083,105 +12195,105 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -12208,9 +12320,9 @@ if(responselength == 8)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -12218,120 +12330,120 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -12358,9 +12470,9 @@ if(responselength == 9)
 {
    if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -12368,133 +12480,133 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -12521,9 +12633,9 @@ if(responselength == 10)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -12531,147 +12643,147 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -12699,9 +12811,9 @@ if(responselength == 11)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -12709,161 +12821,161 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -12891,9 +13003,9 @@ if(responselength == 12)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -12901,175 +13013,175 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -13096,9 +13208,9 @@ if(responselength == 13)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -13106,187 +13218,187 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -13313,9 +13425,9 @@ if(responselength == 14)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -13323,203 +13435,203 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "13"){
     Row14.ScheduleNo14.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID14.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail14.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID14.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID14.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -13546,9 +13658,9 @@ if(responselength == 15)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -13556,217 +13668,217 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "13"){
     Row14.ScheduleNo14.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID14.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail14.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID14.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID14.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
    if(tItems == "14"){
     Row15.ScheduleNo15.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row15.CourseNo15.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row15.UnitNo15.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row15.InstructorName15.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row15.CourseNo15.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row15.UnitNo15.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row15.InstructorName15.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID15.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail15.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID15.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID15.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber15.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber15.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -13828,7 +13940,7 @@ alert("error block="+error);
 
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_typeOfForm_valueCommit1
@@ -13901,7 +14013,7 @@ else{
   }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_typeOfForm_valueCommit2
@@ -13918,7 +14030,7 @@ else{
   mandatedReport.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_typeOfForm_valueCommit3
@@ -13930,7 +14042,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             if(stepRef.value === null){
 
-if(typeOfForm.value == "2"){     
+if(typeOfForm.value == "2"){     	
     supDocGuide2.visible = false;
     supDocGuide1.visible = true;
       supportDoc3.visible = false;
@@ -13956,7 +14068,7 @@ if(typeOfForm.value == "2"){
 
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_textdraw_15784959911579170730266_init0
@@ -13970,7 +14082,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 this.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_textdraw_13322827001573858742686_init0
@@ -13982,7 +14094,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_headerTextNonMedical_init0
@@ -14003,7 +14115,7 @@ else
 
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_headerTextMedical_init0
@@ -14024,7 +14136,7 @@ else
 
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_studentHeaderTextMed_init0
@@ -14049,7 +14161,7 @@ else
   this.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_studentHeaderTextNonMed_init0
@@ -14074,7 +14186,7 @@ else
   this.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_instructorHeaderText_init0
@@ -14090,7 +14202,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     this.visible = false;
   }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_chairHeaderText_init0
@@ -14106,7 +14218,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_textdraw_3521054171565338240535_init0
@@ -14123,7 +14235,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 }
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_helpLinkFaculty_init0
@@ -14141,7 +14253,7 @@ else{
 }
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_helpLinkChair_init0
@@ -14158,7 +14270,7 @@ else{
   this.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_NonMedicalWithdrawal_init0
@@ -14177,7 +14289,7 @@ else
 }
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_loadingText_init0
@@ -14194,7 +14306,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 }
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_loadingText_init1
@@ -14206,7 +14318,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_DataUnavailableText_init0
@@ -14220,7 +14332,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 this.visible = false;
 //}
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_noRecordMsgMed_init0
@@ -14232,7 +14344,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_noRecordMsgNonMed_init0
@@ -14244,7 +14356,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_LastName_init0
@@ -14256,7 +14368,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_FirstName_init0
@@ -14268,7 +14380,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_MiddleName_init0
@@ -14280,7 +14392,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentID_init0
@@ -14292,7 +14404,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled=false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentID_valueCommit0
@@ -14477,22 +14589,13 @@ var sysDate = sysDateTest.value;
 
   $.ajax({
 
-    /*type: 'GET',
+    type: 'GET',
 
     url: "/bin/getCourseInfoSummerWinterCwidChange",
 
 
 
     data: {
-        cwid: cwidVal,
-        term: term,
-        typeOfWithdrawal:typeOfWithdrawal,
-      sysDate : sysDate
-    },*/
-    url: window.location.origin + "/bin/fullertonProxy",
-    type: 'GET',
-    data: {
-        path: "getCourseInfoSummerWinterCwidChange",
         cwid: cwidVal,
         term: term,
         typeOfWithdrawal:typeOfWithdrawal,
@@ -14521,7 +14624,7 @@ var sysDate = sysDateTest.value;
       //TermCode.value = myresponse.TERM_CODE;
         DataUnavailableText.visible = false; 
         noRecordMsgNonMed.visible = false;
-   noRecordMsgMed.visible = false;
+  		 noRecordMsgMed.visible = false;
       
       table1.visible = true;
      // mainSubmit.visible = true;
@@ -14550,31 +14653,31 @@ if(responselength == 1)
 for(tItems in myresponse.COURSES)
 {
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-//Row1
-    }
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//Row1
+	    }
       
 }
 //For length 2
 if(responselength == 2)
   {
-  
+	  
     Row1.visible = true;
     Row2.visible = true;
     Row3.visible = false;
@@ -14594,47 +14697,47 @@ if(responselength == 2)
   for(tItems in myresponse.COURSES)
 {
   if(tItems == "0"){
-
+	
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
      }
@@ -14661,66 +14764,66 @@ if(responselength == 3)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -14747,88 +14850,88 @@ if(responselength == 4)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
-  }
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
+	  }
 }
 }
 //For length 5
@@ -14854,120 +14957,120 @@ if(responselength == 5)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName1:"+ChairName1.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName2:"+ChairName2.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairName3:"+ChairName3.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
     ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
    // alert("ChairNam4:"+ChairName4.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
     //alert("ChairName5:"+ChairName5.value);
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
   //For length 6
 if(responselength == 6)
   {
-//alert("Pushpa 6");
+	//alert("Pushpa 6");
     Row1.visible = true;
     Row2.visible = true;
     Row3.visible = true;
@@ -14988,129 +15091,129 @@ if(responselength == 6)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID1.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
-
-InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	
+	InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
     // var instCwId = myresponse.COURSES[tItems].INSTR_CWID;
-//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
-//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	//var instUserId = myresponse.COURSES[tItems].INSTR_USERID;
+	//var instEmail = myresponse.COURSES[tItems].INSTR_EMAIL;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -15137,9 +15240,9 @@ if(responselength == 7)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -15147,105 +15250,105 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -15272,9 +15375,9 @@ if(responselength == 8)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -15282,120 +15385,120 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -15422,9 +15525,9 @@ if(responselength == 9)
 {
    if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -15432,134 +15535,134 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName9.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName9.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -15586,9 +15689,9 @@ if(responselength == 10)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -15596,149 +15699,149 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName9.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName9.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName10.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName10.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -15766,9 +15869,9 @@ if(responselength == 11)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -15776,164 +15879,164 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName9.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName9.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName10.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName10.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName11.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName11.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -15961,9 +16064,9 @@ if(responselength == 12)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -15971,179 +16074,179 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName9.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName9.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName10.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName10.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName11.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName11.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName12.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName12.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -16170,9 +16273,9 @@ if(responselength == 13)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -16180,189 +16283,189 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -16389,9 +16492,9 @@ if(responselength == 14)
 {
  if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -16399,203 +16502,203 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "13"){
     Row14.ScheduleNo14.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID14.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail14.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID14.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID14.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
 }
@@ -16622,9 +16725,9 @@ if(responselength == 15)
 {
   if(tItems == "0"){
     Row1.ScheduleNo1.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row1.CourseNo1.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row1.UnitNo1.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
    InstructorUserID1.value= myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail1.value =  myresponse.COURSES[tItems].INSTR_EMAIL;
     
@@ -16632,217 +16735,217 @@ Row1.InstructorName1.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorEmail1.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID1.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID1.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName1.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber1.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairName = myresponse.COURSES[tItems].CHAIR_NAME;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
     }
   if(tItems == "1"){
     Row2.ScheduleNo2.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row2.CourseNo2.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row2.UnitNo2.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row2.InstructorName2.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID2.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail2.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID2.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID2.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	ChairName2.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber2.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
 
   }
   if(tItems == "2"){
     Row3.ScheduleNo3.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row3.CourseNo3.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row3.UnitNo3.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row3.InstructorName3.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID3.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail3.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID3.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID3.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName3.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber3.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "3"){
     Row4.ScheduleNo4.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row4.CourseNo4.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row4.UnitNo4.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row4.InstructorName4.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID4.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail4.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID4.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID4.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName4.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber4.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "4"){
     Row5.ScheduleNo5.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row5.CourseNo5.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row5.UnitNo5.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row5.InstructorName5.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID5.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail5.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID5.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID5.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName5.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber5.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairCwId = myresponse.COURSES[tItems].CHAIR_CWID;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "5"){
     Row6.ScheduleNo6.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row6.CourseNo6.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row6.UnitNo6.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row6.InstructorName6.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID6.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail6.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID6.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID6.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName6.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber6.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "6"){
     Row7.ScheduleNo7.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row7.CourseNo7.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row7.UnitNo7.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row7.InstructorName7.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID7.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail7.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID7.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID7.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName7.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber7.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "7"){
     Row8.ScheduleNo8.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row8.CourseNo8.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row8.UnitNo8.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row8.InstructorName8.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID8.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail8.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID8.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID8.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
-sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	ChairName8.value = myresponse.COURSES[tItems].CHAIR_NAME;
+	sectionNumber8.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "8"){
     Row9.ScheduleNo9.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row9.CourseNo9.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row9.UnitNo9.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row9.InstructorName9.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID9.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail9.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID9.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID9.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber9.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "9"){
     Row10.ScheduleNo10.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row10.CourseNo10.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row10.UnitNo10.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row10.InstructorName10.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID10.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail10.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID10.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID10.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber10.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "10"){
     Row11.ScheduleNo11.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row11.CourseNo11.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row11.UnitNo11.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row11.InstructorName11.value = myresponse.COURSES[tItems].INSTR_NAME;
      InstructorUserID11.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail11.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID11.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID11.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber11.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "11"){
     Row12.ScheduleNo12.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row12.CourseNo12.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row12.UnitNo12.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row12.InstructorName12.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID12.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail12.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID12.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID12.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber12.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "12"){
     Row13.ScheduleNo13.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row13.CourseNo13.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row13.UnitNo13.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row13.InstructorName13.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID13.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail13.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID13.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID13.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber13.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
   if(tItems == "13"){
     Row14.ScheduleNo14.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row14.CourseNo14.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row14.UnitNo14.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row14.InstructorName14.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID14.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail14.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID14.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID14.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber14.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
    if(tItems == "14"){
     Row15.ScheduleNo15.value = myresponse.COURSES[tItems].CLASS_NBR;
-Row15.CourseNo15.value = myresponse.COURSES[tItems].CRSE_NAME;
-Row15.UnitNo15.value = myresponse.COURSES[tItems].UNT_TAKEN;
-Row15.InstructorName15.value = myresponse.COURSES[tItems].INSTR_NAME;
+	Row15.CourseNo15.value = myresponse.COURSES[tItems].CRSE_NAME;
+	Row15.UnitNo15.value = myresponse.COURSES[tItems].UNT_TAKEN;
+	Row15.InstructorName15.value = myresponse.COURSES[tItems].INSTR_NAME;
     InstructorUserID15.value=myresponse.COURSES[tItems].INSTR_USERID;
     InstructorEmail15.value=myresponse.COURSES[tItems].INSTR_EMAIL;
     ChairUserID15.value=myresponse.COURSES[tItems].CHAIR_USERID;
     ChairEmailID15.value=myresponse.COURSES[tItems].CHAIR_EMAIL;
-sectionNumber15.value = myresponse.COURSES[tItems].CLASS_SECTION;
-//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
-//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
-
+	sectionNumber15.value = myresponse.COURSES[tItems].CLASS_SECTION;
+	//var chairUserId = myresponse.COURSES[tItems].CHAIR_USERID;
+	//var chairEmail = myresponse.COURSES[tItems].CHAIR_EMAIL;
+	
   }
 }
    
@@ -16886,7 +16989,7 @@ error: function(error){
 }
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_Major_init0
@@ -16898,7 +17001,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_DegreeObjective_init0
@@ -16910,7 +17013,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_ProgramPlan_init0
@@ -16922,7 +17025,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_AcademicPlan_init0
@@ -16934,7 +17037,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_ContactFinalThreeWk_init0
@@ -16953,7 +17056,7 @@ else{
 }*/
 this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_EIP_Flag_init0
@@ -16965,7 +17068,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_International_Students_init0
@@ -16977,7 +17080,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_SubjectLineARSC_init0
@@ -16989,7 +17092,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_classNumberList_init0
@@ -17001,7 +17104,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CourseNumberList_init0
@@ -17013,7 +17116,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_stepRef_init0
@@ -17025,7 +17128,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_SubjectLine_init0
@@ -17037,7 +17140,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_SubjectLineMedical_init0
@@ -17049,7 +17152,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_logUser_init0
@@ -17080,7 +17183,7 @@ alert("error block="+error);
 });
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_logUser_init1
@@ -17092,7 +17195,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_AllCourseWithdrawStatus_init0
@@ -17104,7 +17207,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_TermCode_init0
@@ -17116,7 +17219,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled=false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_TermDesc_init0
@@ -17128,7 +17231,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled=false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_textdraw1557993532501_copy_1_init0
@@ -17144,7 +17247,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_AllCoursWithdrawRB_init0
@@ -17156,7 +17259,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_AllCoursWithdrawRB_valueCommit0
@@ -17211,7 +17314,7 @@ if(this.value == "1")
   }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CourseInfoTablePanle_init0
@@ -17227,73 +17330,73 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     ScheduleNo1.enabled = false;
     UnitNo1.enabled = false;
     InstructorName1.enabled = false;
-
+	
     //Row2
     CourseNo2.enabled = false;
     ScheduleNo2.enabled = false;
     UnitNo2.enabled = false;
     InstructorName2.enabled = false;
-
+	
     //Row3
     CourseNo3.enabled = false;
     ScheduleNo3.enabled = false;
     UnitNo3.enabled = false;
     InstructorName3.enabled = false;
-
+	
     //Row4
     CourseNo4.enabled = false;
     ScheduleNo4.enabled = false;
     UnitNo4.enabled = false;
     InstructorName4.enabled = false;
-
+	
     //Row5
     CourseNo5.enabled = false;
     ScheduleNo5.enabled = false;
     UnitNo5.enabled = false;
     InstructorName5.enabled = false;
-
+	
     //Row6
     CourseNo6.enabled = false;
     ScheduleNo6.enabled = false;
     UnitNo6.enabled = false;
     InstructorName6.enabled = false;
-
+	
     //Row7
     CourseNo7.enabled = false;
     ScheduleNo7.enabled = false;
     UnitNo7.enabled = false;
     InstructorName7.enabled = false;
-
+	
     //Row8
     CourseNo8.enabled = false;
     ScheduleNo8.enabled = false;
     UnitNo8.enabled = false;
     InstructorName8.enabled = false;
-
+	
     //Row9
     CourseNo9.enabled = false;
     ScheduleNo9.enabled = false;
     UnitNo9.enabled = false;
     InstructorName9.enabled = false;
-
+	
     //Row10
     CourseNo10.enabled = false;
     ScheduleNo10.enabled = false;
     UnitNo10.enabled = false;
     InstructorName10.enabled = false;
-
+	
     //Row11
     CourseNo11.enabled = false;
     ScheduleNo11.enabled = false;
     UnitNo11.enabled = false;
     InstructorName11.enabled = false;
-
+	
     //Row12
     CourseNo12.enabled = false;
     ScheduleNo12.enabled = false;
     UnitNo12.enabled = false;
     InstructorName12.enabled = false;
-
+	
     //Row13
     CourseNo13.enabled = false;
     ScheduleNo13.enabled = false;
@@ -17313,7 +17416,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     InstructorName15.enabled = false;
  //  }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_selectAll_valueCommit0
@@ -17396,7 +17499,7 @@ else
 
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB1_valueCommit0
@@ -17470,7 +17573,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB2_valueCommit0
@@ -17544,7 +17647,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB3_valueCommit0
@@ -17618,7 +17721,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB4_valueCommit0
@@ -17692,7 +17795,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB5_valueCommit0
@@ -17766,7 +17869,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB6_valueCommit0
@@ -17840,7 +17943,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB7_valueCommit0
@@ -17914,7 +18017,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB8_valueCommit0
@@ -17988,7 +18091,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB9_valueCommit0
@@ -18062,7 +18165,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB10_valueCommit0
@@ -18136,7 +18239,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB11_valueCommit0
@@ -18210,7 +18313,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB12_valueCommit0
@@ -18284,7 +18387,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB13_valueCommit0
@@ -18358,7 +18461,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB14_valueCommit0
@@ -18432,7 +18535,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_CB15_valueCommit0
@@ -18506,7 +18609,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
     }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_HiddenSectionPanel_init0
@@ -18518,7 +18621,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             HiddenSectionPanel.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_Covid19CB_valueCommit0
@@ -18540,7 +18643,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_Circumstances_init0
@@ -18563,7 +18666,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentPetitionSecNonMedical_init0
@@ -18598,7 +18701,7 @@ if(typeOfForm.value == "1")
 
    
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_textdraw1580452769677_init0
@@ -18614,7 +18717,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentPetitionComment_init0
@@ -18630,7 +18733,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.mandatory = "";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentPetitionComment1_init0
@@ -18646,7 +18749,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.mandatory = "";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentPetitionComment2_init0
@@ -18662,7 +18765,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.mandatory = "";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_studentPetitionSecMedical_init0
@@ -18695,7 +18798,7 @@ if(typeOfForm.value == "1")
 }
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_textdraw1580452769677_init00
@@ -18711,7 +18814,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentPetitionMedicalComment_init0
@@ -18727,7 +18830,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.mandatory = "";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentPetitionMedicalComment1_init0
@@ -18743,7 +18846,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.mandatory = "";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentPetitionMedicalComment2_init0
@@ -18759,7 +18862,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.mandatory = "";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentPetitionMedicalComment3_init0
@@ -18775,7 +18878,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.mandatory = "";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentPetitionMedicalComment4_init0
@@ -18791,7 +18894,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.mandatory = "";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentPetitionMedicalComment5_init0
@@ -18807,7 +18910,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.mandatory = "";
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_supportingDocuments_init0
@@ -18823,7 +18926,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   supportingDocuments.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_supportDocPanel_init0
@@ -18856,7 +18959,7 @@ supportDoc3.visible = false;
 
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_supDocErrorMessage_init0
@@ -18868,7 +18971,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_supportDoc1_valueCommit0
@@ -18915,7 +19018,7 @@ if(this.value !== null){
 
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_supportDoc2_valueCommit0
@@ -18963,7 +19066,7 @@ if(this.value !== null){
 }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_supportDoc3_valueCommit0
@@ -19009,7 +19112,7 @@ if(this.value !== null){
 }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_supportDoc4_valueCommit0
@@ -19055,7 +19158,7 @@ if(this.value !== null){
 }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_instructorSupDoc_init0
@@ -19076,7 +19179,7 @@ else if(stepRef.value == "ToInstructor"){
 }
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_instructorSupDoc_init1
@@ -19088,7 +19191,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_mandatedReport_init0
@@ -19100,7 +19203,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.visible = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_studentCB_init0
@@ -19118,7 +19221,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_studentCB_valueCommit0
@@ -19167,7 +19270,7 @@ if (stepRef.value === null) {
     }
                             }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_studentMedCB_init0
@@ -19185,7 +19288,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   //studentCB.visible = true;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_studentMedCB_valueCommit0
@@ -19242,7 +19345,7 @@ if (stepRef.value === null) {
     }
                             }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentSign_init0
@@ -19254,7 +19357,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_StudentSign_valueCommit0
@@ -19274,7 +19377,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 }
  
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_sentToChairInstruction_init0
@@ -19290,7 +19393,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_instructorCB_valueCommit0
@@ -19336,7 +19439,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_InstructorRB_valueCommit0
@@ -19356,7 +19459,25 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   }
 }
         }
+	}
 }
+/**
+ * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendInstructor_init0
+ * @this currentComponent
+ * @param {scope} scope in which code inside function will be executed.
+ */
+student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendInstructor_init0 = function (scope) {
+    with(this) {
+        with(scope) {
+            if(stepRef.value == "ToInstructor"){
+if(this.value == "2"){
+  InstructorComment.mandatory = true;
+}else{
+ InstructorComment.mandatory = false;
+}
+}
+        }
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendInstructor_valueCommit0
@@ -19378,25 +19499,7 @@ if(this.value == "2"){
 }
 }
         }
-}
-}
-/**
- * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendInstructor_valueCommit1
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendInstructor_valueCommit1 = function (scope) {
-    with(this) {
-        with(scope) {
-            if (stepRef.value == "ToInstructor") {
-    if (this.value == "2") {
-        InstructorComment.mandatory = true;
-    } else {
-        InstructorComment.mandatory = false;
-    }
-}
-        }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_InstructorDenialReasons_init0
@@ -19408,7 +19511,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_InstructorDenialReasons_valueCommit0
@@ -19429,7 +19532,7 @@ if(this.value == "4"){
 }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_InstructorOtherReason_init0
@@ -19450,7 +19553,7 @@ if(RecommendInstructor.value === "2"){
 }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_InstructorSign_init0
@@ -19462,7 +19565,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_InstructorSign_valueCommit0
@@ -19482,7 +19585,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 }
  
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_sentToChairInstruction_init00
@@ -19498,7 +19601,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   this.visible = false;
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_chairCB_valueCommit0
@@ -19542,7 +19645,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendChair_valueCommit0
@@ -19564,7 +19667,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 }
  
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendChair_valueCommit1
@@ -19586,7 +19689,7 @@ if(this.value == "2"){
 
 
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendChair_valueCommit2
@@ -19596,15 +19699,15 @@ if(this.value == "2"){
 student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendChair_valueCommit2 = function (scope) {
     with(this) {
         with(scope) {
-            if (stepRef.value == "ToChair") {
-    if (this.value == "2") {
-        ChairComment.mandatory = true;
-    } else {
-        ChairComment.mandatory = false;
-    }
+            if(stepRef.value == "ToInstructor"){
+if(this.value == "2"){
+  RecommendChair.mandatory = true;
+}else{
+ RecommendChair.mandatory = false;
+}
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_ChairDenialReasons_init0
@@ -19616,7 +19719,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_ChairDenialReasons_valueCommit0
@@ -19637,7 +19740,7 @@ if(this.value == "4"){
 }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_ChairSign_init0
@@ -19649,7 +19752,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_ChairSign_valueCommit0
@@ -19669,7 +19772,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 }
  
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_ChairOtherReason_init0
@@ -19689,7 +19792,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_medicalCB_valueCommit0
@@ -19733,7 +19836,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
   }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_RecommendMedical_valueCommit0
@@ -19755,7 +19858,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 }
  
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_MedicalReviewerSign_init0
@@ -19767,7 +19870,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_MedicalReviewerSign_valueCommit0
@@ -19787,7 +19890,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 }
  
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_adminCB_valueCommit0
@@ -19832,7 +19935,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
 }
 }
         }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_ARSCSign_init0
@@ -19844,105 +19947,7 @@ student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer
         with(scope) {
             this.enabled = false;
         }
-}
-}
-/**
- * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_generateDOR_init0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_generateDOR_init0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if(stepRef.value !== null){
-this.visible = true;
-}else{
-  this.visible = false;
-}
-        }
-}
-}
-/**
- * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_generateDOR_click0
- * @this currentComponent
- * @param {scope} scope in which code inside function will be executed.
- */
-student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_generateDOR_click0 = function (scope) {
-    with(this) {
-        with(scope) {
-            if(stepRef.value !== null){
-getPdf();
-}
-function getPdf() {
-    console.log("in view pdf");
-    window.guideBridge.getDataXML({
-        success: function(result) {
-            var jsonData = new FormData();
-            jsonData.append('data', result.data.replace(/&amp;/g, 'and'));
-            jsonData.append('formPath', '/content/forms/af/student-course-withdrawal-summer-winter-session/student-course-withdrawal-summer-winter-session');
-            jsonData.append('fileName', FirstName.value + "_" + LastName.value + "(" + StudentID.value + ")" + "_Student_Course_Withdrawal_Form_" + Date.now());          
-            console.log("jsonData: " + jsonData);
-            var xhr = new XMLHttpRequest();
-            xhr.open('POST', '/bin/getDoR', true);
-            xhr.responseType = 'blob';
-            xhr.send(jsonData);
-            xhr.onload  = function () {
-                if (this.status === 200) {
-                    var filename = "";
-                    var disposition = xhr.getResponseHeader('Content-Disposition');
-                    if (disposition && disposition.indexOf('attachment') !== -1) {
-                        var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
-                        var matches = filenameRegex.exec(disposition);
-                        if (matches !== null && matches[1]) filename = matches[1].replace(/['"]/g, '');
-                    }
-                    var type = xhr.getResponseHeader('Content-Type');
-
-                    var blob;
-                    if (typeof File === 'function') {
-                        try {
-                            blob = new File([this.response], filename, { type: type });
-                        } catch (e) { /* Edge */ }
-                    }
-                    if (typeof blob === 'undefined') {
-                        blob = new Blob([this.response], { type: type });
-                    }
-
-                    if (typeof window.navigator.msSaveBlob !== 'undefined') {
-                        // IE workaround for "HTML7007: One or more blob URLs were revoked by closing the blob for which they were created. These URLs will no longer resolve as the data backing the URL has been freed."
-                        window.navigator.msSaveBlob(blob, filename);
-                    } else {
-                        var URL = window.URL || window.webkitURL;
-                        var downloadUrl = URL.createObjectURL(blob);
-
-                        if (filename) {
-                            // use HTML5 a[download] attribute to specify filename
-                            var a = document.createElement("a");
-                            // safari doesn't support this yet
-                            if (typeof a.download === 'undefined') {
-                                window.location = downloadUrl;
-                            } else {
-                                a.href = downloadUrl;
-                                a.download = filename;
-                                document.body.appendChild(a);
-                                a.click();
-                            }
-                        } else {
-                            window.location = downloadUrl;
-                        }
-                        setTimeout(function () { URL.revokeObjectURL(downloadUrl); }, 100); // cleanup
-                    }
-                }
-            };      
-        },
-        error: function(guideResultObject) {
-            console.log("got error");
-        },
-        guideState: null,
-        boundData: true
-    });
-}
-        }
-}
+	}
 }
 /**
  * @function student_course_withdrawal_summer_winter_session_student_course_withdrawal_summer_winter_session.generated_mainSubmit_click0
@@ -20123,15 +20128,15 @@ if (CB1.value === null && CB2.value === null && CB3.value === null && CB4.value 
             CourseNumberList.value = CourseNo1.value;
         } else {
             CourseNumberList.value = CourseNumberList.value + "," + CourseNo1.value;
-}       
+			}       
 
         if (classSectionList.value === null) {
             classSectionList.value = sectionNumber1.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber1.value;
         }
-
-hiddenCourse1.value = CourseNo1.value;
+		
+		hiddenCourse1.value = CourseNo1.value;
    
     }
     if (CB2.value !== null) {
@@ -20148,8 +20153,8 @@ hiddenCourse1.value = CourseNo1.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber2.value;
         }
-
-hiddenCourse2.value = CourseNo2.value;
+		
+		hiddenCourse2.value = CourseNo2.value;
     }
     if (CB3.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20165,8 +20170,8 @@ hiddenCourse2.value = CourseNo2.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber3.value;
         }
-
-hiddenCourse3.value = CourseNo3.value;
+		
+		hiddenCourse3.value = CourseNo3.value;
     }
     if (CB4.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20180,8 +20185,8 @@ hiddenCourse3.value = CourseNo3.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber4.value;
         }
-
-hiddenCourse4.value = CourseNo4.value;
+		
+		hiddenCourse4.value = CourseNo4.value;
     }
     if (CB5.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20195,8 +20200,8 @@ hiddenCourse4.value = CourseNo4.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber5.value;
         }
-
-hiddenCourse5.value = CourseNo5.value;
+		
+		hiddenCourse5.value = CourseNo5.value;
     }
     if (CB6.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20210,8 +20215,8 @@ hiddenCourse5.value = CourseNo5.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber6.value;
         }
-
-hiddenCourse6.value = CourseNo6.value;
+		
+		hiddenCourse6.value = CourseNo6.value;
     }
     if (CB7.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20225,8 +20230,8 @@ hiddenCourse6.value = CourseNo6.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber7.value;
         }
-
-hiddenCourse7.value = CourseNo7.value;
+		
+		hiddenCourse7.value = CourseNo7.value;
     }
     if (CB8.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20240,8 +20245,8 @@ hiddenCourse7.value = CourseNo7.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber8.value;
         }
-
-hiddenCourse8.value = CourseNo8.value;
+		
+		hiddenCourse8.value = CourseNo8.value;
     }
     if (CB9.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20255,8 +20260,8 @@ hiddenCourse8.value = CourseNo8.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber9.value;
         }
-
-hiddenCourse9.value = CourseNo9.value;
+		
+		hiddenCourse9.value = CourseNo9.value;
     }
     if (CB10.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20270,8 +20275,8 @@ hiddenCourse9.value = CourseNo9.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber10.value;
         }
-
-hiddenCourse10.value = CourseNo10.value;
+		
+		hiddenCourse10.value = CourseNo10.value;
     }
     if (CB11.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20285,8 +20290,8 @@ hiddenCourse10.value = CourseNo10.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber11.value;
         }
-
-hiddenCourse11.value = CourseNo11.value;
+		
+		hiddenCourse11.value = CourseNo11.value;
     }
     if (CB12.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20300,8 +20305,8 @@ hiddenCourse11.value = CourseNo11.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber12.value;
         }
-
-hiddenCourse12.value = CourseNo12.value;
+		
+		hiddenCourse12.value = CourseNo12.value;
     }
     if (CB13.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20315,8 +20320,8 @@ hiddenCourse12.value = CourseNo12.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber13.value;
         }
-
-hiddenCourse13.value = CourseNo13.value;
+		
+		hiddenCourse13.value = CourseNo13.value;
     }
     if (CB14.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20330,8 +20335,8 @@ hiddenCourse13.value = CourseNo13.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber14.value;
         }
-
-hiddenCourse14.value = CourseNo14.value;
+		
+		hiddenCourse14.value = CourseNo14.value;
     }
     if (CB15.value !== null) {
         if (CourseNumberList.value === null) {
@@ -20345,17 +20350,17 @@ hiddenCourse14.value = CourseNo14.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber15.value;
         }
-
-hiddenCourse15.value = CourseNo15.value;
+		
+		hiddenCourse15.value = CourseNo15.value;
     }
 
 
     SubjectLine.value = "";
-    SubjectLine.value = ("Student Course Withdrawal Request - " + StudentID.value);
+    SubjectLine.value = ("Test - Student Course Withdrawal Request - " + StudentID.value);
     SubjectLineARSC.value = "";
-    SubjectLineARSC.value = ("Student Course Withdrawal - ARSC Review " + StudentID.value);
+    SubjectLineARSC.value = ("Test - Student Course Withdrawal - ARSC Review " + StudentID.value);
     SubjectLineMedical.value = "";
-    SubjectLineMedical.value = ("Student Course Withdrawal - Medical Review " + StudentID.value);
+    SubjectLineMedical.value = ("Test - Student Course Withdrawal - Medical Review " + StudentID.value);
     if (typeOfForm.value == "2") {
         /*    
         ChairEmailID1.value = "csuf@fullerton.edu";
@@ -20374,7 +20379,7 @@ hiddenCourse15.value = CourseNo15.value;
         ChairEmailID14.value = "csuf@fullerton.edu";
         ChairEmailID15.value = "csuf@fullerton.edu";
 
-           
+          	 
         InstructorEmail1.value = "csuf@fullerton.edu";
         InstructorEmail2.value = "csuf@fullerton.edu";
         InstructorEmail3.value = "csuf@fullerton.edu";
@@ -20391,25 +20396,60 @@ hiddenCourse15.value = CourseNo15.value;
         InstructorEmail14.value = "csuf@fullerton.edu";
         InstructorEmail15.value = "csuf@fullerton.edu";
         */
+       ChairEmailID1.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID2.value ="shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID3.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID4.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID5.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID6.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID7.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID8.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID9.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID10.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID11.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID12.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID13.value ="shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID14.value = "shreyas.manjunatha@thoughtfocus.com";
+        ChairEmailID15.value = "shreyas.manjunatha@thoughtfocus.com";
+
+          	 
+        InstructorEmail1.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail2.value ="shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail3.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail4.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail5.value ="shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail6.value ="shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail7.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail8.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail9.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail10.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail11.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail12.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail13.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail14.value = "shreyas.manjunatha@thoughtfocus.com";
+        InstructorEmail15.value = "shreyas.manjunatha@thoughtfocus.com";
+        
+      
+      
     }
 
 
     //Uncomment 255-269 and remove 270-316
-    AdminEmailID1.value = "arscworkflow@fullerton.edu";
-    AdminEmailID2.value = "arscworkflow@fullerton.edu";
-    AdminEmailID3.value = "arscworkflow@fullerton.edu";
-    AdminEmailID4.value = "arscworkflow@fullerton.edu";
-    AdminEmailID5.value = "arscworkflow@fullerton.edu";
-    AdminEmailID6.value = "arscworkflow@fullerton.edu";
-    AdminEmailID7.value = "arscworkflow@fullerton.edu";
-    AdminEmailID8.value = "arscworkflow@fullerton.edu";
-    AdminEmailID9.value = "arscworkflow@fullerton.edu";
-    AdminEmailID10.value = "arscworkflow@fullerton.edu";
-    AdminEmailID11.value = "arscworkflow@fullerton.edu";
-    AdminEmailID12.value = "arscworkflow@fullerton.edu";
-    AdminEmailID13.value = "arscworkflow@fullerton.edu";
-    AdminEmailID14.value = "arscworkflow@fullerton.edu";
-    AdminEmailID15.value = "arscworkflow@fullerton.edu";  
+    AdminEmailID1.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID2.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID3.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID4.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID5.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID6.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID7.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID8.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID9.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID10.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID11.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID12.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID13.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID14.value = "soumya.ravindra@thoughtfocus.com";
+    AdminEmailID15.value = "soumya.ravindra@thoughtfocus.com";  
     /*AdminEmailID1.value = "yjayaram@fullerton.edu";
     AdminEmailID2.value = "yjayaram@fullerton.edu";
     AdminEmailID3.value = "yjayaram@fullerton.edu";
@@ -20442,7 +20482,7 @@ hiddenCourse15.value = CourseNo15.value;
     ChairEmailID14.value = "yjayaram@fullerton.edu";
     ChairEmailID15.value = "yjayaram@fullerton.edu";
 
-InstructorEmail1.value = "yjayaram@fullerton.edu";
+	InstructorEmail1.value = "yjayaram@fullerton.edu";
     InstructorEmail2.value = "yjayaram@fullerton.edu";
     InstructorEmail3.value = "yjayaram@fullerton.edu";
     InstructorEmail4.value = "yjayaram@fullerton.edu";
@@ -20459,6 +20499,39 @@ InstructorEmail1.value = "yjayaram@fullerton.edu";
     InstructorEmail15.value = "yjayaram@fullerton.edu";
 
     Email.value = "yjayaram@fullerton.edu";*/
+   ChairEmailID1.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID2.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID3.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID4.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID5.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID6.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID7.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID8.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID9.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID10.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID11.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID12.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID13.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID14.value = "shreyas.manjunatha@thoughtfocus.com";
+    ChairEmailID15.value = "shreyas.manjunatha@thoughtfocus.com";
+  
+  InstructorEmail1.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail2.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail3.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail4.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail5.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail6.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail7.value ="shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail8.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail9.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail10.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail11.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail12.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail13.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail14.value = "shreyas.manjunatha@thoughtfocus.com";
+    InstructorEmail15.value = "shreyas.manjunatha@thoughtfocus.com";
+  
+  Email.value = "shreyas.manjunatha@thoughtfocus.com";
   
     //if (typeOfForm.value == "2") {
     if (supportDoc1.fileAttachment.value === null && supportDoc2.fileAttachment.value === null && supportDoc3.fileAttachment.value === null && supportDoc4.fileAttachment.value === null) {
@@ -20508,7 +20581,7 @@ InstructorEmail1.value = "yjayaram@fullerton.edu";
             classSectionList.value = classSectionList.value + "," + sectionNumber1.value;
         }
 
-hiddenCourse1.value = CourseNo1.value;
+		hiddenCourse1.value = CourseNo1.value;	
 
     }
     if (CB2.value !== null) {
@@ -20525,8 +20598,8 @@ hiddenCourse1.value = CourseNo1.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber2.value;
         }
-
-hiddenCourse2.value = CourseNo2.value;
+		
+		hiddenCourse2.value = CourseNo2.value;
     }
     if (CB3.value !== null) {
          InstructorLname3.value = (InstructorName3.value).substring(0, (InstructorName3.value).indexOf(","));
@@ -20542,8 +20615,8 @@ hiddenCourse2.value = CourseNo2.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber3.value;
         }
-
-hiddenCourse3.value = CourseNo3.value;
+		
+		hiddenCourse3.value = CourseNo3.value;
     }
     if (CB4.value !== null) {
        InstructorLname4.value = (InstructorName4.value).substring(0, (InstructorName4.value).indexOf(","));
@@ -20559,8 +20632,8 @@ hiddenCourse3.value = CourseNo3.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber4.value;
         }
-
-hiddenCourse4.value = CourseNo4.value;
+		
+		hiddenCourse4.value = CourseNo4.value;
     }
     if (CB5.value !== null) {
         InstructorLname5.value = (InstructorName5.value).substring(0, (InstructorName5.value).indexOf(","));
@@ -20576,8 +20649,8 @@ hiddenCourse4.value = CourseNo4.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber5.value;
         }
-
-hiddenCourse5.value = CourseNo5.value;
+		
+		hiddenCourse5.value = CourseNo5.value;
     }
     if (CB6.value !== null) {
         InstructorLname6.value = (InstructorName6.value).substring(0, (InstructorName6.value).indexOf(","));
@@ -20593,8 +20666,8 @@ hiddenCourse5.value = CourseNo5.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber6.value;
         }
-
-hiddenCourse6.value = CourseNo6.value;
+		
+		hiddenCourse6.value = CourseNo6.value;
     }
     if (CB7.value !== null) {
       InstructorLname7.value = (InstructorName7.value).substring(0, (InstructorName7.value).indexOf(","));
@@ -20610,8 +20683,8 @@ hiddenCourse6.value = CourseNo6.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber7.value;
         }
-
-hiddenCourse7.value = CourseNo7.value;
+		
+		hiddenCourse7.value = CourseNo7.value;
     }
     if (CB8.value !== null) {
        InstructorLname8.value = (InstructorName8.value).substring(0, (InstructorName8.value).indexOf(","));
@@ -20627,8 +20700,8 @@ hiddenCourse7.value = CourseNo7.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber8.value;
         }
-
-hiddenCourse8.value = CourseNo8.value;
+		
+		hiddenCourse8.value = CourseNo8.value;
     }
     if (CB9.value !== null) {
         InstructorLname9.value = (InstructorName9.value).substring(0, (InstructorName9.value).indexOf(","));
@@ -20644,8 +20717,8 @@ hiddenCourse8.value = CourseNo8.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber9.value;
         }
-
-hiddenCourse9.value = CourseNo9.value;
+		
+		hiddenCourse9.value = CourseNo9.value;
     }
     if (CB10.value !== null) {
        InstructorLname10.value = (InstructorName10.value).substring(0, (InstructorName10.value).indexOf(","));
@@ -20661,8 +20734,8 @@ hiddenCourse9.value = CourseNo9.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber10.value;
         }
-
-hiddenCourse10.value = CourseNo10.value;
+		
+		hiddenCourse10.value = CourseNo10.value;
     }
     if (CB11.value !== null) {
       InstructorLname11.value = (InstructorName11.value).substring(0, (InstructorName11.value).indexOf(","));
@@ -20678,8 +20751,8 @@ hiddenCourse10.value = CourseNo10.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber11.value;
         }
-
-hiddenCourse11.value = CourseNo11.value;
+		
+		hiddenCourse11.value = CourseNo11.value;
     }
     if (CB12.value !== null) {
 InstructorLname12.value = (InstructorName12.value).substring(0, (InstructorName12.value).indexOf(","));
@@ -20696,8 +20769,8 @@ InstructorLname12.value = (InstructorName12.value).substring(0, (InstructorName1
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber12.value;
         }
-
-hiddenCourse12.value = CourseNo12.value;
+		
+		hiddenCourse12.value = CourseNo12.value;
     }
     if (CB13.value !== null) {
        InstructorLname13.value = (InstructorName13.value).substring(0, (InstructorName13.value).indexOf(","));
@@ -20713,8 +20786,8 @@ hiddenCourse12.value = CourseNo12.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber13.value;
         }
-
-hiddenCourse13.value = CourseNo13.value;
+		
+		hiddenCourse13.value = CourseNo13.value;
     }
     if (CB14.value !== null) {
         InstructorLname14.value = (InstructorName14.value).substring(0, (InstructorName14.value).indexOf(","));
@@ -20730,8 +20803,8 @@ hiddenCourse13.value = CourseNo13.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber14.value;
         }
-
-hiddenCourse14.value = CourseNo14.value;
+		
+		hiddenCourse14.value = CourseNo14.value;
     }
     if (CB15.value !== null) {
        InstructorLname15.value = (InstructorName15.value).substring(0, (InstructorName15.value).indexOf(","));
@@ -20747,15 +20820,15 @@ hiddenCourse14.value = CourseNo14.value;
         } else {
             classSectionList.value = classSectionList.value + "," + sectionNumber15.value;
         }
-
-hiddenCourse15.value = CourseNo15.value;
+		
+		hiddenCourse15.value = CourseNo15.value;
     }
     SubjectLine.value = "";
-    SubjectLine.value = ("Student Course Withdrawal Request - " + StudentID.value);
+    SubjectLine.value = ("Test - Student Course Withdrawal Request - " + StudentID.value);
     SubjectLineARSC.value = "";
-    SubjectLineARSC.value = ("Student Course Withdrawal - ARSC Review " + StudentID.value);
+    SubjectLineARSC.value = ("Test- Student Course Withdrawal - ARSC Review " + StudentID.value);
     SubjectLineMedical.value = "";
-    SubjectLineMedical.value = ("Student Course Withdrawal - Medical Review " + StudentID.value);
+    SubjectLineMedical.value = ("Test - Student Course Withdrawal - Medical Review " + StudentID.value);
     if (typeOfForm.value == "2") {
         /* 
         ChairEmailID1.value = "csuf@fullerton.edu";
@@ -20774,7 +20847,7 @@ hiddenCourse15.value = CourseNo15.value;
         ChairEmailID14.value = "csuf@fullerton.edu";
         ChairEmailID15.value = "csuf@fullerton.edu";
 
-           
+          	 
         InstructorEmail1.value = "csuf@fullerton.edu";
         InstructorEmail2.value = "csuf@fullerton.edu";
         InstructorEmail3.value = "csuf@fullerton.edu";
@@ -20795,21 +20868,52 @@ hiddenCourse15.value = CourseNo15.value;
 
 
     //Uncomment 477-491 and remove 492-539
-    AdminEmailID1.value = "arscworkflow@fullerton.edu";
-    AdminEmailID2.value = "arscworkflow@fullerton.edu";
-    AdminEmailID3.value = "arscworkflow@fullerton.edu";
-    AdminEmailID4.value = "arscworkflow@fullerton.edu";
-    AdminEmailID5.value = "arscworkflow@fullerton.edu";
-    AdminEmailID6.value = "arscworkflow@fullerton.edu";
-    AdminEmailID7.value = "arscworkflow@fullerton.edu";
-    AdminEmailID8.value = "arscworkflow@fullerton.edu";
-    AdminEmailID9.value = "arscworkflow@fullerton.edu";
-    AdminEmailID10.value = "arscworkflow@fullerton.edu";
-    AdminEmailID11.value = "arscworkflow@fullerton.edu";
-    AdminEmailID12.value = "arscworkflow@fullerton.edu";
-    AdminEmailID13.value = "arscworkflow@fullerton.edu";
-    AdminEmailID14.value = "arscworkflow@fullerton.edu";
-    AdminEmailID15.value = "arscworkflow@fullerton.edu";
+    AdminEmailID1.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID2.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID3.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID4.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID5.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID6.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID7.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID8.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID9.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID10.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID11.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID12.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID13.value ="chaitanya.sai@thoughtfocus.com";
+    AdminEmailID14.value = "chaitanya.sai@thoughtfocus.com";
+    AdminEmailID15.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID1.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID2.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID3.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID4.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID5.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID6.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID7.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID8.value ="chaitanya.sai@thoughtfocus.com";
+    ChairEmailID9.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID10.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID11.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID12.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID13.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID14.value = "chaitanya.sai@thoughtfocus.com";
+    ChairEmailID15.value = "chaitanya.sai@thoughtfocus.com";
+  
+  InstructorEmail1.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail2.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail3.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail4.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail5.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail6.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail7.value ="chaitanya.sai@thoughtfocus.com";
+    InstructorEmail8.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail9.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail10.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail11.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail12.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail13.value ="chaitanya.sai@thoughtfocus.com";
+    InstructorEmail14.value = "chaitanya.sai@thoughtfocus.com";
+    InstructorEmail15.value = "chaitanya.sai@thoughtfocus.com";
   /*AdminEmailID1.value = "yjayaram@fullerton.edu";
     AdminEmailID2.value = "yjayaram@fullerton.edu";
     AdminEmailID3.value = "yjayaram@fullerton.edu";
@@ -20842,7 +20946,7 @@ hiddenCourse15.value = CourseNo15.value;
     ChairEmailID14.value = "yjayaram@fullerton.edu";
     ChairEmailID15.value = "yjayaram@fullerton.edu";
 
-InstructorEmail1.value = "yjayaram@fullerton.edu";
+	InstructorEmail1.value = "yjayaram@fullerton.edu";
     InstructorEmail2.value = "yjayaram@fullerton.edu";
     InstructorEmail3.value = "yjayaram@fullerton.edu";
     InstructorEmail4.value = "yjayaram@fullerton.edu";
@@ -20859,6 +20963,7 @@ InstructorEmail1.value = "yjayaram@fullerton.edu";
     InstructorEmail15.value = "yjayaram@fullerton.edu";
 
     Email.value = "yjayaram@fullerton.edu";*/
+   Email.value = "chaitanya.sai@thoughtfocus.com";
   
     // if (typeOfForm.value == "2") {
     if (supportDoc1.fileAttachment.value === null && supportDoc2.fileAttachment.value === null && supportDoc3.fileAttachment.value === null && supportDoc4.fileAttachment.value === null) {
@@ -20878,5 +20983,5 @@ InstructorEmail1.value = "yjayaram@fullerton.edu";
     //}
 }
         }
-}
+	}
 }
